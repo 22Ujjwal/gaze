@@ -42,7 +42,21 @@ export const files = ['index.html', 'styles.css', 'study.css', 'demo.json', 'ass
   'cases/jockey-inspection/images/clip-002-frame-01.png',
   'cases/jockey-inspection/images/clip-003-crop.png',
   'cases/jockey-inspection/images/clip-003-frame-00.png',
-  'cases/jockey-inspection/images/clip-003-frame-01.png'];
+  'cases/jockey-inspection/images/clip-003-frame-01.png',
+  'cases/jockey-workflow/analysis.json',
+  'cases/jockey-workflow/images/clip-001-crop.png',
+  'cases/jockey-workflow/images/clip-001-frame-00.png',
+  'cases/jockey-workflow/images/clip-001-frame-01.png',
+  'cases/jockey-workflow/images/clip-002-crop.png',
+  'cases/jockey-workflow/images/clip-002-frame-00.png',
+  'cases/jockey-workflow/images/clip-002-frame-01.png',
+  'cases/jockey-workflow/images/clip-003-crop.png',
+  'cases/jockey-workflow/images/clip-003-frame-00.png',
+  'cases/jockey-workflow/images/clip-003-frame-01.png',
+  'cases/jockey-workflow/media/clip-001.mp4',
+  'cases/jockey-workflow/media/clip-002.mp4',
+  'cases/jockey-workflow/media/clip-003.mp4',
+  'benchmark/jockey/quality-review.json'];
 await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, 'assets'), { recursive: true });
 for (const file of files) {

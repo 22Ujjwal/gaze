@@ -31,11 +31,14 @@ was resampled after scoring. Option order was fixed, and compute/encoding differ
 between pipelines. Three easy visible-event questions do not establish clinical
 performance, robustness or general superiority.
 
-The grade checks the final option, not every claim. For example, the ordinary
-TRACER answer to the third question labels an interval `00:06:00–00:06:08` but gives a
-numeric range starting at 300 seconds, an internal timestamp inconsistency.
-The saved response is preserved. A correct choice does not validate its complete
-rationale or timing.
+The grade checks the final option, not every tool observation. In the second
+question, TRACER's video tool says the patient appears “sedated/intubated.”
+Visible stillness alone does not establish sedation, and no EHR was supplied.
+The [evidence review](../web/benchmark/jockey/quality-review.json) preserves the
+quote and source link as a claim needing review. This is a selected post-hoc
+example, not an unbiased error rate or a changed question score. The third
+answer also uses a time range that is ambiguous in context; we do not count
+that ambiguity as a verified timing error.
 
 - [Comparison and actual answers](../web/benchmark/jockey/comparison.json)
 - [Source, frozen-reference and usage provenance](../web/benchmark/jockey/provenance.json)
@@ -101,13 +104,13 @@ loaded all nine verified images. At a 390-pixel viewport, the overview had no
 horizontal overflow. The benchmark maps its montage clock to original footage;
 its activity matrix is the actual saved TRACER output.
 
-The live upload flow still runs one whole-video job. It does not host the local
-recursive pipeline. There is no validated 3D anatomy reconstruction, real-time
+At the time of that initial deployment, the live upload flow ran one whole-video
+job. The update below adds a separate hosted recursive workflow. There is no validated 3D anatomy reconstruction, real-time
 camera stream, staffing-efficiency measurement, clinical outcome evaluation or
 scored surgical benchmark. Original downloaded video and raw provider traces
 remain local; source embeds and reviewed evidence excerpts are published.
 
-## Checks before deployment
+## Checks for the initial deployment
 
 - `python -m pytest -q tests web/tests`: 383 tests and 67 subtests passed.
 - `node --test live/tests/*.test.mjs tests/*.mjs web/tests/*.mjs`: 54 passed.

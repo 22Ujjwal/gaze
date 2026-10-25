@@ -58,8 +58,8 @@ export function renderSources(container, catalog) {
         );
       const links = node("div", null, "source-actions");
       for (const [href, label, primary] of [
-        [item.timeline_href, "Open case timeline →", true],
-        [item.inspection_href, "Deep inspection →", false],
+        [item.timeline_href, "Explore recording →", true],
+        [item.inspection_href, "Clips & frames →", false],
         [item.source?.url, "Original recording ↗", false],
       ]) {
         const safe = safeHref(href);

@@ -144,6 +144,10 @@ if (
     // Repaint after a hidden comparison becomes visible and has a real width.
     requestAnimationFrame(() => renderer.setPosition(0));
   }
+  section.addEventListener("toggle", () => {
+    if (section.open && renderer)
+      renderer.setPosition(Number($("sourceSeek").value) || 0);
+  });
   picker.addEventListener("change", sync);
   new MutationObserver(sync).observe(picker, { childList: true });
   Promise.all([

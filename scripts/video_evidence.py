@@ -87,18 +87,21 @@ def _artifact(path, out):
             "size_bytes": path.stat().st_size}
 
 
-def extract_evidence(video, out, start_seconds, end_seconds, frame_times=None, boxes=None):
+def extract_evidence(video, out, start_seconds, end_seconds, frame_times=None, boxes=None, *, include_clip=True):
     """Save clip + frames + crops in a new directory and return their manifest.
 
     ``boxes`` is a list of {frame_index, box_2d:[ymin,xmin,ymax,xmax]} using
     0–1000 coordinates on the autorotated full frame. Invalid boxes are rejected,
     never clamped. With no frame_times, extract one frame at the interval start.
+    include_clip=False skips redundant video encoding for frame/crop-only work.
     """
     video, out = Path(video).expanduser().resolve(), Path(out).expanduser().resolve()
     if not video.is_file():
         raise ValueError("An existing local video file is required.")
     if out.exists():
         raise ValueError("Output directory already exists; use a new directory.")
+    if type(include_clip) is not bool:
+        raise ValueError("include_clip must be a boolean.")
     if (not all(_finite(v) for v in (start_seconds, end_seconds))
             or not 0 <= start_seconds < end_seconds
             or end_seconds - start_seconds > MAX_INTERVAL_SECONDS):
@@ -166,6 +169,11 @@ def extract_evidence(video, out, start_seconds, end_seconds, frame_times=None, b
                                     "decoded_source_seconds": parent["decoded_source_seconds"],
                                     "box_2d": list(item["box_2d"]), "pixel_xyxy": [left, top, right, bottom],
                                     "width": right-left, "height": bottom-top, **_artifact(target, out)})
+        if not include_clip:
+            if sha256_file(video) != source_hash:
+                raise ValueError("Source changed during extraction.")
+            result.update(status="completed", clip_omitted=True)
+            return result
         target = out / "clip.mp4"
         filters = f"trim=start={start_seconds}:end={end_seconds},showinfo,setpts=PTS-{start_seconds}/TB"
         audio = (["-af", f"atrim=start={start_seconds}:end={end_seconds},asetpts=PTS-{start_seconds}/TB",

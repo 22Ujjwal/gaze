@@ -1,48 +1,249 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Inspect actual saved Argon and TRACER results, answers, source citations and provider-reported API usage.">
-  <meta name="theme-color" content="#142c2a"><title>Benchmark — Argon Hospital</title>
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/study.css">
-  <script type="module" src="app.js"></script>
-  <link rel="stylesheet" href="timeline.css"><script type="module" src="timeline.js"></script>
-</head>
-<body class="study-page benchmark-page">
-  <a class="skip" href="#main">Skip to results</a>
-  <header class="site-header workspace-nav">
-    <a class="brand" href="/" aria-label="Argon Hospital home"><img src="/assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
-    <nav aria-label="Main navigation"><a href="/">Overview</a><a href="/benchmark/" aria-current="page">Benchmark</a><a href="/analyze/">Live demo</a></nav>
-    <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Code ↗</a>
-  </header>
-  <main id="main" class="study">
-    <section class="study-intro"><p class="eyebrow">SAVED RESULTS</p><h1>What did each approach return?</h1><p class="study-lead">Three approaches answer the same questions. Open their answers, original footage, tool calls and token counts.</p></section>
-    <div id="results-error" class="page-message" role="alert" hidden>Saved results could not be loaded. Please reload the page.</div>
-    <section id="results-workspace" hidden aria-labelledby="comparison-title">
-      <div class="results-toolbar"><div><label for="comparison-picker">Recording / question set</label><select id="comparison-picker"></select></div><p id="comparison-scope"></p></div>
-      <div class="comparison-heading"><h2 id="comparison-title"></h2><p id="comparison-reference" class="study-caption"></p></div>
-      <div class="results-table-wrap"><table class="results-table"><caption>Actual saved outcomes. The paper row uses a different dataset and is not part of this comparison.</caption><thead><tr><th scope="col">Approach</th><th scope="col">Saved result</th><th scope="col">API usage</th><th scope="col">Evidence</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
-      <p class="study-caption">Token counts are provider-reported, not invoice costs. Index construction is shown separately from answering. Missing values are not zero.</p>
-      <section id="benchmark-timeline" class="benchmark-timeline" hidden aria-labelledby="benchmark-timeline-title">
-        <h3 id="benchmark-timeline-title">The TRACER index behind these answers</h3>
-        <p class="study-caption">Seven saved bins from the 6:51 montage. These are model predictions, not verified observations. Zero means “not labeled active”; it can include uncertainty. The 15 patient-action labels do not count staff.</p>
-        <p id="benchmark-timeline-error" role="status" hidden>The saved timeline could not be loaded.</p>
-        <div id="benchmark-timeline-content">
-          <div class="timeline-controls"><button type="button" id="zoomIn" aria-label="Zoom timeline in">+</button><button type="button" id="zoomOut" aria-label="Zoom timeline out">−</button><button type="button" id="zoomResetBtn">Reset zoom</button><span id="zoomLabel"></span></div>
-          <div id="zoomableRegion"><div id="activityHeatmap"><canvas id="heatmapCanvas" aria-label="Saved patient-action predictions by minute"></canvas></div><div id="timeline"><div id="timelineProgress"></div><div id="timelineMarker"></div></div></div>
-          <div class="timeline-ticks"><span id="startLabel"></span><span id="endLabel"></span></div>
-          <div id="heatmapLegend"></div><p id="heatmapHover">Click a minute to inspect its caption and original footage. Scroll to zoom; drag to pan.</p>
-          <label for="sourceSeek">Montage position</label><input id="sourceSeek" type="range" min="0" value="0" step="1">
-          <div id="minuteCaption"><strong>Saved model caption</strong><p id="minuteCaptionText"></p></div>
-          <details><summary>Selected-bin activity labels · <span id="selected-activity-range"></span></summary><p id="activity-values-note" class="study-caption">The same 15 predictions shown in the heatmap. Zero means “not labeled active,” including uncertainty; it does not establish absence. Change the montage position to inspect another bin.</p><table aria-describedby="activity-values-note"><caption>Selected montage bin: model-reported activity</caption><thead><tr><th scope="col">Activity</th><th scope="col">Saved value</th></tr></thead><tbody id="selected-activity-values"></tbody></table></details>
-          <div class="timeline-evidence"><div><iframe id="benchmark-source-player" title="Original documentary source at selected evidence time" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p><a id="benchmark-source-link" target="_blank" rel="noopener noreferrer">Open original video at this position ↗</a></p></div><div><strong id="benchmark-source-position"></strong><p class="study-caption">The player shows the original documentary, not a redistributed montage. Playback can continue outside the compared intervals. Clicking the timeline jumps to the mapped source time; it does not track player playback.</p><ul id="benchmark-source-segments"></ul></div></div>
-          <details><summary>Exact saved TRACER report</summary><p class="study-caption">The date in this report is a synthetic indexing key, not a patient date. “Min 0–6” refers to this montage. No EHR was supplied; narrated or inferred clinical details remain unverified.</p><article id="benchmark-report"></article></details>
-        </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect actual saved Argon and TRACER results, answers, source citations and provider-reported API usage."
+    />
+    <meta name="theme-color" content="#142c2a" />
+    <title>Benchmark — Argon Hospital</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/study.css" />
+    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="timeline.css" />
+    <script type="module" src="timeline.js"></script>
+  </head>
+  <body class="study-page benchmark-page">
+    <a class="skip" href="#main">Skip to results</a>
+    <header class="site-header workspace-nav">
+      <a class="brand" href="/" aria-label="Argon Hospital home"
+        ><img src="/assets/mark.svg" alt="" width="34" height="34" /><span
+          >Argon<span class="brand-light">Hospital</span></span
+        ></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="/">Overview</a
+        ><a href="/benchmark/" aria-current="page">Benchmark</a
+        ><a href="/analyze/">Live demo</a>
+      </nav>
+      <a
+        class="repo-link"
+        href="https://github.com/Ali-Maq/argon-hospital"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Code ↗</a
+      >
+    </header>
+    <main id="main" class="study">
+      <section class="study-intro">
+        <p class="eyebrow">SAVED RESULTS</p>
+        <h1>Compare the runs.</h1>
+        <p class="study-lead">
+          Same questions. Saved answers. Inspect the evidence.
+        </p>
       </section>
-      <section class="answer-section" aria-labelledby="answers-title"><div class="comparison-heading"><h2 id="answers-title">Answers and source evidence</h2><p class="study-caption">Open a question to inspect the exact saved answer, source citations and recorded steps.</p></div><div id="question-results"></div></section>
-    </section>
-    <details class="method-details"><summary>How to read this comparison</summary><div><p>Compare only runs sharing the same source, question wording and reference. A saved narrative without a checked reference is an observation, not an accuracy score. The current three-question pilot checks visible events; it does not measure surgical performance.</p><p>Direct Argon and TRACER use different sampling and compute. Their comparison does not isolate indexing alone. The third approach adds saved clip and frame observations through a read-only tool.</p><p><a href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/BENCHMARK_PROTOCOL.md" target="_blank" rel="noopener noreferrer">Protocol ↗</a> · <a href="/cases/">Case evidence</a></p></div></details>
-  </main>
-  <footer><span class="footer-brand">Argon Hospital</span><span>TRACER + Gemini Argon</span><span>Research prototype · No automatic clinical conclusions</span></footer>
-</body>
+      <div id="results-error" class="page-message" role="alert" hidden>
+        Saved results could not be loaded. Please reload the page.
+      </div>
+      <section id="results-workspace" hidden aria-labelledby="comparison-title">
+        <div class="results-toolbar">
+          <div>
+            <label for="comparison-picker">Recording / question set</label
+            ><select id="comparison-picker"></select>
+          </div>
+          <p id="comparison-scope"></p>
+        </div>
+        <div class="comparison-heading">
+          <h2 id="comparison-title"></h2>
+          <p id="comparison-reference" class="study-caption"></p>
+        </div>
+        <div class="results-table-wrap">
+          <table class="results-table">
+            <caption>
+              Actual saved outcomes. The paper row uses a different dataset and
+              is not part of this comparison.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Approach</th>
+                <th scope="col">Saved result</th>
+                <th scope="col">API usage</th>
+                <th scope="col">Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-rows"></tbody>
+          </table>
+        </div>
+        <p class="study-caption">
+          Token counts are provider-reported, not invoice costs. Index
+          construction is shown separately from answering. Missing values are
+          not zero.
+        </p>
+        <details id="evidence-review" class="method-details" hidden>
+          <summary>Evidence to review</summary>
+          <div id="evidence-review-body"></div>
+        </details>
+        <details id="benchmark-timeline" class="benchmark-timeline" hidden>
+          <summary id="benchmark-timeline-title">
+            TRACER activity timeline
+          </summary>
+          <p class="study-caption">
+            Seven saved bins from the 6:51 montage. These are model predictions,
+            not verified observations. Zero means “not labeled active”; it can
+            include uncertainty. The 15 patient-action labels do not count
+            staff.
+          </p>
+          <p id="benchmark-timeline-error" role="status" hidden>
+            The saved timeline could not be loaded.
+          </p>
+          <div id="benchmark-timeline-content">
+            <div class="timeline-controls">
+              <button type="button" id="zoomIn" aria-label="Zoom timeline in">
+                +</button
+              ><button
+                type="button"
+                id="zoomOut"
+                aria-label="Zoom timeline out"
+              >
+                −</button
+              ><button type="button" id="zoomResetBtn">Reset zoom</button
+              ><span id="zoomLabel"></span>
+            </div>
+            <div id="zoomableRegion">
+              <div id="activityHeatmap">
+                <canvas
+                  id="heatmapCanvas"
+                  aria-label="Saved patient-action predictions by minute"
+                ></canvas>
+              </div>
+              <div id="timeline">
+                <div id="timelineProgress"></div>
+                <div id="timelineMarker"></div>
+              </div>
+            </div>
+            <div class="timeline-ticks">
+              <span id="startLabel"></span><span id="endLabel"></span>
+            </div>
+            <div id="heatmapLegend"></div>
+            <p id="heatmapHover">
+              Click a minute to inspect its caption and original footage. Scroll
+              to zoom; drag to pan.
+            </p>
+            <label for="sourceSeek">Montage position</label
+            ><input id="sourceSeek" type="range" min="0" value="0" step="1" />
+            <div id="minuteCaption">
+              <strong>Saved model caption</strong>
+              <p id="minuteCaptionText"></p>
+            </div>
+            <details>
+              <summary>
+                Selected-bin activity labels ·
+                <span id="selected-activity-range"></span>
+              </summary>
+              <p id="activity-values-note" class="study-caption">
+                The same 15 predictions shown in the heatmap. Zero means “not
+                labeled active,” including uncertainty; it does not establish
+                absence. Change the montage position to inspect another bin.
+              </p>
+              <table aria-describedby="activity-values-note">
+                <caption>
+                  Selected montage bin: model-reported activity
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Activity</th>
+                    <th scope="col">Saved value</th>
+                  </tr>
+                </thead>
+                <tbody id="selected-activity-values"></tbody>
+              </table>
+            </details>
+            <div class="timeline-evidence">
+              <div>
+                <iframe
+                  id="benchmark-source-player"
+                  title="Original documentary source at selected evidence time"
+                  loading="lazy"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+                <p>
+                  <a
+                    id="benchmark-source-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Open original video at this position ↗</a
+                  >
+                </p>
+              </div>
+              <div>
+                <strong id="benchmark-source-position"></strong>
+                <p class="study-caption">
+                  The player shows the original documentary, not a redistributed
+                  montage. Playback can continue outside the compared intervals.
+                  Clicking the timeline jumps to the mapped source time; it does
+                  not track player playback.
+                </p>
+                <ul id="benchmark-source-segments"></ul>
+              </div>
+            </div>
+            <details>
+              <summary>Exact saved TRACER report</summary>
+              <p class="study-caption">
+                The date in this report is a synthetic indexing key, not a
+                patient date. “Min 0–6” refers to this montage. No EHR was
+                supplied; narrated or inferred clinical details remain
+                unverified.
+              </p>
+              <article id="benchmark-report"></article>
+            </details>
+          </div>
+        </details>
+        <section class="answer-section" aria-labelledby="answers-title">
+          <div class="comparison-heading">
+            <h2 id="answers-title">Answers and source evidence</h2>
+            <p class="study-caption">
+              Open a question to inspect the exact saved answer, source
+              citations and recorded steps.
+            </p>
+          </div>
+          <div id="question-results"></div>
+        </section>
+      </section>
+      <details class="method-details">
+        <summary>How to read this comparison</summary>
+        <div>
+          <p>
+            Compare only runs sharing the same source, question wording and
+            reference. A saved narrative without a checked reference is an
+            observation, not an accuracy score. The current three-question pilot
+            checks visible events; it does not measure surgical performance.
+          </p>
+          <p>
+            Direct Argon and TRACER use different sampling and compute. Their
+            comparison does not isolate indexing alone. The third approach adds
+            saved clip and frame observations through a read-only tool.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/BENCHMARK_PROTOCOL.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Protocol ↗</a
+            >
+            · <a href="/cases/">Case evidence</a>
+          </p>
+        </div>
+      </details>
+    </main>
+    <footer>
+      <span class="footer-brand">Argon Hospital</span
+      ><span>TRACER + Gemini Argon</span
+      ><span>Research prototype · No automatic clinical conclusions</span>
+    </footer>
+  </body>
 </html>

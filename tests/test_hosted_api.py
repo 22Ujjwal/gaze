@@ -343,3 +343,11 @@ def test_finished_job_survives_new_app_instance(setup):
     response = new.get(f"/api/hosted/jobs/{job['job_id']}", base_url=ORIGIN,
                        headers={"X-Argon-Job-Token": job["job_token"]})
     assert response.json["status"] == "completed" and provider.creates == 1
+
+
+def test_reserve_legacy_job_without_workflow_field(setup):
+    _,_,call,store,_,_=setup
+    job=reserve(call,store)
+    store.records[f"hosted/jobs/{job['job_id']}/request.json"].pop('workflow')
+    replay=reserve(call,store)
+    assert isinstance(replay,dict) and replay['job_id']==job['job_id']

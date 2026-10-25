@@ -9,9 +9,9 @@ extends the released TRACER harness; it does not reproduce its private ICU study
 | Surface | What belongs here |
 |---|---|
 | Overview | Two original recordings: Emergency documentary and JOMI gastrectomy. Each card opens its saved timeline and identifies available analysis |
-| Case evidence | Source playback, first-pass events, case selection, saved deeper clip observations, independent frame checks and actual pixel crops |
+| Case evidence | Original video → selectable playable clips → source frame/crop gallery. Findings and accounting expand on demand; the full event timeline remains available below |
 | Benchmark | Actual answers, frozen references, tool traces and usage for direct Argon, Argon+TRACER and Argon+TRACER+recursive evidence. Published paper results occupy a separate context row |
-| Live demo | A fresh uploaded-video/question job. It remains a single-pass hosted workflow; the saved recursive workflow runs locally, not inside a Vercel request |
+| Live demo | An uploaded-video job with saved stage progress, two concurrent model requests, playable clips and owner-only frame/crop images. Polling advances the job; it is not an unattended worker |
 
 No generated anatomy or illustrative images are presented as source evidence.
 The surgical video includes narration and introductory illustrations as well as
@@ -22,13 +22,16 @@ not establish a validated 3D organ reconstruction.
 
 1. Whole-source Argon proposes timed events and case links. The documentary uses
    a YouTube reference; the surgery uses the downloaded, hashed original file.
-2. A deterministic policy selects all indexed intervals of a case, merges
-   overlaps and splits at 300 seconds. It rejects cases exceeding the four-clip
-   budget rather than silently truncating them. A surgical phase can use an explicit
-   event-ID subset selected before the deeper pass, with that choice saved in its plan.
-3. Each original clip receives a question-blind second pass. It proposes at most
-   two frames, which are decoded and described independently. One valid region
-   may receive a crop check alongside its full frame.
+2. A saved selection policy chooses at most four source clips, each at most
+   300 seconds. The original case runner merges case intervals. The new local
+   surgery run samples four chronological groups of eligible operative events;
+   hosted uploads use the first eligible event in each source quarter. These
+   policies are distinct and recorded; none implies exhaustive inspection.
+3. The new parallel inspector allows two concurrent clip/frame tasks, up to four
+   source frames per clip, and one supported crop per frame. It uses high reasoning
+   and records exact settings. Frames are decoded from original source pixels;
+   short GIFs show their surrounding motion. The earlier two-frame/one-crop runs
+   remain preserved. A missing or failed branch stays visible.
 4. Benchmark C adds one read-only `get_case_inspection` tool to the released
    TRACER question loop. A and B retain their existing runners. The agent decides
    whether to use C's extra tool; its actual calls are saved.

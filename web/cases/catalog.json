@@ -3,7 +3,7 @@
   "cases": [
     {
       "id": "emergency",
-      "title": "Emergency · documentary",
+      "title": "Emergency \u00b7 documentary",
       "kind": "hospital_documentary",
       "source": {
         "url": "https://www.youtube.com/watch?v=Uc-VmUuK-No",
@@ -11,21 +11,21 @@
         "duration_seconds": 7565.761
       },
       "status": "completed",
-      "summary": "Follow 12 case stories through the original documentary. Open the jockey case for deeper clip, frame and crop inspection.",
+      "summary": "A two-hour documentary. Follow the jockey case through three clips and their source images.",
       "timeline_href": "/cases/?case=emergency",
       "inspection_href": "/cases/?case=emergency&story=jockey-crush-case#inspection",
       "analysis_href": "/documentary/analysis.json",
       "inspections": [
         {
           "case_id": "jockey-crush-case",
-          "label": "Jockey injury · three source clips",
-          "href": "/cases/jockey-inspection/analysis.json"
+          "label": "Jockey injury \u00b7 three source clips",
+          "href": "/cases/jockey-workflow/analysis.json"
         }
       ]
     },
     {
       "id": "gastrectomy",
-      "title": "Total gastrectomy · surgical recording",
+      "title": "Total gastrectomy \u00b7 surgical recording",
       "kind": "operative_video",
       "source": {
         "url": "https://jomi.com/article/336/prophylactic-total-gastrectomy-for-cdh1-gene-mutation",
@@ -40,7 +40,7 @@
       "inspections": [
         {
           "case_id": "case-01",
-          "label": "48:55 operative phase · source frames and crop",
+          "label": "48:55 operative phase \u00b7 source frames and crop",
           "href": "/cases/gastrectomy-inspection/analysis.json",
           "provenance_href": "/cases/gastrectomy-inspection/provenance.json"
         }

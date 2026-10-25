@@ -73,11 +73,14 @@ export function renderComparison(
         ),
       );
       const result = node("td");
-      result.append(
-        node("strong", scoreLabel(row)),
+      result.append(node("strong", scoreLabel(row)));
+      const resultDetails = node("details", null, "row-details");
+      resultDetails.append(
+        node("summary", "Details"),
         node("p", row.result_summary || "No saved result."),
       );
-      if (row.caveat) result.append(node("p", row.caveat, "row-note"));
+      if (row.caveat) resultDetails.append(node("p", row.caveat, "row-note"));
+      result.append(resultDetails);
       const usage = node("td", null, "usage-cell");
       if (row.id === "paper_context" || row.status === "not_run")
         usage.append(
@@ -93,14 +96,20 @@ export function renderComparison(
           row.usage?.recursive_preparation_tokens,
         ];
         const methodTokens = methodComponents.every(
-          (value) => typeof value === "number" && Number.isFinite(value) && value >= 0,
+          (value) =>
+            typeof value === "number" && Number.isFinite(value) && value >= 0,
         )
           ? methodComponents.reduce((sum, value) => sum + value, 0)
           : null;
         const primary = node("div", null, "method-usage");
         primary.append(
           node("span", "Answering + method preparation"),
-          node("strong", methodTokens == null ? "Not reported" : `${count(methodTokens)} tokens`),
+          node(
+            "strong",
+            methodTokens == null
+              ? "Not reported"
+              : `${count(methodTokens)} tokens`,
+          ),
         );
         const fullAccounting = node("details", null, "usage-details");
         fullAccounting.append(node("summary", "Full accounting"));
@@ -319,6 +328,45 @@ export function renderComparison(
     );
 }
 
+export function renderEvidenceReview(container, review) {
+  if (
+    review?.schema_version !== 1 ||
+    review.kind !== "exploratory_evidence_review" ||
+    review.scores_changed !== false ||
+    !Array.isArray(review.findings)
+  )
+    throw new Error("Unsupported evidence review");
+  const document = container.ownerDocument;
+  const node = (tag, text) => {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return element;
+  };
+  container.replaceChildren();
+  for (const finding of review.findings) {
+    const item = node("article", "");
+    item.append(
+      node("h4", finding.title),
+      node("p", "Needs review · scores unchanged"),
+      node("blockquote", finding.quote),
+      node("p", finding.assessment),
+    );
+    for (const [label, key] of [
+      ["Inspect source", "source_href"],
+      ["Saved tool record", "record_href"],
+    ]) {
+      const href = safeHref(finding[key]);
+      if (!href) continue;
+      const link = node("a", label);
+      link.href = href;
+      item.append(link);
+    }
+    item.append(node("p", finding.effect_on_score));
+    container.append(item);
+  }
+  container.append(node("p", review.scope));
+}
+
 if (
   typeof document !== "undefined" &&
   document.getElementById("comparison-picker")
@@ -344,11 +392,31 @@ if (
     const query = new URLSearchParams(location.search).get("run");
     if (data.comparisons.some((item) => item.id === query))
       picker.value = query;
+    let reviewRevision = 0;
     const show = () => {
       const item = data.comparisons.find(
         (candidate) => candidate.id === picker.value,
       );
       renderComparison(document, item, renderAnalysis);
+      const revision = ++reviewRevision;
+      const review = document.getElementById("evidence-review");
+      review.hidden = true;
+      const reviewHref = safeHref(item.quality_review_href);
+      if (reviewHref && reviewHref.startsWith("/"))
+        fetch(reviewHref)
+          .then((response) => {
+            if (!response.ok) throw new Error("Review unavailable");
+            return response.json();
+          })
+          .then((data) => {
+            if (revision !== reviewRevision) return;
+            renderEvidenceReview(
+              document.getElementById("evidence-review-body"),
+              data,
+            );
+            review.hidden = false;
+          })
+          .catch(() => {});
       document.getElementById("results-workspace").hidden = false;
       const url = new URL(location.href);
       url.searchParams.set("run", item.id);

@@ -22,12 +22,14 @@ from functools import wraps
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, Response
 from google.genai import types
 from imageio_ffmpeg import get_ffmpeg_exe
 from werkzeug.exceptions import HTTPException
 
 from scripts.hosted_storage import BlobStore
+from scripts.hosted_workflow import Workflow
+from scripts import hosted_media
 from scripts.agentic_video import (create_client, create_video_interaction,
                                   get_video_interaction, normalize_interaction)
 from scripts.analyze_full_video import CONTEXT_TOKENS, MODEL, MIME_TYPES, build_prompt
@@ -63,7 +65,7 @@ def verified(token, secret, scope):
         return None
 
 
-def create_app(*, store=None, client_factory=create_client, inspector=None, config=None):
+def create_app(*, store=None, client_factory=create_client, inspector=None, config=None, workflow_media=None):
     app = Flask(__name__)
     app.config.update(MAX_CONTENT_LENGTH=32 * 1024, SECRET=os.environ.get("ARGON_SESSION_SECRET", ""),
                       ACCESS=os.environ.get("ARGON_DEMO_ACCESS_CODE", ""),
@@ -71,6 +73,10 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
     app.config.update(config or {})
     storage = store or BlobStore()
     inspect = inspector or (lambda path: inspect_media(get_ffmpeg_exe(), path))
+    media = workflow_media or hosted_media
+
+    def workflow(job, meta, client=None):
+        return Workflow(storage, job, meta, client, media=media)
 
     def key(job, name):
         return f"hosted/jobs/{job}/{name}.json"
@@ -150,11 +156,14 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         terminal = read(job, "terminal")
         if not terminal:
             return
+        is_parallel = meta.get("workflow") == "parallel_inspection"
+        if is_parallel and not workflow(job, meta, client).cleanup():
+            return {"workflow": {"class": "CleanupPending"}}
         resources = read(job, "upload") or {}
         interaction = read(job, "interaction") or {}
         actions = [("file", resources.get("name"), lambda name: client.files.delete(name=name)),
                    ("interaction", interaction.get("id"), lambda name: client.interactions.delete(id=name, timeout=60)),
-                   ("blob", meta["upload_path"], storage.delete)]
+                   *(([("blob", meta["upload_path"], storage.delete)]) if not is_parallel else [])]
         failures = {}
         for kind, identifier, remove in actions:
             if read(job, f"cleanup-{kind}"):
@@ -171,6 +180,9 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
                     write(job, f"cleanup-{kind}", {"api_accepted": True, "already_absent": True})
                 else:
                     failures[kind] = safe_error(exc)
+        if not failures and is_parallel and workflow(job, meta).read("media-delete-requested"):
+            workflow(job, meta).delete_media()
+            write(job, "cleanup-blob", {"api_accepted": True, "at": time.time()})
         if not failures:
             write(job, "released", {"at": time.time()})
         return failures
@@ -184,13 +196,20 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
                  else "submitting" if read(job, "submission-claim") else "processing" if upload
                  else "transferring" if read(job, "transfer-claim") else "awaiting_upload")
         result = terminal.get("result") if terminal else None
-        return {"job_id": job, "status": terminal["status"] if terminal else stage, "stage": stage,
+        extra = workflow(job, meta).summary() if meta.get("workflow") == "parallel_inspection" else {}
+        if extra and extra["tasks"]:
+            stage = extra["stage"]
+            recovery_required = recovery_required or extra["recovery_required"]
+        if unknown_upload or attention:
+            stage = "attention_required"
+        return {**extra, "job_id": job, "status": terminal["status"] if terminal else stage, "stage": stage,
                 "question": meta["question"], "media_kind": meta["media_kind"],
                 "recovery_required": recovery_required,
-                "source": read(job, "source"), "result": result,
+                "source": read(job, "source"), "result": extra if terminal and extra else result,
                 "prompt": (read(job, "prompt") or {}).get("text"),
                 "token_preflight": read(job, "tokens"), "error": (terminal or attention or {}).get("error"),
                 "cleanup": {kind: read(job, f"cleanup-{kind}") for kind in ("file", "interaction", "blob")},
+                "media_retained": bool(extra) and not workflow(job, meta).read("media-deleted"),
                 "released": bool(read(job, "released"))}
 
     def advance(job, meta, client):
@@ -198,6 +217,11 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
             cleanup(job, meta, client)
             return
         if read(job, "attention"):
+            return
+        if meta.get("workflow") == "parallel_inspection":
+            workflow(job, meta, client).advance()
+            if read(job, "terminal"):
+                cleanup(job, meta, client)
             return
         interaction = read(job, "interaction")
         if interaction:
@@ -300,6 +324,10 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
                        max_duration_seconds=MAX_SECONDS, max_question_chars=2000,
                        authenticated=bool(verified(request.cookies.get(COOKIE), app.config["SECRET"], "session")),
                        direct_upload=True, patient_data_allowed=False,
+                       workflows=["one_pass", "parallel_inspection"], max_active_tasks=2,
+                       max_clips=4, max_frames_per_clip=4, max_crops_per_clip=4,
+                       max_source_pixels=hosted_media.MAX_PIXELS,
+                       workflow_note="Polling advances stages; reopen to resume. Evidence remains private until deleted.",
                        cleanup="Polling or explicit cancellation requests cleanup; closing the page does not.")
 
     @app.post("/api/hosted/session")
@@ -327,6 +355,9 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         question = body.get("question") or None
         if question is not None and (not isinstance(question, str) or not question.strip() or len(question) > 2000):
             raise ApiError("Question must be at most 2000 characters.")
+        selected_workflow = body.get("workflow", "one_pass")
+        if selected_workflow not in {"one_pass", "parallel_inspection"}:
+            raise ApiError("Unsupported workflow.")
         media_kind = body.get("media_kind", "general")
         request_id = body.get("request_id", "")
         if media_kind not in {"general", "fictional", "synthetic"} or not isinstance(request_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,100}", request_id):
@@ -337,13 +368,18 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         meta = {"owner": owner, "size_bytes": size, "suffix": suffix, "mime_type": MIME_TYPES[suffix],
                 "source_sha256": source_hash,
                 "question": question.strip() if question else None, "media_kind": media_kind,
+                "workflow": selected_workflow,
                 "upload_path": f"hosted/uploads/{job}/source{suffix}"}
         existing = read(job, "request")
+        if existing:
+            existing.setdefault("workflow", "one_pass")
         if existing and any(existing.get(k) != v for k, v in meta.items()):
             raise ApiError("This request ID belongs to different input. Use a new request ID.", 409)
         if not existing:
             write(job, "request", {**meta, "created": time.time()})
             existing = read(job, "request")
+            if existing:
+                existing.setdefault("workflow", "one_pass")
             if not existing or any(existing.get(k) != v for k, v in meta.items()):
                 raise ApiError("A concurrent request used this request ID for different input.", 409)
         if not read(job, "terminal"):
@@ -376,6 +412,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
                     raise ValueError("Uploaded content differs from the reserved SHA-256.")
                 if not math.isfinite(source["duration_seconds"]) or not 0 < source["duration_seconds"] <= MAX_SECONDS:
                     raise ValueError("Video duration is outside the three-hour demo limit.")
+                if meta.get("workflow") == "parallel_inspection":
+                    media.validate_source(video)
                 write(job, "source", source)
                 uploading = True
                 uploaded = client.files.upload(file=video, config=types.UploadFileConfig(mime_type=meta["mime_type"], display_name="argon-hosted-demo"))
@@ -413,6 +451,16 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         meta = authorize(job)
         client = client_factory()
         try:
+            if meta.get("workflow") == "parallel_inspection":
+                flow = workflow(job, meta, client)
+                if read(job, "upload-unknown") or (read(job, "transfer-claim") and not read(job, "upload") and not read(job, "terminal")):
+                    raise ApiError("Source upload outcome requires operator recovery.", 409)
+                flow.write("media-delete-requested", {"at": time.time()})
+                if not flow.cancel():
+                    raise ApiError("A provider operation needs recovery or cancellation confirmation.", 409)
+                write(job, "terminal", {"status": "cancelled", "result": flow.summary(terminal=True)})
+                cleanup(job, meta, client)
+                return jsonify(view(job, meta))
             if not read(job, "terminal"):
                 interaction = read(job, "interaction")
                 if interaction:
@@ -428,6 +476,47 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         finally:
             client.close()
         return jsonify(view(job, meta))
+
+    @app.get("/api/hosted/jobs/<job>/media/<artifact_id>")
+    def media_artifact(job, artifact_id):
+        # HTML video/img cannot add a capability header. The same-origin signed
+        # owner cookie and unguessable job ID authorize only this owner's bytes.
+        owner = session()["owner"]
+        meta = read(job, "request") if JOB_ID.fullmatch(job) else None
+        if not meta or meta["owner"] != owner or meta.get("workflow") != "parallel_inspection":
+            raise ApiError("Media not found.", 404)
+        flow = workflow(job, meta)
+        if not re.fullmatch(r"(?:clip-\d{3}|frame-clip-\d{3}-\d{2}|crop-clip-\d{3}-\d{2})", artifact_id) or flow.read("media-deleted"):
+            raise ApiError("Media not found.", 404)
+        asset = flow.asset(artifact_id)
+        if not asset:
+            raise ApiError("Media not found.", 404)
+        size = asset["size_bytes"]
+        raw = request.headers.get("Range")
+        start, end = 0, min(size-1, 4*1024*1024-1)
+        if raw:
+            match = re.fullmatch(r"bytes=(\d*)-(\d*)", raw)
+            if not match or not any(match.groups()):
+                raise ApiError("One byte range is required.", 416)
+            left, right = match.groups()
+            if left:
+                start = int(left)
+                end = min(size-1, int(right) if right else size-1, start+4*1024*1024-1)
+            else:
+                start = max(0, size-int(right))
+                end = min(size-1, start+4*1024*1024-1)
+            if not 0 <= start <= end < size:
+                return Response(status=416, headers={"Content-Range": f"bytes */{size}"})
+        payload = storage.read_range(asset["blob_path"], start, end)
+        if len(payload) != end-start+1:
+            raise ApiError("Stored media range is incomplete.", 502)
+        partial = bool(raw) or end < size-1
+        response = Response(payload, status=206 if partial else 200, content_type=asset["mime_type"])
+        response.headers.update({"Accept-Ranges": "bytes", "Content-Length": str(len(payload)),
+                                 "Content-Disposition": "inline", "Cross-Origin-Resource-Policy": "same-origin"})
+        if partial:
+            response.headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+        return response
 
     return app
 

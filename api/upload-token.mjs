@@ -45,7 +45,15 @@ export async function cleanupLateUpload({ blob, tokenPayload }, { read = readRec
   }
   // handleUpload verifies the provider callback before invoking this function.
   // Completion may arrive after cancellation deleted an unfinished upload.
-  if (await read(`hosted/jobs/${grant.job_id}/terminal.json`)) {
+  const prefix = `hosted/jobs/${grant.job_id}/`;
+  const terminal = await read(prefix + 'terminal.json');
+  const meta = terminal ? await read(prefix + 'request.json') : null;
+  // A completed visual workflow retains its source and derived evidence until
+  // the owner deletes it. A delayed Blob callback must not remove that source.
+  const retentionEnded = meta?.workflow !== 'parallel_inspection'
+    || terminal?.status === 'cancelled'
+    || Boolean(await read(prefix + 'workflow/media-delete-requested.json'));
+  if (terminal && retentionEnded) {
     await remove(blob.pathname);
     await create(`hosted/jobs/${grant.job_id}/late-upload-cleanup/${Date.now()}.json`,
       JSON.stringify({ api_accepted: true, at: Date.now() / 1000 }),
