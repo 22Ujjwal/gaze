@@ -1,11 +1,38 @@
 """Check the publishable artifact, without network calls or private run access."""
 import json
+from html.parser import HTMLParser
 import re
 import subprocess
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 
 WEB = Path(__file__).resolve().parents[1]
+PAGES = ("index.html", "benchmark/index.html", "analyze/index.html", "documentary/index.html", "tracer/index.html",
+         "features/index.html", "sources/index.html")
+
+
+class Navigation(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.inside = False
+        self.links = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "nav" and attrs.get("aria-label") == "Main navigation":
+            self.inside = True
+        elif self.inside and tag == "a":
+            self.links.append({**attrs, "text": ""})
+
+    def handle_data(self, data):
+        if self.inside and self.links:
+            self.links[-1]["text"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "nav":
+            self.inside = False
 
 
 class PublicDemoTest(unittest.TestCase):
@@ -51,7 +78,7 @@ class PublicDemoTest(unittest.TestCase):
 
     def test_published_files_have_no_local_paths_keys_or_media(self):
         forbidden = re.compile(r"/Users/|/home/|AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY-----")
-        for name in ("index.html", "study.css", "styles.css", "demo.json"):
+        for name in (*PAGES, "study.css", "styles.css", "demo.json"):
             self.assertIsNone(forbidden.search((WEB / name).read_text()), name)
         self.assertFalse(list(WEB.rglob("*.mp4")))
         self.assertFalse(list(WEB.rglob("*.env")))
@@ -59,13 +86,15 @@ class PublicDemoTest(unittest.TestCase):
         self.assertLess(len(words), 200)
 
     def test_local_assets_exist_and_whole_video_is_not_implied(self):
-        html = (WEB / "index.html").read_text()
-        for match in re.findall(r'(?:src|href)="([^"#][^"]*)"', html):
-            if not match.startswith(("https:", "http:")):
-                target = WEB / match.lstrip('/')
-                if match.endswith('/'):
-                    target /= 'index.html'
-                self.assertTrue(target.is_file(), match)
+        for page in PAGES:
+            html = (WEB / page).read_text()
+            for match in re.findall(r'(?:src|href)="([^"#][^"]*)"', html):
+                url = urlsplit(match)
+                if not url.scheme:
+                    target = WEB / url.path.lstrip('/') if url.path.startswith('/') else (WEB / page).parent / url.path
+                    if url.path.endswith('/'):
+                        target /= 'index.html'
+                    self.assertTrue(target.is_file(), f'{page}: {match}')
         whole = self.data["whole_video_run"]
         self.assertIn(whole["status"], ("pending", "complete"))
         if whole["status"] == "complete":
@@ -78,9 +107,38 @@ class PublicDemoTest(unittest.TestCase):
             self.assertFalse(whole["matched_comparison"])
             self.assertFalse(whole["accuracy_measured"])
             self.assertIsNone(whole["dollar_cost"])
-        self.assertIn("No scored surgical comparison yet", html)
-        self.assertIn("Not analyzed here", html)
-        self.assertIn('href="/analyze/"', html)
+        benchmark = (WEB / 'benchmark/index.html').read_text()
+        self.assertIn("No scored surgical comparison yet", benchmark)
+        self.assertIn("Not analyzed here", benchmark)
+        self.assertIn("Not yet an implemented benchmark arm", benchmark)
+        self.assertIn("It verifies the wiring, not surgical accuracy", benchmark)
+
+    def test_primary_navigation_and_live_form_contract(self):
+        for page in PAGES:
+            links = Navigation((WEB / page).read_text()).links
+            self.assertEqual([(link['href'], link['text'].strip()) for link in links],
+                             [('/', 'Overview'), ('/benchmark/', 'Benchmark'), ('/analyze/', 'Live demo')])
+            current = [link for link in links if 'aria-current' in link]
+            self.assertEqual(len(current), 1, page)
+            expected = '/benchmark/' if page.startswith('benchmark/') else '/analyze/' if page.startswith('analyze/') else '/'
+            self.assertEqual(current[0]['href'], expected)
+            self.assertEqual(current[0]['aria-current'], 'location' if page.startswith(('documentary/', 'tracer/', 'features/', 'sources/')) else 'page')
+        live = (WEB / 'analyze/index.html').read_text()
+        ids = set(re.findall(r'\bid="([^"]+)"', live))
+        self.assertTrue({'unlock-form', 'access-code', 'analysis-form', 'video-file', 'media-kind', 'question', 'rights',
+                         'start', 'source-video', 'resume', 'finish-upload', 'cancel', 'download', 'answer'} <= ids)
+        self.assertIn('Separate clip, frame and crop model passes are planned', live)
+
+    def test_overview_reuses_actual_documentary_source_and_counts(self):
+        page = (WEB / 'index.html').read_text()
+        evidence = json.loads((WEB / 'documentary/analysis.json').read_text())
+        self.assertIn(f'/embed/{evidence["source"]["youtube_id"]}', page)
+        self.assertIn(f'{len(evidence["analysis"]["patient_threads"])} case stories', page)
+        self.assertIn(f'{len(evidence["analysis"]["events"])} events', page)
+        self.assertIn(f'{len(evidence["analysis"]["chapters"])} chapters', page)
+        self.assertIn('href="/documentary/"', page)
+        self.assertIn('PLANNED MODEL PASS', page)
+        self.assertNotIn('Prophylactic total gastrectomy', page)
 
     def test_build_publishes_only_reviewed_assets(self):
         # A stale output must not survive a new deployment.
@@ -88,7 +146,7 @@ class PublicDemoTest(unittest.TestCase):
         output.mkdir(exist_ok=True)
         (output / "stale-private-trace.json").write_text("test sentinel")
         subprocess.run(["node", str(WEB / "build.mjs")], check=True, capture_output=True)
-        expected = {"index.html", "styles.css", "study.css", "demo.json", "assets/mark.svg",
+        expected = {"index.html", "styles.css", "study.css", "demo.json", "assets/mark.svg", "benchmark/index.html",
                     "analyze/index.html", "analyze/styles.css", "analyze/app.js",
                     "features/index.html", "features/app.js", "features/features.json", "sources/index.html",
                     "tracer/index.html", "tracer/styles.css", "tracer/app.js", "tracer/source-time.mjs",

@@ -1,66 +1,73 @@
-# Product contract: compare answers against video evidence
+# Product contract: inspect and compare video evidence
 
-The product compares **direct agentic Argon** with **TRACER plus the same
-Argon**, using one frozen recording and the same questions. The first scored
-pilot asks about **procedure steps and sequence**. A reviewer should see what
-each arm answered, the scene it cited, the independent reference, and the time
-and usage required to produce it.
+Answer questions about a long recording, then let a reviewer inspect the
+supporting scenes. The first surgical study concerns **procedure steps and
+sequence**: direct agentic Argon versus TRACER with the same Argon. A proposed
+third arm would explicitly index the whole recording, select relevant spans,
+inspect source clips/frames and answer from that evidence.
 
-The [benchmark protocol](BENCHMARK_PROTOCOL.md) is authoritative for source
-selection, question format, tools, scoring and paper claims. There is no EHR in
-this pilot. Staffing counts, clinical decision support and operational
-optimization are outside its scope.
+[The A/B protocol](BENCHMARK_PROTOCOL.md) defines the frozen comparison.
+[The inspection plan](VIDEO_INSPECTION_PLAN.md) explains actual prompts, what
+TRACER adds and the proposed C workflow. C is not integrated into the benchmark
+or hosted service. There is no EHR in this study.
 
-## Comparison workflow
+## Three tabs
 
-1. Inspect the source identity, scope and reference-set version before running.
-2. Choose a frozen question; see both answers and execution status side by side.
-3. Open each cited scene and the independently checked reference interval.
-4. Inspect supporting and conflicting evidence, including missing observations.
-5. Compare question scores, processing/query latency, all-role usage and failures.
+| Tab | What the user should see | Acceptance |
+|---|---|---|
+| Overview | A short purpose statement, the methods and current proof/limits | Separate a successful synthetic execution check from an unrun surgical comparison; link the exploratory documentary without making it the benchmark |
+| Benchmark comparison | Frozen source/question, A/B answers, held-out reference, supporting scenes, prompts/tool trace, time and usage | Report actual trials and failures; distinguish preprocessing from question cost; never invent a score for an unrun arm |
+| Live demo | New recording/question, actual job stages, answer and source playback | Distinguish fresh jobs from saved results. Add segment/frame/crop inspection only when connected to real execution; do not display the proposed C flow as running |
 
-The comparison must distinguish first-question cost, which includes TRACER
-indexing, from the cost of later questions over that saved index. References
-stay outside model inputs. Review notes never overwrite model responses.
+In the future inspection view, selecting a claim should open its source interval,
+full frame and optional crop. Show model observations, uncertainty and human
+review separately. A returned image must be extracted from the source, with
+recorded timestamps and coordinates, not generated to illustrate the answer.
 
-## Current state
+## Current evidence and limits
 
-| Available | Boundary |
+| Working part | What it establishes |
 |---|---|
-| Direct whole-video Argon and local TRACER execution | Demonstrated separately; no completed matched scored comparison |
-| [Exploratory documentary viewer](DOCUMENTARY_WORKFLOW.md) | 12 case stories, 77 events and 21 chapters from edited television; model-generated, not human reference labels |
-| [Hosted upload](HOSTED_JOBS.md) | Team-access file/question analysis; 100 MiB / three-hour configured bounds, verified on short footage, not multi-hour uploads |
-| [Local upload](LIVE_DEMO.md) | Loopback app, 100 MiB / ten-minute bounds, one worker |
-| [Released TRACER tools and evaluation code](TRACER_PARITY.md) | Reused where applicable; clinical inputs and original paper results are not reproduced |
+| [Matched synthetic A/B runs](BENCHMARK_SMOKE.md) | Both arms answered one six-second color-sequence question; the first run exposed a report-boundary bug, and a fresh run verified its fix. This is execution evidence, not a surgical result or model ranking |
+| [Documentary viewer](DOCUMENTARY_WORKFLOW.md) | Saved model-linked 12 case stories, 77 events and 21 chapters from edited television, with review notes; not human reference annotations |
+| [Hosted analysis](HOSTED_JOBS.md) | Team-access file/question analysis; configured 100 MiB / three-hour bounds, exercised on short footage, not multi-hour uploads or the C workflow |
+| [Local upload](LIVE_DEMO.md) | Loopback app, 100 MiB / ten-minute bounds and one worker |
+| [Local source-evidence extraction](VIDEO_INSPECTION_PLAN.md#real-frames-and-regions-not-generated-pictures) | Implemented and tested with synthetic FFmpeg media: clips, full frames and crops. C selection, reasoning and hosted execution are not connected |
 
-The JOMI procedure recording is only a candidate. Permission, fixed source
-media, human-checked questions and matched-run verification are release gates,
-not implied by a working video viewer. Detailed execution guides remain in the
-links above and [ARGON_VIDEO.md](ARGON_VIDEO.md).
+The surgical recording, source permission, frozen local media and independently
+checked reference questions remain prerequisites. The JOMI recording is a
+candidate, not a completed dataset. The original paper's clinical inputs and
+published results have not been reproduced.
 
-## Evidence and display rules
+## Evidence rules
 
-- A **source timeline** measures position in the recording, not elapsed care.
-- A **case story** links documentary scenes according to the model; a
-  **chapter** is a broad video section; an **event** is a model-reported
-  observation. None is automatically a verified identity or clinical fact.
-- A **TRACER activity index** stores its fifteen upstream labels and captions.
-  These are not staff headcounts or procedure phases. Do not relabel them.
-- Show unknowns and distinguish “not observed” from “did not happen.” Attribute
-  narration separately from visible actions. Keep unsupported continuity visible.
-- Save prompts, source/settings, returned model, steps, usage and failures.
-  Structural validation is not evidence verification. Provider token totals
-  are not invoice cost, and a complete-source request does not prove coverage.
-- Publish only reviewed exports through the explicit asset list. Keep keys,
-  source media, raw private traces and private patient records out of the demo.
+- **Source time** is position in the recording, not elapsed care. An edited
+  scene cannot establish an unobserved duration or absent treatment.
+- **Case stories** group scenes according to the model; they do not verify
+  patient identity. **Events** are reported observations, and **chapters** are
+  broad sections. A TRACER activity index has fifteen upstream labels/captions,
+  not staff headcounts or a surgery-phase taxonomy.
+- Distinguish visible evidence, narration and unknowns. Keep the original
+  answer and review notes separate. A schema-valid JSON object is not a verified
+  observation; a correct MCQ letter does not verify its explanation.
+- Preserve source/settings, exact prompts, returned model, steps, failures and
+  usage. Full-source input is not proof of exhaustive inspection. Token counts
+  are not invoice dollars. Include every stage in method comparisons.
+- Freeze held-out references before inference. Do not change prompts,
+  selections or answers in response to correctness feedback. Improvements to
+  the method require a separately versioned arm or experiment.
+- Publish only reviewed exports through the asset allowlist. Keep credentials,
+  downloaded media, private traces and private patient records out of the demo.
 
-## Acceptance
+## Delivery acceptance
 
-The first comparison is ready when a reviewer can reproduce a paired result
-from the frozen source and questions, check the supporting scenes, and account
-for preprocessing, tool calls and failures. Synthetic tests must first verify
-reference isolation, fixed options, timestamps and recording of failed runs.
-They do not measure scene-understanding accuracy.
+The [four work packages](VIDEO_INSPECTION_PLAN.md#four-work-packages) assign
+source/reference review to Raheel, execution/evaluation to Ali and the interface
+to Ujjwal. Before C receives a benchmark score, test real-pixel extraction,
+source/crop bounds, reference isolation, bounded stopping and failure accounting
+on synthetic media. Then run the frozen surgical study with human evidence
+review. Staff counting, continuous cameras and clinical optimization remain
+outside this first study.
 
-Use the [README commands](../README.md#test) for checks and
-[PRODUCT_PLAN.md](PRODUCT_PLAN.md) for owners and delivery gates.
+Use [README checks](../README.md#test) for verification and the
+[team board](https://github.com/users/Ali-Maq/projects/2/) for delivery status.

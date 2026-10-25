@@ -205,3 +205,35 @@ visual behavior and physical-device use remain unverified.
 The synthetic model run checks backend execution separately; its successful
 answer does not validate clinical accuracy or the UI's source claims. Production
 verification and the final screenshot are recorded after deployment.
+# Three-tab workspace — 25 October 2026
+
+The existing site is the design reference. Overview now leads with the original
+documentary and its saved evidence; Benchmark holds the comparison and limitations;
+Live demo opens the existing upload flow. Navigation is shared across all seven
+public HTML routes. No new timeline renderer or design system was introduced.
+
+Before/after evidence is in `data/local/design-review-inspection-20261025/`:
+
+- `01-before-home.png` and `02-after-home.png`: same 911 × 890 viewport, page top.
+  Opened together to compare hierarchy, typography, spacing and content. The old
+  experimental setup no longer obscures the source recording and timeline entry.
+- `03-benchmark.png`: active tab, unrun surgical status and unchanged A/B methods.
+  The third method is explicitly proposed, with no invented score or run control.
+- `04-mobile-home.png` and `05-mobile-benchmark.png`: browser viewport set to
+  390 × 844. All three navigation links remain visible; the video fits, cards
+  stack, and body width equals viewport width. This is browser breakpoint testing,
+  not a physical-phone test. The temporary viewport override was reset.
+- `06-documentary-source.png`: selecting the existing event at 00:03:15 produced
+  the original source link at 195 seconds and its saved 00:03:15–00:04:27 evidence.
+  All 77 events remained loaded; the analysis file hash is unchanged.
+
+Shared fonts, colors, logo, source embed and existing controls are retained.
+Route navigation uses ordinary links with `aria-current`; it does not imitate
+an in-page tab widget. Active states, labels and mobile layout were inspected.
+The Benchmark disclosure opens correctly. Clip/frame model passes are described
+as planned in the hosted interface, not presented as functioning controls.
+
+The local static server cannot serve the analysis API, so its upload-page API
+404 is not an end-to-end hosted test. The existing form and handler are unchanged;
+production API readiness is checked after deployment. No source video, private
+trace or downloaded frame is included in the public asset allowlist.

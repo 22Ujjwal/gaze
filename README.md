@@ -36,8 +36,10 @@ usage totals cannot establish a quality or cost advantage. Full-source input
 does not prove every frame was inspected. The documentary is edited television;
 its scene links and clinical claims are not verified patient records.
 
-The [product contract](docs/FEATURE_SPEC.md) describes the comparison interface;
-[documentary run notes](docs/DOCUMENTARY_WORKFLOW.md) preserve the exploratory
+The [product contract](docs/FEATURE_SPEC.md) describes the three-tab interface;
+[the inspection plan](docs/VIDEO_INSPECTION_PLAN.md) walks through actual prompts
+and proposes a separate hierarchical Argon arm with source frames and crops.
+The [documentary run notes](docs/DOCUMENTARY_WORKFLOW.md) preserve the exploratory
 result, and [TRACER_PARITY.md](docs/TRACER_PARITY.md) maps the paper to released
 code and remaining gaps.
 

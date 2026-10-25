@@ -3,56 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare whole-video Gemini Argon with TRACER retrieval on the same surgical recording and questions.">
+  <meta name="description" content="Explore long recordings, inspect timestamped observations and return to the source with Argon Hospital.">
   <meta name="theme-color" content="#142c2a">
-  <title>Argon Hospital — Does the index help?</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="study.css">
+  <title>Argon Hospital — From recording to evidence</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/study.css">
 </head>
-<body class="study-page">
-  <a class="skip" href="#main">Skip to study</a>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Argon Hospital home"><img src="assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
-    <nav aria-label="Main navigation"><a href="/" aria-current="page">Study</a><a href="/documentary/">Explore evidence</a></nav>
+<body class="study-page overview-page">
+  <a class="skip" href="#main">Skip to overview</a>
+  <header class="site-header workspace-nav">
+    <a class="brand" href="/" aria-label="Argon Hospital home"><img src="/assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
+    <nav aria-label="Main navigation"><a href="/" aria-current="page">Overview</a><a href="/benchmark/">Benchmark</a><a href="/analyze/">Live demo</a></nav>
     <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Code ↗</a>
   </header>
   <main id="main" class="study">
     <section class="study-intro" aria-labelledby="study-title">
-      <p class="eyebrow">VIDEO QUESTION ANSWERING</p>
-      <h1 id="study-title">Does the index help?</h1>
-      <p class="study-lead">One operation. The same questions. Compare Argon’s whole-video inspection with Argon using TRACER’s index and tools.</p>
-      <p class="study-status"><span class="status-dot"></span> Study setup · No scored surgical comparison yet</p>
+      <p class="eyebrow">VIDEO EVIDENCE WORKSPACE</p>
+      <h1 id="study-title">From recording to evidence.</h1>
+      <p class="study-lead">Explore a long recording, inspect the moments behind the model’s account, and check them against the source.</p>
     </section>
 
-    <section class="study-source" aria-labelledby="source-title">
-      <div><p class="eyebrow">FIRST TEST</p><h2 id="source-title">Procedure steps and sequence</h2><p>Can each approach identify what happened, put the steps in order, and point to the supporting scene?</p></div>
-      <aside><span class="small-label">CANDIDATE RECORDING</span><h3>Prophylactic total gastrectomy</h3><p>Massachusetts General Hospital · JOMI<br>17 publisher chapters · Not analyzed here</p><a href="https://jomi.com/article/336/prophylactic-total-gastrectomy-for-cdh1-gene-mutation" target="_blank" rel="noopener noreferrer">Review the source ↗</a></aside>
-    </section>
-
-    <section id="workflow" aria-labelledby="comparison-title" class="study-section">
-      <div class="study-section-heading"><h2 id="comparison-title">Two approaches. One source.</h2><span class="small-label">GEMINI ARGON IN BOTH</span></div>
-      <div class="comparison-grid">
-        <article class="mode-card"><span class="small-label">A / WHOLE VIDEO</span><h3>Argon inspects the recording</h3><p>The complete video and question go to a fresh agentic interaction. Argon selects which scenes to inspect and returns an answer.</p><p class="study-path">Video + question → inspection → answer</p></article>
-        <article class="mode-card"><span class="small-label">B / TRACER + ARGON</span><h3>Argon retrieves evidence</h3><p>TRACER builds minute-level predictions and hourly reports once. Argon queries them and can inspect raw video before answering.</p><p class="study-path">Video → index + reports → tools → answer</p></article>
+    <section class="overview-recording" aria-labelledby="source-title">
+      <div class="overview-player">
+        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Uc-VmUuK-No" title="Emergency documentary — original recording" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="video-footer"><span>Original source · 2 hr 6 min</span><a href="https://www.youtube.com/watch?v=Uc-VmUuK-No" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
       </div>
-      <p class="study-caption">Same source interval, audio access, model and question wording. No EHR in this first test. TRACER keeps its original 15 activity labels; adapting that taxonomy is a later experiment.</p>
+      <div class="overview-recording-copy">
+        <p class="eyebrow">EXPLORE A COMPLETED RUN</p>
+        <h2 id="source-title">Inside the documentary</h2>
+        <p id="evidence-title">Follow 12 case stories across 77 events and 21 chapters. Select an observation to return to its place in the recording.</p>
+        <a class="overview-primary" href="/documentary/">Open the timeline & evidence →</a>
+        <p class="overview-note">Saved model observations, not verified findings. The workspace includes uncertainty and five review findings.</p>
+      </div>
     </section>
 
-    <section class="study-section" aria-labelledby="measure-title">
-      <div class="study-section-heading"><h2 id="measure-title">What would count as better?</h2><span class="small-label">ANSWERS CHECKED AGAINST THE SOURCE</span></div>
-      <div class="study-measures"><div><h3>Correct answer</h3><p>Identify the step and its order against a frozen reference.</p></div><div><h3>Supporting evidence</h3><p>Check that cited scenes support the answer and its timing.</p></div><div><h3>Time and usage</h3><p>Count indexing, answering and video-tool calls, including failures.</p></div></div>
-      <div class="study-readiness"><strong>Before the first scored run</strong><p>We need a permitted local recording and independently checked questions and source intervals. The publisher’s outline can help review; it must not be supplied as the model’s answer key. Neither method has a surgical score yet.</p></div>
+    <section id="workflow" class="study-section overview-workflow" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Start wide. Check the details.</h2>
+      <ol class="inspection-steps">
+        <li><span class="step-number">01 / AVAILABLE</span><h3>Watch the whole video</h3><p>Argon produces a timestamped account from a complete recording.</p></li>
+        <li><span class="step-number">02 / SOURCE PLAYBACK</span><h3>Inspect key clips</h3><p>Choose an event in the timeline and review the original scene.</p></li>
+        <li><span class="step-number">03 / PLANNED MODEL PASS</span><h3>Check selected frames</h3><p>A separate pass would examine frames from relevant clips before answering.</p></li>
+      </ol>
+      <p class="study-caption">The current demo runs whole-video analysis. Separate clip, frame and crop model calls are planned; source playback is available now.</p>
     </section>
 
-    <section class="study-existing" aria-labelledby="evidence-title"><div><p class="eyebrow">AVAILABLE NOW</p><h2 id="evidence-title">Inspect the documentary analysis</h2><p>A completed exploratory run: 12 case stories, 77 events, 21 chapters and five review findings. These model observations are not reference answers for the surgical test.</p></div><a class="secondary-button" href="/documentary/">Explore the recording →</a></section>
-
-    <details class="limitations study-details"><summary>Method, tools and earlier demos <span aria-hidden="true">+</span></summary><div>
-      <p><strong>What the paper tested.</strong> TRACER predicts actions from one-minute clips, constructs an index, combines captions with medication records, then answers questions through tools. Its same-model QA comparison was 61.0% versus 49.3%. That baseline used sampled frames and EHR, not Argon’s native agentic video processing. Our surgical test is a new video-only evaluation, not a reproduction of the private ICU benchmark.</p>
-      <p><strong>What is deterministic.</strong> Time conversion, timeline calculations and report/EHR retrieval are Python functions. Perception labels, report text and raw-video answers come from models. The fixed 15 labels describe patient movement and interaction; they are not surgical phases or staff counts.</p>
-      <p><strong>What we can conclude.</strong> This tests evidence retrieval, answer quality and API usage. Edited footage cannot establish clinical efficiency, appropriate staffing or whether care caused an outcome. A combined approach is a later comparison if these two arms reveal complementary strengths.</p>
-      <p class="study-links"><a href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/BENCHMARK_PROTOCOL.md" target="_blank" rel="noopener noreferrer">Study protocol ↗</a><a href="/analyze/">Upload a test video</a><a href="/tracer/">Earlier TRACER demo</a><a href="/features/">Implementation inventory</a><a href="demo.json">Earlier run usage</a></p>
-    </div></details>
+    <section class="overview-next" aria-labelledby="measure-title">
+      <div><h2 id="measure-title">Try it, or inspect the study.</h2><p>Upload a permitted demonstration video, or see how we plan to compare whole-video Argon, TRACER retrieval and a hierarchical approach.</p></div>
+      <div class="overview-actions"><a class="secondary-button" href="/analyze/">Open live demo →</a><a class="overview-text-link" href="/benchmark/">Read the benchmark plan →</a></div>
+    </section>
   </main>
   <footer><span class="footer-brand">Argon Hospital</span><span>Built with <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a> and Gemini Argon</span><span>Research prototype · Source evidence before scores</span></footer>
 </body>
