@@ -31,7 +31,7 @@ was resampled after scoring. Option order was fixed, and compute/encoding differ
 between pipelines. Three easy visible-event questions do not establish clinical
 performance, robustness or general superiority.
 
-The grade checks the final option, not every tool observation. In the second
+The grade checks the final option, not every tool observation. In the third
 question, TRACER's video tool says the patient appears “sedated/intubated.”
 Visible stillness alone does not establish sedation, and no EHR was supplied.
 The [evidence review](../web/benchmark/jockey/quality-review.json) preserves the
@@ -123,3 +123,50 @@ remain local; source embeds and reviewed evidence excerpts are published.
 The upstream TRACER checkout remains clean at the pinned revision. The local
 recursive workflow and published saved artifacts were exercised on actual
 source footage. Automated tests alone are not the evidence for those runs.
+
+## Visual workflow update
+
+The new case workspace shows playable excerpts beside a selectable source-image
+and crop gallery. Findings, prompts, usage and the full first-pass event timeline
+remain expandable. The jockey's original three clips now have playback copies;
+the saved answers, references and scores have not changed.
+
+A separate surgical inspection sampled four chronological groups of eligible
+operative events. Its policy was frozen before the deeper calls and did not use
+benchmark questions or expected answers. Selected source intervals were 970–1198,
+1980–2215, 2935–3200 and 6035–6290 seconds: **983 seconds total**. These excerpts
+are not exhaustive coverage of the 108-minute recording.
+
+| Source interval | Result | Video observations | Source frames | Crops | Reported tokens |
+|---|---|---:|---:|---:|---:|
+| 16:10–19:58 | Completed | 19 | 4 | 4 | 96,284 |
+| 33:00–36:55 | Incomplete JSON | — | 0 | 0 | 90,817 |
+| 48:55–53:20 | Completed | 28 | 4 | 4 | 86,157 |
+| 1:40:35–1:44:50 | Completed | 14 | 4 | 4 | 81,188 |
+
+All four clips are playable, including the incomplete phase. The gallery contains
+12 source frames, 12 pixel crops and 12 six-second muted GIF previews. The second
+phase's provider response ended inside a JSON string; it was not repaired,
+resampled or replaced with a successful answer. The other phases continued.
+
+The run took 608.56 seconds, made 19 generation requests with peak concurrency
+two, and reported **354,446 tokens**. It used high reasoning, 16,384 output tokens
+for video and 8,192 for image calls, with high-resolution image input. The reused
+first-pass 235,872 tokens remain a separate cost component. No dollar conversion
+or new benchmark score is claimed.
+
+All 40 media artifacts passed saved hash and dimension checks. AI-assisted
+publication review inspected the 24 frames/crops; masked staff faces appear in
+wide shots, but no patient identifiers were observed. This is not clinical
+validation. The model sometimes estimates staff from visible hands; those counts
+remain uncertain. Source chapter overlays, blur and occlusion remain intact.
+Playback copies are smaller video derivatives; image checks used the original
+source excerpt pixels. Earlier surgical artifacts remain available unchanged.
+
+- [New four-phase evidence](../web/cases/gastrectomy-workflow/analysis.json)
+- [Hosted execution contract](HOSTED_JOBS.md)
+
+The browser verified real excerpt playback, source-time advancement, crop
+selection without resetting playback, and loaded gallery images. Mobile checks
+at 390 pixels found no horizontal page overflow. The default view contains media;
+long explanations and API counters expand on demand.

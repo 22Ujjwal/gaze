@@ -32,17 +32,16 @@
         "embed_url": "https://fast.wistia.net/embed/iframe/rzx9sgyctn",
         "duration_seconds": 6484.92
       },
-      "status": "completed",
-      "summary": "Explore 55 timed observations from the complete surgical recording. Open the 48:55 operative phase for source-frame and crop inspection.",
+      "status": "incomplete",
+      "summary": "Four surgical clips, 12 source frames and 12 crops. Three phases analyzed; one response incomplete.",
       "timeline_href": "/cases/?case=gastrectomy",
       "inspection_href": "/cases/?case=gastrectomy&story=case-01#inspection",
       "analysis_href": "/cases/gastrectomy/analysis.json",
       "inspections": [
         {
           "case_id": "case-01",
-          "label": "48:55 operative phase \u00b7 source frames and crop",
-          "href": "/cases/gastrectomy-inspection/analysis.json",
-          "provenance_href": "/cases/gastrectomy-inspection/provenance.json"
+          "label": "Four operative phases \u00b7 clips, frames and crops",
+          "href": "/cases/gastrectomy-workflow/analysis.json"
         }
       ]
     }
