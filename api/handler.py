@@ -72,8 +72,24 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
     app.config.update(MAX_CONTENT_LENGTH=32 * 1024, SECRET=os.environ.get("ARGON_SESSION_SECRET", ""),
                       ACCESS=os.environ.get("ARGON_DEMO_ACCESS_CODE", ""),
                       ORIGIN=os.environ.get("ARGON_ALLOWED_ORIGIN", "https://argon-hospital.vercel.app"),
-                      EXECUTE_WORKER_JOBS=False)
+                      EXECUTE_WORKER_JOBS=False, COOKIE_SECURE=True, LOCAL_SOURCE=None)
     app.config.update(config or {})
+    local_source = app.config["LOCAL_SOURCE"]
+    origin = urlsplit(app.config["ORIGIN"])
+    loopback = origin.scheme == "http" and origin.hostname in {"127.0.0.1", "localhost", "::1"}
+    if local_source is not None:
+        if not loopback or not isinstance(local_source, dict):
+            raise ValueError("A prepared local source requires an HTTP loopback origin.")
+        filename = local_source.get("filename", "")
+        if (not isinstance(filename, str) or not filename or Path(filename).name != filename
+                or type(local_source.get("size_bytes")) is not int or not 0 < local_source["size_bytes"] <= MAX_BYTES
+                or not isinstance(local_source.get("sha256"), str)
+                or not re.fullmatch(r"[a-f0-9]{64}", local_source["sha256"])):
+            raise ValueError("Prepared source needs a basename, SHA-256 and bounded byte count.")
+        local_source = {key: local_source[key] for key in ("filename", "size_bytes", "sha256")}
+    if not app.config["COOKIE_SECURE"] and not (local_source and loopback):
+        raise ValueError("Non-Secure cookies are permitted only for a prepared loopback source.")
+    source_transport = "verified_local" if local_source else "private_blob"
     storage = RequestCachedStore(store or BlobStore())
     inspect = inspector or (lambda path: inspect_media(get_ffmpeg_exe(), path))
     media = workflow_media or hosted_media
@@ -221,6 +237,7 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
                 stage = "worker_starting" if read(job, "worker-started") else "queued_worker"
         return {**extra, "job_id": job, "status": terminal["status"] if terminal else stage, "stage": stage,
                 "execution": meta.get("execution", "serverless"),
+                "source_transport": meta.get("source_transport", "private_blob"),
                 "cancellation_requested": cancellation_requested,
                 "worker_started": read(job, "worker-started"),
                 "question": meta["question"], "media_kind": meta["media_kind"],
@@ -311,7 +328,7 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         if not app.config["SECRET"] or not app.config["ACCESS"]:
             raise ApiError("Hosted jobs are not configured.", 503)
         allowed = {app.config["ORIGIN"]}
-        if os.environ.get("VERCEL_URL"):
+        if os.environ.get("VERCEL_URL") and not local_source:
             allowed.add("https://" + os.environ["VERCEL_URL"])
         expected = next((origin for origin in allowed if urlsplit(origin).netloc == request.host), None)
         if not expected:
@@ -345,7 +362,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
                        large_source_execution="external_worker",
                        max_duration_seconds=MAX_SECONDS, max_question_chars=2000,
                        authenticated=bool(verified(request.cookies.get(COOKIE), app.config["SECRET"], "session")),
-                       direct_upload=True, patient_data_allowed=False,
+                       direct_upload=not bool(local_source), patient_data_allowed=False,
+                       source_transport=source_transport, local_source=local_source,
                        workflows=["one_pass", "parallel_inspection"], max_active_tasks=2,
                        max_clips=4, max_frames_per_clip=4, max_crops_per_clip=4,
                        max_source_pixels=hosted_media.MAX_PIXELS,
@@ -360,7 +378,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         old = verified(request.cookies.get(COOKIE), app.config["SECRET"], "session")
         value = {"scope": "session", "owner": old["owner"] if old else secrets.token_hex(16), "exp": time.time() + 8 * 3600}
         response = jsonify(authenticated=True)
-        response.set_cookie(COOKIE, sign(value), secure=True, httponly=True, samesite="Strict", max_age=8 * 3600, path="/")
+        response.set_cookie(COOKIE, sign(value), secure=app.config["COOKIE_SECURE"], httponly=True,
+                            samesite="Strict", max_age=8 * 3600, path="/")
         return response
 
     @app.get("/api/hosted/active-job")
@@ -382,6 +401,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
     def renew_upload_grant(job):
         meta = authorize(job)
         require_active(job)
+        if meta.get("source_transport") == "verified_local":
+            raise ApiError("This prepared local source is queued directly; no browser upload is needed.", 409)
         if any(read(job, name) for name in ("worker-requested", "worker-cancel-requested", "transfer-claim",
                                             "upload", "terminal", "submission-claim", "attention", "upload-unknown")):
             raise ApiError("This job has already started or stopped; read its saved status instead.", 409)
@@ -409,13 +430,16 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
             raise ApiError("Choose a supported video no larger than 2 GiB.")
         if not isinstance(source_hash, str) or not re.fullmatch(r"[a-f0-9]{64}", source_hash):
             raise ApiError("Compute the source SHA-256 before reserving this job.")
+        if local_source and (source_hash != local_source["sha256"] or size != local_source["size_bytes"]
+                             or suffix != Path(local_source["filename"]).suffix.lower()):
+            raise ApiError("Select the exact recording prepared by the local media worker.")
         question = body.get("question") or None
         if question is not None and (not isinstance(question, str) or not question.strip() or len(question) > 2000):
             raise ApiError("Question must be at most 2000 characters.")
         selected_workflow = body.get("workflow", "one_pass")
         if selected_workflow not in {"one_pass", "parallel_inspection"}:
             raise ApiError("Unsupported workflow.")
-        if size > SERVERLESS_MAX_BYTES and selected_workflow != "parallel_inspection":
+        if (size > SERVERLESS_MAX_BYTES or local_source) and selected_workflow != "parallel_inspection":
             raise ApiError("Videos over 100 MiB require the full video, clips and frames workflow.")
         media_kind = body.get("media_kind", "general")
         request_id = body.get("request_id", "")
@@ -428,12 +452,14 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
                 "source_sha256": source_hash,
                 "question": question.strip() if question else None, "media_kind": media_kind,
                 "workflow": selected_workflow,
-                "execution": "external_worker" if size > SERVERLESS_MAX_BYTES else "serverless",
+                "execution": "external_worker" if size > SERVERLESS_MAX_BYTES or local_source else "serverless",
+                "source_transport": source_transport,
                 "upload_path": f"hosted/uploads/{job}/source{suffix}"}
         existing = read(job, "request")
         if existing:
             existing.setdefault("workflow", "one_pass")
             existing.setdefault("execution", "serverless")
+            existing.setdefault("source_transport", "private_blob")
         if existing and any(existing.get(k) != v for k, v in meta.items()):
             raise ApiError("This request ID belongs to different input. Use a new request ID.", 409)
         if not existing:
@@ -442,6 +468,7 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
             if existing:
                 existing.setdefault("workflow", "one_pass")
                 existing.setdefault("execution", "serverless")
+                existing.setdefault("source_transport", "private_blob")
             if not existing or any(existing.get(k) != v for k, v in meta.items()):
                 raise ApiError("A concurrent request used this request ID for different input.", 409)
         if not read(job, "terminal"):
@@ -450,8 +477,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         capability = sign({"scope": "upload", "job_id": job, "owner": owner, "pathname": meta["upload_path"],
                            "size_bytes": size, "mime_type": meta["mime_type"], "exp": time.time() + upload_seconds})
         return jsonify(job_id=job, job_token=sign({"scope": "job", "job_id": job, "owner": owner, "exp": time.time() + 8 * 3600}),
-                       upload_path=meta["upload_path"], upload_capability=capability,
-                       execution=meta["execution"],
+                       upload_path=meta["upload_path"], upload_capability=None if local_source else capability,
+                       execution=meta["execution"], source_transport=source_transport,
                        status=view(job, meta)["status"]), 201
 
     @app.post("/api/hosted/jobs/<job>/start")

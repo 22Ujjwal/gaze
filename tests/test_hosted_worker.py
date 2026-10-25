@@ -170,23 +170,28 @@ def test_cancellation_arriving_during_final_poll_is_completed(prepared, tmp_path
     assert calls == ['GET', 'DELETE']
 
 
-def test_real_api_and_workflow_reuse_local_original_end_to_end(prepared, tmp_path):
+@pytest.mark.parametrize('local_disk', [False, True])
+def test_real_api_and_workflow_reuse_local_original_end_to_end(prepared, tmp_path, local_disk):
     from tests.test_hosted_workflow import Media, Provider, Store
+    from scripts.hosted_local_storage import LocalFileStore
     source, meta, seed = prepared
     meta.update(question=None, media_kind='general', mime_type='video/mp4')
-    store, provider = Store(), Provider()
-    store.records = seed.records
-    store.records[f'hosted/jobs/{JOB}/request.json'] = meta
+    store = LocalFileStore(tmp_path/'store') if local_disk else Store()
+    provider = Provider()
+    seed.records[f'hosted/jobs/{JOB}/request.json'] = meta
+    for path, record in seed.records.items():
+        store.create(path, record)
     store.create(f'hosted/jobs/{JOB}/worker-requested.json', {'at': 1})
     result = run_job(source, store, JOB, meta, tmp_path/'run', poll_seconds=0, max_steps=100,
         app_kwargs={'client_factory': lambda: provider, 'workflow_media': Media(),
                     'inspector': lambda _: {'duration_seconds': 40., 'has_audio': True},
-                    'config': {'TESTING': True, 'SECRET': SECRET, 'ACCESS': 'demo-access'}})
+                    'config': {'TESTING': True, 'SECRET': SECRET, 'ACCESS': 'demo-access',
+                               'ORIGIN': 'http://127.0.0.1:8100', 'COOKIE_SECURE': False}})
     assert result['status'] == 'completed'
     assert result['released']
     assert len(result['tasks']) == 13
     assert len(result['artifacts']) == 12
     assert provider.uploads == 5  # Original once and four derived clips.
     assert source.path.read_bytes() == b'original full recording'
-    assert meta['upload_path'] not in store.files
+    assert store.paths('hosted/uploads/') == []
     assert store.get(f'hosted/jobs/{JOB}/worker-started.json')['source_sha256'] == source.sha256

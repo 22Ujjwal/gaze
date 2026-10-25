@@ -20,6 +20,7 @@ const terminal = new Set([
 let config, current, result, timer, previewUrl, previewHash, previewReady;
 let revision = 0,
   reservationInFlight = false,
+  uploadResumeInFlight = false,
   activeUpload,
   inspectionSignature,
   inspectionView;
@@ -145,7 +146,9 @@ function render(data, job) {
     frames: "Checking source frames.",
     crops: "Inspecting selected crops.",
     awaiting_upload: "Waiting for the reserved source upload.",
-    queued_worker: "Upload complete. Waiting for the media worker.",
+    queued_worker: config.source_transport === "verified_local"
+      ? "Original verified. Waiting for the media worker."
+      : "Upload complete. Waiting for the media worker.",
     worker_starting: "Media worker connected. Sending the complete recording to Gemini.",
     cancelling: "Cancellation requested. Waiting for the media worker to finish cleanup.",
     transferring: "Copying the source to Gemini.",
@@ -354,6 +357,11 @@ async function initialize() {
     $("workflow-note").textContent = parallel
       ? "Follow the full recording into selected clips, source frames and close-up crops."
       : "Whole-video analysis is available. Saved recordings also include clip and frame inspection.";
+    if (config.source_transport === "verified_local") {
+      $("workflow-note").textContent = "Select the connected original recording. The local worker sends it directly to Gemini and saves the clips and images here.";
+      $("rights-label").textContent = "I can process this footage with Gemini. No private patient data.";
+      $("transfer-note").textContent = "This local demo uses the operator-verified original file. It does not upload to Vercel. The complete source goes to Gemini; progress, clips, frames and crops stay in the local run folder. The worker continues independently of this tab. Model processing is not local.";
+    }
     if (config.authenticated) {
       const active = await api("/active-job");
       if (active.job_id) {
@@ -387,18 +395,23 @@ $("unlock-form").addEventListener("submit", async (event) => {
 });
 
 async function uploadSource(reserved, file, job) {
+  const localSource = config.source_transport === "verified_local";
   const transfer = { job, controller: new AbortController() };
   activeUpload = transfer;
   $("finish-upload").hidden = true;
-  $("upload-progress").hidden = Boolean(reserved.upload_complete);
+  $("upload-progress").hidden = Boolean(reserved.upload_complete) || localSource;
   $("upload-progress").value = 0;
-  $("run-status").textContent = "uploading";
-  $("stage-description").textContent = reserved.upload_complete
+  $("run-status").textContent = localSource ? "starting worker" : "uploading";
+  $("stage-description").textContent = localSource
+    ? "Using the complete verified recording on the local worker."
+    : reserved.upload_complete
     ? "Upload found. Starting the saved run."
     : "Uploading the complete original to private storage.";
-  $("cleanup-note").textContent = "Keep this tab open until the upload finishes. The worker can then run independently.";
+  $("cleanup-note").textContent = localSource
+    ? "Local processing state and media stay in the run folder. Gemini processes the full source."
+    : "Keep this tab open until the upload finishes. The worker can then run independently.";
   try {
-    if (!reserved.upload_complete) await upload(reserved.upload_path, file, {
+    if (!reserved.upload_complete && !localSource) await upload(reserved.upload_path, file, {
       access: "private",
       handleUploadUrl: "/api/upload-token",
       clientPayload: reserved.upload_capability,
@@ -517,12 +530,22 @@ $("analysis-form").addEventListener("submit", async (event) => {
 $("resume").addEventListener("click", () => poll());
 $("finish-upload").addEventListener("click", async () => {
   const job = scope();
-  if (!isCurrent(job) || activeUpload?.job.job_id === job.job_id) return;
+  if (!isCurrent(job) || uploadResumeInFlight || activeUpload?.job.job_id === job.job_id) return;
+  uploadResumeInFlight = true;
+  $("finish-upload").disabled = true;
   try {
     const file = $("video-file").files[0];
     if (!file) throw new Error("Choose the original recording above to resume this upload.");
     await previewReady;
-    const grant = await api(`/jobs/${job.job_id}/upload-grant`, { method: "POST", job });
+    if (!isCurrent(job)) return;
+    let grant;
+    if (config.source_transport === "verified_local") {
+      const source = config.local_source;
+      if (!source) throw new Error("The local worker has no prepared recording. Check its configuration.");
+      grant = { size_bytes: source.size_bytes, source_sha256: source.sha256, upload_complete: true };
+    } else {
+      grant = await api(`/jobs/${job.job_id}/upload-grant`, { method: "POST", job });
+    }
     if (!isCurrent(job)) return;
     if (file !== $("video-file").files[0] || file.size !== grant.size_bytes || previewHash !== grant.source_sha256)
       throw new Error("This is not the original recording. Its size and SHA-256 must match the saved run.");
@@ -534,6 +557,9 @@ $("finish-upload").addEventListener("click", async () => {
       $("upload-progress").hidden = true;
       $("finish-upload").hidden = false;
     }
+  } finally {
+    uploadResumeInFlight = false;
+    $("finish-upload").disabled = false;
   }
 });
 $("cancel").addEventListener("click", async () => {
