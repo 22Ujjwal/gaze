@@ -132,7 +132,55 @@ python -m scripts.hosted_worker \
 
 Open the local demo, unlock it with the configured access code, and select the matching original. The browser checks its hash and size; `source_transport: "verified_local"` skips a redundant upload because the worker already has those exact verified bytes. Clicking Analyze creates the explicit queue marker. The worker then uses the same workflow as the hosted path, and the gallery updates as artifacts appear. Keep the worker running; closing the browser does not stop it. The local server binds only to loopback, and this run is not available through the public Vercel URL.
 
+For a second recording in parallel, leave the first server and worker running. Set the `SECOND_RECORDING_` variables from that recording's verified manifest, use a separate store and snapshot directory, and match the second worker's origin to the server's port:
+
+```sh
+# Second browser server, in its own terminal.
+python -m scripts.serve_hosted_local \
+  --source "$SECOND_RECORDING_SOURCE" \
+  --sha256 "$SECOND_RECORDING_SHA256" \
+  --size-bytes "$SECOND_RECORDING_BYTES" \
+  --store-dir data/local/second-recording-new-run \
+  --port 8101
+
+# Second worker, in another terminal.
+python -m scripts.hosted_worker \
+  --source "$SECOND_RECORDING_SOURCE" \
+  --sha256 "$SECOND_RECORDING_SHA256" \
+  --size-bytes "$SECOND_RECORDING_BYTES" \
+  --store-dir data/local/second-recording-new-run \
+  --origin http://127.0.0.1:8101 \
+  --out data/local/second-recording-new-run-snapshots
+```
+
+Open **http://127.0.0.1:8101/analyze/** for that recording. Keep the same privately loaded access code and session secret in both servers and workers: browser cookies share the host across ports. Job controls remain bound to the exact origin and each experiment's separate store. Port 8100 remains the default; choosing another port never changes the loopback-only bind. Each worker has its own concurrency limit, so two workers can together make up to four model requests at once, subject to the provider's account limits.
+
 `LocalFileStore` publishes JSON and media atomically without overwriting prior files. Store directories use mode `0700`, files use `0600`, and traversal and symlinks are rejected. Cancellation and cleanup use the same durable markers and operation locks. Delete removes derived evidence through the store interface; the operator's original recording remains untouched. Earlier cloud runs are not imported, rewritten or silently resumed by these commands.
+
+### Recover a completed response that failed index parsing
+
+If Gemini completed the whole-video request but its index failed local parsing,
+do not repeat the paid request automatically. `scripts.recover_hosted_index`
+validates the saved response with the current parser and forks a new local job.
+It requires the original run to be incomplete and released, the same verified
+source, and confirmed cleanup of the original provider resources. It cannot
+recover missing responses or unresolved provider outcomes.
+
+```sh
+python -m scripts.recover_hosted_index \
+  --store-dir "$RECORDING_STORE" --source "$RECORDING_SOURCE" \
+  --sha256 "$RECORDING_SHA256" --size-bytes "$RECORDING_BYTES" \
+  --from-job "$ORIGINAL_JOB_ID" --request-id "$NEW_RECOVERY_REQUEST_ID" \
+  --origin http://127.0.0.1:8100
+```
+
+The default is validation only. Review the disclosed format repairs, then add
+`--apply` to reserve and queue a new job. Start the normal worker with that new
+job ID and a new snapshot directory. No original result is overwritten. The
+new job retains the raw response and hashes of every original file; it inherits
+no active provider resources. Its token total counts new clip, frame and crop
+requests, while the original first-pass usage is reported separately as reused.
+Technical ID normalization does not change observations, timestamps or labels.
 
 ## Deployment and verification
 

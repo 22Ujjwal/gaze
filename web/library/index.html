@@ -22,19 +22,19 @@
 
   <main id="main" class="library-main">
     <section class="library-intro">
-      <div><p class="eyebrow">LOCAL VIDEO · SAVED MODEL RESULT</p><h1>Episode library.</h1><p>Browse six complete recordings, then open the video and its timestamped Argon result in one place.</p></div>
+      <div><p class="eyebrow">SAVED EPISODE ANALYSES</p><h1>Episode library.</h1><p>Browse timestamped Argon results from six complete episodes. Play the source when its original recording is available locally.</p></div>
       <dl class="library-stats" aria-label="Library totals"><div><dt>Episodes</dt><dd id="episodeCount">—</dd></div><div><dt>Events</dt><dd id="eventCount">—</dd></div><div><dt>Model tokens</dt><dd id="tokenTotal">—</dd></div></dl>
     </section>
 
     <div id="libraryError" class="page-message" role="alert" hidden>The saved episode library could not be loaded.</div>
-    <section id="s-shelf" aria-labelledby="shelfTitle"><div class="shelf-heading"><div><p class="eyebrow">SEASON 1 · HOURS 1–6</p><h2 id="shelfTitle">Choose an episode</h2></div><p>Videos play only from this investigator’s local machine. Saved text results remain shareable.</p></div><div id="episodeShelf" class="episode-shelf"><p class="loading-note" role="status">Loading six saved episodes…</p></div></section>
+    <section id="s-shelf" aria-labelledby="shelfTitle"><div class="shelf-heading"><div><p class="eyebrow">SEASON 1 · HOURS 1–6</p><h2 id="shelfTitle">Choose an episode</h2></div><p>Original videos are not published here. Saved results and provenance remain available.</p></div><div id="episodeShelf" class="episode-shelf"><p class="loading-note" role="status">Loading six saved episodes…</p></div></section>
 
     <section id="episodeDetail" class="episode-detail" aria-labelledby="detailTitle" hidden>
       <header class="detail-heading"><div><p class="eyebrow" id="detailKicker">SELECTED EPISODE</p><h2 id="detailTitle">Loading episode</h2><p id="detailDescription"></p></div><div class="detail-actions"><a id="timelineLink" class="primary-action">Open full timeline →</a><button id="downloadResult" type="button" class="download-button">Download result JSON ↓</button></div></header>
       <div class="detail-grid">
         <div class="library-player-column">
           <div id="libraryVideoFrame" class="library-video-frame" hidden><video id="libraryVideo" controls playsinline preload="metadata" aria-label="Selected local episode video"></video></div>
-          <div id="libraryProtected" class="library-protected" role="img" aria-label="Local source video is not published"><img src="/assets/mark.svg" alt="" width="46" height="46"><strong>Local video not published</strong><p>Open this library on the investigator’s machine to play the source. The result and provenance remain available here.</p></div>
+          <div id="libraryProtected" class="library-protected" role="status"><img src="/assets/mark.svg" alt="" width="46" height="46"><strong id="libraryAvailabilityTitle">Original video not published</strong><p id="libraryAvailabilityDetail">This site does not host the original recording. Its saved analysis and provenance remain available below.</p></div>
           <div class="player-meta"><span id="playbackLabel">Saved result · text evidence only</span><span id="detailDuration" class="mono"></span></div>
         </div>
         <aside class="result-summary" aria-label="Selected analysis summary"><p class="eyebrow">SAVED RESULT</p><h3 id="resultHeading"></h3><p id="resultSummary"></p><dl><div><dt>Model</dt><dd id="resultModel"></dd></div><div><dt>Total tokens</dt><dd id="resultTokens"></dd></div><div><dt>Remote cleanup</dt><dd id="resultCleanup"></dd></div><div><dt>Source SHA-256</dt><dd id="resultHash" class="mono"></dd></div></dl></aside>

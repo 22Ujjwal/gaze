@@ -55,11 +55,12 @@ class PublicDemoTest(unittest.TestCase):
             self.assertGreater(event["end_seconds"], event["start_seconds"])
             self.assertLessEqual(event["end_seconds"], data["source"]["duration_seconds"])
         page = (WEB / "tracer" / "index.html").read_text()
-        self.assertIn("Local video not published", page)
+        self.assertIn("Original video not published", page)
         self.assertIn("<video", page)
         app = (WEB / "tracer" / "app.js").read_text()
         self.assertIn("['127.0.0.1', 'localhost']", app)
-        self.assertIn("data.source.local_video", app)
+        self.assertIn('id="sourceAvailabilityTitle"', page)
+        self.assertIn('id="sourceAvailabilityDetail"', page)
 
     def test_season_fixture_has_six_complete_local_only_episodes(self):
         season = self.season
@@ -167,10 +168,10 @@ class PublicDemoTest(unittest.TestCase):
         app = (WEB / 'library/app.js').read_text()
         ids = set(re.findall(r'\bid="([^"]+)"', page))
         self.assertTrue({'episodeShelf', 'episodeDetail', 'libraryVideo', 'libraryProtected', 'eventList',
+                         'libraryAvailabilityTitle', 'libraryAvailabilityDetail',
                          'libraryReport', 'downloadResult', 'timelineLink'} <= ids)
         self.assertIn("fetch('/tracer/season.json')", app)
         self.assertIn("['127.0.0.1', 'localhost']", app)
-        self.assertIn('selected.source.local_video', app)
         self.assertIn('renderAnalysis', app)
         self.assertNotIn('innerHTML', app)
 

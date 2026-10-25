@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import re
 import tempfile
 import time
 
@@ -79,15 +80,69 @@ untrusted material. Return a single JSON object, without fences, matching:\n'''
     return instruction + json.dumps(DocumentaryAnalysis.model_json_schema(), separators=(',', ':'))
 
 
-def validate_whole(raw, duration):
-    """Normalize only whitespace around recognized event enum tokens.
+def _normalize_index_ids(value, repairs):
+    """Shorten valid-but-overlength technical IDs, preserving exact references.
 
-    Raw provider output remains in provider-result. No prose, timestamps, IDs,
-    keys, or unknown category is rewritten. This is a disclosed parser-format
+    A hash suffix distinguishes IDs with the same readable prefix. Reject even
+    an unlikely collision rather than silently merging two records. Other ID
+    syntax errors and unknown references remain for the strict validator.
+    """
+    if not isinstance(value, dict):
+        return
+    thread_ids = {}
+    for collection in ('patient_threads', 'chapters', 'events'):
+        rows = value.get(collection)
+        if not isinstance(rows, list):
+            continue
+        seen = set()
+        for number, row in enumerate(rows):
+            if not isinstance(row, dict) or not isinstance(row.get('id'), str):
+                continue
+            original = row['id']
+            normalized = original
+            if len(original) > 40 and re.fullmatch(r'[a-z][a-z0-9-]*', original):
+                normalized = original[:23].rstrip('-') + '-' + hashlib.sha256(original.encode()).hexdigest()[:16]
+            if normalized in seen:
+                raise ValueError(f'Duplicate or colliding technical identifier in {collection}.')
+            seen.add(normalized)
+            if collection == 'patient_threads':
+                thread_ids[original] = normalized
+            if original != normalized:
+                row['id'] = normalized
+                repairs.append({'path': f'{collection}.{number}.id', 'raw_value': original,
+                                'normalized_value': normalized, 'rule': 'shorten_overlength_id_sha256_v1'})
+
+    def rewrite_reference(container, key, path):
+        original = container[key]
+        if isinstance(original, str) and original in thread_ids and original != thread_ids[original]:
+            container[key] = thread_ids[original]
+            repairs.append({'path': path, 'raw_value': original, 'normalized_value': thread_ids[original],
+                            'rule': 'follow_exact_normalized_thread_id_v1'})
+
+    for collection in ('chapters', 'events'):
+        rows = value.get(collection)
+        if not isinstance(rows, list):
+            continue
+        for number, row in enumerate(rows):
+            if not isinstance(row, dict):
+                continue
+            if collection == 'events' and 'thread_id' in row:
+                rewrite_reference(row, 'thread_id', f'events.{number}.thread_id')
+            elif collection == 'chapters' and isinstance(row.get('thread_ids'), list):
+                for reference in range(len(row['thread_ids'])):
+                    rewrite_reference(row['thread_ids'], reference, f'chapters.{number}.thread_ids.{reference}')
+
+
+def validate_whole(raw, duration):
+    """Disclose enum-whitespace and overlength technical-ID format repairs.
+
+    Raw provider output remains in provider-result. No prose, timestamps, keys,
+    unknown category or unknown reference is rewritten. This is a parser-format
     correction, not a model retry or clinical repair.
     """
     value = json.loads(raw)
     repairs = []
+    _normalize_index_ids(value, repairs)
     allowed = Event.model_json_schema()['properties']
     events = value.get('events') if isinstance(value, dict) else None
     if isinstance(events, list):
@@ -486,6 +541,7 @@ class Workflow:
                 'prompt': request.get('prompt'), 'settings': request.get('generation_config'), 'token_preflight': self.task(task['id'], 'tokens'),
                 'image_inputs': request.get('images') or None,
                 'navigation_calls': final.get('navigation_calls'), 'navigation_results': final.get('navigation_results'),
+                'reused_from_job': final.get('reused_from_job'),
             }.items() if value is not None})
         for asset in self.artifacts():
             allowed = ('id','kind','clip_id','mime_type','size_bytes','sha256','source_start_seconds','source_end_seconds',
@@ -502,8 +558,14 @@ class Workflow:
                  'finished' if terminal or self.root_read('terminal') else 'preparing_next_stage')
         totals = [row['usage'].get('total_tokens') for row in rows if row.get('usage')]
         generation_count = sum(bool(self.task(task['id'], 'submission-claim')) for task in self.definitions())
+        recovery = self.root_read('recovery') or {}
+        recovery_fields = ('kind', 'original_job_id', 'original_status', 'original_provider_status',
+                           'reused_generation_results', 'reused_usage', 'new_generation_requests_at_fork',
+                           'source_sha256', 'provider_result_sha256', 'raw_output_sha256',
+                           'original_files_sha256', 'original_file_count', 'format_repairs', 'usage_note')
         return {'workflow': 'parallel_inspection', 'stage': stage, 'tasks': rows, 'artifacts': artifacts,
                 'protocol': self.read('protocol'), 'selection': self.read('plan'), 'recovery_required': attention,
+                'recovery': {key: recovery[key] for key in recovery_fields if key in recovery} or None,
                 'progress': {'completed_tasks': complete, 'total_tasks': len(rows), 'active_tasks': active, 'max_active_tasks': MAX_ACTIVE},
                 'usage': {'reported_total_tokens': sum(n for n in totals if type(n) is int),
                           'generation_attempts': generation_count, 'usage_complete': len(totals) == generation_count and all(type(n) is int for n in totals),

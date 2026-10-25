@@ -115,7 +115,7 @@ def test_public_route_has_no_chat_camera_or_downloaded_video_endpoint():
     script = (ROOT / "web/tracer/app.js").read_text()
     # The teammate's whole-episode page replaces the older public SNL embed.
     # Keep checking that the local copyrighted source is not published.
-    assert "Local video not published" in html
+    assert "Original video not published" in html
     assert "<iframe" not in html
     # A local-only player is allowed; its source is assigned only on loopback.
     video_tag = html.split("<video", 1)[1].split(">", 1)[0]

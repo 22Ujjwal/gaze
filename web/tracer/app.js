@@ -2,9 +2,11 @@ import { renderAnalysis } from '../assets/state.mjs';
 import { elapsed } from './source-time.mjs';
 
 const byId = id => document.getElementById(id);
+const localPlayback = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
 let data = null;
 let season = null;
 let player = null;
+let sourceCheck = null;
 
 function eventAt(seconds) {
   const position = Math.max(0, Math.min(data.source.duration_seconds, seconds));
@@ -78,12 +80,6 @@ function hydratePage() {
   byId('tracerRunPeek').textContent = `${data.model} · ${data.run.total_tokens.toLocaleString()} tokens reported · one saved whole-video request`;
   byId('remoteCleanup').textContent = data.run.remote_cleanup === 'deletion_accepted'
     ? 'Deletion accepted by provider API' : 'Deletion was not confirmed';
-  if (player) {
-    player.pause();
-    player.src = `./${data.source.local_video}`;
-    player.setAttribute('aria-label', `${data.source.title} local source video`);
-    player.load();
-  }
   renderEvents();
   renderAnalysis(byId('reportBody'), data.report.markdown, {
     durationSeconds: data.source.duration_seconds,
@@ -95,11 +91,17 @@ function hydratePage() {
 function chooseEpisode(episodeId) {
   const episode = season.episodes.find(item => item.id === episodeId);
   if (!episode) return;
+  sourceCheck?.abort();
+  sourceCheck = null;
+  unavailableVideo(localPlayback ? 'Checking original video…' : 'Original video not published',
+    localPlayback ? 'Checking whether this server provides the selected recording. The saved timeline remains available.'
+      : 'This site does not host the original recording. Explore its saved timeline and model report below.');
   data = episode;
   const url = new URL(window.location.href);
   url.searchParams.set('episode', episode.id);
   window.history.replaceState(null, '', url);
   hydratePage();
+  if (localPlayback) void checkLocalPlayback(episode);
 }
 
 function renderEpisodePicker() {
@@ -116,13 +118,57 @@ function renderEpisodePicker() {
   chooseEpisode(select.value);
 }
 
-function enableLocalPlayback() {
-  if (['127.0.0.1', 'localhost'].includes(window.location.hostname)) {
+function unavailableVideo(title, detail) {
+  const video = byId('sourcePlayer');
+  video.onerror = null;
+  video.ontimeupdate = null;
+  video.onloadedmetadata = null;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  player = null;
+  byId('localVideoFrame').hidden = true;
+  byId('protectedSource').hidden = false;
+  byId('sourceAvailabilityTitle').textContent = title;
+  byId('sourceAvailabilityDetail').textContent = detail;
+  byId('playbackState').textContent = 'Saved timeline · video unavailable';
+}
+
+async function checkLocalPlayback(episode) {
+  const filename = episode.source.local_video;
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(mp4|webm|mov)$/.test(filename || '')) {
+    unavailableVideo('Original video unavailable', 'No local source path is available for this episode. Its saved timeline remains available.');
+    return;
+  }
+  const controller = new AbortController();
+  sourceCheck = controller;
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const path = `/tracer/${filename}`;
+    const response = await fetch(path, { method: 'HEAD', cache: 'no-store', signal: controller.signal });
+    if (sourceCheck !== controller || data !== episode) return;
+    if (!response.ok || !/^video\//i.test(response.headers.get('Content-Type') || '')) {
+      throw new Error('Original video is not available');
+    }
     player = byId('sourcePlayer');
+    player.src = path;
+    player.setAttribute('aria-label', `${episode.source.title} local source video`);
+    player.onerror = () => {
+      if (data !== episode) return;
+      unavailableVideo('Original video unavailable', 'This server could not play the original recording. Its saved timeline and model report remain available.');
+    };
+    player.ontimeupdate = () => showPosition(player.currentTime);
+    player.onloadedmetadata = () => { player.currentTime = Number(byId('sourceSeek').value); };
+    player.load();
     byId('localVideoFrame').hidden = false;
     byId('protectedSource').hidden = true;
     byId('playbackState').textContent = 'Local source · playback follows timeline';
-    player.addEventListener('timeupdate', () => showPosition(player.currentTime));
+  } catch {
+    if (sourceCheck !== controller || data !== episode) return;
+    unavailableVideo('Original video unavailable', 'This server does not provide this episode’s original recording. Its saved timeline and model report remain available.');
+  } finally {
+    clearTimeout(timeout);
+    if (sourceCheck === controller) sourceCheck = null;
   }
 }
 
@@ -135,7 +181,6 @@ async function init() {
         || season.episodes.length !== 6 || season.episodes.some(episode => !episode.events.length)) {
       throw new Error('Unexpected public fixture');
     }
-    enableLocalPlayback();
     renderEpisodePicker();
     byId('sourceSeek').addEventListener('input', event => seek(event.target.value));
     byId('timeline').addEventListener('click', event => {

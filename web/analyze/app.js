@@ -282,6 +282,7 @@ function renderParallel(data) {
       protocol: data.protocol,
       selection: data.selection,
       usage: data.usage,
+      recovery: data.recovery,
       cleanup: data.cleanup,
     },
     null,
@@ -300,12 +301,16 @@ function renderParallel(data) {
       `${formatRepairs} · exact changes in Model steps & usage`,
     );
   if (data.usage) {
-    fact("Reported tokens", counter(data.usage.reported_total_tokens));
-    fact("Model requests", counter(data.usage.generation_attempts));
+    fact(data.recovery ? "New tokens in this run" : "Reported tokens", counter(data.usage.reported_total_tokens));
+    fact(data.recovery ? "New model requests" : "Model requests", counter(data.usage.generation_attempts));
     fact(
       "Usage complete",
       data.usage.usage_complete ? "Yes" : "Not fully reported",
     );
+  }
+  if (data.recovery) {
+    fact("Reused first pass", `${counter(data.recovery.reused_usage?.total_tokens)} tokens from the preserved run; no repeat whole-video request`);
+    fact("Original run", data.recovery.original_job_id);
   }
 }
 async function poll(job = scope()) {

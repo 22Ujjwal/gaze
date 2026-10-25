@@ -336,7 +336,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         if request.headers.get("Sec-Fetch-Site") == "cross-site":
             raise ApiError("Cross-origin access is disabled.", 403)
         origin = request.headers.get("Origin")
-        if (origin and origin != expected) or (request.method != "GET" and not origin):
+        static_head = local_source and request.method == "HEAD" and request.endpoint == "website"
+        if (origin and origin != expected) or (request.method != "GET" and not static_head and not origin):
             raise ApiError("A same-origin request is required.", 403)
 
     @app.after_request

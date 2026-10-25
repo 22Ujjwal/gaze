@@ -6,6 +6,7 @@ const localPlayback = ['127.0.0.1', 'localhost'].includes(window.location.hostna
 let season;
 let selected;
 let player;
+let sourceCheck;
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -46,7 +47,7 @@ function renderShelf() {
     const body = node('div', null, 'library-card-body');
     const status = node('span', `${episode.events.length} events · Result saved`, 'availability');
     body.append(status, node('h3', episode.source.title), node('p', description(episode)));
-    const open = node('button', 'Open video & result →', 'library-open');
+    const open = node('button', 'Open saved analysis →', 'library-open');
     open.type = 'button';
     open.addEventListener('click', () => selectEpisode(episode.id, true));
     body.append(open);
@@ -59,10 +60,75 @@ function renderEvents() {
   byId('eventList').replaceChildren(...selected.events.map(event => {
     const button = node('button', null, 'library-event');
     button.type = 'button';
+    button.disabled = !player;
     button.append(node('span', elapsed(event.start_seconds), 'mono'), node('strong', event.title), node('span', event.summary));
     button.addEventListener('click', () => seekAndPlay(event.start_seconds));
     return button;
   }));
+}
+
+function renderSelectedEvidence() {
+  renderEvents();
+  byId('eventsTitle').textContent = player ? 'Jump into the recording' : 'Saved observations';
+  renderAnalysis(byId('libraryReport'), selected.report.markdown, {
+    durationSeconds: selected.source.duration_seconds,
+    onTimestamp: player ? seekAndPlay : undefined,
+  });
+}
+
+function unavailableVideo(title, detail) {
+  const video = byId('libraryVideo');
+  video.onerror = null;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  player = null;
+  byId('libraryVideoFrame').hidden = true;
+  byId('libraryProtected').hidden = false;
+  byId('libraryAvailabilityTitle').textContent = title;
+  byId('libraryAvailabilityDetail').textContent = detail;
+  byId('playbackLabel').textContent = 'Saved analysis · video unavailable';
+}
+
+async function checkLocalSource(episode) {
+  // A local hostname does not imply the private recordings are served here.
+  // Probe only this episode's named original; never substitute a prepared job's source.
+  const filename = episode.source.local_video;
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(mp4|webm|mov)$/.test(filename || '')) {
+    unavailableVideo('Original video unavailable', 'No local source path is available for this episode. Its saved analysis and provenance remain available below.');
+    return;
+  }
+  const controller = new AbortController();
+  sourceCheck = controller;
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  const path = `/tracer/${filename}`;
+  try {
+    const response = await fetch(path, { method: 'HEAD', cache: 'no-store', signal: controller.signal });
+    if (sourceCheck !== controller || selected !== episode) return;
+    if (!response.ok || !/^video\//i.test(response.headers.get('Content-Type') || '')) {
+      throw new Error('Original video is not available');
+    }
+    player = byId('libraryVideo');
+    player.src = path;
+    player.setAttribute('aria-label', `${episode.source.title} local source video`);
+    player.onerror = () => {
+      if (selected !== episode) return;
+      unavailableVideo('Original video unavailable', 'This server could not play the original recording. Its saved analysis and provenance remain available below.');
+      renderSelectedEvidence();
+    };
+    player.load();
+    byId('libraryVideoFrame').hidden = false;
+    byId('libraryProtected').hidden = true;
+    byId('playbackLabel').textContent = 'Local source · timestamps seek playback';
+    renderSelectedEvidence();
+  } catch {
+    if (sourceCheck !== controller || selected !== episode) return;
+    unavailableVideo('Original video unavailable', 'This server does not provide this episode’s original recording. Its saved analysis and provenance remain available below.');
+    renderSelectedEvidence();
+  } finally {
+    clearTimeout(timeout);
+    if (sourceCheck === controller) sourceCheck = null;
+  }
 }
 
 function downloadSelected() {
@@ -75,7 +141,12 @@ function downloadSelected() {
 }
 
 function selectEpisode(id, shouldScroll = false) {
+  sourceCheck?.abort();
+  sourceCheck = null;
   selected = season.episodes.find(episode => episode.id === id) || season.episodes[0];
+  unavailableVideo(localPlayback ? 'Checking original video…' : 'Original video not published',
+    localPlayback ? 'Checking whether this server provides the selected recording. Saved analysis is available below.'
+      : 'This site does not host the original recording. Its saved analysis and provenance remain available below.');
   const url = new URL(window.location.href);
   url.searchParams.set('episode', selected.id);
   window.history.replaceState(null, '', url);
@@ -92,17 +163,8 @@ function selectEpisode(id, shouldScroll = false) {
   byId('resultHash').textContent = selected.source.sha256;
   byId('eventsCoverage').textContent = `00:00–${elapsed(selected.source.duration_seconds)}`;
   byId('timelineLink').href = `/tracer/?episode=${selected.id}`;
-  renderEvents();
-  renderAnalysis(byId('libraryReport'), selected.report.markdown, {
-    durationSeconds: selected.source.duration_seconds,
-    onTimestamp: seekAndPlay,
-  });
-  if (player) {
-    player.pause();
-    player.src = `/tracer/${selected.source.local_video}`;
-    player.setAttribute('aria-label', `${selected.source.title} local source video`);
-    player.load();
-  }
+  renderSelectedEvidence();
+  if (localPlayback) void checkLocalSource(selected);
   byId('episodeDetail').hidden = false;
   if (shouldScroll) byId('episodeDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -116,12 +178,6 @@ async function init() {
     byId('episodeCount').textContent = season.episodes.length;
     byId('eventCount').textContent = season.episodes.reduce((total, episode) => total + episode.events.length, 0);
     byId('tokenTotal').textContent = season.episodes.reduce((total, episode) => total + episode.run.total_tokens, 0).toLocaleString();
-    if (localPlayback) {
-      player = byId('libraryVideo');
-      byId('libraryVideoFrame').hidden = false;
-      byId('libraryProtected').hidden = true;
-      byId('playbackLabel').textContent = 'Local source · timestamps seek playback';
-    }
     renderShelf();
     const requested = new URL(window.location.href).searchParams.get('episode');
     selectEpisode(season.episodes.some(episode => episode.id === requested) ? requested : season.default_episode);
