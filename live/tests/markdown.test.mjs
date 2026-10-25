@@ -89,6 +89,18 @@ test('report timestamps seek to fractional source boundaries without truncation'
   dom.window.close();
 });
 
+test('long-video Markdown links minutes and hours without linking malformed or out-of-range times', () => {
+  const calls = [];
+  const { dom, answer } = render('At **100:00**, then 126:05 or 02:06:05. Invalid: 126:60, 01:126:05, 01:02:03:04. Beyond source: 126:06.', {
+    durationSeconds: 7565.761, onTimestamp: seconds => calls.push(seconds),
+  });
+  const buttons = [...answer.querySelectorAll('button.timestamp')];
+  assert.deepEqual(buttons.map(button => button.textContent), ['100:00', '126:05', '02:06:05']);
+  buttons.forEach(button => button.click());
+  assert.deepEqual(calls, [6000, 7565, 7565]);
+  dom.window.close();
+});
+
 test('vendored runtime modules match the exact pinned package distributions', () => {
   for (const [published, installed] of [
     ['../assets/marked.esm.js', '../node_modules/marked/lib/marked.esm.js'],

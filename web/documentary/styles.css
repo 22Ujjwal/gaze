@@ -24,6 +24,7 @@
 .chapter:disabled { opacity: .5; }
 .chapter-time { display: block; font: 11px var(--mono); color: var(--muted); margin-bottom: 6px; }
 .chapter strong { font-size: 12px; line-height: 1.5; display: block; }
+.event-vocabulary summary { cursor: pointer; font-size: 12px; font-weight: 600; }
 .filters { display: flex; align-items: flex-end; gap: 16px; margin: 20px 0; }
 .filters label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; }
 .filters .search-label { flex: 1; }

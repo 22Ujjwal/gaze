@@ -27,8 +27,7 @@ in [Google's video guide](https://ai.google.dev/gemini-api/docs/video-understand
 
 The source URL covers the whole recording. Argon chooses what transcripts,
 frames and audio to load. Returned processing calls demonstrate navigation, but
-do not prove that every second or every frame was inspected. There is no static
-frame-token rejection masquerading as an agentic usage estimate.
+do not prove that every second or every frame was inspected.
 
 ## Evidence contract
 
@@ -48,6 +47,40 @@ ranges, unknown case references, duplicate IDs and unordered events. It does
 not establish clinical accuracy or citation correctness. The public index must
 keep its model-generated status visible. It is **not** TRACER's 15-label minute
 perception matrix and cannot be scored as the paper's original experiment.
+
+## How events are represented
+
+The documentary schema has a small fixed vocabulary for filtering. The model
+writes the observation and its uncertainty as free text.
+
+| Field | Allowed values |
+| --- | --- |
+| Event category | `presentation`, `assessment`, `test`, `treatment`, `procedure`, `handoff`, `discussion`, `reported_outcome`, `transition` |
+| Evidence type | `visible`, `audible`, `on_screen_text`, `mixed` |
+| Description and uncertainty | Free text, up to 600 characters per field |
+| Case thread | A model-created story ID for this recording, or no assignment |
+
+Each event has one category and one evidence type. For example, the first
+saved event covers **00:00–00:58**: the model reports a specialist receiving a
+pre-hospital notification and recruiting another specialist. Its category is
+`handoff`, its evidence type is `mixed`, and its uncertainty says exact vital
+signs and time since the crash were not stated. This remains a model claim
+until checked against the footage. Lane colors group case stories; they do
+not encode diagnosis, severity or confidence.
+
+The prompt requests at most 100 substantive events. Structural limits allow up
+to 160 events, 40 case threads and 60 chapters. The saved 77 events are selected
+observations, not a complete inventory of everything that happened. These nine
+categories are our documentary schema, not a validated clinical ontology.
+
+Original TRACER uses a different representation: **15 fixed activity labels
+per minute**, with multiple labels possible in the same minute. Its packed
+index records positive labels as 1; other or missing values become 0, so a zero
+does not establish absence. It retains raw perception responses separately.
+The documentary adapter reuses the viewer's event controls without replacing
+or populating that activity index. See the
+[pinned taxonomy](https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/taxonomy/activity_key.csv)
+and [documentary schema](../scripts/documentary_analysis.py).
 
 ## Running and publishing
 

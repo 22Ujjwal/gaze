@@ -150,3 +150,23 @@ gaps do not establish mobile usability or clinical accuracy.
 No actionable P0/P1/P2 design findings remain in the tested desktop scope.
 
 final result: passed
+
+## Repository and product-story cleanup — 25 October 2026
+
+The homepage now leads with the long documentary and explicitly labels the
+older SNL section as the original fictional workflow check. The documentary
+filters have a collapsed explanation of the nine event types, free-text
+observations, evidence types and case colors. No analysis, source offsets,
+model prompts or review findings changed.
+
+Browser evidence is in `data/local/design-review-cleanup-20261025/`:
+`before-home.png` and `after-home.png` use the same 911 × 890 viewport at the
+page top. `event-vocabulary.png` records the expanded explanation at 1280 ×
+720, with all 77 events loaded. Text and navigation fit at those widths; no
+application console errors were reported. Mobile remains untested.
+
+The shared answer renderer now also links elapsed timestamps above 99 minutes.
+Regression tests cover 100:00, 126:05, equivalent hour notation, malformed
+chains, source bounds and actual seek callbacks. All 153 Python tests,
+45 subtests and 41 Node tests passed. Production verification follows the
+merge; no new model calls were needed for this cleanup.

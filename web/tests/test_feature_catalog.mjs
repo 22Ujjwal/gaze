@@ -82,8 +82,9 @@ test('all 57 specifications retain their original acceptance checks', () => {
       assert.equal(url.protocol, 'https:');
       assert.ok(['github.com', 'ai.google.dev', 'arxiv.org'].includes(url.hostname));
       if (url.pathname.startsWith('/zanedurante/')) assert.ok(url.pathname.includes(catalog.upstream_revision));
-      if (url.pathname.startsWith('/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/')) {
-        assert.ok(existsSync(path.join(root, url.pathname.split('/feat/tracer-workspace-agentic/')[1])), source.url);
+      if (url.pathname.startsWith('/Ali-Maq/argon-hospital/blob/')) {
+        assert.ok(url.pathname.startsWith('/Ali-Maq/argon-hospital/blob/main/'), source.url);
+        assert.ok(existsSync(path.join(root, url.pathname.split('/blob/main/')[1])), source.url);
       }
     }
   }
