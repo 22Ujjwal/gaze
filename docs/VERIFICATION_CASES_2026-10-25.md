@@ -31,11 +31,14 @@ was resampled after scoring. Option order was fixed, and compute/encoding differ
 between pipelines. Three easy visible-event questions do not establish clinical
 performance, robustness or general superiority.
 
-The grade checks the final option, not every claim. For example, the ordinary
-TRACER answer to the third question labels an interval `00:06:00–00:06:08` but gives a
-numeric range starting at 300 seconds, an internal timestamp inconsistency.
-The saved response is preserved. A correct choice does not validate its complete
-rationale or timing.
+The grade checks the final option, not every tool observation. In the third
+question, TRACER's video tool says the patient appears “sedated/intubated.”
+Visible stillness alone does not establish sedation, and no EHR was supplied.
+The [evidence review](../web/benchmark/jockey/quality-review.json) preserves the
+quote and source link as a claim needing review. This is a selected post-hoc
+example, not an unbiased error rate or a changed question score. The third
+answer also uses a time range that is ambiguous in context; we do not count
+that ambiguity as a verified timing error.
 
 - [Comparison and actual answers](../web/benchmark/jockey/comparison.json)
 - [Source, frozen-reference and usage provenance](../web/benchmark/jockey/provenance.json)
@@ -101,13 +104,13 @@ loaded all nine verified images. At a 390-pixel viewport, the overview had no
 horizontal overflow. The benchmark maps its montage clock to original footage;
 its activity matrix is the actual saved TRACER output.
 
-The live upload flow still runs one whole-video job. It does not host the local
-recursive pipeline. There is no validated 3D anatomy reconstruction, real-time
+At the time of that initial deployment, the live upload flow ran one whole-video
+job. The update below adds a separate hosted recursive workflow. There is no validated 3D anatomy reconstruction, real-time
 camera stream, staffing-efficiency measurement, clinical outcome evaluation or
 scored surgical benchmark. Original downloaded video and raw provider traces
 remain local; source embeds and reviewed evidence excerpts are published.
 
-## Checks before deployment
+## Checks for the initial deployment
 
 - `python -m pytest -q tests web/tests`: 383 tests and 67 subtests passed.
 - `node --test live/tests/*.test.mjs tests/*.mjs web/tests/*.mjs`: 54 passed.
@@ -120,3 +123,97 @@ remain local; source embeds and reviewed evidence excerpts are published.
 The upstream TRACER checkout remains clean at the pinned revision. The local
 recursive workflow and published saved artifacts were exercised on actual
 source footage. Automated tests alone are not the evidence for those runs.
+
+## Visual workflow update
+
+The new case workspace shows playable excerpts beside a selectable source-image
+and crop gallery. Findings, prompts, usage and the full first-pass event timeline
+remain expandable. The jockey's original three clips now have playback copies;
+the saved answers, references and scores have not changed.
+
+A separate surgical inspection sampled four chronological groups of eligible
+operative events. Its policy was frozen before the deeper calls and did not use
+benchmark questions or expected answers. Selected source intervals were 970–1198,
+1980–2215, 2935–3200 and 6035–6290 seconds: **983 seconds total**. These excerpts
+are not exhaustive coverage of the 108-minute recording.
+
+| Source interval | Result | Video observations | Source frames | Crops | Reported tokens |
+|---|---|---:|---:|---:|---:|
+| 16:10–19:58 | Completed | 19 | 4 | 4 | 96,284 |
+| 33:00–36:55 | Incomplete JSON | — | 0 | 0 | 90,817 |
+| 48:55–53:20 | Completed | 28 | 4 | 4 | 86,157 |
+| 1:40:35–1:44:50 | Completed | 14 | 4 | 4 | 81,188 |
+
+All four clips are playable, including the incomplete phase. The gallery contains
+12 source frames, 12 pixel crops and 12 six-second muted GIF previews. The second
+phase's provider response ended inside a JSON string; it was not repaired,
+resampled or replaced with a successful answer. The other phases continued.
+
+The run took 608.56 seconds, made 19 generation requests with peak concurrency
+two, and reported **354,446 tokens**. It used high reasoning, 16,384 output tokens
+for video and 8,192 for image calls, with high-resolution image input. The reused
+first-pass 235,872 tokens remain a separate cost component. No dollar conversion
+or new benchmark score is claimed.
+
+All 40 media artifacts passed saved hash and dimension checks. AI-assisted
+publication review inspected the 24 frames/crops; masked staff faces appear in
+wide shots, but no patient identifiers were observed. This is not clinical
+validation. The model sometimes estimates staff from visible hands; those counts
+remain uncertain. Source chapter overlays, blur and occlusion remain intact.
+Playback copies are smaller video derivatives; image checks used the original
+source excerpt pixels. Earlier surgical artifacts remain available unchanged.
+
+- [New four-phase evidence](../web/cases/gastrectomy-workflow/analysis.json)
+- [Hosted execution contract](HOSTED_JOBS.md)
+
+The browser verified real excerpt playback, source-time advancement, crop
+selection without resetting playback, and loaded gallery images. Mobile checks
+at 390 pixels found no horizontal page overflow. The default view contains media;
+long explanations and API counters expand on demand.
+
+## Hosted image routing and deployment verification
+
+The first two real hosted checks are preserved as incomplete runs. The first
+stopped on whitespace around a known event category. The parser now trims only
+recognized category/evidence enum values and records each format correction.
+The second produced four playable clips and ten frames, but its three image
+requests were rejected: Argon's agent Interactions route did not enable image
+input. It reported 67,756 tokens; total usage remains unknown for the rejected
+requests. No successful result has been substituted into either old run.
+
+Videos now use background Interactions; frames and crops use GenerateContent
+with the same Argon model. A separate call on the same four real frames passed
+strict validation in 33.17 seconds, using 7,805 reported tokens. Image requests
+have a 60-second timeout and no automatic retry. The hosted workflow preserves
+uncertain outcomes for operator recovery.
+
+The new media initially caused the Python function to exceed Vercel's bundle
+limit. Function-specific exclusions now keep website assets in the static CDN
+output. An isolated build retained all 130 public files byte-for-byte and
+imported the API successfully; the cloud deployment then reached Ready.
+Request-local caching cuts repeated JSON state reads without sharing private
+state between requests or changing provider calls.
+
+The integrated code, including the team's six-episode Pitt workspace and local
+video library, passed 476 Python tests plus 67 subtests and 71 JavaScript tests, including the final
+progress-badge correction. Ruff, the public build and a tracked-text credential
+pattern scan passed.
+
+A fresh hosted run on an **eight-second real surgical excerpt** then completed
+all nine generation tasks: one whole pass, two clips, two frame batches and four
+crops. It produced two playable clips, seven source frames and four crops,
+reported **74,583 tokens**, returned `gemini-4-argon` on every task, and needed
+no format correction or retry. Cleanup requests completed and the active job
+slot was released; retained media stayed private for inspection.
+
+This was an authenticated API exercise on the deployed Vercel preview, with
+source bytes placed directly into its reserved private Blob path. It verifies
+the deployed workflow and media service; it does not by itself retest the
+browser's client-upload exchange, validate three-hour uploads, or measure
+clinical accuracy. The earlier 983-second local inspection remains the larger
+real-video exercise. Original incomplete attempts remain unchanged.
+
+The authenticated media endpoint returned HTTP 206 for a 65,536-byte playable
+MP4 prefix and for a complete frame and crop; both image hashes matched their
+saved manifests. This checks that generated artifacts can actually be retrieved,
+not merely that task metadata says they exist.

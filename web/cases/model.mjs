@@ -48,6 +48,7 @@ export function statusLabel(value) {
     source_only: "Source available · analysis not run",
     not_run: "Not run",
     pending: "Pending",
+    preparing: "Preparing",
     running: "Running",
     failed: "Failed",
     incomplete: "Incomplete",

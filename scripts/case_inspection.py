@@ -283,11 +283,13 @@ def validate_frames(raw, count):
     return parsed
 
 
-def _image_call(out, role, prompt, images, source, validator, client_factory):
+def _image_call(out, role, prompt, images, source, validator, client_factory, *, thinking='low', max_output_tokens=IMAGE_OUTPUT_TOKENS):
+    if thinking not in {'low','medium','high'} or type(max_output_tokens) is not int or not 1 <= max_output_tokens <= 32768:
+        raise ValueError('Unsupported image reasoning level or output-token cap.')
     out.mkdir(exist_ok=False)
     (out/'prompt.txt').write_text(prompt)
     result = {'status': 'started', 'model_requested': MODEL, 'model_returned': None, 'usage_metadata': None,
-              'settings': {'max_output_tokens': IMAGE_OUTPUT_TOKENS, 'thinking': 'low', 'media_resolution': 'high',
+              'settings': {'max_output_tokens': max_output_tokens, 'thinking': thinking, 'media_resolution': 'high',
                            'automatic_continuation': False, 'attempts': 1}, 'recording_errors': 0}
     _save(out/'result.json', result)
     ledger = ModelLedger(out/'model-calls.jsonl', source_mapper=lambda _: source)
@@ -296,8 +298,8 @@ def _image_call(out, role, prompt, images, source, validator, client_factory):
     try:
         parts = [types.Part.from_text(text=prompt)] + [types.Part.from_bytes(data=p.read_bytes(), mime_type='image/png') for p in images]
         response = client.models.generate_content(model=MODEL, contents=[types.Content(role='user', parts=parts)],
-            config=types.GenerateContentConfig(max_output_tokens=IMAGE_OUTPUT_TOKENS,
-                thinking_config=types.ThinkingConfig(thinking_level='low'),
+            config=types.GenerateContentConfig(max_output_tokens=max_output_tokens,
+                thinking_config=types.ThinkingConfig(thinking_level=thinking),
                 media_resolution=types.MediaResolution.MEDIA_RESOLUTION_HIGH,
                 automatic_continuation=False, response_mime_type='application/json'))
         _save(out/'response.json', _safe(response))

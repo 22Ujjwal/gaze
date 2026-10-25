@@ -9,12 +9,15 @@ import {
   statusLabel,
 } from "./model.mjs";
 
-export function renderInspection(container, data, { onSeek = () => {} } = {}) {
-  if (
-    data?.schema_version !== 1 ||
-    data.kind !== "case_video_inspection" ||
-    !Array.isArray(data.clips)
-  )
+export function renderInspection(
+  container,
+  data,
+  { onSeek = () => {}, viewState = {} } = {},
+) {
+  const supported =
+    (data?.schema_version === 1 && data.kind === "case_video_inspection") ||
+    (data?.schema_version === 2 && data.kind === "parallel_case_inspection");
+  if (!supported || !Array.isArray(data.clips))
     throw new Error("Unsupported inspection envelope");
   const document = container.ownerDocument;
   const node = (tag, text, className) => {
@@ -30,14 +33,13 @@ export function renderInspection(container, data, { onSeek = () => {} } = {}) {
     p.append(document.createTextNode(String(value)));
     parent.append(p);
   };
-  const list = (parent, label, items) => {
-    if (!Array.isArray(items) || !items.length) return;
-    const block = node("div", null, "inspection-list");
-    block.append(node("h4", label));
-    const ul = node("ul");
-    items.forEach((item) => ul.append(node("li", String(item))));
-    block.append(ul);
-    parent.append(block);
+  const details = (parent, label, value) => {
+    const item = node("details", null, "trace-details");
+    item.append(
+      node("summary", label),
+      node("pre", JSON.stringify(value, null, 2)),
+    );
+    parent.append(item);
   };
   const seek = (seconds, label = clock(seconds)) => {
     const button = node("button", label, "timestamp");
@@ -46,218 +48,348 @@ export function renderInspection(container, data, { onSeek = () => {} } = {}) {
     button.addEventListener("click", () => onSeek(seconds));
     return button;
   };
-  const details = (parent, label, value) => {
-    const element = node("details", null, "trace-details");
-    element.append(
-      node("summary", label),
-      node("pre", JSON.stringify(value, null, 2)),
-    );
-    parent.append(element);
-  };
-  const image = (parent, href, alt) => {
+  const cropsFor = (clip) =>
+    Array.isArray(clip.crops)
+      ? clip.crops
+      : clip.crop_analysis
+        ? [clip.crop_analysis]
+        : [];
+  const thumb = (parent, href, alt) => {
     const safe = safeHref(href);
-    if (!safe) {
-      parent.append(
-        node(
-          "p",
-          "Image is not published here. Use the source timestamp to inspect the recording.",
-          "unpublished-image",
-        ),
-      );
-      return;
-    }
-    const link = node("a");
-    link.href = safe;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+    if (!safe) return false;
     const img = node("img");
     img.src = safe;
     img.alt = alt;
     img.loading = "lazy";
-    link.append(img);
-    parent.append(link);
+    parent.append(img);
+    return true;
   };
-
+  let selectedClipId, selectedEvidenceKey;
+  container.querySelectorAll("video").forEach((video) => video.pause());
   container.replaceChildren();
-  const run = data.run || {};
-  const summary = node("div", null, "inspection-summary");
-  summary.append(
-    node("strong", statusLabel(data.status)),
-    node(
-      "span",
-      `${count(run.generation_slots_started ?? run.generation_calls)} stage attempts · ${count(run.reported_tokens)} reported tokens`,
-    ),
-  );
-  container.append(summary);
-  paragraph(
-    container,
-    null,
-    "This saved second pass is unscored. It does not establish clinical correctness or a matched TRACER comparison.",
-  );
-  if (run.usage_complete === false)
-    paragraph(
-      container,
-      "Accounting incomplete",
-      "Some usage was not reported; the displayed tokens are not a complete total.",
-    );
-  if (data.recovery)
-    paragraph(
-      container,
-      "Recovered saved output",
-      `The original run was ${data.recovery.original_status || "not complete"}. Saved responses were replayed with a documented format correction; ${count(data.recovery.new_generation_requests)} new stage request(s). The original failure is preserved in provenance.`,
-    );
-  for (const [clipIndex, clip] of data.clips.entries()) {
-    const section = node("details", null, "inspection-clip");
-    section.open = clipIndex === 0;
-    const heading = node("summary", null, "inspection-clip-heading");
-    heading.append(
+  const strip = node("div", null, "clip-strip");
+  strip.setAttribute("role", "group");
+  strip.setAttribute("aria-label", "Select a clip");
+  const workspace = node("section", null, "clip-workspace");
+  workspace.setAttribute("aria-label", "Selected clip evidence");
+  container.append(strip, workspace);
+  const cards = data.clips.map((clip, index) => {
+    const button = node("button", null, "clip-card");
+    button.type = "button";
+    const cover = node("span", null, "clip-cover");
+    if (!thumb(cover, clip.frame_checks?.[0]?.image_href, ""))
+      cover.append(node("span", "▶", "clip-play-icon"));
+    button.append(
+      cover,
+      node("span", `CLIP ${index + 1}`, "eyebrow"),
       node(
-        "h3",
-        `${clip.id} · ${clock(clip.source_interval?.start_seconds)}–${clock(clip.source_interval?.end_seconds)}`,
+        "strong",
+        `${clock(clip.source_interval?.start_seconds)}–${clock(clip.source_interval?.end_seconds)}`,
       ),
-      node("span", statusLabel(clip.status), "availability"),
+      node(
+        "span",
+        `${clip.frame_checks?.length || 0} frames · ${cropsFor(clip).length} crops`,
+        "clip-count",
+      ),
+      node("span", statusLabel(clip.status), "clip-status"),
     );
-    section.append(heading);
-    if (clip.source_excerpt?.derivative)
-      paragraph(section, "Source excerpt", clip.source_excerpt.derivative);
-    const observations = node("div", null, "inspection-observations");
+    button.addEventListener("click", () => selectClip(index));
+    strip.append(button);
+    return button;
+  });
+  function selectClip(index) {
+    const clip = data.clips[index];
+    if (!clip) return;
+    selectedClipId = clip.id;
+    for (const video of workspace.querySelectorAll("video")) video.pause();
+    cards.forEach((card, i) =>
+      card.setAttribute("aria-pressed", String(i === index)),
+    );
+    workspace.replaceChildren();
+    const header = node("div", null, "selected-clip-heading");
+    header.append(
+      node("h3", `Clip ${index + 1}`),
+      seek(clip.source_interval?.start_seconds, "Open in full recording ↗"),
+    );
+    workspace.append(header);
+    const mediaGrid = node("div", null, "clip-media-grid");
+    const playback = node("section", null, "clip-playback");
+    playback.append(node("h4", "Clip"));
+    const videoHref = safeHref(clip.media?.clip?.video_href || clip.video_href);
+    if (videoHref) {
+      const video = node("video");
+      video.src = videoHref;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.setAttribute("aria-label", `Clip ${index + 1} source footage`);
+      if (
+        viewState?.clipId === clip.id &&
+        Number.isFinite(viewState.videoTime) &&
+        viewState.videoTime >= 0
+      ) {
+        video.addEventListener(
+          "loadedmetadata",
+          () => {
+            video.currentTime = Math.min(
+              viewState.videoTime,
+              video.duration || viewState.videoTime,
+            );
+            if (viewState.videoPlaying) video.play().catch(() => {});
+          },
+          { once: true },
+        );
+      }
+      const position = node(
+        "p",
+        `Source ${clock(clip.source_interval?.start_seconds)}`,
+        "clip-clock",
+      );
+      video.addEventListener("timeupdate", () => {
+        const offset =
+          clip.source_excerpt?.source_offset_seconds ??
+          clip.source_interval?.start_seconds;
+        position.textContent = `Source ${clock(offset + video.currentTime)}`;
+      });
+      playback.append(video, position);
+    } else {
+      const source = node("button", null, "clip-source-link");
+      source.type = "button";
+      thumb(
+        source,
+        clip.frame_checks?.[0]?.image_href,
+        "Selected source frame",
+      );
+      source.append(
+        node("span", "▶ Play this interval in the original recording"),
+      );
+      source.addEventListener("click", () =>
+        onSeek(clip.source_interval?.start_seconds),
+      );
+      playback.append(
+        source,
+        node(
+          "p",
+          "A separate clip file is not published for this run.",
+          "clip-clock",
+        ),
+      );
+    }
+    const gallery = node("section", null, "evidence-gallery");
+    gallery.append(node("h4", "Frames & crops"));
+    const items = [
+      ...(clip.frame_checks || []).map((frame) => ({
+        kind: "Frame",
+        index: frame.frame_index,
+        seconds: frame.decoded_source_seconds,
+        href: frame.image_href,
+        description: frame.image_observation?.visible_description,
+        uncertainty: frame.image_observation?.uncertainty,
+        data: frame,
+      })),
+      ...cropsFor(clip).map((crop) => ({
+        kind: "Crop",
+        index: crop.frame_index,
+        seconds: crop.source_seconds,
+        href: crop.image_href,
+        description: crop.observation?.visible_description,
+        uncertainty: crop.observation?.not_established?.join(" "),
+        data: crop,
+      })),
+    ].sort((a, b) => a.index - b.index || (a.kind === "Frame" ? -1 : 1));
+    const focused = node("div", null, "selected-evidence");
+    const thumbnails = node("div", null, "evidence-thumbnails");
+    thumbnails.setAttribute("role", "group");
+    thumbnails.setAttribute("aria-label", "Choose a source frame or crop");
+    const buttons = items.map((item, i) => {
+      const button = node("button", null, "evidence-thumb");
+      button.type = "button";
+      const label = `${item.kind} ${item.index + 1}`;
+      if (!thumb(button, item.href, ""))
+        button.append(node("span", "Image unavailable", "image-placeholder"));
+      button.append(node("span", label));
+      button.setAttribute("aria-label", `${label} at ${clock(item.seconds)}`);
+      button.addEventListener("click", () => selectEvidence(i));
+      thumbnails.append(button);
+      return button;
+    });
+    function selectEvidence(i) {
+      const item = items[i];
+      focused.replaceChildren();
+      selectedEvidenceKey = `${item.kind}-${item.index}`;
+      buttons.forEach((button, j) =>
+        button.setAttribute("aria-pressed", String(i === j)),
+      );
+      const figure = node("figure");
+      const href = safeHref(item.href);
+      if (href) {
+        const link = node("a");
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        thumb(
+          link,
+          href,
+          `Actual ${item.kind.toLowerCase()} ${item.index + 1} at ${clock(item.seconds)}`,
+        );
+        figure.append(link);
+      } else
+        figure.append(
+          node(
+            "p",
+            "Image is not published here. Inspect its source timestamp.",
+            "unpublished-image",
+          ),
+        );
+      const caption = node("figcaption");
+      caption.append(
+        node("strong", `${item.kind} ${item.index + 1}`),
+        seek(item.seconds),
+      );
+      figure.append(caption);
+      focused.append(figure);
+      const finding = node("div", null, "image-finding");
+      finding.dataset.expanded = "false";
+      paragraph(
+        finding,
+        null,
+        item.description || "No completed image finding is available.",
+      );
+      paragraph(finding, "Uncertainty", item.uncertainty);
+      const expand = node("button", "Read finding", "finding-toggle");
+      expand.type = "button";
+      expand.setAttribute("aria-expanded", "false");
+      expand.addEventListener("click", () => {
+        const expanded = finding.dataset.expanded !== "true";
+        finding.dataset.expanded = String(expanded);
+        expand.setAttribute("aria-expanded", String(expanded));
+        expand.textContent = expanded ? "Show less" : "Read finding";
+      });
+      focused.append(finding, expand);
+      const preview = clip.media?.previews?.find(
+        (preview) => preview.frame_index === item.index,
+      );
+      if (item.kind === "Frame" && safeHref(preview?.preview_href)) {
+        const motion = node("details", null, "motion-preview");
+        motion.append(node("summary", "Show nearby source motion"));
+        thumb(
+          motion,
+          preview.preview_href,
+          `Source motion near ${clock(item.seconds)}`,
+        );
+        focused.append(motion);
+      }
+      details(focused, "Image details", item.data);
+    }
+    gallery.append(focused, thumbnails);
+    if (items.length) {
+      const restored =
+        viewState?.clipId === clip.id
+          ? items.findIndex(
+              (item) => `${item.kind}-${item.index}` === viewState.evidenceKey,
+            )
+          : -1;
+      selectEvidence(restored < 0 ? 0 : restored);
+    } else
+      gallery.append(
+        node(
+          "p",
+          `No source frames are available. ${statusLabel(clip.crop_status || clip.status)}.`,
+          "loading-note",
+        ),
+      );
+    mediaGrid.append(playback, gallery);
+    workspace.append(mediaGrid);
+    const observations = node("details", null, "observation-details");
+    observations.append(
+      node(
+        "summary",
+        `Clip findings · ${clip.observations?.length || 0} observations`,
+      ),
+    );
+    const list = node("div", null, "inspection-observations");
     for (const event of clip.observations || []) {
-      const card = node("article", null, "inspection-observation");
-      card.append(
+      const row = node("article", null, "inspection-observation");
+      row.append(
         seek(
           event.source_start_seconds,
           `${clock(event.source_start_seconds)}–${clock(event.source_end_seconds)}`,
         ),
       );
-      paragraph(card, "View", event.view);
-      list(card, "Visible actions", event.visible_actions);
-      list(card, "Spoken or narrated", event.audible_or_narrated);
-      list(card, "On-screen text", event.on_screen_text);
-      if (event.visible_staff_count != null)
-        paragraph(
-          card,
-          "Model-reported visible staff",
-          `${event.visible_staff_count}. ${event.staff_count_basis || "Basis not supplied."}`,
-        );
-      paragraph(card, "Uncertainty", event.uncertainty);
-      observations.append(card);
+      for (const [label, key] of [
+        ["Visible", "visible_actions"],
+        ["Spoken or narrated", "audible_or_narrated"],
+        ["On screen", "on_screen_text"],
+      ]) {
+        if (event[key]?.length) paragraph(row, label, event[key].join(" "));
+      }
+      paragraph(row, "Uncertainty", event.uncertainty);
+      list.append(row);
     }
-    if (!observations.childElementCount)
-      observations.append(
-        node("p", "No validated clip observations were saved.", "loading-note"),
-      );
-    if (clip.frame_checks?.length)
-      section.append(
-        node("h4", "Check the selected source frames", "frames-heading"),
-      );
-    const frames = node("div", null, "inspection-frames");
-    for (const frame of clip.frame_checks || []) {
-      const card = node("article", null, "frame-check");
-      const heading = node("h4");
-      heading.append(
-        document.createTextNode(`Frame ${frame.frame_index + 1} · `),
-        seek(frame.decoded_source_seconds),
-      );
-      card.append(heading);
-      image(
-        card,
-        frame.image_href,
-        `Actual source frame at ${clock(frame.decoded_source_seconds)}`,
-      );
-      paragraph(card, "Video proposal", frame.video_proposal?.visible_reason);
-      paragraph(
-        card,
-        "Frame-only observation",
-        frame.image_observation?.visible_description,
-      );
-      if (typeof frame.image_observation?.manual_action_visible === "boolean")
-        paragraph(
-          card,
-          "Frame model reports",
-          frame.image_observation.manual_action_visible
-            ? "A manual action is visible."
-            : "No manual action is visible.",
-        );
-      paragraph(card, "Uncertainty", frame.image_observation?.uncertainty);
-      paragraph(
-        card,
-        "Cross-check status",
-        statusLabel(frame.verification_status),
-      );
-      details(card, "Requested time, decoded time and image hash", {
-        requested_source_seconds: frame.requested_source_seconds,
-        decoded_source_seconds: frame.decoded_source_seconds,
-        decoded_clip_seconds: frame.decoded_clip_seconds,
-        sha256: frame.sha256,
-        width: frame.width,
-        height: frame.height,
-        region_proposed: frame.image_observation?.region ?? null,
-      });
-      frames.append(card);
-    }
-    section.append(frames);
-    if (clip.crop_analysis) {
-      const crop = clip.crop_analysis;
-      const card = node("article", null, "crop-check");
-      card.append(node("h4", "Pixel crop"), seek(crop.source_seconds));
-      image(
-        card,
-        crop.image_href,
-        `Actual pixel crop from source frame at ${clock(crop.source_seconds)}`,
-      );
-      paragraph(
-        card,
-        "Crop observation",
-        crop.observation?.visible_description,
-      );
-      list(
-        card,
-        "Additional visible detail",
-        crop.observation?.added_visible_detail,
-      );
-      list(card, "Not established", crop.observation?.not_established);
-      paragraph(
-        card,
-        "Same-frame consistency",
-        crop.observation?.same_frame_consistency,
-      );
-      details(card, "Crop coordinates and hash", {
-        frame_index: crop.frame_index,
-        box_2d: crop.box_2d,
-        pixel_xyxy: crop.pixel_xyxy,
-        sha256: crop.sha256,
-      });
-      section.append(card);
-    } else
-      paragraph(
-        section,
-        "Crop stage",
-        statusLabel(clip.crop_status || "not_run"),
-      );
-    const observationDetails = node("details", null, "observation-details");
-    observationDetails.append(
-      node(
-        "summary",
-        `${clip.observations?.length || 0} timestamped video observations`,
-      ),
-      observations,
-    );
-    list(observationDetails, "Continuity limits", clip.continuity_limits);
-    section.append(observationDetails);
-    details(
-      section,
-      "Recorded model stages, prompts and API usage",
-      clip.stages || [],
-    );
-    if (clip.error) details(section, "Saved error", clip.error);
-    container.append(section);
+    observations.append(list);
+    workspace.append(observations);
+    details(workspace, "Clip details · prompts, usage and provenance", clip);
   }
-  details(container, "Run budget, prior first-pass usage and provenance", {
-    source: data.source,
-    plan: data.plan,
-    run: data.run,
-    recovery: data.recovery ?? null,
-  });
+  if (data.clips.length) {
+    const restored = data.clips.findIndex(
+      (clip) => clip.id === viewState?.clipId,
+    );
+    selectClip(restored < 0 ? 0 : restored);
+  } else
+    workspace.append(node("p", "No clips have completed yet.", "loading-note"));
+  const audit = node("details", null, "inspection-audit");
+  audit.append(node("summary", "Run details"));
+  paragraph(audit, "Status", statusLabel(data.status));
+  paragraph(
+    audit,
+    "Reported usage",
+    `${count(data.run?.reported_tokens)} tokens`,
+  );
+  if (data.run?.usage_complete === false)
+    paragraph(
+      audit,
+      null,
+      "Accounting incomplete: some usage was not reported.",
+    );
+  if (data.recovery)
+    paragraph(
+      audit,
+      "Format recovery",
+      `Original run: ${data.recovery.original_status}. Saved output was replayed with a recorded format correction; ${count(data.recovery.new_generation_requests)} new requests.`,
+    );
+  paragraph(
+    audit,
+    null,
+    "Model observations are unscored. Source pixels are not reconstructed anatomy.",
+  );
+  audit.append(
+    node(
+      "pre",
+      JSON.stringify(
+        {
+          source: data.source,
+          plan: data.plan,
+          run: data.run,
+          recovery: data.recovery ?? null,
+        },
+        null,
+        2,
+      ),
+    ),
+  );
+  container.append(audit);
+  return {
+    selectClip,
+    getState() {
+      const video = workspace.querySelector("video");
+      return {
+        clipId: selectedClipId,
+        evidenceKey: selectedEvidenceKey,
+        videoTime: video?.currentTime,
+        videoPlaying: video ? !video.paused : false,
+      };
+    },
+  };
 }
 
 if (
@@ -513,14 +645,20 @@ if (
       $("inspection-picker-label").hidden = false;
       if (inspections.some((entry) => entry.case_id === query.get("story")))
         picker.value = query.get("story");
+      let inspectionRevision = 0;
       const show = async () => {
+        const revision = ++inspectionRevision;
         const selected = inspections.find(
           (entry) => entry.case_id === picker.value,
         );
+        $("inspection-output")
+          .querySelectorAll("video")
+          .forEach((video) => video.pause());
+        $("inspection-output").textContent = "Loading selected inspection…";
         try {
-          renderInspection($("inspection-output"), await read(selected.href), {
-            onSeek: seek,
-          });
+          const data = await read(selected.href);
+          if (revision !== inspectionRevision) return;
+          renderInspection($("inspection-output"), data, { onSeek: seek });
           const records = document.createElement("p");
           for (const [href, label] of [
             [selected.href, "Open saved evidence JSON"],
@@ -536,6 +674,7 @@ if (
           }
           $("inspection-output").append(records);
         } catch {
+          if (revision !== inspectionRevision) return;
           $("inspection-output").textContent =
             "This saved inspection is unavailable or incomplete. No replacement output was generated.";
         }

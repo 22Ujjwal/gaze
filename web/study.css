@@ -98,7 +98,7 @@
 @media(max-width:760px){
 .site-header.workspace-nav{display:flex;flex-wrap:wrap;height:auto;min-height:110px;gap:0;padding:16px 20px 0}
 .site-header.workspace-nav .brand{flex:1 1 100%}
-.site-header.workspace-nav nav{display:flex;width:100%;margin:10px 0 0;gap:24px;font-size:13px}
+.site-header.workspace-nav nav{display:flex;flex-wrap:wrap;width:100%;margin:10px 0 0;gap:0 24px;font-size:13px}
 .site-header.workspace-nav nav a{display:block;padding:10px 0 13px}
 .site-header.workspace-nav .repo-link{display:none}
 .study-intro{padding:25px 0 23px}.study-lead{font-size:14px}

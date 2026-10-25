@@ -104,7 +104,10 @@ class PublicDemoTest(unittest.TestCase):
         forbidden = re.compile(r"/Users/|/home/|AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY-----")
         for name in (*PAGES, "study.css", "styles.css", "demo.json"):
             self.assertIsNone(forbidden.search((WEB / name).read_text()), name)
-        self.assertFalse(list(WEB.rglob("*.mp4")))
+        allowed_clips = {"cases/jockey-workflow/media/clip-001.mp4", "cases/jockey-workflow/media/clip-002.mp4", "cases/jockey-workflow/media/clip-003.mp4"}
+        allowed_clips.update({'cases/gastrectomy-workflow/media/clip-001.mp4', 'cases/gastrectomy-workflow/media/clip-002.mp4', 'cases/gastrectomy-workflow/media/clip-003.mp4', 'cases/gastrectomy-workflow/media/clip-004.mp4'})
+        actual_clips = {str(path.relative_to(WEB)) for path in WEB.rglob("*.mp4") if not path.is_relative_to(WEB / "dist")}
+        self.assertEqual(actual_clips, allowed_clips)
         self.assertFalse(list(WEB.rglob("*.env")))
         words = " ".join(item["summary"] for item in self.data["segments"]).split()
         self.assertLess(len(words), 200)
@@ -131,7 +134,7 @@ class PublicDemoTest(unittest.TestCase):
             self.assertFalse(whole["matched_comparison"])
             self.assertFalse(whole["accuracy_measured"])
             self.assertIsNone(whole["dollar_cost"])
-        benchmark = (WEB / 'benchmark/index.html').read_text()
+        benchmark = ' '.join((WEB / 'benchmark/index.html').read_text().split())
         self.assertIn('id="comparison-rows"', benchmark)
         self.assertIn('id="question-results"', benchmark)
         self.assertIn("paper row uses a different dataset", benchmark)
@@ -151,9 +154,12 @@ class PublicDemoTest(unittest.TestCase):
             self.assertEqual(current[0]['aria-current'], 'location' if page.startswith(('documentary/', 'tracer/', 'features/', 'sources/', 'cases/')) else 'page')
         live = (WEB / 'analyze/index.html').read_text()
         ids = set(re.findall(r'\bid="([^"]+)"', live))
-        self.assertTrue({'unlock-form', 'access-code', 'analysis-form', 'video-file', 'media-kind', 'question', 'rights',
+        self.assertTrue({'unlock-form', 'access-code', 'analysis-form', 'video-file', 'question', 'rights',
                          'start', 'source-video', 'resume', 'finish-upload', 'cancel', 'download', 'answer'} <= ids)
-        self.assertIn('This upload runs one whole-video analysis', live)
+        self.assertNotIn('id="media-kind"', live)
+        self.assertIn('id="workflow-steps"', live)
+        self.assertIn('id="live-inspection"', live)
+        self.assertIn('Focus for the whole-video review', live)
 
     def test_library_pairs_local_video_with_saved_results(self):
         page = (WEB / 'library/index.html').read_text()
@@ -171,9 +177,9 @@ class PublicDemoTest(unittest.TestCase):
         page = (WEB / 'index.html').read_text()
         self.assertIn('id="source-cards"', page)
         self.assertIn('src="/cases/catalog.js"', page)
-        self.assertIn('Case timeline', page)
-        self.assertIn('Deep inspection', page)
-        self.assertIn('Source frames', page)
+        self.assertIn('Video', page)
+        self.assertIn('Clips', page)
+        self.assertIn('Frames & crops', page)
         app = (WEB / 'cases/app.js').read_text()
         self.assertIn("../documentary/events.mjs", app)
         self.assertIn('decoded_source_seconds', app)
@@ -227,6 +233,63 @@ class PublicDemoTest(unittest.TestCase):
                     "assets/state.mjs", "assets/marked.esm.js", "assets/purify.es.mjs",
                     "assets/vendor/marked-LICENSE", "assets/vendor/DOMPurify-LICENSE",
                     "assets/vendor/DOMPurify-LICENSE-MPL", "assets/vendor/README.md"}
+        expected.update({
+            'cases/jockey-workflow/analysis.json',
+            'cases/jockey-workflow/images/clip-001-crop.png',
+            'cases/jockey-workflow/images/clip-001-frame-00.png',
+            'cases/jockey-workflow/images/clip-001-frame-01.png',
+            'cases/jockey-workflow/images/clip-002-crop.png',
+            'cases/jockey-workflow/images/clip-002-frame-00.png',
+            'cases/jockey-workflow/images/clip-002-frame-01.png',
+            'cases/jockey-workflow/images/clip-003-crop.png',
+            'cases/jockey-workflow/images/clip-003-frame-00.png',
+            'cases/jockey-workflow/images/clip-003-frame-01.png',
+            'cases/jockey-workflow/media/clip-001.mp4',
+            'cases/jockey-workflow/media/clip-002.mp4',
+            'cases/jockey-workflow/media/clip-003.mp4',
+            'benchmark/jockey/quality-review.json'})
+        expected.update({
+            'cases/gastrectomy-workflow/analysis.json',
+            'cases/gastrectomy-workflow/images/clip-001-crop-00.png',
+            'cases/gastrectomy-workflow/images/clip-001-crop-01.png',
+            'cases/gastrectomy-workflow/images/clip-001-crop-02.png',
+            'cases/gastrectomy-workflow/images/clip-001-crop-03.png',
+            'cases/gastrectomy-workflow/images/clip-001-frame-00.png',
+            'cases/gastrectomy-workflow/images/clip-001-frame-01.png',
+            'cases/gastrectomy-workflow/images/clip-001-frame-02.png',
+            'cases/gastrectomy-workflow/images/clip-001-frame-03.png',
+            'cases/gastrectomy-workflow/images/clip-003-crop-00.png',
+            'cases/gastrectomy-workflow/images/clip-003-crop-01.png',
+            'cases/gastrectomy-workflow/images/clip-003-crop-02.png',
+            'cases/gastrectomy-workflow/images/clip-003-crop-03.png',
+            'cases/gastrectomy-workflow/images/clip-003-frame-00.png',
+            'cases/gastrectomy-workflow/images/clip-003-frame-01.png',
+            'cases/gastrectomy-workflow/images/clip-003-frame-02.png',
+            'cases/gastrectomy-workflow/images/clip-003-frame-03.png',
+            'cases/gastrectomy-workflow/images/clip-004-crop-00.png',
+            'cases/gastrectomy-workflow/images/clip-004-crop-01.png',
+            'cases/gastrectomy-workflow/images/clip-004-crop-02.png',
+            'cases/gastrectomy-workflow/images/clip-004-crop-03.png',
+            'cases/gastrectomy-workflow/images/clip-004-frame-00.png',
+            'cases/gastrectomy-workflow/images/clip-004-frame-01.png',
+            'cases/gastrectomy-workflow/images/clip-004-frame-02.png',
+            'cases/gastrectomy-workflow/images/clip-004-frame-03.png',
+            'cases/gastrectomy-workflow/media/clip-001-frame-00.gif',
+            'cases/gastrectomy-workflow/media/clip-001-frame-01.gif',
+            'cases/gastrectomy-workflow/media/clip-001-frame-02.gif',
+            'cases/gastrectomy-workflow/media/clip-001-frame-03.gif',
+            'cases/gastrectomy-workflow/media/clip-001.mp4',
+            'cases/gastrectomy-workflow/media/clip-002.mp4',
+            'cases/gastrectomy-workflow/media/clip-003-frame-00.gif',
+            'cases/gastrectomy-workflow/media/clip-003-frame-01.gif',
+            'cases/gastrectomy-workflow/media/clip-003-frame-02.gif',
+            'cases/gastrectomy-workflow/media/clip-003-frame-03.gif',
+            'cases/gastrectomy-workflow/media/clip-003.mp4',
+            'cases/gastrectomy-workflow/media/clip-004-frame-00.gif',
+            'cases/gastrectomy-workflow/media/clip-004-frame-01.gif',
+            'cases/gastrectomy-workflow/media/clip-004-frame-02.gif',
+            'cases/gastrectomy-workflow/media/clip-004-frame-03.gif',
+            'cases/gastrectomy-workflow/media/clip-004.mp4'})
         actual = {str(path.relative_to(output)) for path in output.rglob("*") if path.is_file()}
         self.assertEqual(actual, expected)
         for name in expected:

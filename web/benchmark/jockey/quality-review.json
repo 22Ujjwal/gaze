@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "exploratory_evidence_review",
+  "reviewer": "AI-assisted review of saved trace; not a clinical reference or a new score",
+  "scores_changed": false,
+  "scope": "Selected after inspecting saved outputs. This is a review example, not an unbiased estimate of method accuracy.",
+  "findings": [
+    {
+      "id": "unverified-sedation",
+      "arm": "tracer_argon",
+      "question_id": 2,
+      "title": "A tool infers a clinical state from appearance",
+      "quote": "The patient appears completely still and sedated/intubated.",
+      "location": "query_video_minute at index minute 00:05",
+      "assessment": "The tool describes sedation or intubation without supplied clinical records. Stillness alone does not establish sedation. Review the clip before accepting this as a patient state.",
+      "status": "needs_review",
+      "record_href": "/benchmark/jockey/q2-tracer_argon.json",
+      "record_sha256": "dc2623ee3fa2daa257563051bab966ace13cb29c66f29a7a71b181d28a40ffee",
+      "source_href": "/cases/?case=emergency&story=jockey-crush-case#inspection",
+      "source_start_seconds": 588,
+      "source_end_seconds": 594,
+      "effect_on_score": "The final multiple-choice answer was correct. The existing 3/3 score does not measure this tool-level claim."
+    }
+  ]
+}

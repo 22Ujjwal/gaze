@@ -33,10 +33,10 @@ any deterministic format recovery is recorded rather than silently rewriting it.
 
 | Surface | Available workflow |
 |---|---|
-| Overview / case evidence | Original playback, sparse first-pass events, saved clip/frame/crop observations |
+| Overview / case evidence | Original playback, selectable video excerpts, frame/crop gallery, and expandable findings |
 | Benchmark | Three approach results, per-question answers, frozen references, actual TRACER activity index and separate preparation/answer usage |
-| Live demo | Fresh single-pass uploaded-video/question jobs; recursive case inspection currently runs locally |
-| Local CLI | Whole-video indexing, real-frame extraction, bounded recursive inspection and matched three-approach evaluation |
+| Live demo | Saved whole-video → clips → frames/crops jobs, with two model requests in flight and owner-only media playback |
+| Local CLI | Whole-video indexing, parallel clip inspection, real-frame/GIF extraction and matched three-approach evaluation |
 
 The documentary is edited television; source time is not clinical elapsed time.
 The surgical recording mixes illustrations, narration and real operative footage.
@@ -133,15 +133,17 @@ pass a public YouTube URL; file-based runs use Gemini Files, and hosted uploads
 first pass through private Vercel Blob. TRACER also sends minute clips inline.
 No GCS bucket is used in these paths.
 
-Keys, source media and local runs stay outside Git. The public build publishes
-an explicit asset list, including reviewed exports, but no raw private traces
-or downloaded video. Keep private patient records out of this demo. The shared
+Keys, full source recordings and local runs stay outside Git. The public build
+publishes an explicit list of reviewed exports, playable source excerpts, frames
+and crops. It excludes private traces and original downloaded recordings. Keep private patient records out of this demo. The shared
 access code is a spending boundary, not institutional patient-data access.
 
 Usage records are provider counters, not verified dollar costs. Cleanup records
 show accepted deletion requests, not independently verified retention. Hosted
-cleanup requires polling or explicit cancellation; unattended cleanup and
-reusable source caching remain open. [Hosted lifecycle details](docs/HOSTED_JOBS.md)
+orchestration and provider cleanup advance through polling. Closing the page
+pauses new work; reopening resumes saved progress. Source and derived media stay
+private until explicit deletion. An unattended worker and reusable source cache
+remain open. [Hosted lifecycle details](docs/HOSTED_JOBS.md)
 and [real-video verification](docs/VERIFICATION_CASES_2026-10-25.md) record the limits.
 
 ## Team

@@ -1,31 +1,97 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose a recording, follow its case timeline and inspect the source evidence behind saved Argon results.">
-  <meta name="theme-color" content="#142c2a"><title>Argon Hospital — Case evidence</title>
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/study.css">
-  <script type="module" src="/cases/catalog.js"></script>
-</head>
-<body class="study-page overview-page">
-  <a class="skip" href="#main">Skip to recordings</a>
-  <header class="site-header workspace-nav">
-    <a class="brand" href="/" aria-label="Argon Hospital home"><img src="/assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
-    <nav aria-label="Main navigation"><a href="/" aria-current="page">Overview</a><a href="/library/">Library</a><a href="/benchmark/">Benchmark</a><a href="/analyze/">Live demo</a></nav>
-    <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Code ↗</a>
-  </header>
-  <main id="main" class="study">
-    <section class="study-intro"><p class="eyebrow">RECORDING → CASE TIMELINE → SOURCE EVIDENCE</p><h1>Choose a recording.</h1><p class="study-lead">Follow a case through the video, inspect the follow-up analysis, and check what the source actually shows.</p></section>
-    <div id="catalog-error" class="page-message" role="alert" hidden>Saved source records could not be loaded. No sample results have been substituted.</div>
-    <section id="source-cards" class="source-cards" aria-label="Recordings"><p class="loading-note" role="status">Loading saved source records…</p></section>
-    <section id="workflow" class="workflow-strip" aria-labelledby="workflow-title"><h2 id="workflow-title">Three levels of evidence</h2><ol class="inspection-steps">
-      <li><span class="step-number">01</span><h3>Case timeline</h3><p>Find the case and its moments in the full recording.</p></li>
-      <li><span class="step-number">02</span><h3>Deep inspection</h3><p>Read the saved second pass, including uncertainty and disagreements.</p></li>
-      <li><span class="step-number">03</span><h3>Source frames</h3><p>Check selected timestamps and actual pixels when those artifacts are available.</p></li>
-    </ol><p class="study-caption">Availability is shown for each recording. Model observations are not verified clinical findings.</p></section>
-    <div class="overview-bottom"><a href="/benchmark/">Compare saved runs and API usage →</a><a href="/analyze/">Analyze your own permitted demo video →</a></div>
-  </main>
-  <footer><span class="footer-brand">Argon Hospital</span><span>Built with <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a> and Gemini Argon</span><span>Research prototype · Evidence before conclusions</span></footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Choose a recording, follow its case timeline and inspect the source evidence behind saved Argon results."
+    />
+    <meta name="theme-color" content="#142c2a" />
+    <title>Argon Hospital — Case evidence</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/study.css" />
+    <script type="module" src="/cases/catalog.js"></script>
+  </head>
+  <body class="study-page overview-page">
+    <a class="skip" href="#main">Skip to recordings</a>
+    <header class="site-header workspace-nav">
+      <a class="brand" href="/" aria-label="Argon Hospital home"
+        ><img src="/assets/mark.svg" alt="" width="34" height="34" /><span
+          >Argon<span class="brand-light">Hospital</span></span
+        ></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="/" aria-current="page">Overview</a
+        ><a href="/library/">Library</a><a href="/benchmark/">Benchmark</a><a href="/analyze/">Live demo</a>
+      </nav>
+      <a
+        class="repo-link"
+        href="https://github.com/Ali-Maq/argon-hospital"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Code ↗</a
+      >
+    </header>
+    <main id="main" class="study">
+      <section class="study-intro">
+        <p class="eyebrow">VIDEO → CLIPS → FRAMES & CROPS</p>
+        <h1>Look closer at the video.</h1>
+        <p class="study-lead">
+          Choose a recording to explore its clips and original source pixels.
+        </p>
+      </section>
+      <div id="catalog-error" class="page-message" role="alert" hidden>
+        Recordings could not be loaded. Please reload.
+      </div>
+      <section id="source-cards" class="source-cards" aria-label="Recordings">
+        <p class="loading-note" role="status">Loading saved source records…</p>
+      </section>
+      <section
+        id="workflow"
+        class="workflow-strip"
+        aria-labelledby="workflow-title"
+      >
+        <h2 id="workflow-title">From recording to evidence</h2>
+        <ol class="inspection-steps">
+          <li>
+            <span class="step-number">01</span>
+            <h3>Video</h3>
+            <p>Full recording</p>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <h3>Clips</h3>
+            <p>Selected moments</p>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <h3>Frames & crops</h3>
+            <p>Original source pixels</p>
+          </li>
+        </ol>
+        <p class="study-caption">
+          Model observations, not verified clinical findings.
+        </p>
+      </section>
+      <div class="overview-bottom">
+        <a href="/benchmark/">Compare saved runs and API usage →</a
+        ><a href="/analyze/">Analyze your own permitted demo video →</a>
+      </div>
+    </main>
+    <footer>
+      <span class="footer-brand">Argon Hospital</span
+      ><span
+        >Built with
+        <a
+          href="https://github.com/zanedurante/tracer-harness"
+          target="_blank"
+          rel="noopener noreferrer"
+          >TRACER ↗</a
+        >
+        and Gemini Argon</span
+      ><span>Research prototype · Evidence before conclusions</span>
+    </footer>
+  </body>
 </html>
