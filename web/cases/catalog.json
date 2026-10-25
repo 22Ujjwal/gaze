@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "emergency",
+      "title": "Emergency \u00b7 documentary",
+      "kind": "hospital_documentary",
+      "source": {
+        "url": "https://www.youtube.com/watch?v=Uc-VmUuK-No",
+        "youtube_id": "Uc-VmUuK-No",
+        "duration_seconds": 7565.761
+      },
+      "status": "completed",
+      "summary": "A two-hour documentary. Follow the jockey case through three clips and their source images.",
+      "timeline_href": "/cases/?case=emergency",
+      "inspection_href": "/cases/?case=emergency&story=jockey-crush-case#inspection",
+      "analysis_href": "/documentary/analysis.json",
+      "inspections": [
+        {
+          "case_id": "jockey-crush-case",
+          "label": "Jockey injury \u00b7 three source clips",
+          "href": "/cases/jockey-workflow/analysis.json"
+        }
+      ]
+    },
+    {
+      "id": "gastrectomy",
+      "title": "Total gastrectomy \u00b7 surgical recording",
+      "kind": "operative_video",
+      "source": {
+        "url": "https://jomi.com/article/336/prophylactic-total-gastrectomy-for-cdh1-gene-mutation",
+        "embed_url": "https://fast.wistia.net/embed/iframe/rzx9sgyctn",
+        "duration_seconds": 6484.92
+      },
+      "status": "incomplete",
+      "summary": "Four surgical clips, 12 source frames and 12 crops. Three phases analyzed; one response incomplete.",
+      "timeline_href": "/cases/?case=gastrectomy",
+      "inspection_href": "/cases/?case=gastrectomy&story=case-01#inspection",
+      "analysis_href": "/cases/gastrectomy/analysis.json",
+      "inspections": [
+        {
+          "case_id": "case-01",
+          "label": "Four operative phases \u00b7 clips, frames and crops",
+          "href": "/cases/gastrectomy-workflow/analysis.json"
+        }
+      ]
+    }
+  ]
+}

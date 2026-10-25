@@ -1,73 +1,69 @@
-# Product contract: inspect and compare video evidence
+# Argon Hospital: follow the evidence
 
-Answer questions about a long recording, then let a reviewer inspect the
-supporting scenes. The first surgical study concerns **procedure steps and
-sequence**: direct agentic Argon versus TRACER with the same Argon. A proposed
-third arm would explicitly index the whole recording, select relevant spans,
-inspect source clips/frames and answer from that evidence.
+Choose an original recording, find a case or procedure, inspect its source clips
+and compare how three approaches answer the same questions. This repository
+extends the released TRACER harness; it does not reproduce its private ICU study.
 
-[The A/B protocol](BENCHMARK_PROTOCOL.md) defines the frozen comparison.
-[The inspection plan](VIDEO_INSPECTION_PLAN.md) explains actual prompts, what
-TRACER adds and the proposed C workflow. C is not integrated into the benchmark
-or hosted service. There is no EHR in this study.
+## Product flow
 
-## Three tabs
-
-| Tab | What the user should see | Acceptance |
-|---|---|---|
-| Overview | A short purpose statement, the methods and current proof/limits | Separate a successful synthetic execution check from an unrun surgical comparison; link the exploratory documentary without making it the benchmark |
-| Benchmark comparison | Frozen source/question, A/B answers, held-out reference, supporting scenes, prompts/tool trace, time and usage | Report actual trials and failures; distinguish preprocessing from question cost; never invent a score for an unrun arm |
-| Live demo | New recording/question, actual job stages, answer and source playback | Distinguish fresh jobs from saved results. Add segment/frame/crop inspection only when connected to real execution; do not display the proposed C flow as running |
-
-In the future inspection view, selecting a claim should open its source interval,
-full frame and optional crop. Show model observations, uncertainty and human
-review separately. A returned image must be extracted from the source, with
-recorded timestamps and coordinates, not generated to illustrate the answer.
-
-## Current evidence and limits
-
-| Working part | What it establishes |
+| Surface | What belongs here |
 |---|---|
-| [Matched synthetic A/B runs](BENCHMARK_SMOKE.md) | Both arms answered one six-second color-sequence question; the first run exposed a report-boundary bug, and a fresh run verified its fix. This is execution evidence, not a surgical result or model ranking |
-| [Documentary viewer](DOCUMENTARY_WORKFLOW.md) | Saved model-linked 12 case stories, 77 events and 21 chapters from edited television, with review notes; not human reference annotations |
-| [Hosted analysis](HOSTED_JOBS.md) | Team-access file/question analysis; configured 100 MiB / three-hour bounds, exercised on short footage, not multi-hour uploads or the C workflow |
-| [Local upload](LIVE_DEMO.md) | Loopback app, 100 MiB / ten-minute bounds and one worker |
-| [Local source-evidence extraction](VIDEO_INSPECTION_PLAN.md#real-frames-and-regions-not-generated-pictures) | Implemented and tested with synthetic FFmpeg media: clips, full frames and crops. C selection, reasoning and hosted execution are not connected |
+| Overview | Two original recordings: Emergency documentary and JOMI gastrectomy. Each card opens its saved timeline and identifies available analysis |
+| Case evidence | Original video → selectable playable clips → source frame/crop gallery. Findings and accounting expand on demand; the full event timeline remains available below |
+| Benchmark | Actual answers, frozen references, tool traces and usage for direct Argon, Argon+TRACER and Argon+TRACER+recursive evidence. Published paper results occupy a separate context row |
+| Live demo | An uploaded-video job with saved stage progress, two concurrent model requests, playable clips and owner-only frame/crop images. Polling advances the job; it is not an unattended worker |
 
-The surgical recording, source permission, frozen local media and independently
-checked reference questions remain prerequisites. The JOMI recording is a
-candidate, not a completed dataset. The original paper's clinical inputs and
-published results have not been reproduced.
+No generated anatomy or illustrative images are presented as source evidence.
+The surgical video includes narration and introductory illustrations as well as
+operative footage; the index must distinguish them. A monocular recording does
+not establish a validated 3D organ reconstruction.
 
-## Evidence rules
+## Implemented stages
 
-- **Source time** is position in the recording, not elapsed care. An edited
-  scene cannot establish an unobserved duration or absent treatment.
-- **Case stories** group scenes according to the model; they do not verify
-  patient identity. **Events** are reported observations, and **chapters** are
-  broad sections. A TRACER activity index has fifteen upstream labels/captions,
-  not staff headcounts or a surgery-phase taxonomy.
-- Distinguish visible evidence, narration and unknowns. Keep the original
-  answer and review notes separate. A schema-valid JSON object is not a verified
-  observation; a correct MCQ letter does not verify its explanation.
-- Preserve source/settings, exact prompts, returned model, steps, failures and
-  usage. Full-source input is not proof of exhaustive inspection. Token counts
-  are not invoice dollars. Include every stage in method comparisons.
-- Freeze held-out references before inference. Do not change prompts,
-  selections or answers in response to correctness feedback. Improvements to
-  the method require a separately versioned arm or experiment.
-- Publish only reviewed exports through the asset allowlist. Keep credentials,
-  downloaded media, private traces and private patient records out of the demo.
+1. Whole-source Argon proposes timed events and case links. The documentary uses
+   a YouTube reference; the surgery uses the downloaded, hashed original file.
+2. A saved selection policy chooses at most four source clips, each at most
+   300 seconds. The original case runner merges case intervals. The new local
+   surgery run samples four chronological groups of eligible operative events;
+   hosted uploads use the first eligible event in each source quarter. These
+   policies are distinct and recorded; none implies exhaustive inspection.
+3. The new parallel inspector allows two concurrent clip/frame tasks, up to four
+   source frames per clip, and one supported crop per frame. It uses high reasoning
+   and records exact settings. Frames are decoded from original source pixels;
+   short GIFs show their surrounding motion. The earlier two-frame/one-crop runs
+   remain preserved. A missing or failed branch stays visible.
+4. Benchmark C adds one read-only `get_case_inspection` tool to the released
+   TRACER question loop. A and B retain their existing runners. The agent decides
+   whether to use C's extra tool; its actual calls are saved.
+5. A separately frozen key scores saved choices with the released deterministic
+   scorer. References never enter indexing, inspection or answering.
 
-## Delivery acceptance
+The current real comparison uses three visible-event questions on 411 seconds of
+jockey-case footage. References were prepared by AI-assisted source review,
+not independently validated by clinicians. A tiny edited-video pilot cannot
+establish a clinical accuracy advantage. The surgery timeline is a separate
+exploratory output, not automatically a scored surgical dataset.
 
-The [four work packages](VIDEO_INSPECTION_PLAN.md#four-work-packages) assign
-source/reference review to Raheel, execution/evaluation to Ali and the interface
-to Ujjwal. Before C receives a benchmark score, test real-pixel extraction,
-source/crop bounds, reference isolation, bounded stopping and failure accounting
-on synthetic media. Then run the frozen surgical study with human evidence
-review. Staff counting, continuous cameras and clinical optimization remain
-outside this first study.
+## Evidence and accounting
 
-Use [README checks](../README.md#test) for verification and the
-[team board](https://github.com/users/Ali-Maq/projects/2/) for delivery status.
+- Timeline events are model observations, not truth. Preserve disagreements
+  between a video claim and a frame check.
+- Source seconds measure playback, not care duration. Visible staff counts do
+  not establish identities, total staffing or productivity.
+- Publish complete frames beside crops with timestamps, coordinates and hashes.
+  Schema validation checks structure, not whether a finding is medically true.
+- Report question answering, TRACER indexing, recursive preparation and shared
+  first-pass selection separately. Retain prior failed attempts; unknown usage
+  is not zero and token counters are not invoice dollars.
+- Local raw videos, credentials and provider traces stay outside Git and the
+  public build. Explicit exporters publish reviewed fields and source images.
+
+## Ownership
+
+Raheel owns scope/reference policy (#1, #2); Ujjwal owns frontend/evidence
+experience (#3, #4, #8); Ali owns execution/evaluation. The requested UI integration
+in this change overlaps Ujjwal's work and needs his review, not reassignment.
+Existing teammate TRACER pages and upload internals remain available.
+
+See [benchmark protocol](BENCHMARK_PROTOCOL.md), [inspection implementation](VIDEO_INSPECTION_PLAN.md)
+and [hosted job limits](HOSTED_JOBS.md).

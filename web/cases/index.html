@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore a saved case timeline, deeper clip inspection and actual source-frame evidence."
+    />
+    <title>Case evidence — Argon Hospital</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/documentary/styles.css" />
+    <link rel="stylesheet" href="/study.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to case evidence</a>
+    <header class="site-header workspace-nav">
+      <a class="brand" href="/"
+        ><img src="/assets/mark.svg" alt="" width="34" height="34" /><span
+          >Argon<span class="brand-light">Hospital</span></span
+        ></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="/">Overview</a
+        ><a href="/library/" aria-current="location">Library</a><a href="/benchmark/">Benchmark</a><a href="/analyze/">Live demo</a>
+      </nav>
+      <a
+        class="repo-link"
+        href="https://github.com/Ali-Maq/argon-hospital"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Code ↗</a
+      >
+    </header>
+    <main id="main" class="study">
+      <section class="study-intro case-intro">
+        <p class="eyebrow">VIDEO WORKSPACE</p>
+        <h1 id="case-title">Case timeline</h1>
+        <p id="case-summary" class="study-lead">
+          Loading the saved source record…
+        </p>
+        <div class="case-controls">
+          <label for="recording-picker"
+            >Recording<select id="recording-picker"></select></label
+          ><a href="#inspection" id="inspection-jump">Clips & frames ↓</a
+          ><a href="/benchmark/">Run comparison →</a>
+        </div>
+      </section>
+      <div id="case-error" class="page-message" role="alert" hidden>
+        The saved evidence is unavailable. No events or model answers have been
+        substituted.
+      </div>
+      <section
+        id="case-workspace"
+        class="workspace"
+        hidden
+        aria-labelledby="workspace-title"
+      >
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">01 / CASE TIMELINE</p>
+            <h2 id="workspace-title">Original recording</h2>
+          </div>
+          <span id="case-duration" class="source-label"></span>
+        </div>
+        <div class="source-grid">
+          <div class="video-column">
+            <div class="video-frame">
+              <iframe
+                id="sourcePlayer"
+                title="Original published recording"
+                src="about:blank"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                hidden
+              ></iframe
+              ><video
+                id="source-video"
+                controls
+                preload="metadata"
+                playsinline
+                hidden
+              ></video>
+              <div id="source-unavailable" class="publisher-preview">
+                <span class="eyebrow">PUBLISHER SOURCE</span
+                ><strong>Open the original recording</strong
+                ><span
+                  >Embedded playback is not available for this source.</span
+                >
+              </div>
+            </div>
+            <div class="video-footer">
+              <span id="playback-state">Original source</span
+              ><a
+                id="source-link"
+                href="/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open original recording ↗</a
+              >
+            </div>
+            <div id="seek-controls">
+              <div class="seek-heading">
+                <label for="sourceSeek">Source time</label
+                ><output id="sourcePosition" for="sourceSeek">00:00:00</output>
+              </div>
+              <input
+                id="sourceSeek"
+                type="range"
+                min="0"
+                max="1"
+                step="0.1"
+                value="0"
+                aria-label="Select source recording time"
+              />
+              <div class="source-ends">
+                <span>00:00:00</span><span id="sourceEnd"></span>
+              </div>
+            </div>
+          </div>
+          <aside class="selected-card">
+            <p id="selectionLabel" class="eyebrow">SELECT AN EVENT</p>
+            <h3 id="selectionTitle">Select a moment</h3>
+            <p id="selectionText">Play the video or choose a clip below.</p>
+            <p id="selectionEvidence" class="small-label"></p>
+            <p id="selectionUncertainty" class="uncertainty" hidden></p>
+            <p class="annotation">
+              Model observations · check against the footage.
+            </p>
+          </aside>
+        </div>
+        <section id="inspection" class="inspection-section">
+          <div class="inspection-heading">
+            <div>
+              <p class="eyebrow">02 / CLIPS → 03 / FRAMES & CROPS</p>
+              <h2>Inspect a clip</h2>
+            </div>
+            <label for="inspection-picker" id="inspection-picker-label" hidden
+              >Selected case<select id="inspection-picker"></select
+            ></label>
+          </div>
+          <p id="inspection-note" class="study-caption">
+            Select a clip, then a frame or crop. Findings remain tied to the
+            source.
+          </p>
+          <div id="inspection-output">
+            <p class="loading-note">Loading saved inspection availability…</p>
+          </div>
+        </section>
+        <p id="timeline-unavailable" class="case-empty" hidden>
+          No first-pass timeline has been saved for this recording.
+        </p>
+        <details id="content-review" class="content-review" hidden>
+          <summary id="content-review-title">
+            Known issues in the first-pass output
+          </summary>
+          <p id="content-review-scope"></p>
+          <ul id="content-review-items"></ul>
+        </details>
+        <details id="timeline-section" class="timeline-details" hidden>
+          <summary>Full recording timeline</summary>
+          <section class="events-section" aria-labelledby="eventsTitle">
+            <div class="section-row">
+              <div>
+                <p class="eyebrow">OBSERVED EVENTS</p>
+                <h3 id="eventsTitle">Explore the recording</h3>
+              </div>
+              <span id="manualEventsCount" class="small-label"></span>
+            </div>
+            <p class="section-note">
+              Selected model-reported events across the recording.
+            </p>
+            <details class="event-vocabulary">
+              <summary>What do event types and colors mean?</summary>
+              <p class="section-note">
+                Each event uses one of nine fixed types: presentation,
+                assessment, test, treatment, procedure, handoff, discussion,
+                reported outcome or transition. Argon writes the description and
+                uncertainty freely. Colors group case stories; they do not
+                indicate severity or confidence.
+              </p>
+              <p class="section-note">
+                Evidence is labeled visible, audible, on-screen text or mixed.
+                These are selected observations, not a complete patient chart.
+                The original TRACER activity index uses 15 separate minute-level
+                labels.
+              </p>
+            </details>
+            <div class="filters">
+              <label for="eventCategory"
+                >Event type<select id="eventCategory">
+                  <option value="">All event types</option>
+                </select></label
+              ><label class="search-label" for="eventSearch"
+                >Search evidence<input
+                  id="eventSearch"
+                  type="search"
+                  placeholder="Search observations, storylines or uncertainty"
+              /></label>
+            </div>
+            <fieldset class="storyline-filters">
+              <legend>Storylines</legend>
+              <div
+                id="manualEventsSourceFilters"
+                class="manual-events-source-filters"
+              ></div>
+            </fieldset>
+            <div class="zoom-indicator" id="zoomIndicator">
+              <div>
+                <button id="zoomIn" type="button" aria-label="Zoom in">+</button
+                ><button id="zoomOut" type="button" aria-label="Zoom out">
+                  −</button
+                ><button id="zoomResetBtn" type="button" disabled>
+                  Reset zoom
+                </button>
+              </div>
+              <span id="zoomLabel"></span>
+            </div>
+            <div class="zoomable-region" id="zoomableRegion">
+              <div id="manualEventsStack" class="manual-events-stack"></div>
+              <div id="timelineTrack" class="timeline-track">
+                <div id="positionMarker" class="position-marker"></div>
+              </div>
+              <div class="timeline-labels">
+                <span id="viewStart">00:00:00</span
+                ><span id="viewEnd">02:06:06</span>
+              </div>
+            </div>
+            <p class="interaction-hint">
+              Click an event to seek. Scroll to zoom, drag to pan, or use the
+              keyboard controls. Narrow markers have a minimum visual width;
+              unknown end times remain point markers.
+            </p>
+            <p id="noMatches" class="no-matches" role="status" hidden>
+              No timed events match these filters. Try another type, search or
+              storyline.
+            </p>
+            <div id="manualEventsPanel" class="manual-events-panel">
+              <div class="manual-events-table-wrapper">
+                <table class="manual-events-table">
+                  <caption>
+                    Model-reported events, sorted by source timestamp. Enter or
+                    Space on a row plays its evidence.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Storyline</th>
+                      <th scope="col">Start</th>
+                      <th scope="col">End</th>
+                      <th scope="col">Observation and uncertainty</th>
+                    </tr>
+                  </thead>
+                  <tbody id="manualEventsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <details id="unplacedPanel" hidden>
+              <summary>Events without a valid source time</summary>
+              <p class="section-note">
+                These statements are preserved without inventing a timestamp or
+                placing them on the timeline.
+              </p>
+              <ul id="unplacedEvents"></ul>
+            </details>
+            <details class="storyline-notes">
+              <summary>How the model linked these storylines</summary>
+              <div id="threadDetails"></div>
+            </details>
+          </section>
+        </details>
+      </section>
+
+      <details class="method-details" id="s-method">
+        <summary>First-pass usage and source provenance</summary>
+        <div id="case-record"></div>
+        <p>
+          Timeline display reuses the pinned TRACER event-lane renderer. These
+          are sparse model-reported events, not a newly generated TRACER minute
+          activity matrix.
+        </p>
+        <p>
+          <a href="/documentary/provenance.json">Viewer provenance</a> ·
+          <a href="/tracer/LICENSE.txt">Apache-2.0 license</a>
+        </p>
+      </details>
+    </main>
+    <footer>
+      <span class="footer-brand">Argon Hospital</span
+      ><span>Actual source evidence · Saved model outputs</span
+      ><span>Research prototype · Not clinical validation</span>
+    </footer>
+    <script src="/assets/shell.js" defer></script>
+  </body>
+</html>

@@ -9,12 +9,14 @@
     chart: icon('<path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/>'),
     zap: icon('<path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/>'),
     checks: icon('<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>'),
+    book: icon('<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>'),
     library: icon('<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>'),
     code: icon('<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>'),
     panel: icon('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>'),
   };
   const pages = [
     ['/', 'Overview', 'home'],
+    ['/library/', 'Library', 'library'],
     ['/documentary/', 'Documentary', 'film'],
     ['/tracer/', 'TRACER run', 'activity'],
     ['/benchmark/', 'Benchmark', 'chart'],
@@ -22,14 +24,16 @@
   ];
   const more = [
     ['/features/', 'Features', 'checks'],
-    ['/sources/', 'Sources', 'library'],
+    ['/sources/', 'Sources', 'book'],
   ];
   // [element id, label, open this disclosure on click]
   const sections = {
-    '/': [['s-recording', 'Recording'], ['workflow', 'How it works', true]],
+    '/': [['source-cards', 'Recordings'], ['workflow', 'How it works', true]],
+    '/library/': [['s-shelf', 'Episodes'], ['episodeDetail', 'Selected episode'], ['eventsTitle', 'Events'], ['reportTitle', 'Model report']],
+    '/cases/': [['case-workspace', 'Recording'], ['inspection', 'Inspect a clip'], ['content-review', 'Content review', true], ['timeline-section', 'Timeline', true], ['s-method', 'Usage and provenance', true]],
     '/documentary/': [['workspace', 'Video'], ['contentReview', 'Content review', true], ['s-events', 'Events'], ['s-chapters', 'Chapters', true], ['s-summary', 'Summary', true], ['runDetails', 'Run details', true]],
     '/tracer/': [['s-video', 'Episode'], ['s-timeline', 'Timeline'], ['s-report', 'Report'], ['s-run', 'Run details', true]],
-    '/benchmark/': [['s-result', 'Result'], ['workflow', 'Approaches'], ['s-design', 'Study design', true], ['s-method', 'Method and limits', true]],
+    '/benchmark/': [['results-workspace', 'Results'], ['benchmark-timeline', 'Timeline', true], ['answers-title', 'Answers'], ['s-method', 'How to read', true]],
     '/analyze/': [['unlock', 'Access'], ['workspace', 'Source video'], ['run-heading', 'Run'], ['result-panel', 'Answer']],
     '/features/': [['s-status', 'Status'], ['s-catalog', 'Catalog'], ['s-notes', 'Notes', true]],
     '/sources/': [['s-analyzed', 'Analyzed'], ['s-candidates', 'Candidates'], ['s-test', 'Test plan', true]],

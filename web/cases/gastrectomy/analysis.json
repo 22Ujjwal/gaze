@@ -1,0 +1,1064 @@
+{
+  "schema_version": 1,
+  "kind": "saved_agentic_surgery",
+  "source": {
+    "title": "Prophylactic Total Gastrectomy for CDH1 Gene Mutation",
+    "url": "https://jomi.com/article/336/prophylactic-total-gastrectomy-for-cdh1-gene-mutation",
+    "sha256": "235737a97084c4fefce7544ef3bde60f1c2c90d91ec557766f26e121c7fcbc9f",
+    "size_bytes": 1303464776,
+    "duration_seconds": 6484.92,
+    "has_audio": true,
+    "transport": "files_api",
+    "byte_hash_verified": true,
+    "source_note": "Complete local publisher rendition; not the publisher's original camera master."
+  },
+  "analysis": {
+    "summary": "This surgical video documents an open prophylactic total gastrectomy with Roux-en-Y esophagojejunostomy performed on an adult female patient reported to carry a CDH1 gene mutation and a remote history of rectal cancer resection. Following a 168-second animated overview and a preoperative surgeon briefing, actual operative footage begins at 309 seconds with an upper midline laparotomy, lysis of anterior abdominal adhesions, and abdominal exploration showing no gross metastatic or recurrent disease. After placing a self-retaining Thompson retractor and retracting the left lateral liver segment, the surgeons enter the lesser sac by dividing the gastrocolic omentum close to the stomach (performing a D1 rather than D2 lymphadenectomy), divide the right gastric and right gastroepiploic vessels, and transect the first portion of the duodenum with a linear stapler. Reflecting the distal stomach cephalad, they incise the peritoneum along the superior pancreatic border, divide the left gastric vascular pedicle with a curved-tip linear stapler, and divide the left gastroepiploic and short gastric vessels up to the splenic hilum. The intra-abdominal esophagus and vagus nerves are mobilized at the diaphragmatic hiatus, the esophagus is transected with electrocautery above the Z-line while placing four-quadrant silk traction sutures, and the stomach specimen is removed, visually inspected on the back table to confirm squamous cuff margin, and sent for frozen section. After placing an initial untied 3-0 PDS purse-string suture on the esophageal stump, the surgeons identify the ligament of Treitz, transect the jejunum approximately 30 cm distally, pass the Roux limb through a retrocolic rent in the transverse mesocolon, measure a 60 cm Roux limb, and construct a two-layer hand-sewn side-to-side jejunojejunostomy before closing the jejunal mesenteric defect. Returning to the hiatus, they incise the anterior diaphragm slightly, insert a 25 mm circular stapler anvil into the esophagus, tie the first purse-string and place a second reinforcing PDS purse-string, and receive verbal confirmation from pathology that both frozen section margins are free of gastric mucosa. The circular EEA stapler is introduced through the open end of the retrocolic Roux limb and fired to create an end-to-side esophagojejunostomy; an intact esophageal tissue donut is verified and sent as a permanent margin, and the open blind end of the Roux limb is amputated with a linear stapler. After advancing the nasogastric tube across the anastomosis, placing a single reinforcing Lembert stitch, repairing the diaphragmatic hiatus defect, and closing the transverse mesocolon defect, the surgeons tack fat over the duodenal stump and close the midline fascia and skin in layers. In postoperative remarks, the surgeon summarizes the uncomplicated completion of the procedure.",
+    "recording_structure": "This 6484.85-second (108-minute) edited surgical documentary published by the Journal of Medical Insight (JOMI) consists of four distinct media components: (1) an initial non-operative animated schematic sequence (0.0-168.0s) illustrating planned surgical steps under numbered chapter banners; (2) a preoperative interview with the attending surgeon (168.0-309.0s) accompanied from 235.0-309.0s by preview B-roll clips from later in the surgery; (3) the main chronological operative recording (309.0-6413.0s) captured via overhead, head-mounted, and room cameras, segmented by on-screen numbered phase banners (Steps 2 through 16) and frequently condensed using marked 'Accelerated Sequence' fast-forward edits; and (4) a postoperative surgeon interview (6413.0-6463.0s) intercut with replayed operative B-roll (6428.0-6459.0s), concluding with title and production credit screens (6463.0-6484.85s).",
+    "patient_threads": [
+      {
+        "id": "case-01",
+        "label": "Patient with CDH1 Mutation Undergoing Open Prophylactic Total Gastrectomy",
+        "continuity_basis": "Continuous single-case operative recording of an open upper midline laparotomy and total gastrectomy in one patient, linked by consistent abdominal wall draping, a Thompson self-retaining retractor setup, anatomical features (adhesions from prior pelvic surgery, generous omental fat), and continuous narration by the same attending surgeon and fellow from preoperative introduction through skin closure and postoperative remarks.",
+        "summary": "An adult female patient (described by the attending surgeon as having an inherited CDH1 gene mutation, a history of low anterior resection for rectal cancer 7 years prior, normal preoperative endoscopy and CT, and a BMI around 32) undergoes an open prophylactic total gastrectomy with D1 lymphadenectomy, retrocolic Roux-en-Y stapled esophagojejunostomy, and hand-sewn side-to-side jejunojejunostomy."
+      }
+    ],
+    "chapters": [
+      {
+        "id": "chap-01-animated-overview",
+        "start_seconds": 0.0,
+        "end_seconds": 168.0,
+        "title": "Animated overview",
+        "summary": "Non-operative animated medical diagrams illustrate the planned steps of a total gastrectomy and Roux-en-Y reconstruction, accompanied by on-screen phase titles and background music without surgical narration.",
+        "thread_ids": []
+      },
+      {
+        "id": "chap-02-introduction",
+        "start_seconds": 168.0,
+        "end_seconds": 309.0,
+        "title": "Introduction",
+        "summary": "Preoperative interview and explanation by the attending surgeon outlining the patient's history (inherited CDH1 mutation, prior rectal cancer resection, negative preoperative endoscopy and CT) and the planned open prophylactic total gastrectomy, overlaid from 235 to 309 seconds with preview B-roll clips of operative footage.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-03-incision-access",
+        "start_seconds": 309.0,
+        "end_seconds": 559.0,
+        "title": "Incision access",
+        "summary": "Actual operative footage showing the upper midline skin incision, dissection through subcutaneous fat and linea alba into the peritoneal cavity, lysis of anterior adhesions, and division of the falciform ligament using electrocautery and a bipolar vessel sealer, with intermittent accelerated playback.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-04-abdominal-exploration",
+        "start_seconds": 559.0,
+        "end_seconds": 834.0,
+        "title": "Abdominal exploration",
+        "summary": "Operative footage of manual and visual exploration of the peritoneal cavity and liver, upward extension of the midline incision to the xiphoid, placement of a self-retaining retractor system, and retraction of the left lateral liver segment.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-05-lesser-sac-omentum",
+        "start_seconds": 834.0,
+        "end_seconds": 1275.0,
+        "title": "Lesser sac omentum",
+        "summary": "Operative footage showing advancement of the nasogastric tube, entry into the lesser sac by dividing the gastrocolic omentum near the stomach, dissection toward the right side, opening of the lesser omentum, and division of tissue identified by narration and label as the right gastric vessels.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-06-infrapyloric-dissection",
+        "start_seconds": 1275.0,
+        "end_seconds": 1517.0,
+        "title": "Infrapyloric dissection",
+        "summary": "Operative footage of infrapyloric dissection around the first portion of the duodenum and pylorus, isolating and dividing the pedicle identified by narration and on-screen text as the right gastroepiploic vessels using a bipolar vessel sealing device.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-07-suprapyloric-dissection",
+        "start_seconds": 1517.0,
+        "end_seconds": 1575.0,
+        "title": "Suprapyloric dissection",
+        "summary": "Operative footage of suprapyloric tissue clearance and creation of a window around the proximal duodenum in preparation for stapled transection.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-08-duodenal-transection",
+        "start_seconds": 1575.0,
+        "end_seconds": 1655.0,
+        "title": "Duodenal transection",
+        "summary": "Operative footage showing placement and firing of an articulating linear cutting stapler across the first portion of the duodenum just distal to the palpated pylorus.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-09-greater-curvature",
+        "start_seconds": 1655.0,
+        "end_seconds": 2395.0,
+        "title": "Greater curvature",
+        "summary": "Operative footage showing retractor adjustment, incision of the peritoneum superior to the pancreas to expose and staple the left gastric vascular pedicle, and subsequent division of the left gastroepiploic and short gastric vessels along the greater curvature up to the esophageal hiatus.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-10-esophageal-dissection",
+        "start_seconds": 2395.0,
+        "end_seconds": 2540.0,
+        "title": "Esophageal dissection",
+        "summary": "Operative footage of circumferential mobilization of the intra-abdominal esophagus at the diaphragmatic crura and division of the anterior and posterior vagus nerves.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-11-esophageal-transection",
+        "start_seconds": 2540.0,
+        "end_seconds": 2935.0,
+        "title": "Esophageal transection",
+        "summary": "Operative footage of progressive electrocautery transection of the distal esophagus with placement of four-quadrant traction sutures, withdrawal of the nasogastric tube, removal of the total gastrectomy specimen, and ex vivo visual inspection of the mucosal Z-line before sending the specimen for frozen section.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-12-esophageal-pursestring",
+        "start_seconds": 2935.0,
+        "end_seconds": 3200.0,
+        "title": "Esophageal pursestring",
+        "summary": "Operative footage showing placement of a hand-sewn full-thickness monofilament purse-string suture around the transected esophageal stump while awaiting frozen section pathology results.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-13-jejunojejunostomy",
+        "start_seconds": 3200.0,
+        "end_seconds": 4548.0,
+        "title": "Jejunojejunostomy",
+        "summary": "Operative footage of identifying the ligament of Treitz, stapled transection of the proximal jejunum and division of its mesentery, creation of a retrocolic rent in the transverse mesocolon, measurement of a 60 cm Roux limb, construction of a two-layer hand-sewn side-to-side jejunojejunostomy, and closure of the mesenteric defect.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-14-esophagojejunostomy",
+        "start_seconds": 4548.0,
+        "end_seconds": 5500.0,
+        "title": "Esophagojejunostomy",
+        "summary": "Operative footage of passing the Roux limb retrocolically, incising the diaphragmatic hiatus, inserting and securing the circular stapler anvil in the esophagus with a second purse-string suture, receiving verbal negative frozen section pathology results, opening the distal Roux limb, and firing an end-to-side circular stapler to create the esophagojejunostomy.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-15-excise-roux-limb-end",
+        "start_seconds": 5500.0,
+        "end_seconds": 5615.0,
+        "title": "Excise roux limb end",
+        "summary": "Operative footage showing linear stapled amputation of the open blind end of the jejunal Roux limb just distal to the esophagojejunostomy.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-16-inspection-hemostasis",
+        "start_seconds": 5615.0,
+        "end_seconds": 5735.0,
+        "title": "Inspection hemostasis",
+        "summary": "Operative footage of advancing the nasogastric tube across the esophagojejunostomy under manual palpation and placing a reinforcing Lembert stitch at the anastomosis.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-17-closure",
+        "start_seconds": 5735.0,
+        "end_seconds": 6413.0,
+        "title": "Closure",
+        "summary": "Operative footage showing suture repair of the diaphragmatic hiatus defect, tacking of the Roux limb to the crura, closure of the transverse mesocolon defect, omental tacking over the duodenal stump, and multi-layer closure of the midline abdominal wall incision with dressing application.",
+        "thread_ids": [
+          "case-01"
+        ]
+      },
+      {
+        "id": "chap-18-postop-remarks",
+        "start_seconds": 6413.0,
+        "end_seconds": 6484.85,
+        "title": "Postop remarks",
+        "summary": "Postoperative interview with the attending surgeon summarizing the completed operation and sequence of steps, overlaid briefly with replayed operative clips and followed by production credits.",
+        "thread_ids": [
+          "case-01"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "evt-01-animated-sequence",
+        "start_seconds": 0.0,
+        "end_seconds": 168.0,
+        "thread_id": null,
+        "category": "discussion",
+        "evidence_type": "on_screen_text",
+        "summary": "Non-operative animated diagrams depict the planned anatomical steps of a total gastrectomy and Roux-en-Y reconstruction under numbered on-screen headings (Steps 2 through 16). No actual surgical care occurs in this segment.",
+        "uncertainty": "Animated sequence represents a generalized schematic of the planned procedure rather than evidence of actual operative events."
+      },
+      {
+        "id": "evt-02-preop-history",
+        "start_seconds": 168.0,
+        "end_seconds": 235.0,
+        "thread_id": "case-01",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "In a preoperative interview labeled '1 Introduction', the attending surgeon states the patient is a young woman with an inherited CDH1 gene mutation, a history of rectal cancer treated 7 years ago with low anterior resection and temporary diverting ileostomy, and normal preoperative endoscopy (with negative random biopsies) and CT imaging.",
+        "uncertainty": "Patient history, genetic mutation status, and prior endoscopic and imaging results are known solely from the surgeon's verbal summary; source clinical records are not shown."
+      },
+      {
+        "id": "evt-03-planned-steps-overview",
+        "start_seconds": 235.0,
+        "end_seconds": 309.0,
+        "thread_id": "case-01",
+        "category": "discussion",
+        "evidence_type": "mixed",
+        "summary": "The surgeon narrates the planned operative sequence for an open prophylactic total gastrectomy with retrocolic Roux-en-Y esophagojejunostomy while brief preview clips of later operative footage are displayed as B-roll.",
+        "uncertainty": "The visual clips shown during this interval are out-of-sequence preview edits; the surgeon's spoken plan differs slightly from the actual sequence executed later in the recording."
+      },
+      {
+        "id": "evt-04-midline-incision",
+        "start_seconds": 309.0,
+        "end_seconds": 380.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Actual operative footage under label '2 Incision and Access to the Abdomen' (with an 'Accelerated Sequence' label from 317s) shows the surgeons incising the marked upper midline skin and subcutaneous fat using monopolar electrocautery while retracting wound edges.",
+        "uncertainty": "Playback speed is accelerated during portions of the incision, compressing true elapsed time."
+      },
+      {
+        "id": "evt-05-peritoneal-entry",
+        "start_seconds": 380.0,
+        "end_seconds": 458.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeons divide the preperitoneal fat and linea alba with electrocautery to enter the peritoneal cavity, noting underlying omental adhesions attributed by narration to the patient's prior colectomy.",
+        "uncertainty": "Identification of the underlying adherent tissue as omentum related to prior surgery relies on the surgeon's narration and partial visual exposure."
+      },
+      {
+        "id": "evt-06-falciform-division",
+        "start_seconds": 458.0,
+        "end_seconds": 559.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (partially accelerated), the surgeons lyse anterior abdominal wall adhesions and divide the structure identified by narration as the falciform ligament using electrocautery and a bipolar vessel sealing device.",
+        "uncertainty": "Deep aspects of the ligament division are partially obscured by hands and wound edges."
+      },
+      {
+        "id": "evt-07-metastatic-survey",
+        "start_seconds": 559.0,
+        "end_seconds": 605.0,
+        "thread_id": "case-01",
+        "category": "assessment",
+        "evidence_type": "mixed",
+        "summary": "Under on-screen label '3 Abdominal Exploration', operative footage shows a handheld retractor elevating the abdominal wall while the surgeon manually palpates and inspects the liver and peritoneal cavity, stating verbally that everything looks good with no gross evidence of metastatic disease or rectal cancer recurrence.",
+        "uncertainty": "Internal palpation findings and absence of occult disease are known from the surgeon's verbal report as the camera cannot see deep into the subphrenic or pelvic spaces."
+      },
+      {
+        "id": "evt-08-xiphoid-extension-adhesions",
+        "start_seconds": 605.0,
+        "end_seconds": 730.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (with accelerated segments), the surgeons extend the upper midline fascial incision cephalad to the left of the xiphoid process and divide fibrous adhesions near the left diaphragm and spleen using electrocautery and a bipolar sealer.",
+        "uncertainty": "Exact anatomical boundaries of the deep left upper quadrant adhesions are partially obscured by the surgeon's hands."
+      },
+      {
+        "id": "evt-09-retractor-setup",
+        "start_seconds": 730.0,
+        "end_seconds": 834.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (accelerated), the surgical team attaches bladder blades and a malleable blade to a frame identified by narration as a Thompson retractor, lyses minor liver adhesions, and retracts the left lateral segment of the liver over a moist laparotomy pad.",
+        "uncertainty": "Accelerated playback omits real-time duration of retractor assembly."
+      },
+      {
+        "id": "evt-10-ng-tube-advancement",
+        "start_seconds": 834.0,
+        "end_seconds": 860.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '4 Entry into Lesser Sac and Division of Omentum', the surgeon palpates the stomach in operative footage and instructs an off-camera team member to advance the nasogastric tube slightly before telling them to stop.",
+        "uncertainty": "The nasogastric tube is inside the stomach lumen and its position is verified only by the surgeon's manual palpation and verbal confirmation."
+      },
+      {
+        "id": "evt-11-lesser-sac-entry",
+        "start_seconds": 860.0,
+        "end_seconds": 970.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the assistant elevates the stomach and omentum while the surgeon retracts the transverse colon, incises the gastrocolic ligament with electrocautery and a bipolar vessel sealer to enter the lesser sac, and explains that a D1 rather than D2 lymphadenectomy is being performed.",
+        "uncertainty": "Lymph node station designations (stations 4 and 6) are pedagogical narration rather than visually distinct labeled structures."
+      },
+      {
+        "id": "evt-12-rightward-omental-division",
+        "start_seconds": 970.0,
+        "end_seconds": 1198.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeons continue dividing the gastrocolic omentum rightward toward the pylorus and first portion of the duodenum using electrocautery, right-angle clamps, and a bipolar vessel sealer, then lyse an adhesion between the duodenum and caudate lobe.",
+        "uncertainty": "Fatty tissue thickness noted by the surgeon obscures direct visualization of deeper vascular trunks during dissection."
+      },
+      {
+        "id": "evt-13-right-gastric-division",
+        "start_seconds": 1198.0,
+        "end_seconds": 1275.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeons incise the lesser omentum superior to the pylorus and, under on-screen label '4a Divide Right Gastric' (around 1235s), isolate and divide tissue in the hepatoduodenal ligament with the bipolar sealer that the surgeon states could be the right gastric vessels.",
+        "uncertainty": "The surgeon explicitly notes uncertainty ('that could be the right gastric') because the vessel is small and embedded in fatty tissue."
+      },
+      {
+        "id": "evt-14-infrapyloric-exposure",
+        "start_seconds": 1275.0,
+        "end_seconds": 1400.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '5 Infrapyloric Dissection', operative footage shows the surgeons returning inferior to the pylorus to thin out fatty tissue with a right-angle clamp, electrocautery, and bipolar sealer to isolate the pedicle identified by narration as the right gastroepiploic vessels.",
+        "uncertainty": "Accelerated playback occurs during parts of the fatty tissue dissection."
+      },
+      {
+        "id": "evt-15-right-gastroepiploic-division",
+        "start_seconds": 1400.0,
+        "end_seconds": 1517.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '5a Divide Gastroepiploic Vessels', operative footage shows the surgeon elevating the isolated right gastroepiploic vascular pedicle with a right-angle clamp while the assistant applies three sequential burns with the bipolar vessel sealer and divides the vessels and adjacent small veins.",
+        "uncertainty": "Identification of the specific vessels within the pedicle relies on surgical narration and on-screen text."
+      },
+      {
+        "id": "evt-16-suprapyloric-window",
+        "start_seconds": 1517.0,
+        "end_seconds": 1575.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '6 Suprapyloric Dissection', operative footage shows the surgeon inspecting a small vein hugging the superior duodenal wall, deciding to include it in the upcoming staple line rather than dissecting it free, and confirming a clear retroduodenal window with a right-angle clamp.",
+        "uncertainty": "Posterior wall of the duodenum is not directly visible to the camera."
+      },
+      {
+        "id": "evt-17-duodenal-transection",
+        "start_seconds": 1575.0,
+        "end_seconds": 1655.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '7 Duodenal Transection', operative footage shows an articulating linear stapler (narrated as an Endo GIA 60 mm tan load) passed across the first portion of the duodenum distal to the palpated pylorus, closed, and fired to transect and seal the duodenum.",
+        "uncertainty": "The exact distance from the pyloric ring is determined by the surgeon's tactile palpation rather than visual external landmarks."
+      },
+      {
+        "id": "evt-18-retractor-reposition-pancreas",
+        "start_seconds": 1655.0,
+        "end_seconds": 1705.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '8 Greater Curvature Dissection / a Open Peritoneum', operative footage shows the surgeons reflecting the transected distal stomach cephalad and placing a wide malleable retractor blade over a laparotomy pad to retract the viscera caudally.",
+        "uncertainty": "None; retractor adjustment is clearly visible."
+      },
+      {
+        "id": "evt-19-left-gastric-exposure",
+        "start_seconds": 1705.0,
+        "end_seconds": 1900.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeon uses electrocautery, forceps, and a right-angle clamp to incise the peritoneum along the superior border of the pancreas, exposing and pointing out the structures narrated as the left gastric vein anteriorly and the left gastric artery posteriorly, along with adjacent lymph node stations 7 and 8.",
+        "uncertainty": "Anatomical identification of the specific vein, artery, and lymph node stations relies on the surgeon's narration and pointer demonstration."
+      },
+      {
+        "id": "evt-20-left-gastric-stapling",
+        "start_seconds": 1900.0,
+        "end_seconds": 1980.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '8b Divide Left Gastric Pedicle', operative footage shows the surgeon passing a curved-tip linear stapler (narrated as a 30 mm curved-tip tan load) beneath both the left gastric vein and artery together and firing the stapler to divide the pedicle.",
+        "uncertainty": "The posterior aspect of the stapler jaw placement behind the vessels is partially obscured by the elevated stomach."
+      },
+      {
+        "id": "event-021",
+        "start_seconds": 1980.0,
+        "end_seconds": 2215.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '8c Divide Short Gastrics and Left Gastroepiploics', operative footage (with accelerated intervals) shows the surgeons dissecting along the greater curvature toward the spleen using a right-angle clamp and bipolar vessel sealer to divide the thick omentum, left gastroepiploic vessels, posterior gastric branches, and lower short gastric vessels.",
+        "uncertainty": "Thick omental fat and hands frequently obscure the precise vascular branches being sealed."
+      },
+      {
+        "id": "evt-22-hiatal-peritoneum-incision",
+        "start_seconds": 2215.0,
+        "end_seconds": 2305.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeon temporarily shifts to the anterior esophageal hiatus, incising the phrenoesophageal peritoneum with electrocautery and a bipolar sealer to gain mobility on the upper stomach and esophagus.",
+        "uncertainty": "Deep hiatal structures are partially shadowed during electrocautery dissection."
+      },
+      {
+        "id": "evt-23-uppermost-short-gastrics",
+        "start_seconds": 2305.0,
+        "end_seconds": 2395.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (partially accelerated), the surgeons retract the upper stomach medially, isolate the remaining uppermost short gastric vessels near the splenic hilum with a long right-angle clamp, and divide them with the bipolar sealer.",
+        "uncertainty": "The spleen itself remains deep in the left upper quadrant out of direct camera view."
+      },
+      {
+        "id": "evt-24-esophageal-vagus-dissection",
+        "start_seconds": 2395.0,
+        "end_seconds": 2540.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under labels '9 Intra-abdominal Esophageal Dissection' and '9a Divide Anterior and Posterior Vagus Nerves', operative footage shows the surgeons untwisting the mobilized stomach, dissecting the intra-abdominal esophagus from the left and right diaphragmatic crura, and dividing structures narrated as the anterior and posterior vagus nerves and accompanying vessels.",
+        "uncertainty": "Specific identification of the vagal nerve trunks versus adjacent hiatal connective tissue fibers relies on the surgeon's narration."
+      },
+      {
+        "id": "event-025",
+        "start_seconds": 2540.0,
+        "end_seconds": 2745.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '10 Esophageal Transection', operative footage shows the surgeon incising the anterior muscular and mucosal wall of the distal esophagus with electrocautery over the intraluminal nasogastric tube while the assistant places full-thickness 3-0 silk traction sutures at the 12, 9, and 3 o'clock positions.",
+        "uncertainty": "Deep hiatal exposure is narrow and frequently obstructed by instruments and head-mounted camera angles."
+      },
+      {
+        "id": "evt-26-ng-tube-withdrawal",
+        "start_seconds": 2745.0,
+        "end_seconds": 2795.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeon instructs an off-camera team member to pull the nasogastric tube back approximately 15 cm; the white tube is visibly withdrawn superiorly past the anterior esophagotomy, exposing pale squamous mucosa.",
+        "uncertainty": "Exact centimeter mark of the withdrawn tube in the upper esophagus is reported verbally by off-camera staff."
+      },
+      {
+        "id": "evt-27-complete-esophageal-transection",
+        "start_seconds": 2795.0,
+        "end_seconds": 2855.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeon divides the posterior wall of the esophagus with electrocautery, places a 6 o'clock full-thickness 3-0 silk traction suture on the esophageal stump, and removes the total gastrectomy specimen from the operative field.",
+        "uncertainty": "None; completion of transection and specimen removal are clearly visible."
+      },
+      {
+        "id": "evt-28-specimen-zline-check",
+        "start_seconds": 2855.0,
+        "end_seconds": 2935.0,
+        "thread_id": "case-01",
+        "category": "assessment",
+        "evidence_type": "mixed",
+        "summary": "Under label '10a Double-Check Z-Line', operative footage shows the excised stomach in a specimen container on a side table; the surgeons use forceps to evert the proximal esophageal cuff, demonstrating the visual shading transition between squamous mucosa and gastric columnar mucosa (Z-line) with narrated clearance of at least 1 cm, then pass the specimen off for frozen section pathology.",
+        "uncertainty": "Visual inspection confirms macroscopic cuff appearance only; microscopic absence of gastric glands and invasive cancer awaits pathology evaluation."
+      },
+      {
+        "id": "evt-29-first-esophageal-pursestring",
+        "start_seconds": 2935.0,
+        "end_seconds": 3200.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '11 Purse-String Suture for Esophageal Opening', operative footage (partially accelerated) shows the assistant and surgeon placing a running full-thickness 3-0 PDS purse-string suture around the transected esophageal stump while suspending the lumen with the four silk traction sutures, leaving the suture untied until frozen section results return.",
+        "uncertainty": "The surgeon's head and camera mount intermittently block the view of individual needle bites between 3140 and 3175 seconds."
+      },
+      {
+        "id": "evt-30-ligament-of-treitz-selection",
+        "start_seconds": 3200.0,
+        "end_seconds": 3390.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '12 Jejunojejunostomy', operative footage shows the surgeons elevating the transverse colon, identifying the ligament of Treitz (LOT), running the proximal jejunum approximately 30 cm distally to a mobile segment, and scoring the planned mesenteric division line near the vascular arcade with electrocautery.",
+        "uncertainty": "The 30 cm distance from the ligament of Treitz is an approximate manual estimate by the surgeons."
+      },
+      {
+        "id": "evt-31-jejunal-transection-mesentery",
+        "start_seconds": 3390.0,
+        "end_seconds": 3555.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (partially accelerated), a linear cutting stapler is fired across the selected jejunal segment to divide the bowel, and the underlying small bowel mesentery and vascular arcades are divided using electrocautery and a bipolar vessel sealer.",
+        "uncertainty": "Transillumination of mesenteric arcades is not distinct on camera; vessel location is assessed by the surgeon's palpation."
+      },
+      {
+        "id": "evt-32-transverse-mesocolon-rent",
+        "start_seconds": 3555.0,
+        "end_seconds": 3650.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeon elevates the transverse mesocolon, creates an opening (rent) in an avascular window using electrocautery, and briefly passes the distal jejunal limb (Roux limb) through the rent to verify tension-free retrocolic reach toward the esophageal hiatus.",
+        "uncertainty": "Deep retrocolic passage is partially obscured by the transverse colon and surgeon's hands."
+      },
+      {
+        "id": "evt-33-measure-roux-limb",
+        "start_seconds": 3650.0,
+        "end_seconds": 3720.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '12a Measure 60-cm Roux Limb', operative footage shows the surgeons using a sterile 15 cm plastic ruler in four sequential 15 cm increments along the distal jejunal limb to measure a 60 cm Roux limb.",
+        "uncertainty": "Bowel elasticity makes ruler measurement of small intestine approximate."
+      },
+      {
+        "id": "evt-34-jj-posterior-outer-layer",
+        "start_seconds": 3720.0,
+        "end_seconds": 3910.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (partially accelerated), the surgeons align the biliopancreatic (afferent) jejunal limb side-to-side with the Roux limb at the 60 cm mark and place interrupted 3-0 silk seromuscular Lembert sutures to form the posterior outer layer of the jejunojejunostomy.",
+        "uncertainty": "Accelerated playback compresses the time spent placing and tying individual silk sutures."
+      },
+      {
+        "id": "evt-35-jj-enterotomies",
+        "start_seconds": 3910.0,
+        "end_seconds": 3970.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, after draping blue surgical towels around the aligned bowel loops, the surgeon uses monopolar electrocautery to create longitudinal antimesenteric enterotomies on both the afferent limb and the Roux limb.",
+        "uncertainty": "None; the creation of both enterotomies and exposure of bowel mucosa are clearly visible."
+      },
+      {
+        "id": "evt-36-jj-inner-pds-layer",
+        "start_seconds": 3970.0,
+        "end_seconds": 4345.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (with accelerated sequences), the surgeon and assistant place two running full-thickness 3-0 PDS sutures starting centrally on the posterior wall of the jejunojejunostomy and transitioning around the corners into a Connell inverting stitch along the anterior wall before tying the ends together.",
+        "uncertainty": "Portions of the running suture placement are shown in accelerated playback."
+      },
+      {
+        "id": "evt-37-jj-anterior-outer-layer",
+        "start_seconds": 4345.0,
+        "end_seconds": 4440.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (accelerated), the surgeons complete the two-layer hand-sewn jejunojejunostomy by placing and tying interrupted 3-0 silk seromuscular Lembert sutures along the anterior wall and cutting the suture tails.",
+        "uncertainty": "Accelerated playback condenses the suturing interval."
+      },
+      {
+        "id": "evt-38-jj-mesenteric-defect-closure",
+        "start_seconds": 4440.0,
+        "end_seconds": 4548.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (partially accelerated), the surgeons approximate the peritoneal leaves of the jejunal mesenteric defect using interrupted 3-0 silk sutures to prevent internal herniation, then palpate the jejunojejunostomy lumen to confirm patency.",
+        "uncertainty": "Patency assessment is tactile and confirmed verbally by the surgeons."
+      },
+      {
+        "id": "evt-39-retrocolic-roux-limb-passage",
+        "start_seconds": 4548.0,
+        "end_seconds": 4665.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '13 Esophagojejunostomy', operative footage shows the surgeons verifying the orientation of the Roux limb mesentery to prevent twisting, passing the Roux limb cephalad through the transverse mesocolon rent into the upper abdomen, and adjusting retractor blades and reverse Trendelenburg table tilt.",
+        "uncertainty": "Table angle adjustment occurs off-camera and is noted verbally."
+      },
+      {
+        "id": "evt-40-diaphragmatic-hiatus-split",
+        "start_seconds": 4665.0,
+        "end_seconds": 4715.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeon uses electrocautery over a right-angle clamp to incise the anterior diaphragmatic hiatus slightly to improve exposure of the retracted esophageal stump in the lower mediastinum.",
+        "uncertainty": "Deep hiatal incision is partially obscured by retractor blades and depth of the field."
+      },
+      {
+        "id": "evt-41-anvil-insertion-first-pursestring",
+        "start_seconds": 4715.0,
+        "end_seconds": 4840.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (partially accelerated), the surgeons grasp the esophageal edge with long Allis clamps, insert the lubricated circular stapler anvil (narrated earlier as 25 mm) into the esophageal lumen, remove the four silk traction sutures, and tie the first 3-0 PDS purse-string suture tightly around the anvil shaft.",
+        "uncertainty": "A black object (camera or headlight mount) completely blocks the video frame briefly around 4795 to 4805 seconds while the purse-string knot is being tied."
+      },
+      {
+        "id": "evt-42-second-esophageal-pursestring",
+        "start_seconds": 4840.0,
+        "end_seconds": 5033.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (partially accelerated), after trimming minor periesophageal tissue and dividing a small vagal branch with electrocautery, the surgeons place and tie a second running 3-0 PDS purse-string suture around the esophageal cuff to snug the tissue securely against the anvil post.",
+        "uncertainty": "Deep mediastinal location limits close visual inspection of the posterior aspect of the purse-string."
+      },
+      {
+        "id": "evt-43-frozen-section-pathology-report",
+        "start_seconds": 5033.0,
+        "end_seconds": 5090.0,
+        "thread_id": "case-01",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "Under label '13a Results from Pathology', while the surgeons pause at the operative field, the attending surgeon speaks with off-camera pathology staff and repeats verbally that no gastric mucosa is seen at either the esophageal or duodenal margin.",
+        "uncertainty": "The pathology call from the laboratory is audible only through the surgeon's side of the conversation; written pathology reports are not shown."
+      },
+      {
+        "id": "evt-44-open-roux-limb-staple-line",
+        "start_seconds": 5090.0,
+        "end_seconds": 5195.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (partially accelerated), the surgeons verify that the retrocolic Roux limb is untwisted, divide a small mesenteric arcade near its tip with the bipolar sealer so the blind end can later be excised, and amputate the stapled tip of the Roux limb with electrocautery to open the jejunal lumen.",
+        "uncertainty": "None; excision of the staple line and opening of the bowel lumen are clearly visible."
+      },
+      {
+        "id": "evt-45-eea-stapler-firing",
+        "start_seconds": 5195.0,
+        "end_seconds": 5438.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (partially accelerated), the lubricated circular EEA stapler is inserted through the open end of the Roux limb, the spike is deployed through the antimesenteric jejunal wall and mated with the esophageal anvil, the device is closed into the green indicator range after checking for extraneous tissue, and the stapler is fired and withdrawn.",
+        "uncertainty": "The circular staple line is internal to the lumen and not directly visible on camera."
+      },
+      {
+        "id": "evt-46-inspect-tissue-donuts",
+        "start_seconds": 5438.0,
+        "end_seconds": 5500.0,
+        "thread_id": "case-01",
+        "category": "assessment",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeon removes the two tissue rings ('donuts') from the circular stapler anvil shaft, visually confirms that the esophageal donut forms a complete intact circle, and hands off the esophageal donut to be sent as the permanent 'final esophageal margin' while discarding the jejunal donut.",
+        "uncertainty": "Final permanent histological examination of the esophageal donut occurs postoperatively outside the recording."
+      },
+      {
+        "id": "evt-47-excise-open-roux-end",
+        "start_seconds": 5500.0,
+        "end_seconds": 5615.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '14 Excision of Open End of Roux Limb', operative footage shows the surgeons grasping the open distal end of the Roux limb with Allis clamps, positioning an articulating linear stapler (narrated as a 60 mm tan load) across the jejunum just distal to the esophagojejunostomy, firing the stapler, and removing the amputated bowel tip.",
+        "uncertainty": "Retractor blades and deep upper abdominal angle partially obscure the stapler jaws during firing."
+      },
+      {
+        "id": "evt-48-advance-ng-tube-across-ej",
+        "start_seconds": 5615.0,
+        "end_seconds": 5665.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '15 Inspection and Hemostasis', operative footage shows the surgeon placing his fingers at the esophagojejunostomy and Roux limb while instructing off-camera anesthesia staff to advance the nasogastric tube; after a brief pullback and redirection, the surgeon confirms palpating the tube across the anastomosis at 52 cm and asks for it to be secured.",
+        "uncertainty": "Intraluminal passage of the nasogastric tube is verified by the surgeon's tactile palpation and verbal report."
+      },
+      {
+        "id": "evt-49-ej-reinforcing-stitch",
+        "start_seconds": 5665.0,
+        "end_seconds": 5735.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (accelerated), noting a small spot of blood near the 1 o'clock aspect of the esophagojejunostomy, the surgeons place and tie a single interrupted 3-0 silk Lembert stitch across the anastomosis between the jejunum and esophagus.",
+        "uncertainty": "Deep subdiaphragmatic location and surgeon's hand partially obscure the exact needle bite."
+      },
+      {
+        "id": "evt-50-diaphragm-defect-closure-tacking",
+        "start_seconds": 5735.0,
+        "end_seconds": 5885.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '16 Closure / a Close Defect in Diaphragm', operative footage (partially accelerated) shows the surgeons closing the anterior diaphragmatic hiatus split with a figure-of-eight and a simple interrupted 2-0 silk suture, checking with a finger that the hiatus is not too tight, and tacking the Roux limb to the diaphragmatic crura with interrupted 3-0 silk sutures.",
+        "uncertainty": "Accelerated playback condenses the suturing intervals."
+      },
+      {
+        "id": "evt-51-mesocolon-defect-closure",
+        "start_seconds": 5885.0,
+        "end_seconds": 5978.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Under label '16b Reapproximate Transverse Mesocolon to Roux Limb', after changing outer gloves, operative footage (accelerated) shows the surgeons elevating the transverse colon and placing interrupted 3-0 silk sutures to close the defect between the transverse mesocolon rent and the retrocolic Roux limb.",
+        "uncertainty": "Accelerated playback compresses the suturing sequence."
+      },
+      {
+        "id": "evt-52-duodenal-stump-fat-tacking",
+        "start_seconds": 5978.0,
+        "end_seconds": 6035.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage, the surgeon inspects the stapled duodenal stump, notes it looks nice, and places two interrupted 3-0 silk sutures to tack adjacent omental/periduodenal fat over the staple line.",
+        "uncertainty": "None; inspection and suture placement over the duodenal stump are clearly visible."
+      },
+      {
+        "id": "evt-53-fascial-closure",
+        "start_seconds": 6035.0,
+        "end_seconds": 6290.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (mostly accelerated), the self-retaining retractor is removed, minor abdominal wall bleeding points are cauterized, and the midline linea alba fascia is closed using two running looped PDS sutures started from the superior and inferior apices and tied together centrally while the surgeon discusses postoperative NG tube management and epidural analgesia.",
+        "uncertainty": "Accelerated playback compresses the duration of fascial closure."
+      },
+      {
+        "id": "evt-54-skin-closure-dressing",
+        "start_seconds": 6290.0,
+        "end_seconds": 6413.0,
+        "thread_id": "case-01",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "In operative footage (accelerated), the subcutaneous space is irrigated and approximated with interrupted absorbable sutures, the skin is closed with a running subcuticular monofilament suture, and adhesive wound closure strips and a sterile pad dressing are applied under surgical lights.",
+        "uncertainty": "Subcuticular and subcutaneous suturing is shown entirely in high-speed accelerated playback without narration."
+      },
+      {
+        "id": "evt-55-postop-summary-remarks",
+        "start_seconds": 6413.0,
+        "end_seconds": 6484.85,
+        "thread_id": "case-01",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Under label '17 Post-op Remarks', the attending surgeon states in a postoperative interview (intercut with replayed operative B-roll clips from 6428 to 6459s and followed by credits from 6464s) that the operation went very well as planned, noting that dividing the right gastroepiploic arcade and duodenum early improved exposure for the short gastric vessels in this heavier-set patient, and that the retrocolic Roux limb reached the esophagus easily for a stapled anastomosis.",
+        "uncertainty": "Postoperative remarks reflect the surgeon's immediate post-procedure assessment; post-discharge clinical course, oral contrast swallow study results, and final permanent pathology of the entire stomach specimen are not captured in the recording."
+      }
+    ],
+    "unresolved_questions": [
+      "What were the final permanent pathology results for the total gastrectomy specimen and the final esophageal donut margin, specifically regarding whether microscopic foci of hereditary diffuse signet-ring cell gastric cancer were present?",
+      "What was the patient's postoperative clinical course, including the timing of nasogastric tube removal, results of any postoperative contrast swallow study, and recovery of oral intake?",
+      "What was the exact real-time duration of the operation prior to video editing and sequence acceleration?"
+    ],
+    "limitations": [
+      "The recording is an edited educational publication containing numerous jumps cuts, camera angle switches, and intervals explicitly marked 'Accelerated Sequence', so video playback duration (108 minutes) does not reflect true elapsed operative or anesthesia time.",
+      "The first 168 seconds consist entirely of non-operative computer animations, and intervals during the preoperative introduction (235-309s) and postoperative remarks (6428-6459s) replay out-of-sequence operative B-roll clips.",
+      "Deep anatomical structures\u2014particularly at the splenic hilum, retroduodenal space, and diaphragmatic hiatus/lower mediastinum\u2014are intermittently obscured by retractor blades, surgical hands, fatty tissue, or the surgeon's head-mounted camera (including a complete frame obstruction around 4795-4805s).",
+      "Preoperative patient history (CDH1 mutation, prior rectal cancer surgery, negative preoperative endoscopy and CT) and intraoperative frozen section pathology results are known solely through the surgeon's verbal reporting rather than visible clinical documentation.",
+      "No postoperative follow-up, hospital recovery, or final permanent pathology report (to assess for occult microscopic foci of signet-ring cell carcinoma typical of CDH1 carriers) is included in the recording."
+    ]
+  },
+  "content_review": {
+    "scope": "AI review of the saved narrative and six illustrative source frames at 100, 180, 320, 1900, 6418 and 6470 seconds. This is not systematic source annotation, audio verification, or clinician review. Original model output failed schema validation: 18 display titles were derived from existing chapter IDs and two IDs shortened in a separate documented artifact. Narrative and timestamps were not edited.",
+    "findings": [
+      {
+        "event_ids": [
+          "evt-01-animated-sequence",
+          "evt-04-midline-incision",
+          "evt-55-postop-summary-remarks"
+        ],
+        "note": "Source-frame spot-checks support the broad animation \u2192 introduction \u2192 operative footage \u2192 postoperative interview/credits structure. They do not validate every event, precise phase boundary, instrument or clinical claim."
+      },
+      {
+        "event_ids": [
+          "evt-20-left-gastric-stapling"
+        ],
+        "note": "The source frame at 1900 seconds still displays chapter 8a \u201cOpen Peritoneum\u201d, while this event names chapter 8b. The boundary requires closer source review; it is preserved as a model-proposed timestamp."
+      },
+      {
+        "event_ids": [
+          "evt-07-metastatic-survey",
+          "evt-43-frozen-section-pathology-report"
+        ],
+        "note": "The overview compresses reported negative exploration/pathology findings into a surgical narrative. These are surgeon-reported statements, not independently verified pathology or patient records."
+      },
+      {
+        "event_ids": [
+          "evt-29-first-esophageal-pursestring",
+          "evt-45-eea-stapler-firing",
+          "evt-55-postop-summary-remarks"
+        ],
+        "note": "Detailed suture/device names, dimensions, operative purposes and the reported uncomplicated completion have not been independently checked. The edited footage cannot establish real elapsed care time, technical quality, clinical outcome or workflow optimization."
+      }
+    ]
+  },
+  "run": {
+    "model_requested": "gemini-4-argon",
+    "model_returned": "gemini-4-argon",
+    "processing": "agentic",
+    "settings": {
+      "api": "interactions",
+      "api_version": "v1beta",
+      "processing": "agentic",
+      "resolution": "medium",
+      "thinking_level": "medium",
+      "max_output_tokens": 16384,
+      "transport": "files_api",
+      "structured_output": false,
+      "timeout_seconds": 1800.0
+    },
+    "navigation_calls": 6,
+    "navigation_results": 6,
+    "usage": {
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1804
+        }
+      ],
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 10944
+        }
+      ],
+      "tool_use_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 14862
+        },
+        {
+          "modality": "video",
+          "tokens": 183417
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1804,
+      "total_output_tokens": 10944,
+      "total_thought_tokens": 24845,
+      "total_tokens": 235872,
+      "total_tool_use_tokens": 198279
+    },
+    "created_at_utc": "2026-10-25T21:16:59.650986+00:00",
+    "prompt_sha256": "6167478036404d9846c159fccc05fc484c083e3928fa6c5dbd9eb8d37370b5fa",
+    "response_schema_sha256": "19fbb781a28ac20439fb68741664bc586bc35681f4604383442212b9da0d6e19",
+    "output_contract": "JSON requested in prompt; strict local validation, not provider-constrained output.",
+    "processing_steps": [
+      {
+        "index": 0,
+        "type": "user_input"
+      },
+      {
+        "index": 1,
+        "type": "processing_call"
+      },
+      {
+        "index": 2,
+        "type": "processing_result"
+      },
+      {
+        "index": 3,
+        "type": "processing_call"
+      },
+      {
+        "index": 4,
+        "type": "processing_result"
+      },
+      {
+        "index": 5,
+        "type": "processing_call"
+      },
+      {
+        "index": 6,
+        "type": "processing_result"
+      },
+      {
+        "index": 7,
+        "type": "processing_call"
+      },
+      {
+        "index": 8,
+        "type": "processing_result"
+      },
+      {
+        "index": 9,
+        "type": "processing_call"
+      },
+      {
+        "index": 10,
+        "type": "processing_result"
+      },
+      {
+        "index": 11,
+        "type": "processing_call"
+      },
+      {
+        "index": 12,
+        "type": "processing_result"
+      },
+      {
+        "index": 13,
+        "type": "thought"
+      },
+      {
+        "index": 14,
+        "type": "model_output"
+      }
+    ],
+    "cleanup": {
+      "files_upload_used": true,
+      "file_delete_accepted": true,
+      "interaction_delete_accepted": true,
+      "independently_verified": false
+    },
+    "recording_errors": 0,
+    "interaction_recording_errors": [],
+    "cost_usd": null,
+    "accuracy_measured": false,
+    "review_status": "AI publication review with limited source-frame spot-checks; no clinical accuracy validation.",
+    "presentation_adaptation": {
+      "kind": "deterministic_presentation_adaptation",
+      "original_provider_status": "completed",
+      "original_schema_status": "failed",
+      "adapted_schema_status": "passed",
+      "original_output_sha256": "938063f2a70ee6a5d3b0e6bcd527744ff79910540f17bbb30165aaf0a389e120",
+      "original_validation_sha256": "34a4d8fda7408f736be923eebd20322d4bb5c7d6fb797556cfdf269f4aa4610c",
+      "changes": [
+        {
+          "path": "chapters[0].title",
+          "before": null,
+          "after": "Animated overview",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[1].title",
+          "before": null,
+          "after": "Introduction",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[2].title",
+          "before": null,
+          "after": "Incision access",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[3].title",
+          "before": null,
+          "after": "Abdominal exploration",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[4].title",
+          "before": null,
+          "after": "Lesser sac omentum",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[5].title",
+          "before": null,
+          "after": "Infrapyloric dissection",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[6].title",
+          "before": null,
+          "after": "Suprapyloric dissection",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[7].title",
+          "before": null,
+          "after": "Duodenal transection",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[8].title",
+          "before": null,
+          "after": "Greater curvature",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[9].title",
+          "before": null,
+          "after": "Esophageal dissection",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[10].title",
+          "before": null,
+          "after": "Esophageal transection",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[11].title",
+          "before": null,
+          "after": "Esophageal pursestring",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[12].title",
+          "before": null,
+          "after": "Jejunojejunostomy",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[13].title",
+          "before": null,
+          "after": "Esophagojejunostomy",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[14].title",
+          "before": null,
+          "after": "Excise roux limb end",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[15].title",
+          "before": null,
+          "after": "Inspection hemostasis",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[16].title",
+          "before": null,
+          "after": "Closure",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "chapters[17].title",
+          "before": null,
+          "after": "Postop remarks",
+          "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+        },
+        {
+          "path": "events[20].id",
+          "before": "evt-21-left-gastroepiploic-short-gastrics",
+          "after": "event-021",
+          "reason": "Deterministic ID shortened to schema length; no event references exist in this schema."
+        },
+        {
+          "path": "events[24].id",
+          "before": "evt-25-anterior-esophageal-incision-sutures",
+          "after": "event-025",
+          "reason": "Deterministic ID shortened to schema length; no event references exist in this schema."
+        }
+      ],
+      "narrative_changed": false,
+      "timestamps_changed": false,
+      "additional_model_calls": 0,
+      "derived_chapter_titles": true
+    }
+  }
+}

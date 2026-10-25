@@ -41,3 +41,18 @@ test('late completion after cancellation removes the recreated source', async ()
   assert.equal(removed.length, 0);
   await assert.rejects(cleanupLateUpload({ ...event, blob: { pathname: 'another/source.mp4' } }));
 });
+
+test('late completion preserves a completed workflow until its owner requests deletion', async () => {
+  const event = { blob: { pathname: path }, tokenPayload: JSON.stringify({ job_id: job, pathname: path }) };
+  const removed = [];
+  let requested = false;
+  const read = async p => p.endsWith('/terminal.json') ? { status: 'completed' }
+    : p.endsWith('/request.json') ? { workflow: 'parallel_inspection' }
+    : requested ? { at: 1 } : null;
+  const dependencies = { read, remove: async p => removed.push(p), create: async () => {} };
+  await cleanupLateUpload(event, dependencies);
+  assert.deepEqual(removed, []);
+  requested = true;
+  await cleanupLateUpload(event, dependencies);
+  assert.deepEqual(removed, [path]);
+});

@@ -1,0 +1,387 @@
+{
+  "source": {
+    "url": "https://www.youtube.com/watch?v=Uc-VmUuK-No",
+    "sha256": "04fb9c909a9ab65262d2f834e3d30e8eedeee528b7f0f326f33c872fa9a5bc02",
+    "duration_seconds": 411.0,
+    "media_kind": "published"
+  },
+  "manifest_sha256": "640839b1039f2b1dde2fd5c7001c91e7592d0ea64654520cc74c5db892573f6b",
+  "references_sha256": "0d28dd7992a157607599bbae809bd0ea542b2dd44f3d52eca0e19114071cf18c",
+  "upstream_revision": "e19c9a2cb937e18c3822153c8ebf364d5471142d",
+  "model_requested": "gemini-4-argon",
+  "extension_accounting": {
+    "inspection_sha256": "fc8a644dfe08bcdfdc435101c13a0ec75dcf2e818f71b91cc7611d50ce822afc",
+    "composition_sha256": "13ed97a6e167028c1352b48e8b1108f0b17f8ce10ba2dc436abdd1831f357153",
+    "note": "Question-blind observations, not reference labels. All inspection preparation is additional to TRACER indexing and answer usage.",
+    "segments": [
+      {
+        "sha256": "03eaa6495a4ff3e912fae89d78624bba2692923d5b00c523852c177ea675a0b6",
+        "start_seconds": 0,
+        "end_seconds": 300,
+        "source_start_seconds": 288,
+        "source_end_seconds": 588
+      },
+      {
+        "sha256": "3a9bac2f7e3dac07ec597dc0098879dacf25c5e7b8c39857bf5cd3d0d8173d02",
+        "start_seconds": 300,
+        "end_seconds": 344,
+        "source_start_seconds": 588,
+        "source_end_seconds": 632
+      },
+      {
+        "sha256": "7d47d4f84a70d6d808f0886d22e9b3c648c3dbaeb17d183f7bdd6433b144841b",
+        "start_seconds": 344,
+        "end_seconds": 411,
+        "source_start_seconds": 2398,
+        "source_end_seconds": 2465
+      }
+    ],
+    "preparation": {
+      "model_requested": "gemini-4-argon",
+      "scored": false,
+      "generation_slots_started": 9,
+      "reported_tokens": 64351,
+      "usage_complete": true,
+      "elapsed_seconds": 286.32739204121754,
+      "started_at_utc": "2026-10-25T21:13:05.659852+00:00",
+      "finished_at_utc": "2026-10-25T21:21:07.589867+00:00",
+      "cost_usd": null,
+      "cost_note": "Provider token usage; no verified dollar price or invoice."
+    },
+    "first_pass_usage_separate": {
+      "total_tokens": 198082,
+      "total_cached_tokens": 0,
+      "total_thought_tokens": 53802,
+      "total_input_tokens": 1785,
+      "total_output_tokens": 16456,
+      "total_tool_use_tokens": 126039,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1785
+        }
+      ],
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 16456
+        }
+      ],
+      "tool_use_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 10534
+        },
+        {
+          "modality": "video",
+          "tokens": 115505
+        }
+      ]
+    },
+    "first_pass_prior_attempts_separate": [
+      {
+        "status": "failed",
+        "model_returned": "gemini-4-argon",
+        "navigation_calls": 0,
+        "created_at_utc": "2026-10-25T19:45:28.574604+00:00",
+        "usage": null
+      },
+      {
+        "status": "completed",
+        "model_returned": "gemini-4-argon",
+        "navigation_calls": 3,
+        "created_at_utc": "2026-10-25T19:46:11.482914+00:00",
+        "usage": {
+          "total_tokens": 126692,
+          "total_cached_tokens": 0,
+          "total_thought_tokens": 50330,
+          "total_input_tokens": 611,
+          "total_output_tokens": 790,
+          "total_tool_use_tokens": 74961,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 611
+            }
+          ],
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 790
+            }
+          ],
+          "tool_use_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1939
+            },
+            {
+              "modality": "video",
+              "tokens": 73022
+            }
+          ]
+        }
+      }
+    ],
+    "recovery": {
+      "protocol": "canonical_box_integer_recovery_v1",
+      "original_run_sha256": "cb46433f3787e509d7669babab25707219a5164146e426d87806903348327436",
+      "original_artifact_tree_sha256": "88f3561361e5f8f59728738873a8e31b21cfe2d5dcfa76a998d6255d0d2809f0",
+      "original_status": "incomplete",
+      "module_sha256": "e18c307754db24bf3cc6f6325e35fd4b7fa3b20bd0d96e423c49a893410d9003",
+      "repair_scope": "JSON integer strings in box coordinates only; values and model prose unchanged.",
+      "prior_generation_requests": 8,
+      "prior_reported_tokens": 61353,
+      "max_new_generation_requests": 1,
+      "new_generation_requests": 1,
+      "new_reported_tokens": 2998,
+      "new_usage_complete": true,
+      "elapsed_seconds": 7.644359833095223,
+      "format_repairs": [
+        {
+          "field": "frames.0.region.box_2d.2",
+          "raw_value": "696",
+          "numeric_value": 696
+        }
+      ]
+    }
+  },
+  "build_accounting": {
+    "model_calls": 8,
+    "models_served": [
+      "gemini-4-argon"
+    ],
+    "elapsed_seconds": 60.113314,
+    "cost_usd": null,
+    "usage": {
+      "total_token_count": 58894,
+      "prompt_token_count": 55718,
+      "candidates_token_count": 3176,
+      "thoughts_token_count": null,
+      "cached_content_token_count": null
+    }
+  },
+  "question_accounting": {
+    "agentic": {
+      "elapsed_seconds": 263.13959295721725,
+      "cost_usd": null,
+      "usage": {
+        "total_tokens": 31637,
+        "total_cached_tokens": 0,
+        "total_thought_tokens": 6336,
+        "total_input_tokens": 1959,
+        "total_output_tokens": 1239,
+        "total_tool_use_tokens": 22103
+      }
+    },
+    "tracer": {
+      "elapsed_seconds": 317.5207776669413,
+      "cost_usd": null,
+      "usage": {
+        "total_token_count": 420619,
+        "prompt_token_count": 407667,
+        "candidates_token_count": 11352,
+        "thoughts_token_count": null,
+        "cached_content_token_count": null
+      }
+    },
+    "tracer_recursive": {
+      "elapsed_seconds": 146.2830367088318,
+      "cost_usd": null,
+      "usage": {
+        "total_token_count": 115346,
+        "prompt_token_count": 110702,
+        "candidates_token_count": 3844,
+        "thoughts_token_count": null,
+        "cached_content_token_count": null
+      }
+    }
+  },
+  "reference_review": {
+    "schema_version": 1,
+    "prepared_at_utc": "2026-10-25T21:13:31.743894+00:00",
+    "status": "frozen_before_answering",
+    "reviewer": "AI assistant source review; not a clinician annotation or independent human validation",
+    "source_url": "https://www.youtube.com/watch?v=Uc-VmUuK-No",
+    "scope": "Three visible-event comprehension questions on the exact411second montage of original intervals288–588,588–632,2398–2465. No diagnostic, treatment-quality, staff-productivity, or real elapsed-care claim.",
+    "selection_limit": "The case intervals were selected from an existing model-generated documentary index. The questions and references were then prepared from independently inspected source frames, without viewing the recursive-inspection outputs. This is an exploratory pilot, not a held-out clinical benchmark.",
+    "method": "Viewed uniform source-frame contact sheets: clip01 every20s, clip02 every3s, clip03 every4s; inspected full-resolution frames for cited actions. No inference provider was called for reference creation. Source frame extraction uses25fps validated acquisition count and zero local start; exact source clock offsets are in each acquisition manifest.",
+    "questions_sha256": "949096cd7f1adad09f8730e0c4aa962c336a92ee3e4677628ddbfa63d7bd8568",
+    "references_sha256": "0d28dd7992a157607599bbae809bd0ea542b2dd44f3d52eca0e19114071cf18c",
+    "source_files": [
+      {
+        "status": "completed",
+        "sha256": "03eaa6495a4ff3e912fae89d78624bba2692923d5b00c523852c177ea675a0b6",
+        "duration_seconds": 300.0,
+        "source_offset_seconds": 288.0
+      },
+      {
+        "status": "completed",
+        "sha256": "3a9bac2f7e3dac07ec597dc0098879dacf25c5e7b8c39857bf5cd3d0d8173d02",
+        "duration_seconds": 44.0,
+        "source_offset_seconds": 588.0
+      },
+      {
+        "status": "completed",
+        "sha256": "7d47d4f84a70d6d808f0886d22e9b3c648c3dbaeb17d183f7bdd6433b144841b",
+        "duration_seconds": 67.0,
+        "source_offset_seconds": 2398.0
+      }
+    ],
+    "items": [
+      {
+        "id": 0,
+        "answer": "B",
+        "reason": "A blue-gloved hand holds a white cabled probe against exposed abdominal skin; the nearby garment label reads ULTRASOUND. This establishes the visible action, not any scan finding.",
+        "evidence": [
+          {
+            "local_seconds": 140,
+            "original_seconds": 428,
+            "montage_seconds": 140,
+            "frame_sha256": "10f531c00df464667ba3b4617955049a04affc6f93315dd63cbd72dbd445907b"
+          },
+          {
+            "local_seconds": 8,
+            "original_seconds": 2406,
+            "montage_seconds": 352,
+            "frame_sha256": "bb5fda0a962be223002194b3203c5246fdd9607d84a2d78aa79239e7523cf420"
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "answer": "C",
+        "reason": "Successive frames show staff surrounding a supine patient on a wheeled trolley, moving along the treatment area and through the doorway before the exterior shot. No destination or clinical outcome is inferred.",
+        "evidence": [
+          {
+            "local_seconds": 27,
+            "original_seconds": 615,
+            "montage_seconds": 327,
+            "frame_sha256": "a4b118152589ebb519e3669754b5a4a763da24e1f16c634fe5e6e7f4f7ef7747"
+          },
+          {
+            "local_seconds": 30,
+            "original_seconds": 618,
+            "montage_seconds": 330,
+            "frame_sha256": "a50ae9710c4cf3137d61608703e1e90d191ddbc06ebb4d80dea8a6167493ca19"
+          },
+          {
+            "local_seconds": 36,
+            "original_seconds": 624,
+            "montage_seconds": 336,
+            "frame_sha256": "2a7b175c4eac812665efbbca2586139fc25dd461987a9af4f2c0a77b1a09daf1"
+          },
+          {
+            "local_seconds": 39,
+            "original_seconds": 627,
+            "montage_seconds": 339,
+            "frame_sha256": "a10c718cd5ebe0ec90b727ec25aaec605f2c68d1b203a89343858d88ef3c222c"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "answer": "D",
+        "reason": "The final excerpt contains hospital bedside footage, then outdoor lawn/garden footage with small dogs, then a sofa scene. Interview close-ups intervene. This is edited screen order; it does not establish elapsed care time or identity from appearance alone.",
+        "evidence": [
+          {
+            "local_seconds": 0,
+            "original_seconds": 2398,
+            "montage_seconds": 344,
+            "frame_sha256": "96c98aeddd8bdddef5f228ce21436b3243709015e84e7c8de843172bce627b2a"
+          },
+          {
+            "local_seconds": 28,
+            "original_seconds": 2426,
+            "montage_seconds": 372,
+            "frame_sha256": "c240c25118b690d78b1edb45f65a8ae6ec11f116f5c121bd8faf3c6f982fe12d"
+          },
+          {
+            "local_seconds": 32,
+            "original_seconds": 2430,
+            "montage_seconds": 376,
+            "frame_sha256": "0a4d67cd50a459c9db4a75295b349cbe03216eb506b9ca9d2a2888df96256d9e"
+          },
+          {
+            "local_seconds": 40,
+            "original_seconds": 2438,
+            "montage_seconds": 384,
+            "frame_sha256": "9b894bd717678f639990b2c173232b37efe832276369b45c6ef2711191f67670"
+          },
+          {
+            "local_seconds": 52,
+            "original_seconds": 2450,
+            "montage_seconds": 396,
+            "frame_sha256": "3a356a62dda3c932bc03249dfcafc4cd7140a6eb6b3e1699c049f2ad853da95f"
+          },
+          {
+            "local_seconds": 64,
+            "original_seconds": 2462,
+            "montage_seconds": 408,
+            "frame_sha256": "ce155bf681d9ff121e38ebc29591c19414d04580cd421dec4d05a74174bf4f85"
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "One source, fixed option and arm order; not the paper's rotated evaluation or a clinical/population accuracy claim.",
+    "Same source content; TRACER uses transcoded clips and a 5-fps video tool, direct Argon uses native agentic navigation.",
+    "TRACER generation defaults and direct medium-thinking/8192-token cap are different; this is not a compute-matched ablation.",
+    "Indexing is a separate one-time cost. Missing usage and invoice dollars remain unknown."
+  ],
+  "publication_review": "AI-assisted source/output review, not clinician validation.",
+  "paper": {
+    "schema_version": 1,
+    "kind": "external_published_reference",
+    "title": "TRACER: A Multimodal Harness for Patient Care in Hospitals",
+    "source": "https://arxiv.org/html/2610.21266v1",
+    "version": "arXiv 2610.21266v1, 2026-10-15",
+    "citation_section": "Table 1; Sections 2.5 and 3.3",
+    "metric": "Multiple-choice QA accuracy (%), averaged over five answer placements",
+    "caveats": [
+      "61.0 vs 49.3 is the same-backbone comparison; 76.9 uses a different stronger backbone.",
+      "These are published external results, not an Argon arm or a reproduction.",
+      "Our edited public footage, no-EHR evidence, questions, fixed option order and models differ. Do not average or rank these scores together with our pilot.",
+      "The paper does not provide an Argon API usage or dollar-cost result for this source."
+    ],
+    "api_tokens": null,
+    "api_cost_usd": null,
+    "verified_at_utc": "2026-10-25T21:14:38.699043+00:00",
+    "dataset": {
+      "name": "TRAJECTORY-144",
+      "questions": 144,
+      "patient_stays": 2,
+      "video_hours": 264,
+      "evidence": "Continuous ICU video and linked EHR",
+      "answer_placements": 5,
+      "raw_inputs_public": false
+    },
+    "results": [
+      {
+        "system": "Long-context VLM,475 frames + EHR",
+        "backbone": "Gemini 3.1 Flash Lite",
+        "video": 41.8,
+        "ehr": 83.8,
+        "cross_modal": 40.0,
+        "overall": 49.3
+      },
+      {
+        "system": "TRACER",
+        "backbone": "Gemini 3.1 Flash Lite",
+        "video": 53.9,
+        "ehr": 96.2,
+        "cross_modal": 45.0,
+        "overall": 61.0
+      },
+      {
+        "system": "TRACER",
+        "backbone": "Gemini 3.5 Flash",
+        "video": 72.0,
+        "ehr": 99.2,
+        "cross_modal": 72.5,
+        "overall": 76.9
+      }
+    ]
+  }
+}

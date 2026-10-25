@@ -146,6 +146,27 @@ def test_both_arms_receive_identical_questions_without_loading_references(fixtur
     assert len(calls) == 4
 
 
+def test_declared_extension_arm_is_scored_without_changing_default_arms(fixture):
+    def runner(prompt, prepared, folder):
+        return {"answer": "Answer: A", "status": "completed", "usage": None}
+
+    out = fixture.root / "extended"
+    extension = {"tracer_recursive": {"inspection_sha256": "frozen",
+                 "preparation": {"reported_tokens": 42, "usage_complete": False},
+                 "first_pass_usage_separate": {"total_tokens": 100},
+                 "first_pass_prior_attempts_separate": [{"usage": None}]}}
+    prepared = bench.run(fixture.path, out, runners={name: runner for name in (*bench.ARMS, "tracer_recursive")},
+                         inspector=inspector, extensions=extension)
+    assert prepared["arms"] == ["agentic", "tracer", "tracer_recursive"]
+    report = bench.score(out, fixture.refs, fixture.root / "score.json")
+    assert set(report["trials"]) == set(prepared["arms"])
+    assert report["completeness"]["tracer_recursive"]["completed"] == 2
+    assert report["extension_accounting"] == extension
+    assert bench.read(fixture.root / "score.json")["extension_accounting"] == extension
+    assert report["question_accounting"]["tracer_recursive"]["usage"] is None
+    assert bench.ARMS == ("agentic", "tracer")
+
+
 def test_uncertain_failure_is_saved_without_retry_or_further_calls(fixture):
     calls = []
 

@@ -120,9 +120,7 @@ export function createDocumentaryTimeline({ data, onSelect, onSeek, document = g
                 tr.onclick = () => jumpToManualEvent(e);
                 const tdSrc = document.createElement('td');
                 tdSrc.className = 'source-cell';
-                // Short label ("Case 1"); the full storyline name stays on hover and in the timeline lanes.
-                tdSrc.textContent = String(e.source).split(':')[0];
-                tdSrc.title = e.source;
+                tdSrc.textContent = e.source;
                 const tdStart = document.createElement('td');
                 tdStart.className = 'time-cell';
                 tdStart.textContent = _formatManualPT(e.start_utc);
@@ -130,16 +128,7 @@ export function createDocumentaryTimeline({ data, onSelect, onSeek, document = g
                 tdEnd.className = 'time-cell';
                 tdEnd.textContent = e.end_utc ? _formatManualPT(e.end_utc) : '—';
                 const tdText = document.createElement('td');
-                const at = String(e.text).indexOf(' Uncertainty:');
-                if (at > 0) {
-                    tdText.append(document.createTextNode(e.text.slice(0, at)));
-                    const unc = document.createElement('span');
-                    unc.className = 'row-uncertainty';
-                    unc.textContent = e.text.slice(at + 1);
-                    tdText.appendChild(unc);
-                } else {
-                    tdText.textContent = e.text;
-                }
+                tdText.textContent = e.text;
                 tr.appendChild(tdSrc);
                 tr.appendChild(tdStart);
                 tr.appendChild(tdEnd);

@@ -57,3 +57,25 @@ class BlobStore:
             blob.delete_blob(path)
         except errors.BlobNotFoundError:
             pass
+
+    def put_file(self, path, source, content_type):
+        """Create an immutable binary artifact, never replace another attempt."""
+        with source.open('rb') as stream:
+            blob.put_blob(path, stream, access='private', content_length=source.stat().st_size,
+                          content_type=content_type, add_random_suffix=False,
+                          allow_overwrite=False, cache_control_max_age=60)
+
+    def read_range(self, path, start, end):
+        """Return a bounded range without exposing private Blob URLs to browsers."""
+        output, position = bytearray(), 0
+        with blob.stream_blob(self._url(path), access='private') as response:
+            for chunk in response:
+                after = position + len(chunk)
+                if after > start:
+                    output.extend(chunk[max(0, start-position):max(0, min(len(chunk), end+1-position))])
+                position = after
+                if position > end:
+                    break
+        if len(output) != end-start+1:
+            raise ValueError('Stored media length differs from its manifest.')
+        return bytes(output)

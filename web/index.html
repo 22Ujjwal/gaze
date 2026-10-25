@@ -1,55 +1,98 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore long recordings, inspect timestamped observations and return to the source with Argon Hospital.">
-  <meta name="theme-color" content="#142c2a">
-  <title>Argon Hospital — From recording to evidence</title>
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/study.css">
-</head>
-<body class="study-page overview-page">
-  <a class="skip" href="#main">Skip to overview</a>
-  <header class="site-header workspace-nav">
-    <a class="brand" href="/" aria-label="Argon Hospital home"><img src="/assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
-    <nav aria-label="Main navigation"><a href="/" aria-current="page">Overview</a><a href="/documentary/">Documentary</a><a href="/tracer/">TRACER run</a><a href="/benchmark/">Benchmark</a><a href="/analyze/">Live demo</a></nav>
-    <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Code ↗</a>
-  </header>
-  <main id="main" class="study">
-    <section class="study-intro" aria-labelledby="study-title">
-      <h1 id="study-title">From recording to evidence.</h1>
-      <p class="study-lead">Click any moment in a 2-hour recording and jump to the exact source scene.</p>
-    </section>
-
-    <section class="overview-recording" aria-labelledby="source-title" id="s-recording">
-      <div class="overview-player">
-        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Uc-VmUuK-No" title="Emergency documentary — original recording" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="video-footer"><span>Original source · 2 hr 6 min</span><a href="https://www.youtube.com/watch?v=Uc-VmUuK-No" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Choose a recording, follow its case timeline and inspect the source evidence behind saved Argon results."
+    />
+    <meta name="theme-color" content="#142c2a" />
+    <title>Argon Hospital — Case evidence</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/study.css" />
+    <script type="module" src="/cases/catalog.js"></script>
+  </head>
+  <body class="study-page overview-page">
+    <a class="skip" href="#main">Skip to recordings</a>
+    <header class="site-header workspace-nav">
+      <a class="brand" href="/" aria-label="Argon Hospital home"
+        ><img src="/assets/mark.svg" alt="" width="34" height="34" /><span
+          >Argon<span class="brand-light">Hospital</span></span
+        ></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="/" aria-current="page">Overview</a
+        ><a href="/library/">Library</a><a href="/benchmark/">Benchmark</a><a href="/analyze/">Live demo</a>
+      </nav>
+      <a
+        class="repo-link"
+        href="https://github.com/Ali-Maq/argon-hospital"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Code ↗</a
+      >
+    </header>
+    <main id="main" class="study">
+      <section class="study-intro">
+        <p class="eyebrow">VIDEO → CLIPS → FRAMES & CROPS</p>
+        <h1>Look closer at the video.</h1>
+        <p class="study-lead">
+          Choose a recording to explore its clips and original source pixels.
+        </p>
+      </section>
+      <div id="catalog-error" class="page-message" role="alert" hidden>
+        Recordings could not be loaded. Please reload.
       </div>
-      <div class="overview-recording-copy">
-        <h2 id="source-title">Inside the documentary</h2>
-        <p id="evidence-title">12 case stories, 77 events, 21 chapters. Select one to jump to that moment.</p>
-        <a class="overview-primary" href="/documentary/">Open the timeline & evidence →</a>
-        <p class="overview-note">Saved, model-reported, not verified.</p>
+      <section id="source-cards" class="source-cards" aria-label="Recordings">
+        <p class="loading-note" role="status">Loading saved source records…</p>
+      </section>
+      <section
+        id="workflow"
+        class="workflow-strip"
+        aria-labelledby="workflow-title"
+      >
+        <h2 id="workflow-title">From recording to evidence</h2>
+        <ol class="inspection-steps">
+          <li>
+            <span class="step-number">01</span>
+            <h3>Video</h3>
+            <p>Full recording</p>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <h3>Clips</h3>
+            <p>Selected moments</p>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <h3>Frames & crops</h3>
+            <p>Original source pixels</p>
+          </li>
+        </ol>
+        <p class="study-caption">
+          Model observations, not verified clinical findings.
+        </p>
+      </section>
+      <div class="overview-bottom">
+        <a href="/benchmark/">Compare saved runs and API usage →</a
+        ><a href="/analyze/">Analyze your own permitted demo video →</a>
       </div>
-    </section>
-
-    <section id="workflow" class="study-section overview-workflow" aria-labelledby="comparison-title">
-      <details class="inline-help"><summary id="comparison-title"><span class="t">How it works</span><span class="peek">Whole-video analysis today · source clip playback · frame pass planned</span></summary>
-      <ol class="inspection-steps">
-        <li><span class="step-number">01 / AVAILABLE</span><h3>Watch the whole video</h3><p>A timestamped account of the full recording.</p></li>
-        <li><span class="step-number">02 / SOURCE PLAYBACK</span><h3>Inspect key clips</h3><p>Pick an event, watch the original scene.</p></li>
-        <li><span class="step-number">03 / PLANNED MODEL PASS</span><h3>Check selected frames</h3><p>A separate pass would check frames before answering.</p></li>
-      </ol>
-      <p class="study-caption">Today’s demo runs whole-video analysis. Clip, frame and crop passes are planned.</p>
-      </details>
-    </section>
-
-    
-  </main>
-  <footer><span class="footer-brand">Argon Hospital</span><span>Built with <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a> and Gemini Argon</span><span>Research prototype · Source evidence before scores</span></footer>
-  <script src="/assets/shell.js" defer></script>
-</body>
+    </main>
+    <footer>
+      <span class="footer-brand">Argon Hospital</span
+      ><span
+        >Built with
+        <a
+          href="https://github.com/zanedurante/tracer-harness"
+          target="_blank"
+          rel="noopener noreferrer"
+          >TRACER ↗</a
+        >
+        and Gemini Argon</span
+      ><span>Research prototype · Evidence before conclusions</span>
+    </footer>
+    <script src="/assets/shell.js" defer></script>
+  </body>
 </html>

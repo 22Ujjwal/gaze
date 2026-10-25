@@ -138,6 +138,25 @@ function decorateLanes() {
   }
 }
 
+// Table rows: short "Case N" source label, and the uncertainty note set apart from the event text.
+function decorateRows() {
+  const body = el('manualEventsTableBody');
+  for (const row of body.querySelectorAll('tr:not([data-short])')) {
+    row.dataset.short = '1';
+    const src = row.querySelector('.source-cell');
+    if (src) { src.title = src.textContent; src.textContent = src.textContent.split(':')[0]; }
+    const text = row.lastElementChild;
+    const note = text && text.textContent.indexOf(' Uncertainty:');
+    if (note > 0) {
+      const full = text.textContent;
+      const span = document.createElement('span');
+      span.className = 'row-uncertainty';
+      span.textContent = full.slice(note + 1);
+      text.replaceChildren(document.createTextNode(full.slice(0, note)), span);
+    }
+  }
+}
+
 function buildLanes() {
   const stack = el('manualEventsStack');
   const marker = el('positionMarker');
@@ -146,6 +165,8 @@ function buildLanes() {
   new MutationObserver(decorateLanes).observe(stack, { childList: true });
   new MutationObserver(sync).observe(marker, { attributes: true, attributeFilter: ['style', 'hidden'] });
   decorateLanes();
+  new MutationObserver(decorateRows).observe(el('manualEventsTableBody'), { childList: true });
+  decorateRows();
   sync();
 }
 
