@@ -55,7 +55,10 @@ class PublicDemoTest(unittest.TestCase):
             self.assertLessEqual(event["end_seconds"], data["source"]["duration_seconds"])
         page = (WEB / "tracer" / "index.html").read_text()
         self.assertIn("Local video not published", page)
-        self.assertNotIn("<video", page)
+        self.assertIn("<video", page)
+        app = (WEB / "tracer" / "app.js").read_text()
+        self.assertIn("['127.0.0.1', 'localhost']", app)
+        self.assertIn("./source.mp4", app)
 
     def test_usage_reconciles_and_missing_cost_stays_unknown(self):
         run = self.data["tracer_run"]

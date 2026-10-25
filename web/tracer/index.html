@@ -30,13 +30,14 @@
       <div class="workspace-heading"><div><p class="eyebrow">RECORDING WORKSPACE</p><h2 id="timelineTitle">The Pitt — S01E04</h2></div><span class="source-label">Single source · Saved analysis</span></div>
       <div class="recording-grid">
         <div class="source-column">
-          <div class="local-source-card" role="img" aria-label="Local source video is not published on this site">
+          <div class="video-frame local-video-frame" id="localVideoFrame" hidden><video id="sourcePlayer" controls preload="metadata" playsinline aria-label="The Pitt S01E04 local source video"></video></div>
+          <div class="local-source-card" id="protectedSource" role="img" aria-label="Local source video is not published on this site">
             <img src="../assets/mark.svg" alt="" width="54" height="54">
             <p class="eyebrow">SOURCE PROTECTED</p>
             <h3>Local video not published</h3>
             <p>The analysis is shareable here. The copyrighted source file remains on the investigator’s machine and is not hosted by this site.</p>
           </div>
-          <div class="video-footer"><span>Saved result · Text evidence only</span><span class="mono">49:42.56</span></div>
+          <div class="video-footer"><span id="playbackState">Saved result · Text evidence only</span><span class="mono">49:42.56</span></div>
         </div>
         <aside class="caption-column" aria-labelledby="captionHeading">
           <p class="eyebrow">SELECTED SOURCE INTERVAL</p><h3 id="selectedRange">00:11–01:07</h3>
