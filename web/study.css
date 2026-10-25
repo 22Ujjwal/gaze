@@ -436,3 +436,14 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 .paper-stat span{font-size:13px;color:var(--muted)}
 .paper-stat p{flex-basis:100%;margin:4px 0 0;font-size:14px;color:var(--muted)}
 @media (min-width:761px){.paper-stat p{flex-basis:auto;align-self:center;max-width:32ch}}
+
+/* Step 10: analyze shortcut buttons, compact features legend. */
+.peek{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 0;font-size:14px;color:var(--muted)}
+.peek .secondary-button{margin:0}
+.status-guide{gap:8px 32px;margin:8px 0 20px}
+.status-guide article{border-top:0;padding-top:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.status-guide article p{margin:0;font-size:13px}
+.page-heading .peek{display:flex;max-width:none}
+.peek .secondary-button{display:inline-flex;width:auto;min-height:36px;padding:0 16px;align-items:center}
+.status-guide article{flex-wrap:nowrap;align-items:flex-start}
+.status-guide article .state{flex:none}
