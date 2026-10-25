@@ -1,5 +1,6 @@
 import { renderAnalysis } from '../assets/state.mjs';
 import { elapsed } from '../tracer/source-time.mjs';
+import { createLocalRecording } from '../assets/local-recording.mjs';
 
 const byId = id => document.getElementById(id);
 const localPlayback = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
@@ -7,6 +8,37 @@ let season;
 let selected;
 let player;
 let sourceCheck;
+
+const localRecording = createLocalRecording({
+  input: byId('localRecording'), status: byId('localRecordingStatus'),
+  useUnverified: byId('useUnverifiedRecording'),
+  onReset() {
+    sourceCheck?.abort();
+    sourceCheck = null;
+    unavailableVideo('Open your recording', 'Choose the matching episode to play it beside the saved analysis.');
+    if (selected) renderSelectedEvidence();
+  },
+  onReady(url, { verified }) {
+    bindPlayback(url, verified ? 'Verified source · local playback' : 'Local copy · alignment unverified');
+  },
+});
+
+function bindPlayback(url, label) {
+  const episode = selected;
+  player = byId('libraryVideo');
+  player.src = url;
+  player.setAttribute('aria-label', `${episode.source.title} local source video`);
+  player.onerror = () => {
+    if (selected !== episode) return;
+    unavailableVideo('Original video unavailable', 'This file could not play. Choose a browser-compatible MP4, WebM or MOV copy.');
+    renderSelectedEvidence();
+  };
+  player.load();
+  byId('libraryVideoFrame').hidden = false;
+  byId('libraryProtected').hidden = true;
+  byId('playbackLabel').textContent = label;
+  renderSelectedEvidence();
+}
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -29,11 +61,11 @@ function seekAndPlay(seconds) {
   const seek = () => {
     player.currentTime = target;
     const play = () => player.play().catch(() => {});
-    if (player.seeking) player.addEventListener('seeked', play, { once: true });
+    if (player.seeking) player.onseeked = () => { player.onseeked = null; play(); };
     else play();
   };
   if (player.readyState >= HTMLMediaElement.HAVE_METADATA) seek();
-  else player.addEventListener('loadedmetadata', seek, { once: true });
+  else player.onloadedmetadata = () => { player.onloadedmetadata = null; seek(); };
 }
 
 function renderShelf() {
@@ -79,6 +111,8 @@ function renderSelectedEvidence() {
 function unavailableVideo(title, detail) {
   const video = byId('libraryVideo');
   video.onerror = null;
+  video.onloadedmetadata = null;
+  video.onseeked = null;
   video.pause();
   video.removeAttribute('src');
   video.load();
@@ -108,19 +142,7 @@ async function checkLocalSource(episode) {
     if (!response.ok || !/^video\//i.test(response.headers.get('Content-Type') || '')) {
       throw new Error('Original video is not available');
     }
-    player = byId('libraryVideo');
-    player.src = path;
-    player.setAttribute('aria-label', `${episode.source.title} local source video`);
-    player.onerror = () => {
-      if (selected !== episode) return;
-      unavailableVideo('Original video unavailable', 'This server could not play the original recording. Its saved analysis and provenance remain available below.');
-      renderSelectedEvidence();
-    };
-    player.load();
-    byId('libraryVideoFrame').hidden = false;
-    byId('libraryProtected').hidden = true;
-    byId('playbackLabel').textContent = 'Local source · timestamps seek playback';
-    renderSelectedEvidence();
+    bindPlayback(path, 'Local server copy · alignment unverified');
   } catch {
     if (sourceCheck !== controller || selected !== episode) return;
     unavailableVideo('Original video unavailable', 'This server does not provide this episode’s original recording. Its saved analysis and provenance remain available below.');
@@ -144,6 +166,7 @@ function selectEpisode(id, shouldScroll = false) {
   sourceCheck?.abort();
   sourceCheck = null;
   selected = season.episodes.find(episode => episode.id === id) || season.episodes[0];
+  localRecording.selectSource(selected.source);
   unavailableVideo(localPlayback ? 'Checking original video…' : 'Original video not published',
     localPlayback ? 'Checking whether this server provides the selected recording. Saved analysis is available below.'
       : 'This site does not host the original recording. Its saved analysis and provenance remain available below.');

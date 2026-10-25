@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -38,11 +39,17 @@ async function harness(t, { head = async () => ({ ok: false, headers: new Header
   origin = 'http://127.0.0.1:8100', episodes = Array.from({ length: 6 }, (_, i) => episode(i + 1)) } = {}) {
   const dom = new JSDOM(html, { url: `${origin}/library/`, runScripts: 'outside-only' });
   t.after(() => dom.window.close());
-  const w = dom.window, calls = [];
+  const w = dom.window, calls = [], objectUrls = [], revokedUrls = [];
   w.HTMLElement.prototype.scrollIntoView = () => {};
   w.HTMLMediaElement.prototype.pause = () => {};
   w.HTMLMediaElement.prototype.load = () => {};
   w.HTMLMediaElement.prototype.play = async () => {};
+  w.URL.createObjectURL = file => {
+    const url = `blob:local-recording-${objectUrls.length}`;
+    objectUrls.push({ file, url });
+    return url;
+  };
+  w.URL.revokeObjectURL = url => revokedUrls.push(url);
   w.fetch = async (path, options = {}) => {
     calls.push({ path, ...options });
     if (path === '/tracer/season.json') return { ok: true, json: async () => ({
@@ -53,7 +60,11 @@ async function harness(t, { head = async () => ({ ok: false, headers: new Header
   w.eval(bundle.outputFiles[0].text);
   const $ = id => w.document.getElementById(id);
   await until(() => !$('episodeDetail').hidden);
-  return { w, $, calls };
+  const chooseFile = file => {
+    Object.defineProperty($('localRecording'), 'files', { configurable: true, value: [file] });
+    $('localRecording').dispatchEvent(new w.Event('change'));
+  };
+  return { w, $, calls, objectUrls, revokedUrls, chooseFile };
 }
 
 test('missing local originals retain the saved analysis without a broken player or seek buttons', async t => {
@@ -126,4 +137,66 @@ test('an unsafe source path is not probed or replaced with an unrelated job sour
   assert.equal(h.calls.length, 1);
   assert.equal(h.$('libraryAvailabilityTitle').textContent, 'Original video unavailable');
   assert.equal(h.$('libraryVideo').hasAttribute('src'), false);
+});
+
+test('public library requires opt-in for a different copy and enables local event and report seeking', async t => {
+  const h = await harness(t, { origin: 'https://argon-hospital.vercel.app' });
+  const file = new Blob(['a different local encoding']);
+  h.chooseFile(file);
+  await until(() => !h.$('useUnverifiedRecording').hidden);
+  assert.equal(h.$('libraryVideo').hasAttribute('src'), false);
+  assert.equal(h.$('eventList').querySelector('button').disabled, true);
+  assert.equal(h.objectUrls.length, 0);
+  h.$('useUnverifiedRecording').click();
+  assert.equal(h.$('libraryVideo').getAttribute('src'), 'blob:local-recording-0');
+  assert.equal(h.objectUrls[0].file, file);
+  assert.equal(h.$('libraryVideoFrame').hidden, false);
+  assert.match(h.$('localRecordingStatus').textContent, /alignment unverified/);
+  assert.match(h.$('playbackLabel').textContent, /alignment unverified/);
+  assert.equal(h.$('resultHash').textContent, '1'.repeat(64));
+  Object.defineProperty(h.$('libraryVideo'), 'readyState', { configurable: true, value: 1 });
+  h.$('eventList').querySelector('button').click();
+  assert.equal(h.$('libraryVideo').currentTime, 30);
+  h.$('libraryVideo').currentTime = 0;
+  h.$('libraryReport').querySelector('.timestamp').click();
+  assert.equal(h.$('libraryVideo').currentTime, 30);
+  assert.equal(h.calls.length, 1, 'Only the saved season JSON is fetched');
+  h.$('episodeShelf').querySelectorAll('button')[1].click();
+  assert.deepEqual(h.revokedUrls, ['blob:local-recording-0']);
+  assert.equal(h.$('libraryVideo').hasAttribute('src'), false);
+  assert.equal(h.$('libraryVideoFrame').hidden, true);
+  assert.equal(h.$('eventList').querySelector('button').disabled, true);
+  assert.equal(h.$('libraryReport').querySelector('.timestamp'), null);
+  assert.equal(h.$('resultHash').textContent, '2'.repeat(64));
+  assert.equal(h.calls.length, 1, 'Changing episodes does not upload or fetch a private recording');
+});
+
+test('public library automatically binds an exact source while preserving the saved source identity', async t => {
+  const episodes = Array.from({ length: 6 }, (_, i) => episode(i + 1));
+  const hash = createHash('sha256').update('exact recording').digest('hex');
+  episodes[0].source.sha256 = hash;
+  const h = await harness(t, { origin: 'https://argon-hospital.vercel.app', episodes });
+  h.chooseFile(new Blob(['exact recording']));
+  await until(() => h.$('libraryVideo').hasAttribute('src'));
+  assert.equal(h.$('libraryVideo').getAttribute('src'), 'blob:local-recording-0');
+  assert.equal(h.$('useUnverifiedRecording').hidden, true);
+  assert.match(h.$('playbackLabel').textContent, /Verified source/);
+  assert.equal(h.$('resultHash').textContent, hash);
+  assert.equal(episodes[0].source.sha256, hash);
+  assert.equal(h.calls.length, 1);
+});
+
+test('a pending localhost source check cannot replace a user-selected library recording', async t => {
+  let finishHead;
+  const h = await harness(t, { head: () => new Promise(resolve => { finishHead = resolve; }) });
+  h.chooseFile(new Blob(['selected local copy']));
+  assert.equal(h.calls[1].signal.aborted, true);
+  await until(() => !h.$('useUnverifiedRecording').hidden);
+  h.$('useUnverifiedRecording').click();
+  finishHead({ ok: true, headers: new Headers({ 'Content-Type': 'video/mp4' }) });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.$('libraryVideo').getAttribute('src'), 'blob:local-recording-0');
+  assert.match(h.$('playbackLabel').textContent, /alignment unverified/);
+  assert.equal(h.$('resultHash').textContent, '1'.repeat(64));
+  assert.equal(h.calls.length, 2, 'Only the season JSON and pre-existing HEAD were requested');
 });

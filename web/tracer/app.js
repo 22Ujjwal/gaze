@@ -1,5 +1,6 @@
 import { renderAnalysis } from '../assets/state.mjs';
 import { elapsed } from './source-time.mjs';
+import { createLocalRecording } from '../assets/local-recording.mjs';
 
 const byId = id => document.getElementById(id);
 const localPlayback = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
@@ -7,6 +8,36 @@ let data = null;
 let season = null;
 let player = null;
 let sourceCheck = null;
+
+const localRecording = createLocalRecording({
+  input: byId('localRecording'), status: byId('localRecordingStatus'),
+  useUnverified: byId('useUnverifiedRecording'),
+  onReset() {
+    sourceCheck?.abort();
+    sourceCheck = null;
+    unavailableVideo('Open your recording', 'Choose the matching episode to play it beside the saved analysis.');
+  },
+  onReady(url, { verified }) {
+    bindPlayback(url, verified ? 'Verified source · local playback' : 'Local copy · alignment unverified');
+  },
+});
+
+function bindPlayback(url, label) {
+  const episode = data;
+  player = byId('sourcePlayer');
+  player.src = url;
+  player.setAttribute('aria-label', `${episode.source.title} local source video`);
+  player.onerror = () => {
+    if (data !== episode) return;
+    unavailableVideo('Original video unavailable', 'This file could not play. Choose a browser-compatible MP4, WebM or MOV copy.');
+  };
+  player.ontimeupdate = () => showPosition(player.currentTime);
+  player.onloadedmetadata = () => { player.currentTime = Number(byId('sourceSeek').value); };
+  player.load();
+  byId('localVideoFrame').hidden = false;
+  byId('protectedSource').hidden = true;
+  byId('playbackState').textContent = label;
+}
 
 function eventAt(seconds) {
   const position = Math.max(0, Math.min(data.source.duration_seconds, seconds));
@@ -91,12 +122,11 @@ function hydratePage() {
 function chooseEpisode(episodeId) {
   const episode = season.episodes.find(item => item.id === episodeId);
   if (!episode) return;
-  sourceCheck?.abort();
-  sourceCheck = null;
+  data = episode;
+  localRecording.selectSource(data.source);
   unavailableVideo(localPlayback ? 'Checking original video…' : 'Original video not published',
     localPlayback ? 'Checking whether this server provides the selected recording. The saved timeline remains available.'
       : 'This site does not host the original recording. Explore its saved timeline and model report below.');
-  data = episode;
   const url = new URL(window.location.href);
   url.searchParams.set('episode', episode.id);
   window.history.replaceState(null, '', url);
@@ -150,19 +180,7 @@ async function checkLocalPlayback(episode) {
     if (!response.ok || !/^video\//i.test(response.headers.get('Content-Type') || '')) {
       throw new Error('Original video is not available');
     }
-    player = byId('sourcePlayer');
-    player.src = path;
-    player.setAttribute('aria-label', `${episode.source.title} local source video`);
-    player.onerror = () => {
-      if (data !== episode) return;
-      unavailableVideo('Original video unavailable', 'This server could not play the original recording. Its saved timeline and model report remain available.');
-    };
-    player.ontimeupdate = () => showPosition(player.currentTime);
-    player.onloadedmetadata = () => { player.currentTime = Number(byId('sourceSeek').value); };
-    player.load();
-    byId('localVideoFrame').hidden = false;
-    byId('protectedSource').hidden = true;
-    byId('playbackState').textContent = 'Local source · playback follows timeline';
+    bindPlayback(path, 'Local server copy · alignment unverified');
   } catch {
     if (sourceCheck !== controller || data !== episode) return;
     unavailableVideo('Original video unavailable', 'This server does not provide this episode’s original recording. Its saved timeline and model report remain available.');

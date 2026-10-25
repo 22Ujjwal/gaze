@@ -311,7 +311,7 @@ class PublicDemoTest(unittest.TestCase):
         actual = {str(path.relative_to(output)) for path in output.rglob("*") if path.is_file()}
         self.assertEqual(actual, expected)
         for name in expected:
-            if (WEB / name).is_file() and name != 'analyze/app.js':
+            if (WEB / name).is_file() and name not in {'analyze/app.js', 'tracer/app.js', 'library/app.js'}:
                 self.assertEqual((output / name).read_bytes(), (WEB / name).read_bytes())
             if name.endswith(('.json', '.html', '.js', '.mjs')):
                 forbidden = re.search(r'/Users/|AIza[0-9A-Za-z_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----\s+[A-Za-z0-9+/]{32,}', (output / name).read_text())
