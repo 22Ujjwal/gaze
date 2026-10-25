@@ -1,14 +1,24 @@
 # Argon Hospital: video evidence workflow
 
-Status: local TRACER workflow, whole-video Argon CLI and static saved-result
-frontend implemented, October 25, 2026. Hosted live jobs and a matched accuracy
-evaluation remain open work.
+Status: local TRACER workflow, whole-video Argon CLI, local recording-upload app
+and static saved-result frontend implemented, October 25, 2026. Full-stay data
+integration, hosted live jobs and matched accuracy evaluation remain open work.
 
 ## Goal and boundaries
 
-Let someone ask what happened in a hospital scene and inspect the supporting
-source interval, model/tool responses and usage. Compare a complete-video Argon
-context with TRACER's minute-level retrieval workflow using the same questions.
+Deliver the released TRACER workflow as an inspectable application: aligned
+camera views and optional clinical records; minute-level actions and captions;
+hourly reports; eleven evidence tools; a question-answering agent; and the
+paper's evaluation and cohort-analysis workflows. Every answer should be
+traceable to the evidence actually returned by tools.
+
+[TRACER_PARITY.md](TRACER_PARITY.md) is the complete source-backed capability
+map. It includes data contracts, evaluation requirements and upstream behavior
+that needs to stay visible. A capability available upstream is not automatically
+integrated or validated here. Original clinical study data are unavailable.
+
+Add a complete-video Argon comparison using the same source and questions. This
+is an extension, not a replacement for the paper's structured workflow.
 The [product plan](PRODUCT_PLAN.md) defines team ownership and milestones; the
 [project board](https://github.com/users/Ali-Maq/projects/2/) tracks delivery.
 
@@ -23,7 +33,7 @@ reproduce SDBench or MAI-DxO.
 ```text
 Original audiovisual file
   |
-  +-> Whole-video CLI
+  +-> Whole-video CLI / local upload job
   |     -> Files upload -> token preflight -> one Argon generation
   |     -> timestamped scene analysis + source/configuration/call records
   |     -> deletion request
@@ -73,6 +83,7 @@ independent retention guarantee. Local media and traces persist until removed.
 | `prepare_video.py` | Source manifest, hashes and exact offsets; empty EHR; preserved audio and partial minutes |
 | `run_video.py` | Reuses upstream perception/timeline/report code; validates labels and saves revisions/prompts |
 | `analyze_full_video.py` | Complete-file baseline with token preflight, explicit settings, one generation and cleanup records |
+| `serve_live.py` + `live/` | Local validated uploads, persistent job states, optional questions, source playback and saved results |
 | `model_ledger.py` | Sanitized request/response records, served model, usage, latency and Files API operations |
 | `serve_video.py` | Upstream local viewer plus source banner, durable chat/tool transcripts and run-detail pages |
 | `web/` | Read-only saved demo, source-relative evidence navigation, workflow explanation and aggregate usage |
@@ -89,6 +100,21 @@ Google GenAI SDK 2.33.0. Its eleven tools cover patient metadata and timezone,
 activity queries and first occurrences, reports, medication/flowsheet queries,
 and requested video minutes. No replacement agent framework is introduced.
 
+## New recording workflow
+
+The local browser app accepts a general, fictional or synthetic video and an
+optional question. It validates the source before enqueueing one complete-file
+Argon run. The job stores the exact prompt, source hash, model settings, answer,
+usage and cleanup outcome. Real phase callbacks drive the UI. Reloading a job
+never triggers another model request; interrupted jobs are not automatically
+repeated. Bounds are 100 MiB, 10 minutes, one running job and two queued.
+
+This path does not construct TRACER's clinical timeline or use its question
+agent. A complete-stay importer and its viewer integration are tracked in
+[#10](https://github.com/Ali-Maq/argon-hospital/issues/10). The public site remains
+static; authenticated hosted execution remains [#7](https://github.com/Ali-Maq/argon-hospital/issues/7)
+and [#8](https://github.com/Ali-Maq/argon-hospital/issues/8).
+
 ## Evidence from completed runs
 
 | Run | Work performed | Measured usage |
@@ -104,7 +130,7 @@ whole-video output and all recorded limitations are described in
 [ARGON_VIDEO.md](ARGON_VIDEO.md).
 
 Offline tests cover media preparation, model/file logging, build validation,
-saved chat streams, whole-file requests, failure cleanup, incomplete responses
+saved chat streams, uploads and job persistence, whole-file requests, failure cleanup, incomplete responses
 and the public fixture/build boundary. Upstream tests are run separately. Tests
 verify behavior; they do not measure clinical or scene-understanding accuracy.
 
@@ -164,3 +190,18 @@ This pilot cannot support general or clinical superiority claims.
 
 Harbor, Langfuse and SDBench are separate future integrations, not components of
 this video implementation.
+
+## Delivery gates for the full paper scope
+
+| Gate | Required evidence | Owner / issue |
+|---|---|---|
+| Complete-stay input | Synthetic two-camera stay, aligned optional EHR, explicit missing intervals, provenance and timezone checks | Ali / [#10](https://github.com/Ali-Maq/argon-hospital/issues/10) |
+| Paper workflow in the UI | Minute actions and captions, hourly report navigation, all eleven tools, actual tool trace and source playback | Ujjwal / [#4](https://github.com/Ali-Maq/argon-hospital/issues/4), [#8](https://github.com/Ali-Maq/argon-hospital/issues/8) |
+| Reproducible evaluation | Released perception, MCQ, ablation, baseline and cohort commands exposed with synthetic fixtures; no claim of original clinical replication | Ali / [#11](https://github.com/Ali-Maq/argon-hospital/issues/11) |
+| Incremental recordings | Closed minute windows, late/duplicate input policy, partial-hour reports, restart recovery and a strict evidence cutoff | Ali / [#12](https://github.com/Ali-Maq/argon-hospital/issues/12) |
+
+Argon currently does not support Google's Live API. Incremental ingestion would
+send completed recording segments through ordinary generation calls. Actual
+camera streaming is a separate interface and model decision. Large context,
+agentic video, implicit caching and tool support are described with their
+limits in [ARGON_VIDEO.md](ARGON_VIDEO.md); none establishes clinical accuracy.

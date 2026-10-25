@@ -33,7 +33,8 @@ FLOWSHEET_COLUMNS = ["pat_id", "row_disp_name", "recorded_time", "meas_value", "
 def inspect_media(ffmpeg: str, path: Path) -> dict:
     """Use the bundled ffmpeg; its package does not bundle ffprobe."""
     result = subprocess.run(
-        [ffmpeg, "-hide_banner", "-i", str(path)], capture_output=True, text=True,
+        [ffmpeg, "-hide_banner", "-nostdin", "-protocol_whitelist", "file,pipe", "-i", str(path)],
+        capture_output=True, text=True, timeout=30,
     )
     duration = re.search(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)", result.stderr)
     if not duration or not re.search(r"Stream .*Video:", result.stderr):

@@ -1,8 +1,12 @@
 # Argon Hospital: build plan
 
-The first product lets someone ask a question about a hospital video, read the
-answer, and inspect the source interval and model calls supporting it. The team
-should be able to open a shared demo without running Python locally.
+The product target is the full released TRACER workflow: complete-stay video
+and optional clinical records, minute-level actions and captions, hourly
+reports, evidence tools, question answering and reproducible evaluation.
+The [paper feature map](TRACER_PARITY.md) defines the scope against actual code.
+The team should be able to inspect each answer's evidence in a shared application.
+The current public site is a saved-result demonstration; a local upload app now
+runs new whole-video analyses.
 
 The immediate experiment is narrower: does giving Argon the complete video
 answer our questions better, faster, or more cheaply than TRACER's minute-level
@@ -93,10 +97,15 @@ implements part of it.
 |---|---|---|
 | Share the working prototype | Repository instructions work; Vercel opens a clearly labeled saved demo; pushes produce deploy previews | AH-01, AH-03 |
 | Compare the two video paths | Whole-video inference completes; frozen questions run on both paths; evidence and usage can be compared | AH-02, AH-04, AH-05, AH-06 |
+| Import a complete stay | Two aligned synthetic camera streams and optional EHR pass schema/provenance checks; missing intervals stay inspectable | AH-10 |
+| Expose the complete TRACER workflow | Actions, captions, hourly reports, EHR queries and all eleven tool traces can be inspected in the shared UI | AH-04, AH-08, AH-10 |
+| Make released research workflows runnable | Perception, MCQ, baseline/ablation and cohort workflows run on synthetic fixtures with documented inputs and limitations | AH-11 |
 | Run new jobs through the website | Authenticated users submit bounded media jobs; progress, failure and results survive page reload; media cleanup is recorded | AH-07, AH-08, AH-09 |
+| Process growing recordings | Closed-minute ingestion, partial-hour reporting, duplicate/restart behavior and evidence cutoffs are tested | AH-12 |
 
-Frontend work can start with a versioned synthetic result fixture while Ali
-builds whole-video execution. Raheel can freeze the question set in parallel.
+The local upload slice of AH-07/08 is implemented; authenticated shared hosting
+remains open. Frontend work can use versioned synthetic stay fixtures while Ali
+builds the full-stay importer. Raheel can freeze the question set in parallel.
 Dependencies in [TICKETS.json](TICKETS.json) identify completion gates, not a
 reason to wait before agreeing on interfaces.
 
@@ -122,6 +131,21 @@ Vercel hosting alone does not move the local Flask process or its files online.
 The current viewer is single-user and stores selected-scene state globally.
 A shared live service therefore needs an explicit backend and job boundary;
 the static demo must never present replayed output as a live model response.
+
+## Paper parity and extensions
+
+Reuse the released perception runner, timeline builder, report generator,
+eleven tools, agent and viewer before writing alternatives. Reuse the released
+evaluation and cohort scripts with their expected schemas. The original
+videos, clinical tables, annotations and question set are not published, so
+synthetic tests establish interface correctness, not reproduction of the
+paper's reported clinical performance.
+
+Keep whole-video Argon, a hosted job service and incremental recording input
+labeled as our extensions. Keep known upstream limits visible: unknown/missing
+observations can become zero in the packed timeline; tool budgets are checked
+after batches; one activity window is centered rather than strictly historical.
+A stricter implementation must have a distinct configuration and comparison.
 
 ## Evaluation contract
 
@@ -152,4 +176,5 @@ Git. Documentation describes shipped behavior and clearly names what remains.
 
 The initial GitHub ticket payloads are in [TICKETS.json](TICKETS.json). GitHub
 issues and the [project board](https://github.com/users/Ali-Maq/projects/2/)
-are the live status source; this file preserves the agreed initial scope.
+are the live status source; [ISSUES.json](ISSUES.json) includes the expanded
+paper-parity tickets. This plan describes the current delivery scope.

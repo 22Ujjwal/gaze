@@ -51,3 +51,13 @@ Checks for `/.env`, `/data/local/`, `/README.md` and the test source returned 40
 Timeline selection and workflow controls were tested on the deployed page.
 Live model jobs are separate work in [#7](https://github.com/Ali-Maq/argon-hospital/issues/7)
 and [#8](https://github.com/Ali-Maq/argon-hospital/issues/8).
+
+
+## New local uploads
+
+The local app at `http://127.0.0.1:8098/live/` can analyze a new recording with
+the server-side Gemini credential. See [LIVE_DEMO.md](LIVE_DEMO.md). It is not
+part of the static Vercel deployment. A public upload path still needs private
+storage, a durable worker, authentication and per-user job access; its limits
+must be set explicitly rather than proxying a large recording through a static
+site or exposing the loopback development server.

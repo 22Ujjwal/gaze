@@ -72,6 +72,30 @@
       "assignee": "Ali-Maq",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/9",
       "initial_board_status": "Backlog"
+    },
+    {
+      "id": "AH-10",
+      "number": 10,
+      "title": "[AH-10] Import complete TRACER stays with aligned cameras and optional records",
+      "assignee": "Ali-Maq",
+      "url": "https://github.com/Ali-Maq/argon-hospital/issues/10",
+      "initial_board_status": "Backlog"
+    },
+    {
+      "id": "AH-11",
+      "number": 11,
+      "title": "[AH-11] Expose the released TRACER evaluation and cohort workflows",
+      "assignee": "Ali-Maq",
+      "url": "https://github.com/Ali-Maq/argon-hospital/issues/11",
+      "initial_board_status": "Backlog"
+    },
+    {
+      "id": "AH-12",
+      "number": 12,
+      "title": "[AH-12] Add incremental recording ingestion with closed evidence windows",
+      "assignee": "Ali-Maq",
+      "url": "https://github.com/Ali-Maq/argon-hospital/issues/12",
+      "initial_board_status": "Backlog"
     }
   ],
   "project_url": "https://github.com/users/Ali-Maq/projects/2/",

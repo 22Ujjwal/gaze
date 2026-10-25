@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173f38" />
+    <meta
+      name="description"
+      content="Upload a video to your local Argon Hospital workspace and inspect a fresh model analysis and API usage."
+    />
+    <title>Argon Hospital — Analyze a video</title>
+    <link rel="icon" href="/live/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/live/assets/styles.css" />
+    <script type="module" src="/live/assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="/live/"
+        ><img src="/live/assets/mark.svg" width="34" height="34" alt="" /><span
+          >Argon<span class="brand-light">Hospital</span></span
+        ></a
+      ><span class="workspace-badge"
+        ><span class="dot"></span> Local workspace</span
+      >
+    </header>
+    <main id="main">
+      <section class="intro">
+        <p class="eyebrow">VIDEO ANALYSIS · GEMINI ARGON</p>
+        <h1>Your video.<br /><span>A fresh analysis.</span></h1>
+        <p>
+          Send a complete video to Argon, inspect its answer, and jump back to
+          the evidence.
+        </p>
+      </section>
+      <div id="connection-notice" class="notice" role="status">
+        Connecting to the local analysis service…
+      </div>
+      <div id="error-notice" class="notice error" role="alert" hidden></div>
+      <div class="workspace-grid">
+        <section class="panel input-panel" aria-labelledby="input-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">01 / VIDEO & QUESTION</p>
+              <h2 id="input-heading">Start with your source</h2>
+            </div>
+            <span id="file-limits" class="small-label"
+              >100 MiB · up to 10 minutes</span
+            >
+          </div>
+          <form id="analysis-form">
+            <label class="upload-box" id="upload-box" for="video-file"
+              ><span class="upload-icon" aria-hidden="true">↑</span
+              ><strong>Choose a video</strong><span>or drop a file here</span
+              ><small>MP4, WebM or MOV · video and original audio</small
+              ><input
+                id="video-file"
+                name="file"
+                type="file"
+                accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
+            /></label>
+            <div id="source-preview" hidden>
+              <div class="file-heading">
+                <div>
+                  <strong id="file-name"></strong><span id="file-meta"></span>
+                </div>
+                <button type="button" id="change-video" class="text-button">
+                  Change video
+                </button>
+              </div>
+              <video
+                id="source-video"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Uploaded source video"
+              ></video>
+              <p class="source-caption" id="source-caption">
+                Local preview. Nothing has been sent to Gemini yet.
+              </p>
+            </div>
+            <p id="saved-context-note" class="source-caption" hidden></p>
+            <div id="input-fields">
+              <div class="field">
+                <label for="media-kind">What kind of footage is this?</label
+                ><select id="media-kind" name="media_kind">
+                  <option value="general">General video</option>
+                  <option value="fictional">Fictional scene</option>
+                  <option value="synthetic">Synthetic video</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="question"
+                    >What would you like to understand?
+                    <span>Optional</span></label
+                  ><span id="question-length" class="character-count"
+                    >0 / 2,000</span
+                  >
+                </div>
+                <textarea
+                  id="question"
+                  name="question"
+                  maxlength="2000"
+                  rows="4"
+                  placeholder="For example: What sequence of events occurs? Cite source timestamps and distinguish what is visible from what is inferred."
+                ></textarea>
+              </div>
+            </div>
+            <p class="data-note">
+              The file goes to this local server, then to the Gemini API. Do not
+              upload identifiable patient footage or medical records. Local
+              files and results remain until removed.
+            </p>
+            <div class="submit-row">
+              <button
+                id="submit-button"
+                class="primary-button"
+                type="submit"
+                disabled
+              >
+                Analyze video <span aria-hidden="true">↗</span></button
+              ><span id="submit-note"
+                >Each submission starts a real model run.</span
+              >
+            </div>
+          </form>
+        </section>
+
+        <aside class="panel job-panel" aria-labelledby="job-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">02 / RUN STATUS</p>
+              <h2 id="job-heading">Follow the run</h2>
+            </div>
+            <span id="job-badge" class="status-badge idle">Ready</span>
+          </div>
+          <div class="job-content">
+            <div class="model-box">
+              <span class="small-label">MODEL</span
+              ><code id="configured-model">gemini-4-argon</code>
+              <p>
+                The complete source file is used. Processing settings and actual
+                usage appear with the result.
+              </p>
+            </div>
+            <div id="job-empty" class="empty-status">
+              <span aria-hidden="true">○</span>
+              <p>Your run will appear here.</p>
+              <small>Real server status, no simulated progress.</small>
+            </div>
+            <div id="job-active" hidden>
+              <div class="current-stage">
+                <span class="small-label">CURRENT SERVER PHASE</span
+                ><strong id="stage-label">Queued</strong>
+                <p id="stage-description"></p>
+              </div>
+              <dl class="job-facts">
+                <div>
+                  <dt>Job ID</dt>
+                  <dd id="job-id" class="mono"></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd id="job-created">—</dd>
+                </div>
+                <div>
+                  <dt>Started</dt>
+                  <dd id="job-started">—</dd>
+                </div>
+                <div>
+                  <dt>Finished</dt>
+                  <dd id="job-finished">—</dd>
+                </div>
+              </dl>
+              <p id="poll-message" class="fine-print">
+                You can reload this page; the job continues on the server.
+              </p>
+              <button
+                id="new-run"
+                class="secondary-button"
+                type="button"
+                hidden
+              >
+                Start another analysis
+              </button>
+            </div>
+            <details class="restore-job">
+              <summary>Open a saved job</summary>
+              <label for="restore-id">Job ID</label>
+              <div class="restore-row">
+                <input
+                  id="restore-id"
+                  autocomplete="off"
+                  placeholder="Paste a job ID"
+                /><button id="restore-button" type="button">Open</button>
+              </div>
+              <p>Loads an existing run. Does not submit another analysis.</p>
+            </details>
+          </div>
+        </aside>
+      </div>
+
+      <section
+        id="result-panel"
+        class="panel result-panel"
+        aria-labelledby="result-heading"
+        hidden
+      >
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">03 / RESULT & EVIDENCE</p>
+            <h2 id="result-heading">Model answer</h2>
+          </div>
+          <a
+            id="download-result"
+            class="secondary-button"
+            download="argon-analysis.json"
+            href="#"
+            >Download result JSON <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div id="result-warning" class="notice warning" hidden></div>
+        <div class="result-grid">
+          <article class="answer-column">
+            <p class="answer-caption">
+              Model-generated analysis. Highlighted timestamps jump to the
+              source video; they are not independently verified.
+            </p>
+            <div id="analysis-answer" class="answer-text"></div>
+          </article>
+          <aside class="usage-panel">
+            <h3>Reported API usage</h3>
+            <div class="usage-grid">
+              <div>
+                <strong id="usage-input">—</strong><span>input tokens</span>
+              </div>
+              <div>
+                <strong id="usage-output">—</strong><span>output tokens</span>
+              </div>
+              <div>
+                <strong id="usage-total">—</strong><span>total tokens</span>
+              </div>
+            </div>
+            <dl class="result-facts">
+              <div>
+                <dt>Served model</dt>
+                <dd id="served-model">Not reported</dd>
+              </div>
+              <div>
+                <dt>Video mode</dt>
+                <dd id="video-mode">Not reported</dd>
+              </div>
+              <div>
+                <dt>Sampling</dt>
+                <dd id="video-fps">Not reported</dd>
+              </div>
+              <div>
+                <dt>Resolution</dt>
+                <dd id="video-resolution">Not reported</dd>
+              </div>
+              <div>
+                <dt>Thinking</dt>
+                <dd id="thinking-level">Not reported</dd>
+              </div>
+              <div>
+                <dt>Provider finish</dt>
+                <dd id="finish-reason">Not reported</dd>
+              </div>
+              <div>
+                <dt>File cleanup</dt>
+                <dd id="cleanup-status">Not reported</dd>
+              </div>
+              <div>
+                <dt>Dollar cost</dt>
+                <dd id="cost-status">Not verified</dd>
+              </div>
+            </dl>
+            <p class="fine-print">
+              Missing provider counters remain unknown. An accepted deletion
+              request does not independently verify retention or deletion.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Argon Hospital</span
+      ><span>Local upload · complete-video analysis · inspectable results</span>
+    </footer>
+  </body>
+</html>

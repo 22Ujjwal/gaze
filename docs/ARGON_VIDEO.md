@@ -50,8 +50,32 @@ python scripts/analyze_full_video.py \
 
 Use a new output folder for every run. The CLI refuses to overwrite existing
 results. The sample is **MAHAspital – SNL**, fictional edited comedy, not a real
-patient. `--media-kind` must explicitly identify fictional or synthetic media.
-No EHR or diagnostic reference is created.
+patient. `--media-kind` identifies `fictional`, `synthetic`, or `general` public
+demonstration media. General media is not assumed to be fictional, edited,
+continuous or clinical. No EHR or diagnostic reference is created.
+
+Add a question to request a focused answer instead of the default summary:
+
+```bash
+python scripts/analyze_full_video.py \
+  --video data/local/source-media/FUBVuvstPCs.mp4 \
+  --out data/local/mahaspital-question-001 \
+  --media-kind fictional \
+  --question "What changes between the opening and closing scenes?"
+```
+
+Questions must contain 1–2,000 characters. The normalized question is saved in
+`result.json`, and `prompt.txt` contains the exact submitted prompt. Without a
+question, fictional/synthetic runs retain the original measured summary prompt.
+General videos use a prompt grounded in visible and audible evidence, with no
+assumed patient history or invented medical conclusions.
+
+Workers can reuse `analyze_full_video(..., question=None, on_progress=None)`.
+The optional callback receives one phase string at each operation boundary:
+`validating`, `uploading`, `processing`, `counting`, `generating`, `cleanup`.
+These are real stages, not percentage estimates. Callback exceptions are captured
+in `progress_callback_errors`; they do not replace model errors or prevent file
+cleanup. The worker owns job completion/failure status and any UI updates.
 
 ```text
 Original audiovisual file (unchanged, complete)

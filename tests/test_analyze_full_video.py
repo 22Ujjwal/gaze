@@ -200,6 +200,78 @@ class FullVideoTests(unittest.TestCase):
         self.assertNotIn(secret, detail["message"])
         self.assertLessEqual(len(detail["message"]), 2000)
 
+    def test_original_summary_prompt_is_unchanged_without_question(self):
+        client = self.client()
+        result = self.run_video(client)
+        expected = full.PROMPT.format(kind="fictional", duration=219.0)
+        self.assertEqual(client.models.calls[0]["contents"][1].text, expected)
+        self.assertEqual((self.out / "prompt.txt").read_text(), expected)
+        self.assertIsNone(result["question"])
+
+    def test_question_and_actual_prompt_are_saved_and_sent(self):
+        client = self.client()
+        question = "  What changes after the person opens the door?  "
+        result = self.run_video(client, question=question)
+        prompt = client.models.calls[0]["contents"][1].text
+        self.assertIn(question.strip(), prompt)
+        self.assertIn("MM:SS", prompt)
+        self.assertIn("If it cannot be answered", prompt)
+        self.assertNotIn("at most 12 chronological events", prompt)
+        self.assertEqual(result["question"], question.strip())
+        self.assertEqual((self.out / "prompt.txt").read_text(), prompt)
+        self.assertEqual(json.loads((self.out / "result.json").read_text())["question"], question.strip())
+
+    def test_invalid_questions_rejected_before_client_or_upload(self):
+        for question in ("", "  ", "x" * 2001, 42):
+            with self.subTest(question_type=type(question).__name__):
+                factory = Mock()
+                with self.assertRaisesRegex(ValueError, "at most 2000"):
+                    full.analyze_full_video(self.video, self.out, media_kind="general",
+                                           question=question, client_factory=factory)
+                factory.assert_not_called()
+                self.assertFalse(self.out.exists())
+
+    def test_general_video_does_not_inherit_fictional_or_clinical_context(self):
+        client = self.client()
+        result = full.analyze_full_video(self.video, self.out, media_kind="general",
+            question="x" * 2000, client_factory=lambda: client)
+        prompt = client.models.calls[0]["contents"][1].text
+        self.assertEqual(result["media_kind"], "general")
+        self.assertFalse(result["clinical_data_supplied"])
+        self.assertIn("Do not assume it is fictional, edited, continuous, or a clinical recording", prompt)
+        self.assertNotIn("Treat it as edited demonstration footage", prompt)
+        self.assertIn("Distinguish visible actions from audible statements", prompt)
+        self.assertIn("Do not invent off-screen events or medical records", prompt)
+
+    def test_progress_stages_match_operations_and_callback_errors_stay_visible(self):
+        client = self.client()
+        stages = []
+
+        def callback(stage):
+            stages.append(stage)
+            if stage in {"uploading", "cleanup"}:
+                raise RuntimeError("callback detail must not be logged")
+
+        result = self.run_video(client, on_progress=callback)
+        self.assertEqual(stages, ["validating", "uploading", "processing", "counting", "generating", "cleanup"])
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(client.files.deleted, ["files/test-video"])
+        self.assertEqual([e["phase"] for e in result["progress_callback_errors"]], ["uploading", "cleanup"])
+        saved = (self.out / "result.json").read_text()
+        self.assertNotIn("callback detail", saved)
+        self.assertEqual(json.loads(saved)["progress_callback_errors"], result["progress_callback_errors"])
+
+    def test_callback_failure_cannot_replace_model_failure_or_skip_cleanup(self):
+        client = self.client(models=FakeModels(fail=True))
+        callback = Mock(side_effect=ValueError("broken progress consumer"))
+        with self.assertRaisesRegex(RuntimeError, "do not save this exception body"):
+            self.run_video(client, on_progress=callback)
+        self.assertEqual(client.files.deleted, ["files/test-video"])
+        saved = json.loads((self.out / "result.json").read_text())
+        self.assertEqual(saved["error"]["class"], "RuntimeError")
+        self.assertEqual(len(saved["progress_callback_errors"]), 6)
+        self.assertEqual(saved["progress_callback_errors"][-1]["phase"], "cleanup")
+
 
 if __name__ == "__main__":
     unittest.main()

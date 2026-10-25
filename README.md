@@ -5,7 +5,7 @@ This hackathon prototype uses Gemini Argon in two ways: a whole-video analysis
 and a video retrieval workflow built on
 [TRACER](https://github.com/zanedurante/tracer-harness).
 
-**[Open the live demo](https://argon-hospital.vercel.app)** ·
+**[Open the saved demo](https://argon-hospital.vercel.app)** ·
 [Team board](https://github.com/users/Ali-Maq/projects/2/) ·
 [Deployment and contribution guide](docs/DEPLOYMENT.md)
 
@@ -24,10 +24,27 @@ an edited comedy sketch. No patient chart is attached. This demonstrates scene
 analysis; it is not clinical validation, outcome prediction or a reproduction of
 SDBench/MAI-DxO.
 
+## Product scope
+
+The target is the full workflow described in the
+[TRACER paper](https://arxiv.org/abs/2610.21266): aligned video and clinical
+records, minute-level actions and captions, hourly reports, an evidence-seeking
+agent, and the released evaluation workflows. We reuse the authors' code.
+[TRACER_PARITY.md](docs/TRACER_PARITY.md) maps each capability to its source,
+current status and acceptance checks. The original study data are not released;
+this project has not reproduced its clinical results.
+
+Whole-video Argon is an additional comparison path. A long context window does
+not replace the timeline, evidence tools or evaluation dataset.
+
 ## What works
 
 - **Whole-video analysis:** [analyze_full_video.py](scripts/analyze_full_video.py)
   uploads the complete original audiovisual file and records one Argon generation.
+- **New video uploads:** [serve_live.py](scripts/serve_live.py) and [live/](live/)
+  accept a recording and optional question, run a fresh whole-video analysis,
+  and show progress, playback, timestamps and API usage. This is a local,
+  single-user app; the Vercel site still displays saved results.
 - **TRACER workflow:** [prepare_video.py](scripts/prepare_video.py) retains audio
   and partial minutes, creates empty EHR tables and records source offsets.
   [run_video.py](scripts/run_video.py) reuses upstream perception, timeline and
@@ -62,7 +79,18 @@ source .env
 set +a
 ```
 
-For one complete-video analysis, supply a local fictional or synthetic video and
+To analyze a new recording in the browser:
+
+```bash
+.venv/bin/python scripts/serve_live.py --port 8098
+```
+
+Open <http://127.0.0.1:8098/live/>. The app accepts general, fictional or synthetic
+video, up to 100 MiB and 10 minutes, and runs one job at a time. These are app
+limits. It is a recording-upload workflow, not a continuous camera connection.
+See [LIVE_DEMO.md](docs/LIVE_DEMO.md) for persistence and access details.
+
+For one complete-video analysis from the command line, supply a local video and
 a new output directory:
 
 ```bash
@@ -115,6 +143,7 @@ Tests make no external model calls:
 .venv/bin/python -m pytest tests -q
 .venv/bin/python -m pytest ../tracer-harness/tests -q
 python3 -m unittest discover -s web/tests -v
+node --test live/tests/*.test.mjs
 ```
 
 ## Data and model behavior
@@ -148,13 +177,15 @@ checks and dependencies:
 |---|---|
 | Raheel (`raheeldeal`) | Product/source scope and frozen evaluation questions: #1–2 |
 | Ujjwal (`22Ujjwal`) | Shared frontend, evidence comparison and live-job states: #3–4, #8 |
-| Ali (`Ali-Maq`) | Whole-video execution, matched evaluation, backend and caching: #5–7, #9 |
+| Ali (`Ali-Maq`) | Video execution, evaluation, backend, caching and full-stay integration: #5–7, #9–12 |
 
 The [product plan](docs/PRODUCT_PLAN.md) defines the delivery sequence;
 [ISSUES.json](docs/ISSUES.json) maps the plan to assigned GitHub tickets.
 [FEATURE_SPEC.md](docs/FEATURE_SPEC.md) records the implemented behavior and
-remaining gaps. The next experiment needs frozen questions and source intervals
-so both video paths perform the same work.
+remaining gaps. The [paper feature map](docs/TRACER_PARITY.md) defines full-stay
+requirements and the distinction between released code and verified behavior.
+The next comparison needs frozen questions and source intervals so both video
+paths perform the same work.
 
 TRACER remains a separate checkout under its authors' Apache-2.0 license. This
 repository does not vendor its implementation, prompts or the source video.
