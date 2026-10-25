@@ -2,8 +2,9 @@
 
 The local app accepts one recording and an optional question, runs the existing
 whole-video Argon analyzer, and displays the actual result. This is analysis of
-an uploaded recording, not a live camera stream. The public Vercel site remains
-a saved-result demonstration.
+an uploaded recording, not a live camera stream. The public site separately
+provides a [hosted analysis route](HOSTED_JOBS.md) and a saved TRACER viewer;
+this document describes the local app.
 
 After installing the repository's Python dependencies, load `GEMINI_API_KEY`
 privately into the environment and run:
@@ -92,14 +93,15 @@ and restart behavior. A 14 MiB multipart regression case covers file data crossi
 Werkzeug's read buffers: the previous 64 KiB form-memory setting could reject a
 valid upload when an incomplete boundary or CR/LF remained buffered. The parser
 now has 512 KiB of form memory; the separate 100 MiB file limit and 2,000-character
-question limit still apply. Tests make no external API calls. The frontend tests verify
-that model text is displayed as text rather than executable markup.
+question limit still apply. Tests make no external API calls. The frontend tests
+verify sanitized Markdown, timestamp seeking and rejection of executable markup.
 
-Public live jobs still require a deployed worker, private durable storage,
-authentication and per-user authorization. Those remain in issues
-[#7](https://github.com/Ali-Maq/argon-hospital/issues/7) and
-[#8](https://github.com/Ali-Maq/argon-hospital/issues/8); a working local app does
-not complete their shared-hosting requirements.
+A separate [hosted implementation](HOSTED_JOBS.md) now provides team access,
+private Blob storage and session-bound whole-video jobs. Its 100 MiB / three-hour
+bounds differ from this local app. [Production verification](VERIFICATION_2026-10-25.md)
+covers a synthetic recording and the complete fictional SNL source; it does not
+validate multi-hour recordings or a clinical service. Local success alone does
+not establish hosted behavior.
 
 ## Verified browser runs — October 25, 2026
 

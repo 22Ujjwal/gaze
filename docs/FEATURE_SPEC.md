@@ -1,8 +1,10 @@
 # Argon Hospital: video evidence workflow
 
-Status: local TRACER workflow, whole-video Argon CLI, local recording-upload app
-and static saved-result frontend implemented, October 25, 2026. Full-stay data
-integration, hosted live jobs and matched accuracy evaluation remain open work.
+Status: local TRACER workflow, whole-video Argon CLI, local recording-upload app,
+saved public TRACER timeline and gated hosted whole-video jobs implemented,
+October 25, 2026. Full-stay data integration, new-upload TRACER indexing and
+matched accuracy evaluation remain open work. Hosted lifecycle limits remain;
+see [the deployed verification](VERIFICATION_2026-10-25.md).
 
 ## Goal and boundaries
 
@@ -38,19 +40,25 @@ Original audiovisual file
   |     -> timestamped scene analysis + source/configuration/call records
   |     -> deletion request
   |
+  +-> Hosted upload job
+  |     -> private Blob -> Files upload -> token preflight
+  |     -> background Argon Interaction -> provider steps + answer + usage
+  |     -> cleanup requests; private result persists
+  |
   +-> TRACER adapter
         -> minute clips, including audio and trailing partial minute
         -> Argon perception -> activity timeline -> contextualized report
         -> question agent -> timeline/report/EHR/video tools -> answer
         -> local live viewer + saved tool/model records
 
-Curated saved outputs -> static frontend -> Vercel-compatible build
+Curated saved outputs -> public summary + reused TRACER timeline
 ```
 
-The static frontend uses the official source embed and a small curated JSON
-export. It does not distribute the source media, expose local raw traces or call
-Gemini. The existing Flask viewer remains a local, single-user service. Hosting
-the static frontend does not host this process or its files.
+The saved frontend uses the official source embed and curated JSON exports.
+Those pages make no model calls. The separate `/analyze/` route runs protected
+hosted jobs; its private results are accessible only to the owning session.
+The existing TRACER Flask viewer remains a local, single-user service. Hosting
+the saved timeline does not host that process or its mutable question agent.
 
 ## Model and transport
 
@@ -83,10 +91,12 @@ independent retention guarantee. Local media and traces persist until removed.
 | `prepare_video.py` | Source manifest, hashes and exact offsets; empty EHR; preserved audio and partial minutes |
 | `run_video.py` | Reuses upstream perception/timeline/report code; validates labels and saves revisions/prompts |
 | `analyze_full_video.py` | Complete-file baseline with token preflight, explicit settings, one generation and cleanup records |
+| `agentic_video.py` | Background Interactions adapter with saved processing steps, usage and cleanup outcomes |
+| `api/` + `hosted_storage.py` | Session-scoped uploads and private jobs, one team job at a time, fail-closed recovery |
 | `serve_live.py` + `live/` | Local validated uploads, persistent job states, optional questions, source playback and saved results |
 | `model_ledger.py` | Sanitized request/response records, served model, usage, latency and Files API operations |
 | `serve_video.py` | Upstream local viewer plus source banner, durable chat/tool transcripts and run-detail pages |
-| `web/` | Read-only saved demo, source-relative evidence navigation, workflow explanation and aggregate usage |
+| `web/` | Saved TRACER timeline, protected hosted upload form, source-relative evidence navigation and full feature catalog |
 
 The TRACER perception and question-agent prompts are unchanged. Its report
 prompt has a documented wrapper identifying edited fictional footage and partial
@@ -111,9 +121,13 @@ repeated. Bounds are 100 MiB, 10 minutes, one running job and two queued.
 
 This path does not construct TRACER's clinical timeline or use its question
 agent. A complete-stay importer and its viewer integration are tracked in
-[#10](https://github.com/Ali-Maq/argon-hospital/issues/10). The public site remains
-static; authenticated hosted execution remains [#7](https://github.com/Ali-Maq/argon-hospital/issues/7)
-and [#8](https://github.com/Ali-Maq/argon-hospital/issues/8).
+[#10](https://github.com/Ali-Maq/argon-hospital/issues/10). The separate hosted
+path accepts up to 100 MiB and three hours, but only six-second synthetic and
+218.87-second fictional inputs have been verified on production. These limits
+are bounds, not demonstrated capacity. Its code and remaining lifecycle work
+contribute to [#7](https://github.com/Ali-Maq/argon-hospital/issues/7) and
+[#8](https://github.com/Ali-Maq/argon-hospital/issues/8); those tickets remain open.
+See [HOSTED_JOBS.md](HOSTED_JOBS.md) for exact isolation and recovery behavior.
 
 ## Evidence from completed runs
 
@@ -121,6 +135,7 @@ and [#8](https://github.com/Ali-Maq/argon-hospital/issues/8).
 |---|---|---|
 | TRACER + Argon | Four audio-preserving clips, one report, two interactive questions including raw-video inspection | Ten model calls; 99,612 reported tokens; no model-call errors |
 | Whole-video Argon | One broad timestamped scene analysis of the original 218.87-second, 14,419,308-byte file | One generation; 24,436 reported tokens; 27.25 seconds generation time; `STOP` |
+| Hosted agentic Argon | Complete 218.87-second fictional recording uploaded through the Vercel browser form | Four returned processing calls/results; 31,763 reported tokens; all three cleanup requests accepted |
 
 These are successful functionality checks, not a matched comparison. The
 whole-video run did different work from building a TRACER index and answering
@@ -146,8 +161,8 @@ verify behavior; they do not measure clinical or scene-understanding accuracy.
 | Inspectable evidence | Full local records; curated static evidence view | Side-by-side answers/references: [#4](https://github.com/Ali-Maq/argon-hospital/issues/4) |
 | Usage | Provider counters, latency, model identity and file operations recorded | Matched totals, pricing provenance and failure accounting: #6 |
 | Reuse and cleanup | Fresh run directories; stale artifacts rejected; deletion outcomes recorded | Source-aware caching, cleanup retries and verification: [#9](https://github.com/Ali-Maq/argon-hospital/issues/9) |
-| Shared frontend | [Static demo deployed on Vercel](https://argon-hospital.vercel.app); public page and controls verified | Teammate preview/access review: [#3](https://github.com/Ali-Maq/argon-hospital/issues/3); [deployment guide](DEPLOYMENT.md) |
-| New hosted jobs | Not implemented | Authenticated worker/storage/API: [#7](https://github.com/Ali-Maq/argon-hospital/issues/7); upload/progress UI: [#8](https://github.com/Ali-Maq/argon-hospital/issues/8) |
+| Shared frontend | [Vercel workspace](https://argon-hospital.vercel.app) includes saved timeline and protected analysis; browser flows verified | Teammate review and broader evidence UI: [#3](https://github.com/Ali-Maq/argon-hospital/issues/3), [#4](https://github.com/Ali-Maq/argon-hospital/issues/4); [deployment guide](DEPLOYMENT.md) |
+| New hosted jobs | Verified direct private upload, background analysis, result retrieval and cleanup requests | Scheduled orphan cleanup, multi-hour validation and stronger access controls: [#7](https://github.com/Ali-Maq/argon-hospital/issues/7); broader upload experience: [#8](https://github.com/Ali-Maq/argon-hospital/issues/8) |
 
 Raheel owns product scope and evaluation references (#1–2), Ujjwal owns the
 frontend (#3–4, #8), and Ali owns video execution, comparison, jobs and caching

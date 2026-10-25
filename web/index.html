@@ -14,13 +14,13 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#" aria-label="Argon Hospital home"><img src="assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
-    <nav aria-label="Main navigation"><a class="active" href="#evidence">Evidence</a><a href="#workflow">How it works</a></nav>
+    <nav aria-label="Main navigation"><a href="/tracer/">Recording timeline</a><a href="/analyze/">Analyze a video</a><a href="/features/">Features</a></nav>
     <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
   </header>
   <main id="main">
     <section class="intro">
       <div><p class="eyebrow"><span class="status-dot"></span> GEMINI ARGON · HACKATHON BUILD</p><h1>Every answer.<br><span>Back to the evidence.</span></h1><p class="intro-copy">Explore a hospital scene, inspect what the model saw, and follow how an answer was built.</p></div>
-      <aside class="demo-note"><span class="small-label">YOU’RE VIEWING</span><strong>A saved video analysis</strong><p>This site replays a completed local run. It does not upload videos or call Gemini from your browser.</p><span class="pill">Fictional footage · No patient records</span></aside>
+      <aside class="demo-note"><span class="small-label">YOU’RE VIEWING</span><strong>A saved video analysis</strong><p>This page replays a completed local run. Open the full TRACER timeline, or analyze a new demonstration video in the team workspace.</p><span class="pill">Fictional footage · No patient records</span><a class="secondary-button" href="/tracer/">Open the recording timeline →</a><a class="secondary-button" href="/analyze/">Analyze a video →</a></aside>
     </section>
 
     <section id="evidence" class="workspace" aria-labelledby="evidence-heading">
@@ -29,7 +29,7 @@
         <div class="video-column">
           <div class="video-frame"><iframe id="source-player" title="MAHAspital – SNL, official YouTube video" src="https://www.youtube-nocookie.com/embed/FUBVuvstPCs?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
           <div class="video-footer"><span><span class="status-dot"></span> Original audio preserved in analysis</span><a id="source-link" href="https://www.youtube.com/watch?v=FUBVuvstPCs" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
-          <div class="timeline-header"><h3>Explore the timeline</h3><span>Source-relative timestamps</span></div>
+          <div class="timeline-header"><h3>Recording overview</h3><a href="/tracer/" class="text-button">Full TRACER timeline ↗</a></div>
           <div id="segment-buttons" class="segment-buttons" aria-label="Choose video segment"></div>
           <div id="time-ruler" class="time-ruler" aria-hidden="true"></div>
           <article class="evidence-card" aria-live="polite" aria-atomic="true"><div class="evidence-topline"><span class="eyebrow">MODEL OBSERVATION · PARAPHRASED</span><span id="segment-range" class="mono"></span></div><h3 id="segment-title"></h3><p id="segment-summary"></p><div class="observation-tags" id="segment-tags"></div><div class="evidence-bottom"><span id="segment-meta"></span><button class="text-button" id="jump-to-scene" type="button">Play this segment <span aria-hidden="true">↗</span></button></div></article>

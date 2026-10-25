@@ -26,6 +26,13 @@ test('hour timestamps and end boundaries use source seconds', () => {
   assert.deepEqual(timestampParts('03:39', 218.87), [{ text: '03:39' }]);
 });
 
+test('fractional timestamps retain their exact source position and bounds', () => {
+  assert.deepEqual(timestampParts('03:38.87', 218.87), [{ text: '03:38.87', seconds: 218.87 }]);
+  assert.deepEqual(timestampParts('03:38.88', 218.87), [{ text: '03:38.88' }]);
+  assert.deepEqual(timestampParts('01:02:03.125', 4000), [{ text: '01:02:03.125', seconds: 3723.125 }]);
+  assert.deepEqual(timestampParts('00:59.99', 60), [{ text: '00:59.99', seconds: 59.99 }]);
+});
+
 test('unknown token usage is never shown as zero', () => {
   for (const value of [undefined, null, NaN, -1, '0']) assert.equal(counter(value), 'Not reported');
   assert.equal(counter(0), '0');
