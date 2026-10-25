@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@vercel/blob": "2.8.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "type": "module",
+  "overrides": {
+    "zod": "4.6.6"
+  }
+}
