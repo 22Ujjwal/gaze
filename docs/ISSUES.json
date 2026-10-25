@@ -7,7 +7,7 @@
       "title": "[AH-01] Define the video demo scope and publishable source policy",
       "assignee": "raheeldeal",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/1",
-      "planned_status": "Todo"
+      "initial_board_status": "Ready"
     },
     {
       "id": "AH-02",
@@ -15,7 +15,7 @@
       "title": "[AH-02] Freeze a small question set with reference answers and evidence intervals",
       "assignee": "raheeldeal",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/2",
-      "planned_status": "Todo"
+      "initial_board_status": "Ready"
     },
     {
       "id": "AH-03",
@@ -23,7 +23,7 @@
       "title": "[AH-03] Deploy a shareable saved-run frontend with Vercel previews",
       "assignee": "22Ujjwal",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/3",
-      "planned_status": "In Progress"
+      "initial_board_status": "In review"
     },
     {
       "id": "AH-04",
@@ -31,7 +31,7 @@
       "title": "[AH-04] Show whole-video and TRACER answers with inspectable source evidence",
       "assignee": "22Ujjwal",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/4",
-      "planned_status": "Todo"
+      "initial_board_status": "Ready"
     },
     {
       "id": "AH-05",
@@ -39,7 +39,7 @@
       "title": "[AH-05] Add a recorded whole-video Argon baseline using the complete selected interval",
       "assignee": "Ali-Maq",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/5",
-      "planned_status": "In Progress"
+      "initial_board_status": "In review"
     },
     {
       "id": "AH-06",
@@ -47,7 +47,7 @@
       "title": "[AH-06] Run a matched whole-video versus TRACER evaluation with complete usage accounting",
       "assignee": "Ali-Maq",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/6",
-      "planned_status": "Backlog"
+      "initial_board_status": "Backlog"
     },
     {
       "id": "AH-07",
@@ -55,7 +55,7 @@
       "title": "[AH-07] Provide an authenticated, bounded backend for live video jobs",
       "assignee": "Ali-Maq",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/7",
-      "planned_status": "Backlog"
+      "initial_board_status": "Backlog"
     },
     {
       "id": "AH-08",
@@ -63,7 +63,7 @@
       "title": "[AH-08] Connect the frontend to real upload, progress and result states",
       "assignee": "22Ujjwal",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/8",
-      "planned_status": "Backlog"
+      "initial_board_status": "Backlog"
     },
     {
       "id": "AH-09",
@@ -71,7 +71,9 @@
       "title": "[AH-09] Add source-aware reuse and verifiable media cleanup",
       "assignee": "Ali-Maq",
       "url": "https://github.com/Ali-Maq/argon-hospital/issues/9",
-      "planned_status": "Backlog"
+      "initial_board_status": "Backlog"
     }
-  ]
+  ],
+  "project_url": "https://github.com/users/Ali-Maq/projects/2/",
+  "status_note": "Initial board snapshot on 2026-10-25; GitHub Projects is the live status source."
 }

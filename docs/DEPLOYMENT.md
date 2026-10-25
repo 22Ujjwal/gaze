@@ -5,6 +5,10 @@ Vercel project `argon-hospital` belongs to account `ali-maq`, under the
 `alis-projects-b102d2cc` team. It is connected to `Ali-Maq/argon-hospital`.
 The repository remains private; the production demo is publicly readable.
 
+The first Git-triggered production deployment was verified for commit `d8ffe84`: GitHub
+reported **Vercel / success — Deployment has completed**. This verifies the
+owner-to-main deployment path; each teammate's preview access remains to be checked.
+
 ## Make a change
 
 1. Pick your assigned [issue](https://github.com/Ali-Maq/argon-hospital/issues)
