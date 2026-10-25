@@ -120,10 +120,10 @@ class PublicDemoTest(unittest.TestCase):
         for page in PAGES:
             links = Navigation((WEB / page).read_text()).links
             self.assertEqual([(link['href'], link['text'].strip()) for link in links],
-                             [('/', 'Overview'), ('/benchmark/', 'Benchmark'), ('/analyze/', 'Live demo')])
+                             [('/', 'Overview'), ('/documentary/', 'Documentary'), ('/tracer/', 'TRACER run'), ('/benchmark/', 'Benchmark'), ('/analyze/', 'Live demo')])
             current = [link for link in links if 'aria-current' in link]
             self.assertEqual(len(current), 1, page)
-            expected = '/benchmark/' if page.startswith('benchmark/') else '/analyze/' if page.startswith('analyze/') else '/'
+            expected = '/' + page.split('/')[0] + '/' if page.startswith(('benchmark/', 'analyze/', 'documentary/', 'tracer/')) else '/'
             self.assertEqual(current[0]['href'], expected)
             self.assertEqual(current[0]['aria-current'], 'location' if page.startswith(('documentary/', 'tracer/', 'features/', 'sources/')) else 'page')
         live = (WEB / 'analyze/index.html').read_text()

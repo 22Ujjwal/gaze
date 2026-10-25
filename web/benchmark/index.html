@@ -14,7 +14,7 @@
   <a class="skip" href="#main">Skip to study</a>
   <header class="site-header workspace-nav">
     <a class="brand" href="/" aria-label="Argon Hospital home"><img src="/assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
-    <nav aria-label="Main navigation"><a href="/">Overview</a><a href="/benchmark/" aria-current="page">Benchmark</a><a href="/analyze/">Live demo</a></nav>
+    <nav aria-label="Main navigation"><a href="/">Overview</a><a href="/documentary/">Documentary</a><a href="/tracer/">TRACER run</a><a href="/benchmark/" aria-current="page">Benchmark</a><a href="/analyze/">Live demo</a></nav>
     <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Code ↗</a>
   </header>
   <main id="main" class="study">
@@ -22,6 +22,12 @@
       <h1 id="study-title">Does the index help?</h1>
       <p class="study-lead">Same questions, same procedure recording, answers checked against the source.</p>
       <p class="study-status"><span class="status-dot"></span> Study setup · No scored surgical comparison yet</p>
+    </section>
+
+    <section class="paper-stat" aria-label="Result from the TRACER paper">
+      <div><strong>61.0%</strong><span>TRACER harness</span></div>
+      <div><strong>49.3%</strong><span>Same model, baseline</span></div>
+      <p>From the TRACER paper (ICU video + EHR). Our surgical test is pending.</p>
     </section>
 
     <section class="study-source" aria-labelledby="source-title">
@@ -47,7 +53,7 @@
 
     <details class="limitations study-details"><summary>Method, limits and links <span aria-hidden="true">+</span></summary><div>
       <p><strong>Before a scored run.</strong> Needs a permitted local recording and independently checked questions. The publisher’s outline is for review, never the answer key.</p>
-      <p><strong>Not like for like.</strong> A and B freeze source interval, audio and wording, but sampling and compute differ, so indexing alone is not isolated. In the paper, TRACER scored 61.0% vs 49.3% on ICU video with EHR; ours is a new video-only test.</p>
+      <p><strong>Not like for like.</strong> A and B freeze source interval, audio and wording, but sampling and compute differ, so indexing alone is not isolated. Ours is a new video-only test, not a reproduction of the paper.</p>
       <p><strong>Deterministic vs model.</strong> Time conversion, timelines and retrieval are Python. Labels, reports and raw-video answers come from models.</p>
       <p><strong>Limit.</strong> Edited footage cannot show clinical efficiency or cause.</p>
       <p class="study-links"><a href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/BENCHMARK_PROTOCOL.md" target="_blank" rel="noopener noreferrer">Study protocol ↗</a><a href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/VIDEO_INSPECTION_PLAN.md" target="_blank" rel="noopener noreferrer">Clip and frame plan ↗</a><a href="/analyze/">Upload a test video</a><a href="/tracer/">Saved episode analysis</a><a href="/features/">Implementation inventory</a><a href="/demo.json">Earlier run usage</a></p>

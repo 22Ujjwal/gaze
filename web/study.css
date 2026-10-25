@@ -425,3 +425,14 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 #workspace.workspace .workspace-heading>div{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #workspace.workspace .workspace-heading{justify-content:flex-end;padding-bottom:8px}
 #recordingStructure,#summary p,#summary li,#unresolved li,#limitations li{max-width:56ch}
+
+/* Step 9: nav +2 links, overview steps folded, benchmark paper stat. */
+.site-header nav{gap:28px}
+.overview-workflow .inline-help{margin:0}
+.overview-workflow .inline-help>.inspection-steps,.overview-workflow .inline-help>.study-caption{padding:0 18px 14px;margin:0}
+.paper-stat{display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap;margin:8px 0 28px}
+.paper-stat div{display:grid;gap:2px}
+.paper-stat strong{font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.paper-stat span{font-size:13px;color:var(--muted)}
+.paper-stat p{flex-basis:100%;margin:4px 0 0;font-size:14px;color:var(--muted)}
+@media (min-width:761px){.paper-stat p{flex-basis:auto;align-self:center;max-width:32ch}}
