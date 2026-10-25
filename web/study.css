@@ -576,10 +576,10 @@ details.feature-check>summary>.t.t{font-size:13px}
 @media (min-width:1000px){
   html.has-rail{--rail-w:var(--rail-open)}
   html.has-rail.rail-collapsed{--rail-w:var(--rail-closed)}
-  html.has-rail body{padding-left:var(--rail-w);transition:padding-left .2s ease}
+  html.has-rail body{padding-left:var(--rail-w)}
   html.has-rail .site-header{display:none}
   html.has-rail :target,html.has-rail [id]{scroll-margin-top:24px}
-  .rail{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--rail-w);padding:14px 12px;background:var(--paper);border-right:1px solid var(--line);z-index:60;transition:width .2s ease;overflow:hidden}
+  .rail{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--rail-w);padding:14px 12px;background:var(--paper);border-right:1px solid var(--line);z-index:60;overflow:hidden}
   .rail-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 18px;min-height:40px}
   .rail-brand{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink);white-space:nowrap;padding-left:4px}
   .rail-brand b{font-weight:700;font-size:18px;letter-spacing:-.02em}.rail-brand b span{font-weight:400;font-size:12px;letter-spacing:0;color:var(--muted);margin-left:5px}
@@ -607,8 +607,62 @@ details.feature-check>summary>.t.t{font-size:13px}
   html.rail-collapsed .rail-link{justify-content:center;padding:0}
   html.rail-collapsed .rail{padding-inline:14px}
 }
-@media (prefers-reduced-motion:reduce){.rail,html.has-rail body{transition:none}}
+@media (prefers-reduced-motion:reduce){.rail{transition:none}}
 .demo-note .pill{white-space:nowrap}
 
 /* Step 17: wordmark "Gaze" with a smaller "by Argon". */
 .brand-by{font-size:.62em;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px}
+
+/* Step 18: smooth navigation and consistent panels. */
+/* Whole-page navigation: the sidebar is drawn before first paint and stays put while the content cross-fades. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (min-width:1000px){
+  .rail{view-transition-name:rail}
+  ::view-transition-group(rail){animation:none}
+  ::view-transition-old(rail){display:none}
+  ::view-transition-new(rail){animation:none}
+  /* Hold the page back until panels are applied, so the stacked sections never flash. */
+  html.has-rail:not(.shell-ready) main{visibility:hidden;animation:shell-failsafe 0s 1s forwards}
+}
+@keyframes shell-failsafe{to{visibility:visible}}
+::view-transition-old(root){animation:vt-out 90ms ease both}
+::view-transition-new(root){animation:vt-in 150ms ease both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+/* Switching panels inside a page. */
+@keyframes pane-in{from{opacity:0;transform:translateY(6px)}}
+[data-enter]{animation:pane-in 170ms cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){[data-enter]{animation:none}}
+.rail-nav{overflow-anchor:none}
+.rail-panels li.pending a{opacity:.45;pointer-events:none}
+.panel-lead{margin-top:28px}
+.panel-lead.workspace,.panel-lead.run-details{margin-top:28px}
+
+/* Panels that show a single disclosure: the sidebar is the title, so the disclosure bar is dropped. */
+html.has-panels :is(#s-chapters,#s-summary)>details.fold>summary{display:none}
+:is(#s-chapters,#s-summary){padding:0 26px 8px}
+html.has-panels :is(#s-chapters,#s-summary){padding:28px 26px 32px}
+html.has-panels :is(#s-chapters,#s-summary)>details.fold{border:0}
+html.has-panels #s-summary .summary-body{display:grid;grid-template-columns:minmax(0,68ch) minmax(260px,1fr);column-gap:56px;align-items:start;margin-top:14px}
+html.has-panels #s-summary .answer-text{max-width:none;font-size:15px;line-height:1.7}
+html.has-panels #s-summary .answer-text p{margin:0 0 14px}
+html.has-panels #s-summary .limits-grid{grid-template-columns:1fr;gap:28px;margin-top:0;font-size:13px;padding-top:2px}
+html.has-panels #s-summary .limits-grid h4{font-size:14px}
+#runDetails>:not(summary){padding-inline:20px}
+#runDetails .secondary-button{display:inline-flex;width:auto}
+.tracer-notes{padding-top:16px}
+
+/* Disclosures that are a panel of their own read as cards, not loose text. */
+html.has-panels details.method-details{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:0;padding:0;font-size:13px}
+html.has-panels details.method-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:16px 22px}
+html.has-panels details.method-details>summary::-webkit-details-marker{display:none}
+html.has-panels details.method-details>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+html.has-panels details.method-details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+html.has-panels details.method-details>:not(summary){margin:0;padding:0 22px 22px}
+html.has-panels details.method-details blockquote{margin:12px 22px;padding:0 0 0 12px;border-left:2px solid var(--line)}
+.method-details a+a{margin-left:14px}
+.inspection-audit{padding-inline:24px}
+.feature-sources a,.feature-check a{white-space:nowrap}
+#notice{max-width:660px}
+html.has-panels #timeline-section>summary{display:none}
+html.has-panels main>.panel-lead{margin-top:28px!important}

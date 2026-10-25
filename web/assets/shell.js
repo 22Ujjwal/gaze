@@ -107,6 +107,8 @@
   const defs = (panels[here] || []).map(([key, label, els]) => ({ key, label, els }));
   let pinned = true;
   try { pinned = localStorage.getItem('rail') !== 'collapsed'; } catch { /* storage unavailable */ }
+  const instant = { top: 0, behavior: 'instant' };
+  const decode = value => { try { return decodeURIComponent(value); } catch { return value; } };
 
   // Case pages are opened from the overview, so they sit under it in the sidebar.
   const owner = { '/cases/': '/' }[here] || here;
@@ -117,21 +119,39 @@
   rail.setAttribute('aria-label', 'Site');
   rail.innerHTML = `
     <div class="rail-top"><a class="rail-brand" href="/" aria-label="Gaze by Argon home"><img src="/assets/mark.svg" alt="" width="32" height="32"><b>Gaze<span>by Argon</span></b></a>
-      <button class="rail-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="${pinned}">${icons.panel}</button></div>
+      <button class="rail-toggle" type="button" aria-label="${pinned ? 'Collapse' : 'Expand'} sidebar" aria-expanded="${pinned}">${icons.panel}</button></div>
     <nav class="rail-nav" aria-label="Pages">${pages.map(nested).join('')}</nav>
-    <nav class="rail-more" aria-label="More">${more.map(link).join('')}
-      <a class="rail-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer" title="Code">${icons.code}<span>Code ↗</span></a></nav>`;
+    <nav class="rail-more" aria-label="More">${more.map(nested).join('')}
+      <a class="rail-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer" title="Code">${icons.code}<span>Code ↗</span></a></nav>
+    <span class="sr-only" id="rail-status" role="status"></span>`;
+  // The script runs before the page body is parsed, so the rail is in place for the first paint (no pop-in, no layout shift).
   document.documentElement.classList.add('has-rail');
   document.documentElement.classList.toggle('rail-collapsed', !pinned);
-  document.body.prepend(rail);
+  const anchor = document.currentScript;
+  if (anchor && anchor.parentNode) anchor.before(rail); else document.body.prepend(rail);
 
-  rail.querySelector('.rail-toggle').addEventListener('click', () => {
+  const toggle = rail.querySelector('.rail-toggle');
+  toggle.addEventListener('click', () => {
     pinned = !pinned;
     document.documentElement.classList.toggle('rail-collapsed', !pinned);
-    rail.querySelector('.rail-toggle').setAttribute('aria-expanded', String(pinned));
+    toggle.setAttribute('aria-expanded', String(pinned));
+    toggle.setAttribute('aria-label', `${pinned ? 'Collapse' : 'Expand'} sidebar`);
     try { localStorage.setItem('rail', pinned ? 'open' : 'collapsed'); } catch { /* storage unavailable */ }
   });
-  if (!defs.length) return;
+  // Clicking the page you are already on scrolls to the top instead of reloading it.
+  rail.addEventListener('click', event => {
+    const a = event.target.closest('a.rail-link[aria-current="page"], a.rail-brand');
+    if (!a || event.button || event.metaKey || event.ctrlKey || event.shiftKey || a.target) return;
+    if (new URL(a.href).pathname === here) { event.preventDefault(); scrollTo(instant); }
+  });
+  // Warm the next page while the pointer is over its link. Prefetch only: nothing runs until you click.
+  if (HTMLScriptElement.supports?.('speculationrules')) {
+    const rules = document.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/analyze/*', '/*#*'] } }, { not: { selector_matches: '[target=_blank]' } }] }, eagerness: 'moderate' }] });
+    document.head.append(rules);
+  }
+  if (!defs.length) { document.documentElement.classList.add('shell-ready'); return; }
 
   // Panel mode is desktop-only; below 1000px every section stays visible and the header nav is used.
   const wide = matchMedia('(min-width:1000px)');
@@ -142,16 +162,24 @@
     const a = item.firstChild;
     a.href = `#${def.key}`;
     a.querySelector('span').textContent = def.label;
+    a.querySelector('kbd').textContent = index + 1;
     a.addEventListener('click', event => { event.preventDefault(); show(def.key); });
     def.item = item;
-    def.index = index;
     list.append(item);
   });
 
   let active = null;
   let chosen = false; // until someone picks a panel, the first one that has content stays in front
+  let pending = '';   // deep link to content that was still rendering at load
+  let settled = false;
+  let shown = new Set();
+  let known = new Set();
+  let nav = 0;
+  const opened = new WeakSet();
+  const wasAvailable = new Set();
   const members = def => def.els().filter(Boolean);
   const available = def => { const core = members(def).filter(el => !extras.has(el)); return core.length > 0 && core.every(el => !el.closest('[hidden]')); };
+  const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
   const pauseMedia = els => {
     for (const el of els) {
       el.querySelectorAll?.('video').forEach(v => v.pause());
@@ -159,56 +187,90 @@
       for (const f of frames) try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); } catch { /* cross-origin player not ready */ }
     }
   };
-  const apply = () => {
+  // Shows the active panel's elements. Elements that were already visible (shared hosts) are left alone;
+  // only the ones that newly appear get the enter animation, outermost first.
+  const apply = (animate = false) => {
     document.documentElement.classList.toggle('has-panels', wide.matches);
     const all = new Set(defs.flatMap(members));
+    known = all;
     const on = new Set(wide.matches && active ? members(active) : all);
-    for (const el of all) el.toggleAttribute('data-off', !on.has(el));
+    const entering = [];
+    for (const el of all) {
+      el.toggleAttribute('data-off', !on.has(el));
+      if (on.has(el) && !shown.has(el)) entering.push(el);
+    }
+    shown = on;
     let number = 0;
     for (const def of defs) {
       const ok = available(def);
-      def.item.hidden = !ok;
+      def.item.hidden = settled && !ok;
+      def.item.classList.toggle('pending', !ok);
       if (ok) def.item.querySelector('kbd').textContent = ++number;
-      def.item.firstChild.toggleAttribute('aria-current', def === active);
+      const a = def.item.firstChild;
+      if (def === active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     }
+    // A panel with no page title above it gets breathing room instead of touching the top edge.
+    const main = $('main');
+    if (main) {
+      const lead = wide.matches ? [...main.children].find(c => !c.hasAttribute('data-off') && !c.hidden && c.tagName !== 'SCRIPT') : null;
+      for (const c of main.querySelectorAll(':scope > .panel-lead')) if (c !== lead) c.classList.remove('panel-lead');
+      if (lead && !/intro|page-heading/.test(lead.className)) lead.classList.add('panel-lead');
+    }
+    const roots = entering.filter(el => !entering.some(other => other !== el && other.contains(el)));
+    if (animate && wide.matches && !reduced()) {
+      for (const el of roots) {
+        el.setAttribute('data-enter', '');
+        const done = event => { if (event.target === el) { el.removeAttribute('data-enter'); el.removeEventListener('animationend', done); } };
+        el.addEventListener('animationend', done);
+      }
+    }
+    return roots;
   };
   function show(key, { scroll = true, user = true } = {}) {
     const next = defs.find(def => def.key === key && available(def));
     if (!next) return false;
-    if (active && active !== next) pauseMedia(members(active));
+    nav++;
+    if (user) {
+      pending = '';
+      chosen = true;
+      try { history.replaceState(null, '', `#${key}`); } catch { /* ignore */ }
+    }
+    if (next === active) return true;
+    if (active) pauseMedia(members(active));
     active = next;
-    chosen = chosen || user;
-    apply();
-    for (const el of members(next)) if (el.matches('details')) el.open = true;
-    for (const d of members(next).flatMap(el => [...el.querySelectorAll('details.fold')])) d.open = true;
-    window.dispatchEvent(new Event('resize'));
-    if (scroll) window.scrollTo({ top: 0 });
-    if (user) try { history.replaceState(null, '', `#${key}`); } catch { /* ignore */ }
+    if (scroll && scrollY > 0) scrollTo(instant);
+    const entered = apply(true);
+    // A panel opens with its folds open the first time; later visits keep whatever the viewer chose.
+    for (const el of members(next)) {
+      for (const d of [...(el.matches('details') ? [el] : []), ...el.querySelectorAll('details.fold')]) if (!opened.has(d)) { opened.add(d); d.open = true; }
+    }
+    // Timelines measure themselves on resize; only ask when something new appeared.
+    if (entered.length) requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    document.getElementById('rail-status').textContent = next.label;
     return true;
   }
   const panelOf = el => defs.find(def => members(def).some(m => m.contains(el)));
   const fromHash = () => {
-    const name = decodeURIComponent(location.hash.slice(1));
+    const name = decode(location.hash.slice(1));
     if (!name) return false;
-    if (defs.some(def => def.key === name)) return show(name, { scroll: false });
+    if (defs.some(def => def.key === name)) { const ok = show(name, { scroll: false }); if (ok) scrollTo(instant); return ok; }
     const target = id(name);
     const def = target && panelOf(target);
     if (!def || !show(def.key, { scroll: false })) return false;
-    target.scrollIntoView();
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
     return true;
   };
-
-  let pending = '';
-  const wasAvailable = new Set();
-  let frame = 0;
   const refresh = () => {
     if (pending) {
-      // A deep link to content that was still rendering when the page loaded.
-      const name = decodeURIComponent(pending);
+      const name = decode(pending);
       const def = defs.find(d => d.key === name) || (id(name) && panelOf(id(name)));
-      if (def && available(def)) { pending = ''; show(def.key, { scroll: false }); if (id(name) && id(name) !== def.els()[0]) id(name).scrollIntoView(); }
+      if (def && available(def)) { pending = ''; show(def.key, { scroll: false }); if (id(name) && !defs.some(d => d.key === name)) id(name).scrollIntoView({ behavior: 'instant', block: 'start' }); }
     }
-    if (!chosen || !active || !available(active)) active = defs.find(available) || null;
+    if (!chosen || !active || !available(active)) {
+      const next = defs.find(available) || null;
+      if (active && next !== active) pauseMedia(members(active));
+      active = next;
+    }
     for (const def of defs) {
       const ok = available(def);
       // A step that appears after the page loaded (e.g. the upload flow) takes over the view.
@@ -217,31 +279,62 @@
     }
     apply();
   };
-  const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(refresh); };
-  new MutationObserver(schedule).observe($('main') || document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true, childList: true });
-  wide.addEventListener('change', schedule);
 
-  document.addEventListener('click', event => {
-    for (const [selector, key] of jumps[here] || []) {
-      if (!event.target.closest(selector) || active?.key === key) continue;
-      // The page may still be rendering the target panel (e.g. a newly chosen episode).
-      let tries = 0;
-      const attempt = () => { if (!show(key) && ++tries < 8) setTimeout(attempt, 150); };
-      setTimeout(attempt, 0);
-      return;
+  const init = () => {
+    const root = $('main') || document.body;
+    let frame = 0;
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(refresh); };
+    // Pages re-render parts of themselves constantly (hover text, timelines); react only to changes that can affect panels.
+    new MutationObserver(records => {
+      if (records.some(r => r.type === 'attributes' || r.target === root || known.has(r.target))) schedule();
+    }).observe(root, { attributes: true, attributeFilter: ['hidden'], subtree: true, childList: true });
+    wide.addEventListener('change', schedule);
+
+    document.addEventListener('click', event => {
+      if (getSelection()?.toString()) return;
+      for (const [selector, key] of jumps[here] || []) {
+        if (!event.target.closest(selector) || active?.key === key) continue;
+        // The page may still be rendering the target panel (e.g. a newly chosen episode).
+        const start = nav;
+        let tries = 0;
+        const attempt = () => { if (nav !== start) return; if (!show(key) && ++tries < 8) setTimeout(attempt, 150); };
+        setTimeout(attempt, 0);
+        return;
+      }
+    });
+    addEventListener('hashchange', () => { pending = ''; fromHash(); });
+    document.addEventListener('keydown', event => {
+      if (!wide.matches || event.repeat || event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || !/^[1-9]$/.test(event.key)) return;
+      if (event.target.closest?.('input, textarea, select, [contenteditable], [role=textbox], [role=slider], [role=spinbutton]')) return;
+      const visible = defs.filter(available);
+      if (visible[event.key - 1]) { event.preventDefault(); show(visible[event.key - 1].key); }
+    });
+
+    // The cases page draws long storyline names on top of the event bars; show "Case N" and keep the full name on hover.
+    const stack = id('manualEventsStack');
+    if (stack && here === '/cases/') {
+      const shorten = () => {
+        for (const label of stack.querySelectorAll('.manual-event-lane-label:not([data-short])')) {
+          const full = label.textContent, at = full.indexOf(':');
+          label.dataset.short = '1';
+          label.title = full;
+          label.textContent = at > 0 ? full.slice(0, at) : full.replace(' storyline', '');
+        }
+        for (const lane of stack.querySelectorAll('.manual-event-lane')) {
+          const lefts = [...lane.querySelectorAll('.manual-event-block')].map(b => parseFloat(b.style.left));
+          lane.querySelector('.manual-event-lane-label')?.classList.toggle('at-end', lefts.some(l => l < 10) && !lefts.some(l => l > 88));
+        }
+      };
+      new MutationObserver(shorten).observe(stack, { childList: true });
+      shorten();
     }
-  });
-  addEventListener('hashchange', fromHash);
-  document.addEventListener('keydown', event => {
-    if (event.metaKey || event.ctrlKey || event.altKey || !/^[1-9]$/.test(event.key)) return;
-    if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
-    const shown = defs.filter(available);
-    if (shown[event.key - 1]) { event.preventDefault(); show(shown[event.key - 1].key); }
-  });
 
-  refresh();
-  pending = location.hash.slice(1);
-  if (fromHash()) pending = '';
-  // Content that renders after load may satisfy a deep link or fill the first panel.
-  setTimeout(() => { if (!active || !available(active)) refresh(); }, 1500);
+    pending = location.hash.slice(1);
+    refresh();
+    if (fromHash()) pending = '';
+    document.documentElement.classList.add('shell-ready');
+    // Content that renders after load may satisfy a deep link or fill the first panel; then drop panels that never appear.
+    setTimeout(() => { settled = true; refresh(); }, 1500);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
