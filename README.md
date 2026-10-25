@@ -91,10 +91,11 @@ Start the local recording-upload app:
 
 Open <http://127.0.0.1:8098/live/>. It accepts files up to **100 MiB and 10 minutes**
 and processes one job at a time. The [local app guide](docs/LIVE_DEMO.md) covers
-job persistence. The separate [hosted service](docs/HOSTED_JOBS.md) permits
-100 MiB and three hours, but that is an enforced limit, not verified multi-hour
-upload capacity. The long documentary was analyzed through the CLI's YouTube
-route. Neither upload app is a continuous camera stream.
+job persistence. The separate [hosted service](docs/HOSTED_JOBS.md) accepts sources
+up to 2 GiB and three hours. Sources above 100 MiB require the local media worker;
+the website shows its saved clips, frames and crops as they finish. These are
+resource limits, not a guarantee that every recording succeeds. The documentary
+was analyzed through the CLI's YouTube route. Neither app is a continuous camera stream.
 
 To build a local TRACER index and use its question agent:
 

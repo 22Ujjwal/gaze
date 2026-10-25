@@ -33,7 +33,7 @@
         "duration_seconds": 6484.92
       },
       "status": "incomplete",
-      "summary": "Four surgical clips, 12 source frames and 12 crops. Three phases analyzed; one response incomplete.",
+      "summary": "Original four-phase run preserved. The incomplete second phase now has a separate completed retry with four frames and four crops.",
       "timeline_href": "/cases/?case=gastrectomy",
       "inspection_href": "/cases/?case=gastrectomy&story=case-01#inspection",
       "analysis_href": "/cases/gastrectomy/analysis.json",
@@ -42,6 +42,13 @@
           "case_id": "case-01",
           "label": "Four operative phases \u00b7 clips, frames and crops",
           "href": "/cases/gastrectomy-workflow/analysis.json"
+        },
+        {
+          "id": "phase-02-retry",
+          "case_id": "case-01",
+          "label": "Phase 2 retry \u00b7 33:00\u201336:55 \u00b7 completed",
+          "href": "/cases/gastrectomy-phase-retry/analysis.json",
+          "provenance_href": "/cases/gastrectomy-phase-retry/provenance.json"
         }
       ]
     }

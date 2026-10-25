@@ -83,8 +83,9 @@
             <summary>Upload & storage details</summary>
             <p class="note">
               Uploads use private Vercel storage and Google Gemini. No GCS
-              bucket or explicit context cache is used. Return to this tab until
-              cleanup finishes. Gallery access and job controls last up to eight
+              bucket or explicit context cache is used. Files larger than 100 MB
+              need a running local media worker; they are not processed inside
+              Vercel functions. Gallery access and job controls last up to eight
               hours. After access expires, an operator must recover or remove
               saved media; there is no automatic retention cleanup.
             </p>
@@ -142,7 +143,7 @@
           <div class="actions">
             <button id="resume" type="button" hidden>Refresh run</button
             ><button id="finish-upload" type="button" hidden>
-              Continue uploaded file</button
+              Resume source upload</button
             ><button id="cancel" type="button" hidden>
               Cancel / finish cleanup</button
             ><button id="download" type="button" hidden>Download JSON</button>

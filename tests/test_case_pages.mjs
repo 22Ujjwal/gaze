@@ -819,3 +819,60 @@ test("an older inspection fetch cannot replace the newly selected case", async (
     "Open saved evidence JSON",
   );
 });
+
+test("attempt selects a retry without changing the case timeline or original default", async (t) => {
+  const bundle = await build({
+    entryPoints: [fileURLToPath(new URL("../web/cases/app.js", import.meta.url))],
+    bundle: true, write: false, format: "iife", platform: "browser",
+  });
+  for (const [attempt, expected, start] of [
+    ["phase-02-retry", "phase-02-retry", 30],
+    ["", "case-01", 10],
+    ["unknown", "case-01", 10],
+  ]) {
+    const instance = new JSDOM(page("cases/index.html"), {
+      url: `https://example.test/cases/?case=fixture&story=case-01&attempt=${attempt}#inspection`,
+      runScripts: "outside-only",
+      pretendToBeVisual: true,
+    });
+    t.after(() => instance.window.close());
+    const w = instance.window;
+    w.HTMLElement.prototype.scrollIntoView = () => {};
+    const reads = [];
+    w.fetch = async (href) => {
+      reads.push(href);
+      return { ok: true, json: async () => href === "/cases/catalog.json" ? {
+        schema_version: 1,
+        cases: [{ id: "fixture", title: "Fixture", source: {
+          url: "https://example.test/source", duration_seconds: 100,
+        }, analysis_href: "/timeline.json", inspections: [
+          { case_id: "case-01", label: "Original", href: "/original.json" },
+          { id: "phase-02-retry", case_id: "case-01", label: "Retry", href: "/retry.json" },
+        ] }],
+      } : href === "/timeline.json" ? {
+        source: { duration_seconds: 100 },
+        analysis: { patient_threads: [{ id: "case-01", label: "Case 1" }], events: [
+          { id: "event-1", thread_id: "case-01", start_seconds: 1, end_seconds: 5,
+            category: "procedure", summary: "Visible action", uncertainty: "Fixture." },
+        ] },
+      } : {
+        schema_version: 2, kind: "parallel_case_inspection", status: "completed", run: {},
+        clips: [{ id: "clip-001", status: "completed", source_interval: {
+          start_seconds: href === "/retry.json" ? 30 : 10,
+          end_seconds: href === "/retry.json" ? 40 : 20,
+        }, frame_checks: [], observations: [] }],
+      } };
+    };
+    w.eval(bundle.outputFiles[0].text);
+    for (let i = 0; i < 100 && !w.document.querySelector(".clip-card"); i++)
+      await new Promise((resolve) => setImmediate(resolve));
+    const picker = w.document.getElementById("inspection-picker");
+    assert.deepEqual([...picker.options].map((option) => option.value), ["case-01", "phase-02-retry"]);
+    assert.equal(picker.value, expected);
+    assert.equal(w.document.getElementById("eventSearch").value, "case-01");
+    assert.equal(w.document.querySelectorAll("#manualEventsTableBody tr").length, 1);
+    assert.match(w.document.querySelector(".clip-card").textContent, new RegExp(`00:00:${start}`));
+    assert.ok(reads.includes(expected === "phase-02-retry" ? "/retry.json" : "/original.json"));
+    assert.ok(!reads.includes(expected === "phase-02-retry" ? "/original.json" : "/retry.json"));
+  }
+});

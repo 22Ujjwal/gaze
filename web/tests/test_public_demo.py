@@ -106,6 +106,7 @@ class PublicDemoTest(unittest.TestCase):
             self.assertIsNone(forbidden.search((WEB / name).read_text()), name)
         allowed_clips = {"cases/jockey-workflow/media/clip-001.mp4", "cases/jockey-workflow/media/clip-002.mp4", "cases/jockey-workflow/media/clip-003.mp4"}
         allowed_clips.update({'cases/gastrectomy-workflow/media/clip-001.mp4', 'cases/gastrectomy-workflow/media/clip-002.mp4', 'cases/gastrectomy-workflow/media/clip-003.mp4', 'cases/gastrectomy-workflow/media/clip-004.mp4'})
+        allowed_clips.add('cases/gastrectomy-phase-retry/media/clip-001.mp4')
         actual_clips = {str(path.relative_to(WEB)) for path in WEB.rglob("*.mp4") if not path.is_relative_to(WEB / "dist")}
         self.assertEqual(actual_clips, allowed_clips)
         self.assertFalse(list(WEB.rglob("*.env")))
@@ -290,6 +291,22 @@ class PublicDemoTest(unittest.TestCase):
             'cases/gastrectomy-workflow/media/clip-004-frame-02.gif',
             'cases/gastrectomy-workflow/media/clip-004-frame-03.gif',
             'cases/gastrectomy-workflow/media/clip-004.mp4'})
+        expected.update({
+            'cases/gastrectomy-phase-retry/analysis.json',
+            'cases/gastrectomy-phase-retry/images/clip-001-crop-00.png',
+            'cases/gastrectomy-phase-retry/images/clip-001-crop-01.png',
+            'cases/gastrectomy-phase-retry/images/clip-001-crop-02.png',
+            'cases/gastrectomy-phase-retry/images/clip-001-crop-03.png',
+            'cases/gastrectomy-phase-retry/images/clip-001-frame-00.png',
+            'cases/gastrectomy-phase-retry/images/clip-001-frame-01.png',
+            'cases/gastrectomy-phase-retry/images/clip-001-frame-02.png',
+            'cases/gastrectomy-phase-retry/images/clip-001-frame-03.png',
+            'cases/gastrectomy-phase-retry/media/clip-001-frame-00.gif',
+            'cases/gastrectomy-phase-retry/media/clip-001-frame-01.gif',
+            'cases/gastrectomy-phase-retry/media/clip-001-frame-02.gif',
+            'cases/gastrectomy-phase-retry/media/clip-001-frame-03.gif',
+            'cases/gastrectomy-phase-retry/media/clip-001.mp4',
+            'cases/gastrectomy-phase-retry/provenance.json'})
         actual = {str(path.relative_to(output)) for path in output.rglob("*") if path.is_file()}
         self.assertEqual(actual, expected)
         for name in expected:
