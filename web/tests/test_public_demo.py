@@ -33,7 +33,7 @@ class PublicDemoTest(unittest.TestCase):
 
     def test_published_files_have_no_local_paths_keys_or_media(self):
         forbidden = re.compile(r"/Users/|/home/|AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY-----")
-        for name in ("index.html", "app.js", "styles.css", "demo.json"):
+        for name in ("index.html", "study.css", "styles.css", "demo.json"):
             self.assertIsNone(forbidden.search((WEB / name).read_text()), name)
         self.assertFalse(list(WEB.rglob("*.mp4")))
         self.assertFalse(list(WEB.rglob("*.env")))
@@ -60,8 +60,8 @@ class PublicDemoTest(unittest.TestCase):
             self.assertFalse(whole["matched_comparison"])
             self.assertFalse(whole["accuracy_measured"])
             self.assertIsNone(whole["dollar_cost"])
-        self.assertIn("saved video analysis", html)
-        self.assertIn("This page replays a completed local run", html)
+        self.assertIn("No scored surgical comparison yet", html)
+        self.assertIn("Not analyzed here", html)
         self.assertIn('href="/analyze/"', html)
 
     def test_build_publishes_only_reviewed_assets(self):
@@ -70,7 +70,7 @@ class PublicDemoTest(unittest.TestCase):
         output.mkdir(exist_ok=True)
         (output / "stale-private-trace.json").write_text("test sentinel")
         subprocess.run(["node", str(WEB / "build.mjs")], check=True, capture_output=True)
-        expected = {"index.html", "styles.css", "app.js", "demo.json", "assets/mark.svg",
+        expected = {"index.html", "styles.css", "study.css", "demo.json", "assets/mark.svg",
                     "analyze/index.html", "analyze/styles.css", "analyze/app.js",
                     "features/index.html", "features/app.js", "features/features.json", "sources/index.html",
                     "tracer/index.html", "tracer/styles.css", "tracer/app.js", "tracer/source-time.mjs",

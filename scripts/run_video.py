@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build a prepared fictional video store using TRACER's existing model pipeline.
+"""Build a prepared video-only store using TRACER's existing model pipeline.
 
 Perception uses the unchanged upstream prompt. The report prompt gets one explicit
-context wrapper: edited fictional footage and absent EHR are not clinical facts.
+context wrapper: source coverage, unverified continuity and absent EHR.
 This script does not start a viewer or load credentials from disk.
 """
 from __future__ import annotations
@@ -18,37 +18,59 @@ from pathlib import Path
 
 try:
     from .model_ledger import ModelLedger
-    from .prepare_video import DEFAULT_TRACER_REPO, sha256_file, write_json
+    from .prepare_video import DEFAULT_TRACER_REPO, sha256_file, validate_source, write_json
 except ImportError:  # Direct execution as python scripts/run_video.py.
     from model_ledger import ModelLedger
-    from prepare_video import DEFAULT_TRACER_REPO, sha256_file, write_json
+    from prepare_video import DEFAULT_TRACER_REPO, sha256_file, validate_source, write_json
 
 EMPTY_MEDS_ASSERTION = "No medications were administered or actively infusing during this hour."
 UNKNOWN_MEDS = "No EHR medication records were supplied. Medication administration and active infusions are unknown."
 
 
-def report_context(prompt_text: str, manifest: dict) -> str:
+def _report_clips(manifest: dict, hour_start: dt.datetime | None) -> list[dict]:
+    """Select clips by the synthetic indexing hour, never by clinical time."""
+    if hour_start is None:
+        return manifest["clips"]
+    start = hour_start.replace(minute=0, second=0, microsecond=0)
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=dt.timezone.utc)
+    end = start + dt.timedelta(hours=1)
+    clips = [clip for clip in manifest["clips"]
+             if start <= dt.datetime.fromisoformat(clip["synthetic_minute_utc"].replace("Z", "+00:00")) < end]
+    if not clips:
+        raise ValueError("No source clips cover this report's indexing hour.")
+    return clips
+
+
+def report_context(prompt_text: str, manifest: dict, *, hour_start: dt.datetime | None = None) -> str:
     """Correct upstream's empty-EHR assertion at its prompt construction boundary."""
     if prompt_text.count(EMPTY_MEDS_ASSERTION) != 1:
         raise ValueError("Expected exactly one upstream empty-medication fallback; review the report adapter.")
-    coverage = manifest["selection"]
+    clips = _report_clips(manifest, hour_start)
+    duration = sum(clip["duration_seconds"] for clip in clips)
+    coverage_note = ("This is partial-hour source coverage, not an hour of observation."
+                     if duration < 3600 else
+                     "This covers one full source hour." if duration == 3600 else
+                     "This source selection spans more than one indexing hour.")
     intervals = ", ".join(
         f"{clip['synthetic_minute_utc']}: source seconds "
         f"{clip['source_start_seconds']:g}–{clip['source_end_seconds']:g}"
-        for clip in manifest["clips"]
+        for clip in clips
     )
     context = (
         "SOURCE CONTEXT FOR THIS DEMONSTRATION (apply throughout the report):\n"
-        f"This is {manifest['media_kind']} demonstration footage and may contain edits, camera changes, "
-        "or different characters. It is not a verified continuous recording of one clinical patient. "
+        f"This is {manifest['media_kind']} footage and may contain edits, camera changes, "
+        "or different people. It is not a verified continuous recording of one clinical patient. "
         "Do not join identities or events across cuts without evidence.\n"
-        f"Only {coverage['duration_seconds']:g} seconds of source media were processed "
-        f"(original offsets {coverage['start_seconds']:g}–{coverage['end_seconds']:g} seconds). "
-        "This is partial-hour coverage, not an hour of observation. The final minute may be partial. "
+        f"Only {duration:g} seconds of source media are represented in this report "
+        f"(original offsets {clips[0]['source_start_seconds']:g}–{clips[-1]['source_end_seconds']:g} seconds). "
+        f"{coverage_note} The final minute may be partial. "
         "The upstream hour and minute labels are indexing bins, not observed durations.\n"
+        "One source video stream is stored as the left view; there is no separate second camera. "
+        f"Clips are re-encoded to {manifest['encoding']['height']} pixels high; this can remove visual detail.\n"
         "The calendar date is a synthetic UTC index, not an admission or clinical date. "
         f"Exact clip mapping: {intervals}.\n"
-        f"{UNKNOWN_MEDS} No demographics, diagnoses, encounters, labs or vital signs were supplied. "
+        f"{UNKNOWN_MEDS} No separate demographic, diagnosis, encounter, laboratory or vital-sign records were supplied. "
         "Do not infer a diagnosis, clinical state, medication identity/dose, treatment effect or outcome. "
         "Visible actions are model observations; dialogue, if present in captions, is a statement in "
         "the scene rather than verified clinical ground truth. Unidentifiable labels are unknown.\n"
@@ -60,9 +82,9 @@ def report_context(prompt_text: str, manifest: dict) -> str:
 
 def check_store(store: Path) -> dict:
     manifest = json.loads((store / "manifest.json").read_text(encoding="utf-8"))
-    if (manifest.get("status") != "prepared" or manifest.get("clinical_data_supplied") is not False
-            or manifest.get("media_kind") not in {"fictional", "synthetic"}):
-        raise ValueError("Expected a prepared fictional/synthetic video-only store.")
+    if manifest.get("status") != "prepared" or manifest.get("clinical_data_supplied") is not False:
+        raise ValueError("Expected a prepared video-only store without supplied clinical records.")
+    validate_source(manifest.get("media_kind"), manifest.get("source", {}).get("url"))
     pid = manifest.get("patient_id")
     if not isinstance(pid, str) or not pid.replace("_", "").isalnum():
         raise ValueError("Invalid scene identifier in manifest")
@@ -153,7 +175,7 @@ def build_video(store: Path, *, tracer_repo: Path = DEFAULT_TRACER_REPO,
         "prompt_sha256": {name: sha256_file(tracer_repo / "prompts" / f"{name}.yaml")
                           for name in ("perception_prompt", "report_hourly_v1")},
         "adapter_sha256": sha256_file(Path(__file__)),
-        "report_prompt_change": "Explicit fictional/edited source and partial duration; replace empty-EHR no-medication assertion with unknown.",
+        "report_prompt_change": "Explicit source kind, hour-specific coverage and unverified continuity; replace empty-EHR no-medication assertion with unknown.",
         "perception_prompt_changed": False,
         "fps_requested": None,
         "fps_note": "Provider default; upstream saved fps=1 is its assumption, not a measured sampling rate.",
@@ -195,15 +217,16 @@ def build_video(store: Path, *, tracer_repo: Path = DEFAULT_TRACER_REPO,
             raise ValueError("No perception outputs could be grouped for reporting")
         ledger.instrument(client, role="report")
         active_source.clear()
-        active_source.update({"source_media_sha256": manifest["source"]["sha256"],
-                              "source_start_seconds": manifest["selection"]["start_seconds"],
-                              "source_end_seconds": manifest["selection"]["end_seconds"],
-                              "duration_seconds": manifest["selection"]["duration_seconds"],
-                              "evidence": "saved perception labels and captions; no EHR"})
         for (date, hour), hour_data in sorted(hours.items()):
+            clips = _report_clips(manifest, hour_data["start_local"])
+            active_source.update({"source_media_sha256": manifest["source"]["sha256"],
+                                  "source_start_seconds": clips[0]["source_start_seconds"],
+                                  "source_end_seconds": clips[-1]["source_end_seconds"],
+                                  "duration_seconds": sum(clip["duration_seconds"] for clip in clips),
+                                  "evidence": "saved perception labels and captions; no EHR"})
             original = generate_reports.build_prompt_text(report_template, hour_data, [],
                                                          hour_data["start_local"], hour_data["end_local"])
-            wrapped = report_context(original, manifest)
+            wrapped = report_context(original, manifest, hour_start=hour_data["start_local"])
             filename = f"hour_{date}_{hour:02d}"
             (report_dir / f"{filename}.prompt.txt").write_text(wrapped, encoding="utf-8")
             report = generate_reports.call_report_model(wrapped, model)

@@ -170,3 +170,38 @@ Regression tests cover 100:00, 126:05, equivalent hour notation, malformed
 chains, source bounds and actual seek callbacks. All 153 Python tests,
 45 subtests and 41 Node tests passed. Production verification follows the
 merge; no new model calls were needed for this cleanup.
+
+## Matched procedure study — 25 October 2026
+
+The homepage now presents one experiment: whole-video Argon versus TRACER with
+Argon, beginning with procedure steps and sequence. Existing evidence viewers,
+uploads and saved results remain reachable. No analysis was rewritten to fit the
+new story.
+
+1. **Choose the study.** The previous homepage mixed documentary extraction,
+   fictional-run usage and a large feature inventory. These are different tasks,
+   so their proximity invited a comparison the data could not support. The new
+   opening identifies the two approaches, the candidate recording and the fact
+   that no surgical score exists. Healthy at the tested desktop width.
+2. **Inspect the method and evidence.** The two approach cards lead to answer,
+   citation and usage criteria. The documentary remains one direct navigation
+   away; methodology and earlier demos sit in a native disclosure. This reduces
+   navigation choices without deleting working evidence. Healthy in the tested
+   desktop interactions.
+
+Current-run evidence is in `data/local/design-review-benchmark-20261025/`:
+`01-tracer-before.png`, `02-home-before.png`, `03-study-after.png`,
+`04-method-after.png` and `05-study-final-local.png`. The local captures are
+911 × 890 pixels. Each was inspected. The after views use the existing fonts,
+colors, logo and components. The homepage's obsolete JavaScript was removed;
+static content, links and the native disclosure need no replacement runtime.
+
+The method disclosure opens and navigation targets exist. No application
+console errors or horizontal overflow were observed at the tested width.
+Headings, a skip link, textual status and native controls provide semantic
+structure; this is not a screen-reader or full accessibility audit. Mobile
+visual behavior and physical-device use remain unverified.
+
+The synthetic model run checks backend execution separately; its successful
+answer does not validate clinical accuracy or the UI's source claims. Production
+verification and the final screenshot are recorded after deployment.

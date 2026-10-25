@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ANCHOR = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
 PAT_ID = "scene_001"
@@ -28,6 +29,23 @@ MEDICATION_COLUMNS = [
     "route", "infusion_rate", "mar_inf_rate_unit", "pharm_class_name", "thera_class_name",
 ]
 FLOWSHEET_COLUMNS = ["pat_id", "row_disp_name", "recorded_time", "meas_value", "units"]
+MEDIA_KINDS = ("fictional", "synthetic", "published")
+
+
+def validate_source(media_kind: str, source_url: str | None) -> str | None:
+    """Require provenance for published footage; do not verify reuse permission."""
+    if media_kind not in MEDIA_KINDS:
+        raise ValueError("Choose fictional, synthetic or published footage.")
+    if media_kind != "published":
+        return source_url
+    if not isinstance(source_url, str) or not source_url.strip():
+        raise ValueError("Published footage requires a source_url.")
+    source_url = source_url.strip()
+    parsed = urlsplit(source_url)
+    if (parsed.scheme not in {"http", "https"} or not parsed.hostname
+            or parsed.username or parsed.password):
+        raise ValueError("Published source_url must be an HTTP(S) viewing URL without credentials.")
+    return source_url
 
 
 def inspect_media(ffmpeg: str, path: Path) -> dict:
@@ -83,8 +101,7 @@ def prepare_video(video: Path, out: Path, *, tracer_repo: Path = DEFAULT_TRACER_
         raise ValueError("start_seconds must be a nonnegative finite number")
     if height <= 0 or height % 2:
         raise ValueError("height must be a positive even number")
-    if media_kind not in {"fictional", "synthetic"}:
-        raise ValueError("This adapter currently accepts fictional or synthetic demonstrations only.")
+    source_url = validate_source(media_kind, source_url)
     taxonomy = tracer_repo / "tracer/perception/taxonomy/activity_key.csv"
     if not taxonomy.is_file():
         raise ValueError(f"TRACER taxonomy not found in {tracer_repo}")
@@ -163,6 +180,7 @@ def prepare_video(video: Path, out: Path, *, tracer_repo: Path = DEFAULT_TRACER_
         "source": {
             "path": str(video), "url": source_url, "sha256": source_hash,
             "size_bytes": video.stat().st_size, **source_info,
+            "permission_note": "Source use is the caller's responsibility; this adapter does not verify publication, consent or reuse permission.",
         },
         "selection": {
             "start_seconds": start_seconds, "end_seconds": start_seconds + duration,
@@ -170,6 +188,8 @@ def prepare_video(video: Path, out: Path, *, tracer_repo: Path = DEFAULT_TRACER_
         },
         "encoding": {
             "clip_seconds": 60, "height": height, "video_codec": "h264", "crf": 26,
+            "camera_views": ["lt"],
+            "view_note": "One source video stream stored as the left view; no second camera is supplied. Clips are re-encoded at the stated height.",
             "audio": "First source audio track preserved as AAC when present; no transcript produced.",
             "partial_final_minute_preserved": True,
         },
@@ -188,8 +208,8 @@ def main(argv=None) -> int:
     parser.add_argument("--tracer-repo", type=Path, default=DEFAULT_TRACER_REPO)
     parser.add_argument("--max-minutes", type=float, default=3, help="Maximum media minutes to prepare (default: 3)")
     parser.add_argument("--start-seconds", type=float, default=0)
-    parser.add_argument("--source-url")
-    parser.add_argument("--media-kind", choices=("fictional", "synthetic"), default="fictional")
+    parser.add_argument("--source-url", help="Required viewing URL for published footage; permission to use the source is the caller's responsibility")
+    parser.add_argument("--media-kind", choices=MEDIA_KINDS, default="fictional")
     parser.add_argument("--height", type=int, default=540)
     args = parser.parse_args(argv)
     try:
