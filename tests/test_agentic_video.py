@@ -1,5 +1,6 @@
 """Interactions requests, evidence persistence and uncertain-job cleanup."""
 import json
+import io
 import os
 import tempfile
 import unittest
@@ -184,6 +185,92 @@ class AgenticVideoTests(unittest.TestCase):
         self.assertNotIn("secret", json.dumps(payload))
         self.assertNotIn("never-show", json.dumps(payload))
         self.assertIn("REDACTED", payload["uri"])
+
+    def test_youtube_uses_same_lifecycle_without_files_or_fake_hash(self):
+        client = self.client(response("in_progress"), [response()])
+        result = agentic.analyze_agentic_video(out=self.out, youtube_url="https://youtu.be/Uc-VmUuK-No",
+            source_duration_seconds=7560, media_kind="general", poll_seconds=0, client_factory=lambda: client)
+        request = dict(client.interactions.create.call_args.kwargs)
+        request.pop("timeout")
+        CreateModelInteraction.model_validate(request)
+        self.assertEqual(request["input"][0]["uri"], "https://www.youtube.com/watch?v=Uc-VmUuK-No")
+        self.assertNotIn("mime_type", request["input"][0])
+        client.interactions.create.assert_called_once()
+        client.files.upload.assert_not_called()
+        client.files.delete.assert_not_called()
+        client.interactions.delete.assert_called_once()
+        self.assertEqual(result["settings"]["transport"], "youtube_url")
+        self.assertFalse(result["file_cleanup"]["applicable"])
+        self.assertIsNone(result["source"]["sha256"])
+        self.assertIsNone(result["source"]["size_bytes"])
+        self.assertIsNone(result["source"]["has_audio"])
+        self.assertEqual(result["source"]["duration_source"], "caller_supplied_not_verified")
+        saved = json.loads((self.out / "request.json").read_text())
+        self.assertEqual(saved["input"][0]["uri"], request["input"][0]["uri"])
+        self.assertEqual(json.loads((self.out / "interaction.json").read_text())["steps"], response()["steps"])
+
+    def test_structured_response_and_exact_prompt_use_documented_sdk_fields(self):
+        schema = {"type": "object", "properties": {"events": {"type": "array", "items": {"type": "string"}}}, "required": ["events"]}
+        client = self.client()
+        agentic.analyze_agentic_video(out=self.out, youtube_url="https://www.youtube.com/watch?v=Uc-VmUuK-No",
+            source_duration_seconds=7560, media_kind="general", prompt_override="Return only supported events.",
+            response_schema=schema, max_output_tokens=32768, client_factory=lambda: client)
+        request = dict(client.interactions.create.call_args.kwargs)
+        request.pop("timeout")
+        CreateModelInteraction.model_validate(request)
+        self.assertEqual(request["response_format"], {"type": "text", "mime_type": "application/json", "schema": schema})
+        self.assertEqual(request["generation_config"]["max_output_tokens"], 32768)
+        self.assertEqual((self.out / "prompt.txt").read_text(), "Return only supported events.")
+
+    def test_youtube_rejects_offsets_playlists_credentials_and_other_hosts(self):
+        bad = ["http://youtube.com/watch?v=Uc-VmUuK-No", "https://youtube.com.evil.test/watch?v=Uc-VmUuK-No",
+               "https://user:pass@youtube.com/watch?v=Uc-VmUuK-No", "https://youtube.com:443/watch?v=Uc-VmUuK-No",
+               "https://youtube.com/watch?v=Uc-VmUuK-No&t=60", "https://youtube.com/watch?v=Uc-VmUuK-No&list=playlist",
+               "https://youtube.com/watch?v=Uc-VmUuK-No#t=60", "https://youtu.be/Uc-VmUuK-No?start=60",
+               "https://youtu.be/Uc-VmUuK-No/extra", "https://youtube.com/watch?v=bad", "https://youtube.com/playlist?list=x",
+               "https://youtube.com/watch?v=Uc-VmUuK-No&v=Uc-VmUuK-No"]
+        for value in bad:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                agentic.canonical_youtube_url(value)
+
+    def test_source_and_override_validation_happens_before_client(self):
+        factory = Mock()
+        base = {"out": self.out, "media_kind": "general", "client_factory": factory}
+        url = {"youtube_url": "https://youtu.be/Uc-VmUuK-No", "source_duration_seconds": 7560}
+        invalid = [{}, {**url, "video": self.video}, {"video": self.video, "source_duration_seconds": 1},
+                   {**url, "prompt_override": "x", "question": "y"}, {**url, "prompt_override": "x" * 20001},
+                   {**url, "prompt_override": " "}, {**url, "response_schema": []},
+                   {**url, "response_schema": {"bad": float("nan")}}]
+        invalid.extend({**url, "source_duration_seconds": value} for value in [None, 0, -1, float("inf"), True])
+        for kwargs in invalid:
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                agentic.analyze_agentic_video(**base, **kwargs)
+        factory.assert_not_called()
+        self.assertFalse(self.out.exists())
+
+    def test_youtube_unknown_create_retains_outcome_without_files_cleanup(self):
+        client = self.client()
+        client.interactions.create.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            agentic.analyze_agentic_video(out=self.out, youtube_url="https://youtu.be/Uc-VmUuK-No",
+                source_duration_seconds=7560, media_kind="general", client_factory=lambda: client)
+        result = json.loads((self.out / "result.json").read_text())
+        self.assertTrue(result["create_outcome_unknown"])
+        self.assertEqual(result["source"]["youtube_id"], "Uc-VmUuK-No")
+        client.interactions.create.assert_called_once()
+        client.files.upload.assert_not_called()
+        client.files.delete.assert_not_called()
+        client.interactions.delete.assert_not_called()
+
+    def test_youtube_cli_arguments_and_mutual_exclusion(self):
+        args = ["--youtube-url", "https://youtu.be/Uc-VmUuK-No", "--duration-seconds", "7560",
+                "--out", str(self.out), "--media-kind", "general"]
+        with patch.object(agentic, "analyze_agentic_video", return_value={"status": "completed"}) as run, patch("sys.stdout", new=io.StringIO()):
+            self.assertEqual(agentic.main(args), 0)
+            self.assertEqual(run.call_args.kwargs["source_duration_seconds"], 7560)
+            self.assertIsNone(run.call_args.kwargs["video"])
+        with patch("sys.stderr", new=io.StringIO()), self.assertRaises(SystemExit):
+            agentic.main([*args, "--video", str(self.video)])
 
 
 if __name__ == "__main__":

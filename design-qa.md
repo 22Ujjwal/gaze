@@ -89,3 +89,64 @@ indexing remain product work; the UI labels those limits.
 No actionable P0/P1/P2 findings remain in the tested scope.
 
 final result: passed
+
+## Documentary extension — 25 October 2026
+
+The existing product is the visual target, extended with the pinned TRACER
+event lanes rather than a replacement timeline library. The documentary is a
+different source and data type; it intentionally uses case intervals instead
+of the fictional recording's 15-label perception matrix.
+
+**Findings and fixes**
+
+- **P2 — Internal case IDs cluttered the filters.** The first screenshot showed
+  long IDs appended to every case label. Numbered case labels and a two-column
+  layout now retain distinct cases without exposing implementation keys.
+  `filters-comparison.png` shows the initial and final states together.
+- **P2 — Lane labels covered early events.** In the first timeline screenshot,
+  the white label overlay hid much of the first episode's markers. Labels now
+  occupy a separate line above each track, preserving the original time mapping.
+  `timeline-comparison.png` shows the correction; the final full-extent capture
+  exposes all 77 markers across 12 cases and one unlinked transition lane.
+
+Evidence is in `data/local/design-review-documentary-20261025/`:
+
+- `product-comparison.png` combines the existing product capture
+  `data/local/design-review-20261025/source-public.png` (911 × 890 pixels) with
+  `selected-source.png` (1280 × 720). Different routes, source content, scroll
+  positions and viewports are explicit; this checks shared visual language,
+  not pixel-equivalent layout. Original pixels are preserved on a padded canvas.
+- `initial-filters.png` and `final-filters.png` share the same 1280 × 720 viewport,
+  search term and source bounds. Their combined input provides the focused
+  typography/spacing comparison.
+- `timeline.png` and `timeline-final.png` are combined at their native resolution;
+  scroll positions differ to expose the respective problem and fixed tracks.
+  The [shareable final capture](docs/assets/documentary-timeline.png) retains
+  the complete 02:06:05.76 source axis.
+- The browser reported a 1280 × 720 CSS viewport and devicePixelRatio 2; the
+  browser screenshot API returned 1280 × 720 PNGs. No additional density scaling
+  was applied.
+
+**Required surfaces:** shared DM Sans/Manrope typography and green/cream tokens
+remain. The intro is compact, source and selected evidence align, and case
+labels are separate from markers. The existing logo and official source embed
+are retained. No replacement imagery or source recording is shipped. Model
+status, five unresolved content issues and unknown API cost are explicit.
+No horizontal page overflow was observed (body width equals the viewport).
+
+**Interactions:** case text search returned seven jockey events; an unmatched
+query displayed the empty state; procedure filtering returned seven events.
+Zoom/reset retained the exact source bounds. Selecting the 01:40:34 chapter
+produced a source link at 6034 seconds and populated its evidence panel. The
+ev-017 review link selected 1040 seconds. Selection returns the reader to the
+source panel. Application console error log was empty. Unit tests additionally
+cover checkbox filtering, keyboard selection, malicious labels and invalid times.
+The source content and clinical claims were not validated by these UI tests.
+
+Residual gaps: no physical-phone or small-viewport capture; no clinician review
+or independent timestamp audit. Existing responsive rules are retained. These
+gaps do not establish mobile usability or clinical accuracy.
+
+No actionable P0/P1/P2 design findings remain in the tested desktop scope.
+
+final result: passed

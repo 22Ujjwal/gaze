@@ -29,8 +29,38 @@ not a patient-data service. The question limit is 2,000 characters. The original
 source is not trimmed or transcoded. Existing prompt constraints, media probing,
 hashing and Files upload logic are reused.
 
+For a public YouTube video, the same runner can send its URL directly:
+
+```bash
+python scripts/agentic_video.py \
+  --youtube-url 'https://www.youtube.com/watch?v=Uc-VmUuK-No' \
+  --duration-seconds 7565.761 \
+  --out data/local/agentic-youtube-example-01 \
+  --media-kind general
+```
+
+Use exactly one of `--video` and `--youtube-url`. The supplied duration is
+explicitly recorded as **caller supplied, not verified**. The runner accepts
+only HTTPS `youtube.com/watch?v=ID` or `youtu.be/ID` references without time
+offsets, playlists or credentials. It canonicalizes the URL, stores the video
+ID, and leaves byte size/hash/audio presence unknown. It does not download the
+recording, use Blob/GCS, upload a Files object, or claim an immutable media
+snapshot. The URL must be public; actual access is checked by the provider.
+This input option is documented by Google's
+[YouTube guide](https://ai.google.dev/gemini-api/docs/video-understanding#pass-youtube-urls).
+
+Programmatic callers can supply `prompt_override` (at most 20,000 characters)
+and a `response_schema` JSON Schema object. This uses the documented
+`response_format={type:'text', mime_type:'application/json', schema:...}`
+field, validated against the installed SDK in offline tests. A prompt override
+cannot be combined with `question`. The exact prompt and schema are saved;
+the caller must validate the returned JSON and its evidence relationships.
+JSON structure alone does not validate event times or person continuity. See
+[structured outputs](https://ai.google.dev/gemini-api/docs/structured-output).
+
 The request uses `gemini-4-argon`, `processing="agentic"`, medium resolution,
-medium thinking and an 8,192-token output/thinking budget by default. A read-only
+medium thinking and an 8,192-token output setting by default. This setting does
+not bound total thought, video or tool-use tokens. A read-only
 Models API check accepted that model ID; `gemini-argon` returned 404. The adapter
 has a conservative 32,768 maximum output setting. It does not opt into long
 decode or silently increase budgets.
@@ -43,6 +73,11 @@ validate/hash -> upload -> wait for ACTIVE
   -> save returned ID -> poll interactions.get
   -> save result/steps/usage -> delete interaction and uploaded file
 ```
+
+The YouTube branch validates the URL and supplied metadata, then joins this
+same lifecycle at `interactions.create`. It requests Interaction deletion after
+saving results; Files cleanup is explicitly not applicable. Passing the whole
+source URL does not prove that the model visually inspected every second.
 
 Background execution is documented for Argon. It requires stored interactions;
 `background=True` with `store=False` is invalid. The CLI requests deletion after
@@ -69,10 +104,10 @@ authentication rejection allows file cleanup.
 |---|---|
 | `prompt.txt` | Exact question prompt |
 | `request.json` | Sanitized request settings and video reference |
-| `result.json` | Source hash/duration, model, status, usage and cleanup outcomes |
+| `result.json` | Measured local source metadata or supplied YouTube provenance, model, status, usage and cleanup outcomes |
 | `interaction.json` | Latest sanitized provider response |
 | `interaction-calls.jsonl` | Every create/get/cancel/delete response or error, with elapsed time |
-| `file-calls.jsonl` | Existing Files-operation ledger |
+| `file-calls.jsonl` | Existing Files-operation ledger, for local-file input only |
 | `analysis.md` | Text from returned `model_output` steps |
 
 Artifacts remain in the local output folder, which should be under Git-ignored
@@ -136,7 +171,16 @@ performance on long recordings or a cost advantage over TRACER.
 python -m pytest tests/test_agentic_video.py -q
 ```
 
-The twelve offline tests cover request schema, no automatic create retry,
+The offline tests cover request schema, no automatic create retry,
 polling, SDK response normalization, text across output steps, source/result
 persistence, rejection cleanup, uncertain outcomes, cancellation, incomplete
-responses and secret redaction. They make no external model calls.
+responses and secret redaction. YouTube tests additionally cover canonical URL
+validation, prohibited offsets/playlists, absent file operations, explicit
+unknown byte metadata, schema passthrough, prompt validation and CLI source
+exclusion. They make no external model calls. A separate live probe of the
+2:06:05.761 [Emergency documentary](https://www.youtube.com/watch?v=Uc-VmUuK-No)
+completed with three processing calls/results and 126,692 reported total tokens.
+It used direct YouTube input, medium thinking and a 2,048-token output setting;
+50,330 thought tokens and 74,961 tool-use tokens were reported. This verifies
+URL transport, not exhaustive inspection or clinical accuracy. The detailed
+index and all related attempts are documented in [DOCUMENTARY_WORKFLOW.md](DOCUMENTARY_WORKFLOW.md).

@@ -52,6 +52,9 @@ Original audiovisual file
         -> local live viewer + saved tool/model records
 
 Curated saved outputs -> public summary + reused TRACER timeline
+
+Public documentary URL -> same agentic runner -> validated case/event JSON
+                      -> reviewed export -> TRACER event lanes/list and source playback
 ```
 
 The saved frontend uses the official source embed and curated JSON exports.
@@ -70,7 +73,7 @@ the saved timeline does not host that process or its mutable question agent.
 | Audio | Original audio retained | Audio retained in encoded clips |
 | Processing | Static 1 FPS default; optional agentic mode | No agentic mode configured; perception leaves FPS unset |
 | Thinking | Explicit medium default | Upstream/provider default |
-| Bounded output | 8,192 thinking/output tokens by default | Upstream/provider settings |
+| Output setting | 8,192 by default; not a total thought/tool-use budget | Upstream/provider settings |
 | Call behavior | One generation; automatic continuation and HTTP retries disabled | Upstream tool loop and retry behavior retained |
 | GCS | Not used | Not used in this API-key path |
 
@@ -92,6 +95,7 @@ independent retention guarantee. Local media and traces persist until removed.
 | `run_video.py` | Reuses upstream perception/timeline/report code; validates labels and saves revisions/prompts |
 | `analyze_full_video.py` | Complete-file baseline with token preflight, explicit settings, one generation and cleanup records |
 | `agentic_video.py` | Background Interactions adapter with saved processing steps, usage and cleanup outcomes |
+| `documentary_analysis.py` | Direct-URL documentary index, bounded evidence schema and separately reviewed public export |
 | `api/` + `hosted_storage.py` | Session-scoped uploads and private jobs, one team job at a time, fail-closed recovery |
 | `serve_live.py` + `live/` | Local validated uploads, persistent job states, optional questions, source playback and saved results |
 | `model_ledger.py` | Sanitized request/response records, served model, usage, latency and Files API operations |

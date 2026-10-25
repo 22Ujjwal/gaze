@@ -75,6 +75,8 @@ class PublicDemoTest(unittest.TestCase):
                     "features/index.html", "features/app.js", "features/features.json", "sources/index.html",
                     "tracer/index.html", "tracer/styles.css", "tracer/app.js", "tracer/source-time.mjs",
                     "tracer/timeline.mjs", "tracer/demo.json", "tracer/provenance.json", "tracer/LICENSE.txt",
+                    "documentary/index.html", "documentary/styles.css", "documentary/app.js",
+                    "documentary/model.mjs", "documentary/events.mjs", "documentary/provenance.json", "documentary/analysis.json",
                     "assets/state.mjs", "assets/marked.esm.js", "assets/purify.es.mjs",
                     "assets/vendor/marked-LICENSE", "assets/vendor/DOMPurify-LICENSE",
                     "assets/vendor/DOMPurify-LICENSE-MPL", "assets/vendor/README.md"}

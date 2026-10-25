@@ -963,7 +963,7 @@
       "category": "Argon extensions",
       "title": "Agentic video processing",
       "status": "partial",
-      "summary": "Production runs completed for a 6-second synthetic source (2,551 tokens, one processing call/result) and the full 218.87-second fictional recording (31,763 tokens, four processing calls/results). This verifies the hosted path; it does not validate multi-hour quality or establish a matched advantage over TRACER.",
+      "summary": "Hosted runs completed for a 6-second synthetic source (2,551 tokens) and the full 218.87-second fictional recording (31,763 tokens). A separate CLI run analyzed a 7,565.761-second public YouTube source: 198,082 tokens and seven processing calls/results, with the original output and five review notes saved. Equivalent multi-hour capacity on the hosted upload path remains unvalidated, as do clinical accuracy and any matched advantage over TRACER.",
       "acceptance": "Record requested mode and returned media-processing activity. Compare on frozen questions; do not label the request flag itself as observed agentic navigation.",
       "sources": [
         {

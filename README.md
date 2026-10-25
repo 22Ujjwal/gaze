@@ -6,6 +6,7 @@ and a video retrieval workflow built on
 [TRACER](https://github.com/zanedurante/tracer-harness).
 
 **[Open the recording timeline](https://argon-hospital.vercel.app/tracer/)** ·
+[Explore the documentary](https://argon-hospital.vercel.app/documentary/) ·
 [Analyze a demonstration video](https://argon-hospital.vercel.app/analyze/) ·
 [Workspace and source reuse](docs/WEB_WORKSPACE.md) ·
 [Team board](https://github.com/users/Ali-Maq/projects/2/) ·
@@ -52,6 +53,11 @@ not replace the timeline, evidence tools or evaluation dataset.
   and partial minutes, creates empty EHR tables and records source offsets.
   [run_video.py](scripts/run_video.py) reuses upstream perception, timeline and
   report code.
+- **Documentary evidence:** [documentary_analysis.py](scripts/documentary_analysis.py)
+  sends a complete public YouTube reference through the existing agentic runner.
+  It validates a source-linked index of separate case stories, chapters and
+  events. The [documentary workflow](docs/DOCUMENTARY_WORKFLOW.md) explains the
+  schema, saved attempts, evidence limits and reused TRACER event viewer.
 - **Inspectable local runs:** [model_ledger.py](scripts/model_ledger.py) records
   model and Files API operations. [serve_video.py](scripts/serve_video.py) adds
   provenance, saved chat/tool transcripts and usage to the upstream viewer.
@@ -148,12 +154,15 @@ Tests make no external model calls:
 .venv/bin/python -m pytest ../tracer-harness/tests -q
 python3 -m unittest discover -s web/tests -v
 node --test live/tests/*.test.mjs
+node --test tests/*.mjs web/tests/*.mjs
 ```
 
 ## Data and model behavior
 
 Both paths use `gemini-4-argon` through the Google AI Studio API-key route.
 Whole-video analysis uploads the original file once through the Files API.
+The documentary route instead passes the public YouTube URL directly; it does
+not download, upload or redistribute the recording.
 TRACER sends minute clips inline for perception and uses the Files API when the
 agent requests a raw minute. Neither configuration uses GCS. Uploads receive
 deletion requests; API acceptance is recorded, not treated as proof about all

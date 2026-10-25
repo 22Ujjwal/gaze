@@ -7,6 +7,7 @@ claim to have built a new TRACER timeline, hourly report or clinical record.
 | Entry point | What it does | Model calls |
 |---|---|---|
 | `/tracer/` | Replays the approved SNL recording: source playback, activity heatmap, minute captions, report excerpt and an accessible label table. | None; saved output only. |
+| `/documentary/` | Replays the completed Emergency case/event index using TRACER's event lanes/list, with source playback, five content-review issues and API usage. | None; saved output only. |
 | `/analyze/` | Accepts a permitted demonstration video through the hosted job API, then displays actual provider steps, output and usage. Requires team access and server configuration. | New whole-video Argon background Interaction. |
 | `/features/` and `/sources/` | Explain implemented capabilities, limitations and upstream references. | None. |
 | Local `http://127.0.0.1:8098/live/` | Uploads and runs the existing local whole-video workflow, with persisted local jobs. | New local-worker generation. |
@@ -121,3 +122,10 @@ Ali requested this overlapping implementation on
 results and hosted workflow. The pull request must identify these touched areas
 and their provenance for Ujjwal's review. This work does not reassign the tickets
 or replace unmerged frontend work without review.
+
+The subsequent documentary addition is limited to `web/documentary/`, its saved
+evidence adapter/tests, and discovery links in the existing homepage and Analyze
+navigation. It reuses the established page styles and pinned TRACER event
+presentation. Ujjwal retains the broader frontend, comparison and live-job scope;
+this addition is not a redesign or a ticket reassignment. Its real saved dataset
+must pass validation before the page is built or deployed.
