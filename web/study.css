@@ -275,3 +275,44 @@ select:focus-visible, textarea:focus-visible { outline-color: var(--accent); }
 .success-chip:before, .status-dot { background: #2f8f5f; }
 .demo-note .pill, .study-status { color: var(--accent); }
 .demo-note .pill { background: var(--accent-tint); border-color: transparent; }
+
+/* =====================================================================
+   REVAMP STEP 3 (desktop): lighter display type, one radius scale,
+   tabular numerals, quiet transitions. Mobile is tuned separately.
+   Delete this block to return to the Step 2 look.
+   ===================================================================== */
+@media (min-width: 761px) {
+  h1 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.06; }
+  h1 span { font-weight: 500; }
+  h2 { font-weight: 550; letter-spacing: -0.025em; }
+  h3 { font-weight: 600; letter-spacing: -0.015em; }
+  .site-header { height: 72px; }
+  .site-header nav a { padding-block: 24px; }
+  p, li { line-height: 1.65; }
+}
+
+/* One radius scale: pills 999, panels 16, cards 12, chips 8. */
+.workspace, .study-source, .mode-card, .limitations, .tracer-notes { border-radius: 16px; }
+.evidence-card, .flow-node, .flow-detail, .selected-card, .event-buttons button, .manual-events-table-wrapper,
+.overview-note, .annotation, .fine-print { border-radius: 12px; }
+.observation-tags span, .transport-tag { border-radius: 8px; }
+
+/* Numbers align in columns and timecodes do not jitter. */
+.mono, td, th, .time-cell, #indexCounts, .metric-grid strong, .timestamp { font-variant-numeric: tabular-nums; }
+
+/* Interactions respond quickly and quietly. */
+a, button, summary { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.secondary-button:active, .overview-primary:active, .segment-button:active, .event-buttons button:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { a, button, summary { transition: none; } }
+
+/* Step 3b: form controls match the pill system. */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+input[type="search"], input[type="text"], select, textarea {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+input[type="search"]:hover, input[type="text"]:hover, select:hover, textarea:hover { border-color: var(--ink); }
+input::placeholder, textarea::placeholder { color: #6e6967; }
