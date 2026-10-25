@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "kind": "saved_benchmark_tracer_index",
+  "comparison_id": "jockey-20261025",
+  "source": {
+    "title": "Jockey documentary excerpts",
+    "url": "https://www.youtube.com/watch?v=Uc-VmUuK-No",
+    "youtube_id": "Uc-VmUuK-No",
+    "duration_seconds": 411.0,
+    "sha256": "04fb9c909a9ab65262d2f834e3d30e8eedeee528b7f0f326f33c872fa9a5bc02",
+    "original_recording_sha256": null
+  },
+  "model": "gemini-4-argon",
+  "upstream_commit": "e19c9a2cb937e18c3822153c8ebf364d5471142d",
+  "clinical_data_supplied": false,
+  "camera_views": 1,
+  "clock_note": "Elapsed montage seconds map to original recording seconds below. UTC keys are synthetic indexing coordinates, not patient dates.",
+  "caption_note": "Exact saved model captions and report, reviewed for publication, not clinically validated. Zero bits include NO and UNABLE TO IDENTIFY in upstream's binary projection.",
+  "activity_labels": [
+    "patient_grabbing_medical_equipment",
+    "patient_using_non_medical_objects",
+    "patient_gesticulating",
+    "patient_adjusting_bedding",
+    "patient_other_arm_movements",
+    "patient_position_change",
+    "patient_other_torso_movement",
+    "patient_looking_at_others",
+    "patient_head_turning",
+    "patient_leg_ADL_movement",
+    "patient_leg_in_bed_movement",
+    "patient_communication",
+    "clinician_patient_contact",
+    "clinician_patient_object_exchange",
+    "patient_restrained"
+  ],
+  "bins": [
+    {
+      "id": "bin-000",
+      "start_seconds": 0,
+      "end_seconds": 60,
+      "duration_seconds": 60,
+      "index_utc": "2000-01-01T00:00:00+00:00",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caption": "Clinicians are seen taking an emergency phone call, writing patient details on a whiteboard, and putting on protective aprons in preparation for an incoming trauma patient, while no patient is visible in the video."
+    },
+    {
+      "id": "bin-001",
+      "start_seconds": 60,
+      "end_seconds": 120,
+      "duration_seconds": 60,
+      "index_utc": "2000-01-01T00:01:00+00:00",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "caption": "Paramedics and hospital staff transport a patient on a stretcher and transfer him onto a hospital bed while stabilizing his head and body. The patient makes minor arm movements, looks at the staff, and briefly communicates with them."
+    },
+    {
+      "id": "bin-002",
+      "start_seconds": 120,
+      "end_seconds": 180,
+      "duration_seconds": 60,
+      "index_utc": "2000-01-01T00:02:00+00:00",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "caption": "Multiple clinicians attend to an immobilized patient in a trauma bay, performing an abdominal ultrasound and providing manual ventilation while the patient remains completely still."
+    },
+    {
+      "id": "bin-003",
+      "start_seconds": 180,
+      "end_seconds": 240,
+      "duration_seconds": 60,
+      "index_utc": "2000-01-01T00:03:00+00:00",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "caption": "Multiple clinicians surround an unresponsive patient lying on a hospital bed, administering blood transfusions and preparing an X-ray machine while making physical contact with the patient."
+    },
+    {
+      "id": "bin-004",
+      "start_seconds": 240,
+      "end_seconds": 300,
+      "duration_seconds": 60,
+      "index_utc": "2000-01-01T00:04:00+00:00",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "caption": "Medical staff review X-rays, administer blood transfusions, and speak reassuringly while holding the patient's arm as the patient lies still on the stretcher."
+    },
+    {
+      "id": "bin-005",
+      "start_seconds": 300,
+      "end_seconds": 360,
+      "duration_seconds": 60,
+      "index_utc": "2000-01-01T00:05:00+00:00",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "caption": "Multiple clinicians examine, treat, and transport a patient lying on a hospital bed while performing ultrasound and administering fluids. The patient remains lying down with minor arm movements visible during the assessment."
+    },
+    {
+      "id": "bin-006",
+      "start_seconds": 360,
+      "end_seconds": 411.0,
+      "duration_seconds": 51.0,
+      "index_utc": "2000-01-01T00:06:00+00:00",
+      "bits": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "caption": "Initially, medical staff transport an immobile patient on a hospital gurney into an elevator while maintaining contact with equipment and the gurney. The video then transitions to the recovered patient outdoors and at home interacting, talking, and playing with a woman and two dogs."
+    }
+  ],
+  "composition": {
+    "segments": [
+      {
+        "start_seconds": 0,
+        "end_seconds": 300,
+        "source_start_seconds": 288,
+        "source_end_seconds": 588
+      },
+      {
+        "start_seconds": 300,
+        "end_seconds": 344,
+        "source_start_seconds": 588,
+        "source_end_seconds": 632
+      },
+      {
+        "start_seconds": 344,
+        "end_seconds": 411,
+        "source_start_seconds": 2398,
+        "source_end_seconds": 2465
+      }
+    ]
+  },
+  "timeline_bounds": {
+    "start_utc": "2000-01-01T00:00:00+00:00",
+    "end_utc": "2000-01-01T00:06:51+00:00"
+  },
+  "report": {
+    "id": "saved-partial-hour-report",
+    "start_seconds": 0,
+    "end_seconds": 411.0,
+    "kind": "exact_saved_model_report",
+    "sha256": "50b2f56024fc8b59d78c29377f707e349e7ea6640aaee18ba63f4e4abc54fcf6",
+    "markdown": "Observation window: 2000-01-01 00:00 to 2000-01-01 00:06 (partial-hour source coverage representing 411 seconds of published footage across 7 indexing bins, source offsets 0–411 seconds; synthetic UTC index)\n\n1. Patient Movement Summary\n    - Overall movement level: Low during the hospital scenes (min 0-5), with an abrupt increase at min 6 coinciding with an editorial cut to a non-hospital setting. Because this is published footage with edits and camera changes, identity and continuity across cuts are not verified.\n    - Most common movement types: Other arm movements (min 1, min 5, min 6) and looking at others (min 1, min 4, min 6).\n    - Specific movement timings:\n      - No patient is visible at min 0.\n      - No movement labels are detected at min 0 and min 2-3.\n      - Looking at others is observed at min 1, min 4, and min 6.\n      - Other arm movements are observed at min 1, min 5, and min 6.\n      - At min 6 (source seconds 360–411, which transitions from a hospital gurney transport scene to an outdoor/home scene), using non-medical objects, other arm movements, other torso movement, looking at others, head turning, and leg ADL movement are all observed.\n    - Camera view discrepancies: Only one source video stream (stored as the left view, re-encoded to 540 pixels high) is available for min 0-6; there is no separate second camera, so no inter-camera discrepancies can be evaluated.\n\n2. Patient-Clinician Interaction Summary\n    - Interaction occurred during the observed indexing bins.\n    - Clinician-patient contact: Observed continuously from min 1-6 (no contact at min 0 when no patient is present).\n    - Patient communication: Observed at min 1, min 4, and min 6.\n    - Patient restraint/immobilization: Observed at min 1-2 during stretcher transfer and initial bay attendance; not observed at min 0 or min 3-6.\n    - Clinician-patient object exchange: None observed (min 0-6).\n\n3. Significant Moments of Interest\n    - Min 0: Clinicians prepare the bay; no patient is visible in the frame.\n    - Min 1: A patient arrives on a stretcher and is transferred to a bed with clinician contact, restraint/stabilization, minor arm movements, looking at others, and brief communication.\n    - Min 2-3: No patient movement labels are detected while clinicians attend to the patient and perform procedures (contact observed min 2-3; restraint observed at min 2).\n    - Min 4-5: Resumption of isolated behaviors, including looking at others and communication at min 4, and minor arm movements during transport/assessment at min 5.\n    - Min 6: Notable spike in multiple movement categories (using non-medical objects, arm movement, torso movement, head turning, looking at others, leg ADL movement, and communication) directly attributable to an edit in the published footage transitioning from a gurney transport into an elevator to an outdoor/home scene.\n    - Prolonged stillness (>= 10 min): Not applicable, as total source media coverage is 411 seconds (7 indexing bins).\n\n4. Medication Context\n    - No EHR medication records were supplied. Medication administration and active infusions are unknown.\n    - Although scene captions mention fluid or blood administration at min 3-5, these are visual model descriptions of published footage; no verified medication identity, dose, route, or active infusion records exist.\n\n5. Activity-Medication Alignment (observational only)\n    - No EHR medication records were supplied, and no alignment between behavioral activity and medication administration can be established for min 0-6.\n\n6. Brief Summary (<= 5 sentences)\n    - This report covers 411 seconds of published footage indexed across 7 one-minute bins (min 0-6, with min 6 partial from 360–411 seconds) using a single camera stream mapped to the left view.\n    - No patient is present at min 0, followed by patient arrival, transfer, and clinical attendance from min 1-5 characterized by continuous clinician contact (min 1-6), temporary restraint (min 1-2), and sparse patient activity (arm movements at min 1 and min 5; looking at others and communication at min 1 and min 4).\n    - At min 6, the edited video transitions from a hospital gurney transport to an outdoor/home setting, resulting in multiple movement and interaction labels (arm, torso, head, and leg ADL movements, object use, looking at others, and communication).\n    - Because the source is edited published media rather than a continuous clinical recording, continuity of identity and clinical state across cuts cannot be verified.\n    - No EHR medication, demographic, or clinical records were supplied, so medication context and activity-medication alignment cannot be established."
+  }
+}

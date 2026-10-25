@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 WEB = Path(__file__).resolve().parents[1]
 PAGES = ("index.html", "benchmark/index.html", "analyze/index.html", "documentary/index.html", "tracer/index.html",
-         "features/index.html", "sources/index.html")
+         "features/index.html", "sources/index.html", "cases/index.html")
 
 
 class Navigation(HTMLParser):
@@ -111,10 +111,11 @@ class PublicDemoTest(unittest.TestCase):
             self.assertFalse(whole["accuracy_measured"])
             self.assertIsNone(whole["dollar_cost"])
         benchmark = (WEB / 'benchmark/index.html').read_text()
-        self.assertIn("No scored surgical comparison yet", benchmark)
-        self.assertIn("Not analyzed here", benchmark)
-        self.assertIn("Not yet an implemented benchmark arm", benchmark)
-        self.assertIn("It verifies the wiring, not surgical accuracy", benchmark)
+        self.assertIn('id="comparison-rows"', benchmark)
+        self.assertIn('id="question-results"', benchmark)
+        self.assertIn("paper row uses a different dataset", benchmark)
+        self.assertIn("Missing values are not zero", benchmark)
+        self.assertIn("The current three-question pilot checks visible events", benchmark)
 
     def test_primary_navigation_and_live_form_contract(self):
         for page in PAGES:
@@ -125,23 +126,25 @@ class PublicDemoTest(unittest.TestCase):
             self.assertEqual(len(current), 1, page)
             expected = '/benchmark/' if page.startswith('benchmark/') else '/analyze/' if page.startswith('analyze/') else '/'
             self.assertEqual(current[0]['href'], expected)
-            self.assertEqual(current[0]['aria-current'], 'location' if page.startswith(('documentary/', 'tracer/', 'features/', 'sources/')) else 'page')
+            self.assertEqual(current[0]['aria-current'], 'location' if page.startswith(('documentary/', 'tracer/', 'features/', 'sources/', 'cases/')) else 'page')
         live = (WEB / 'analyze/index.html').read_text()
         ids = set(re.findall(r'\bid="([^"]+)"', live))
         self.assertTrue({'unlock-form', 'access-code', 'analysis-form', 'video-file', 'media-kind', 'question', 'rights',
                          'start', 'source-video', 'resume', 'finish-upload', 'cancel', 'download', 'answer'} <= ids)
-        self.assertIn('Separate clip, frame and crop model passes are planned', live)
+        self.assertIn('This upload runs one whole-video analysis', live)
 
-    def test_overview_reuses_actual_documentary_source_and_counts(self):
+    def test_overview_reads_source_catalog_and_preserves_timeline_renderer(self):
         page = (WEB / 'index.html').read_text()
-        evidence = json.loads((WEB / 'documentary/analysis.json').read_text())
-        self.assertIn(f'/embed/{evidence["source"]["youtube_id"]}', page)
-        self.assertIn(f'{len(evidence["analysis"]["patient_threads"])} case stories', page)
-        self.assertIn(f'{len(evidence["analysis"]["events"])} events', page)
-        self.assertIn(f'{len(evidence["analysis"]["chapters"])} chapters', page)
-        self.assertIn('href="/documentary/"', page)
-        self.assertIn('PLANNED MODEL PASS', page)
-        self.assertNotIn('Prophylactic total gastrectomy', page)
+        self.assertIn('id="source-cards"', page)
+        self.assertIn('src="/cases/catalog.js"', page)
+        self.assertIn('Case timeline', page)
+        self.assertIn('Deep inspection', page)
+        self.assertIn('Source frames', page)
+        app = (WEB / 'cases/app.js').read_text()
+        self.assertIn("../documentary/events.mjs", app)
+        self.assertIn('decoded_source_seconds', app)
+        self.assertNotIn('innerHTML', app)
+        self.assertNotIn('FUBVuvstPCs', page)
 
     def test_build_publishes_only_reviewed_assets(self):
         # A stale output must not survive a new deployment.
@@ -150,6 +153,36 @@ class PublicDemoTest(unittest.TestCase):
         (output / "stale-private-trace.json").write_text("test sentinel")
         subprocess.run(["node", str(WEB / "build.mjs")], check=True, capture_output=True)
         expected = {"index.html", "styles.css", "study.css", "demo.json", "assets/mark.svg", "benchmark/index.html",
+                    "benchmark/app.js", "benchmark/timeline.js", "benchmark/timeline.css", "benchmark/jockey/timeline.json",
+                    "cases/index.html", "cases/catalog.js", "cases/model.mjs", "cases/app.js", "cases/styles.css", "cases/catalog.json",
+                    "benchmark/results.json",
+                    "benchmark/jockey/comparison.json",
+                    "benchmark/jockey/provenance.json",
+                    "benchmark/jockey/q0-direct_argon.json",
+                    "benchmark/jockey/q0-tracer_argon.json",
+                    "benchmark/jockey/q0-tracer_recursive.json",
+                    "benchmark/jockey/q1-direct_argon.json",
+                    "benchmark/jockey/q1-tracer_argon.json",
+                    "benchmark/jockey/q1-tracer_recursive.json",
+                    "benchmark/jockey/q2-direct_argon.json",
+                    "benchmark/jockey/q2-tracer_argon.json",
+                    "benchmark/jockey/q2-tracer_recursive.json",
+                    "cases/gastrectomy-inspection/analysis.json",
+                    "cases/gastrectomy-inspection/provenance.json",
+                    "cases/gastrectomy-inspection/images/clip-001-frame-00.png",
+                    "cases/gastrectomy-inspection/images/clip-001-frame-01.png",
+                    "cases/gastrectomy-inspection/images/clip-001-crop.png",
+                    "cases/gastrectomy/analysis.json",
+                    "cases/jockey-inspection/analysis.json",
+                    "cases/jockey-inspection/images/clip-001-crop.png",
+                    "cases/jockey-inspection/images/clip-001-frame-00.png",
+                    "cases/jockey-inspection/images/clip-001-frame-01.png",
+                    "cases/jockey-inspection/images/clip-002-crop.png",
+                    "cases/jockey-inspection/images/clip-002-frame-00.png",
+                    "cases/jockey-inspection/images/clip-002-frame-01.png",
+                    "cases/jockey-inspection/images/clip-003-crop.png",
+                    "cases/jockey-inspection/images/clip-003-frame-00.png",
+                    "cases/jockey-inspection/images/clip-003-frame-01.png",
                     "analyze/index.html", "analyze/styles.css", "analyze/app.js",
                     "features/index.html", "features/app.js", "features/features.json", "sources/index.html",
                     "tracer/index.html", "tracer/styles.css", "tracer/app.js", "tracer/source-time.mjs",

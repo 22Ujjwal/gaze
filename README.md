@@ -1,47 +1,52 @@
 # Argon Hospital
 
-Compare two ways of answering questions about a long procedure recording:
-**Argon inspects the whole video agentically**, or **TRACER builds a reusable
-index and the same Argon answers with evidence tools**. The first scored test
-will focus on procedure steps and their order. Show the answers beside the
-supporting scenes, human-checked references, latency and usage.
+Follow a case through an original recording, inspect its source evidence, and
+compare three ways of answering the same questions: direct Argon, Argon with
+TRACER, and TRACER with a second pass over clips, frames and pixel crops.
 
-The surgical comparison has not run. It needs a permitted frozen recording and reference
-questions. The [benchmark protocol](docs/BENCHMARK_PROTOCOL.md) defines the two
-arms, evidence access, scoring and full-pipeline accounting. This is a new test
-of the released approach, not a reproduction of TRACER's clinical study.
-A [live synthetic check](docs/BENCHMARK_SMOKE.md) verified both execution paths
-and caught a report-boundary bug that is now covered by regression tests.
+[Open the site](https://argon-hospital.vercel.app/) ·
+[Actual comparison](https://argon-hospital.vercel.app/benchmark/) ·
+[Product contract](docs/FEATURE_SPEC.md) · [Protocol](docs/BENCHMARK_PROTOCOL.md)
 
-[Study protocol](docs/BENCHMARK_PROTOCOL.md) ·
-[Exploratory documentary](https://argon-hospital.vercel.app/documentary/) ·
-[Upload a demo video](https://argon-hospital.vercel.app/analyze/) ·
-[Team board](https://github.com/users/Ali-Maq/projects/2/)
+## What the product does
 
-## What is running
+```text
+Original documentary / surgery → whole-source event timeline
+  → selected case clips → dense video observations
+    → independently inspected source frames → optional actual pixel crop
+      → saved evidence tool in the released TRACER question loop
+```
 
-| Path | What it does | Where it runs |
-|---|---|---|
-| Documentary viewer | Replays 12 model-linked case stories, 77 events and 21 chapters from a 2-hour-6-minute Emergency compilation, with five review notes and source playback | Public saved-result page; exploratory, not benchmark references |
-| New video analysis | Accepts a file and optional question, then returns a fresh whole-video answer, processing steps and usage | Hosted team-access form; does not create a documentary or TRACER index |
-| TRACER example | Replays minute activity labels, captions and a report for a 3:39 fictional SNL sketch | [Public saved result](https://argon-hospital.vercel.app/tracer/); live question-agent tools run locally |
-| Local tools | Prepare/index video, ask TRACER questions, or run direct Argon analysis | Python CLI and loopback browser apps |
-| Matched runner | Freeze source/store/reference hashes, run both question-answering arms, then score with released TRACER functions | [Local CLI protocol](docs/BENCHMARK_PROTOCOL.md); surgical study not run |
+The overview contains the Emergency documentary and JOMI gastrectomy recording.
+The first real comparison uses three visible-event questions on 411 seconds of
+jockey-case footage. Its AI-assisted source references were frozen before
+answering; they are not clinician labels. The paper's published results are
+shown separately because its private ICU video/EHR, questions and models differ.
+A correct answer on this small pilot does not establish clinical superiority.
 
-We reuse [TRACER's released pipeline](https://github.com/zanedurante/tracer-harness)
-and its viewer components. The matched runner adapts only the two report
-handlers to preserve exact source coverage at partial-minute boundaries; their
-declarations and saved report bodies remain intact. Earlier demos performed different work, so their
-usage totals cannot establish a quality or cost advantage. Full-source input
-does not prove every frame was inspected. The documentary is edited television;
-its scene links and clinical claims are not verified patient records.
+We reuse the pinned [TRACER pipeline](https://github.com/zanedurante/tracer-harness),
+its question loop and deterministic scorer, plus its timeline renderer. Our
+changes are source-context/report coverage adapters and one read-only tool for
+frozen recursive evidence. Exact prompts, source clocks, frames, tool I/O and
+usage remain inspectable. The original incomplete parsing attempt is preserved;
+any deterministic format recovery is recorded rather than silently rewriting it.
 
-The [product contract](docs/FEATURE_SPEC.md) describes the three-tab interface;
-[the inspection plan](docs/VIDEO_INSPECTION_PLAN.md) walks through actual prompts
-and proposes a separate hierarchical Argon arm with source frames and crops.
-The [documentary run notes](docs/DOCUMENTARY_WORKFLOW.md) preserve the exploratory
-result, and [TRACER_PARITY.md](docs/TRACER_PARITY.md) maps the paper to released
-code and remaining gaps.
+| Surface | Available workflow |
+|---|---|
+| Overview / case evidence | Original playback, sparse first-pass events, saved clip/frame/crop observations |
+| Benchmark | Three approach results, per-question answers, frozen references, actual TRACER activity index and separate preparation/answer usage |
+| Live demo | Fresh single-pass uploaded-video/question jobs; recursive case inspection currently runs locally |
+| Local CLI | Whole-video indexing, real-frame extraction, bounded recursive inspection and matched three-approach evaluation |
+
+The documentary is edited television; source time is not clinical elapsed time.
+The surgical recording mixes illustrations, narration and real operative footage.
+Neither supplies an EHR or establishes validated 3D anatomy. Full-source input
+does not prove every frame was inspected.
+
+[Inspection implementation](docs/VIDEO_INSPECTION_PLAN.md) explains prompts and
+bounds. [TRACER parity](docs/TRACER_PARITY.md) maps the paper to the released code.
+Earlier [synthetic checks](docs/BENCHMARK_SMOKE.md) remain as execution history,
+not the public benchmark's headline result.
 
 ## Run locally
 
@@ -64,7 +69,7 @@ node web/build.mjs
 python3 -m http.server 8097 --bind 127.0.0.1 --directory web/dist
 ```
 
-Open <http://127.0.0.1:8097/documentary/>. The static server cannot run the hosted
+Open <http://127.0.0.1:8097/>. The static server cannot run the hosted
 upload API. [Deployment instructions](docs/DEPLOYMENT.md) cover Vercel and team
 previews.
 
@@ -137,7 +142,7 @@ Usage records are provider counters, not verified dollar costs. Cleanup records
 show accepted deletion requests, not independently verified retention. Hosted
 cleanup requires polling or explicit cancellation; unattended cleanup and
 reusable source caching remain open. [Hosted lifecycle details](docs/HOSTED_JOBS.md)
-and [deployment verification](docs/VERIFICATION_2026-10-25.md) record the limits.
+and [real-video verification](docs/VERIFICATION_CASES_2026-10-25.md) record the limits.
 
 ## Team
 
@@ -150,8 +155,8 @@ and [deployment verification](docs/VERIFICATION_2026-10-25.md) record the limits
 Use the [board](https://github.com/users/Ali-Maq/projects/2/) for current status,
 [assigned issues](docs/ISSUES.json) for ownership, and
 [deployment guide](docs/DEPLOYMENT.md#make-a-change) for the PR workflow.
-The next experiment needs frozen questions and checked source intervals so both
-video paths perform the same work.
+The next study needs independent human references across more cases and procedure
+stages; the current three-question pilot is exploratory.
 
 TRACER is pinned to the revision above and used under Apache-2.0. Vendored viewer
 code has [source provenance and license records](vendor/tracer-viewer/README.md).

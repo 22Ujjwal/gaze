@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "kind": "surgical_phase_selection_provenance",
+  "review_scope": "AI-assisted review of source pixels, exact prompts, privacy, artifact hashes and arithmetic; not clinical validation.",
+  "source_url": "https://jomi.com/article/336/prophylactic-total-gastrectomy-for-cdh1-gene-mutation",
+  "selection_policy": {
+    "protocol": "surgical_phase_inspection_v1",
+    "declared_at_utc": "2026-10-25T21:26:27.200768+00:00",
+    "source_sha256": "235737a97084c4fefce7544ef3bde60f1c2c90d91ec557766f26e121c7fcbc9f",
+    "selection": "Among first-pass procedure events with a nonnull case ID, visible or mixed evidence, duration <=300 seconds, and no animation/diagram/illustration/introduction/preoperative-explanation marker in the summary: longest duration, then earliest start, then event ID. This is selection from model proposals, not clinical validation.",
+    "exclude_summary_regex": "animation|animated|diagram|illustration|introduction|introductory|preoperative explanation",
+    "additional_context_seconds": 0,
+    "max_generation_requests": 3,
+    "video_calls": 1,
+    "max_frame_calls": 1,
+    "max_crop_calls": 1,
+    "frame_proposals_max": 2,
+    "no_model_resampling": true,
+    "no_automatic_continuation": true,
+    "no_questions_or_reference_answers": true,
+    "clock": "Measured local decoded file clock; do not equate to publisher browser clock."
+  },
+  "selection": {
+    "policy_sha256": "c164a0bda3c2b2f3213e862681787d53972c7ec5dd0f784e0fa9340842797273",
+    "index_sha256": "4395d2f2eea95335a4a429dc0e5c4cf8cc8291bb4e235de4dd87c8e0ef62d316",
+    "source_sha256": "235737a97084c4fefce7544ef3bde60f1c2c90d91ec557766f26e121c7fcbc9f",
+    "case_id": "case-01",
+    "event_ids": [
+      "evt-29-first-esophageal-pursestring"
+    ],
+    "source_intervals": [
+      {
+        "id": "clip-001",
+        "start_seconds": 2935.0,
+        "end_seconds": 3200.0
+      }
+    ],
+    "eligible_event_ids": [
+      "evt-04-midline-incision",
+      "evt-05-peritoneal-entry",
+      "evt-06-falciform-division",
+      "evt-08-xiphoid-extension-adhesions",
+      "evt-09-retractor-setup",
+      "evt-10-ng-tube-advancement",
+      "evt-11-lesser-sac-entry",
+      "evt-12-rightward-omental-division",
+      "evt-13-right-gastric-division",
+      "evt-14-infrapyloric-exposure",
+      "evt-15-right-gastroepiploic-division",
+      "evt-16-suprapyloric-window",
+      "evt-17-duodenal-transection",
+      "evt-18-retractor-reposition-pancreas",
+      "evt-19-left-gastric-exposure",
+      "evt-20-left-gastric-stapling",
+      "event-021",
+      "evt-22-hiatal-peritoneum-incision",
+      "evt-23-uppermost-short-gastrics",
+      "evt-24-esophageal-vagus-dissection",
+      "event-025",
+      "evt-26-ng-tube-withdrawal",
+      "evt-27-complete-esophageal-transection",
+      "evt-29-first-esophageal-pursestring",
+      "evt-30-ligament-of-treitz-selection",
+      "evt-31-jejunal-transection-mesentery",
+      "evt-32-transverse-mesocolon-rent",
+      "evt-33-measure-roux-limb",
+      "evt-34-jj-posterior-outer-layer",
+      "evt-35-jj-enterotomies",
+      "evt-37-jj-anterior-outer-layer",
+      "evt-38-jj-mesenteric-defect-closure",
+      "evt-39-retrocolic-roux-limb-passage",
+      "evt-40-diaphragmatic-hiatus-split",
+      "evt-41-anvil-insertion-first-pursestring",
+      "evt-42-second-esophageal-pursestring",
+      "evt-44-open-roux-limb-staple-line",
+      "evt-45-eea-stapler-firing",
+      "evt-47-excise-open-roux-end",
+      "evt-48-advance-ng-tube-across-ej",
+      "evt-49-ej-reinforcing-stitch",
+      "evt-50-diaphragm-defect-closure-tacking",
+      "evt-51-mesocolon-defect-closure",
+      "evt-52-duodenal-stump-fat-tacking",
+      "evt-53-fascial-closure",
+      "evt-54-skin-closure-dressing"
+    ],
+    "expected_procedure_in_model_prompt": false,
+    "first_pass_adaptation_sha256": "546da32ce0ac1a2c71da459c88653521089c9e27774b32373bcd10086799e34b"
+  },
+  "first_pass_adaptation": {
+    "kind": "deterministic_presentation_adaptation",
+    "original_provider_status": "completed",
+    "original_schema_status": "failed",
+    "adapted_schema_status": "passed",
+    "original_output_sha256": "938063f2a70ee6a5d3b0e6bcd527744ff79910540f17bbb30165aaf0a389e120",
+    "original_validation_sha256": "34a4d8fda7408f736be923eebd20322d4bb5c7d6fb797556cfdf269f4aa4610c",
+    "narrative_changed": false,
+    "timestamps_changed": false,
+    "additional_model_calls": 0,
+    "derived_chapter_titles": true,
+    "changes": [
+      {
+        "field": "chapters[0].title",
+        "before": null,
+        "after": "Animated overview",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[1].title",
+        "before": null,
+        "after": "Introduction",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[2].title",
+        "before": null,
+        "after": "Incision access",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[3].title",
+        "before": null,
+        "after": "Abdominal exploration",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[4].title",
+        "before": null,
+        "after": "Lesser sac omentum",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[5].title",
+        "before": null,
+        "after": "Infrapyloric dissection",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[6].title",
+        "before": null,
+        "after": "Suprapyloric dissection",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[7].title",
+        "before": null,
+        "after": "Duodenal transection",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[8].title",
+        "before": null,
+        "after": "Greater curvature",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[9].title",
+        "before": null,
+        "after": "Esophageal dissection",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[10].title",
+        "before": null,
+        "after": "Esophageal transection",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[11].title",
+        "before": null,
+        "after": "Esophageal pursestring",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[12].title",
+        "before": null,
+        "after": "Jejunojejunostomy",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[13].title",
+        "before": null,
+        "after": "Esophagojejunostomy",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[14].title",
+        "before": null,
+        "after": "Excise roux limb end",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[15].title",
+        "before": null,
+        "after": "Inspection hemostasis",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[16].title",
+        "before": null,
+        "after": "Closure",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "chapters[17].title",
+        "before": null,
+        "after": "Postop remarks",
+        "reason": "Display title derived from the model's existing chapter ID; not a new model output."
+      },
+      {
+        "field": "events[20].id",
+        "before": "evt-21-left-gastroepiploic-short-gastrics",
+        "after": "event-021",
+        "reason": "Deterministic ID shortened to schema length; no event references exist in this schema."
+      },
+      {
+        "field": "events[24].id",
+        "before": "evt-25-anterior-esophageal-incision-sutures",
+        "after": "event-025",
+        "reason": "Deterministic ID shortened to schema length; no event references exist in this schema."
+      }
+    ]
+  },
+  "review_notes": [
+    "The selected interval is a model-proposed operative phase, chosen by the declared duration rule, not a clinically validated stage boundary.",
+    "The source includes accelerated playback and camera cuts. Video intervals and visible hand counts do not establish actual procedure duration, staffing totals or qualifications.",
+    "At the second selected frame, the video output describes scissors while the independent frame output describes a needle driver. Both original descriptions remain visible; the frame check is not unanimous confirmation of the video claim.",
+    "Anatomical and procedural labels may come from narration or the publisher banner. They are not independently verified clinical ground truth.",
+    "Frames and crop are actual decoded pixels from the disclosed re-encoded source excerpt, not generated or enhanced imagery. Public availability and filming consent do not establish a general reuse license."
+  ],
+  "private_integrity_audit_sha256": "5fa65f87ddac20d2e91b985f2f9bfc743da3a5124e8bab8673eb487b12ec3b7b"
+}
