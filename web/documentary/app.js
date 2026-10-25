@@ -2,6 +2,11 @@ import { renderAnalysis, counter } from '../assets/state.mjs';
 import { createDocumentaryTimeline } from './events.mjs';
 import { clock, validTime, CATEGORIES, threadLabel } from './model.mjs';
 
+const hms = seconds => {
+  const s = Math.max(0, Math.floor(seconds));
+  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
+};
+
 const el = id => document.getElementById(id);
 let data;
 let timeline;
@@ -21,19 +26,74 @@ function setPosition(seconds) {
   if (!Number.isFinite(seconds)) return;
   const position = Math.max(0, Math.min(data.source.duration_seconds, seconds));
   timeline.setPosition(position);
+  el('sourcePosition').value = hms(position);
+  el('seekFill').style.width = `${(position / data.source.duration_seconds) * 100}%`;
+  const chapter = chapterAt(position);
+  const range = el('sourceSeek');
+  range.setAttribute('aria-valuetext', `${hms(position)}${chapter ? `, ${chapter.title}` : ''}`);
+  el('seekNow').textContent = chapter ? chapter.title : 'Full recording';
   el('sourceLink').href = `https://www.youtube.com/watch?v=${data.source.youtube_id}&t=${Math.floor(position)}s`;
 }
 
 function seek(seconds) {
   if (!validTime(seconds, null, data.source.duration_seconds)) return;
   setPosition(seconds);
-  el('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const frame = el('sourcePlayer').getBoundingClientRect();
+  if (frame.top < 0 || frame.bottom > window.innerHeight) el('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (ready) {
     player.seekTo(seconds, true);
     player.playVideo();
   } else {
     el('sourcePlayer').src = sourceUrl(seconds);
   }
+}
+
+function chapterAt(seconds) {
+  const chapters = data.analysis.chapters || [];
+  return chapters.find(chapter => seconds >= chapter.start_seconds && seconds < chapter.end_seconds) || chapters[chapters.length - 1];
+}
+
+function buildSeekbar() {
+  const duration = data.source.duration_seconds;
+  const wrap = el('seekWrap');
+  el('seekChapters').replaceChildren(...(data.analysis.chapters || []).map(chapter => {
+    const part = document.createElement('i');
+    const end = Math.min(chapter.end_seconds, duration);
+    part.style.flexGrow = String(Math.max(0, end - chapter.start_seconds));
+    return part;
+  }));
+  const bins = new Array(120).fill(0);
+  for (const event of data.analysis.events) {
+    if (!Number.isFinite(event.start_seconds)) continue;
+    const end = Number.isFinite(event.end_seconds) ? event.end_seconds : event.start_seconds;
+    const from = Math.floor((event.start_seconds / duration) * 120);
+    const to = Math.floor((end / duration) * 120);
+    for (let bin = Math.max(0, from); bin <= Math.min(119, to); bin += 1) bins[bin] += 1;
+  }
+  const peak = Math.max(1, ...bins);
+  el('seekDensity').replaceChildren(...bins.map(count => {
+    const tick = document.createElement('i');
+    tick.style.height = `${Math.round((count / peak) * 100)}%`;
+    return tick;
+  }));
+  const bubble = el('seekBubble');
+  const track = wrap.querySelector('.seek-track');
+  track.addEventListener('pointermove', pointer => {
+    const box = track.getBoundingClientRect();
+    const fraction = Math.max(0, Math.min(1, (pointer.clientX - box.left) / box.width));
+    const chapter = chapterAt(fraction * duration);
+    bubble.hidden = false;
+    bubble.style.left = `${fraction * 100}%`;
+    bubble.textContent = `${hms(fraction * duration)}${chapter ? ` · ${chapter.title}` : ''}`;
+  });
+  track.addEventListener('pointerleave', () => { bubble.hidden = true; });
+  el('sourceSeek').addEventListener('keydown', key => {
+    const step = key.shiftKey ? 60 : 10;
+    const delta = key.key === 'ArrowRight' ? step : key.key === 'ArrowLeft' ? -step : 0;
+    if (!delta) return;
+    key.preventDefault();
+    seek(Math.max(0, Math.min(duration, Number(el('sourceSeek').value) + delta)));
+  });
 }
 
 function selectEvent(event) {
@@ -181,7 +241,7 @@ async function init() {
     el('indexCounts').textContent = `${data.analysis.patient_threads.length} case stories · ${data.analysis.events.length} events · ${data.analysis.chapters.length} chapters`;
     el('workspaceTitle').textContent = data.source.title || 'Emergency documentary';
     el('duration').textContent = `${clock(data.source.duration_seconds)} · saved whole-video analysis`;
-    el('sourceEnd').textContent = clock(data.source.duration_seconds);
+    el('sourceEnd').textContent = hms(data.source.duration_seconds);
     timeline = createDocumentaryTimeline({ data, onSelect: selectEvent, onSeek: seek });
     for (const category of CATEGORIES) {
       const option = document.createElement('option');
@@ -192,6 +252,7 @@ async function init() {
     const apply = () => timeline.applyFilters({ category: el('eventCategory').value, search: el('eventSearch').value });
     el('eventCategory').addEventListener('change', apply);
     el('eventSearch').addEventListener('input', apply);
+    buildSeekbar();
     renderChapters();
     renderThreadDetails();
     renderAnalysis(el('summary'), data.analysis.summary || '', { durationSeconds: data.source.duration_seconds, onTimestamp: seek });
