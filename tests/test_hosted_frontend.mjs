@@ -435,6 +435,19 @@ test("a new tab recovers the same active job and retries its exact original uplo
   assert.equal(h.calls.filter(c => c.path.endsWith("/start")).length, 1);
 });
 
+test("verified local source starts the same workflow without a Vercel upload", async (t) => {
+  const h = await harness(t, {
+    config: { source_transport: "verified_local", workflows: ["parallel_inspection"] },
+  });
+  h.select("local-original");
+  h.submit();
+  await until(() => h.$("run-status").textContent === "completed");
+  assert.equal(h.uploads.length, 0);
+  assert.equal(h.calls.filter(c => c.path.endsWith("/start")).length, 1);
+  assert.match(h.$("transfer-note").textContent, /does not upload to Vercel/);
+  assert.match(h.$("transfer-note").textContent, /Model processing is not local/);
+});
+
 test("a completed first pass still shows preparation while its next tasks are being created", async (t) => {
   const payload = {
     ...state("job-1", "preparing_next_stage", false),
@@ -483,4 +496,78 @@ test("a completed first pass still shows preparation while its next tasks are be
       .textContent,
     "Waiting",
   );
+});
+
+test("a reserved local job resumes with the prepared original and no cloud grant", async (t) => {
+  const source = "local-original";
+  let started = false;
+  const h = await harness(t, {
+    activeJob: { job_id: "local-reserved", job_token: "same-owner-token" },
+    config: { source_transport: "verified_local", workflows: ["parallel_inspection"],
+      local_source: { filename: `${source}.mp4`, size_bytes: source.length,
+        sha256: createHash("sha256").update(source).digest("hex") } },
+    fetch: (call) => {
+      if (call.path.endsWith("/upload-grant")) throw new Error("Local sources must not request cloud grants");
+      if (call.path.endsWith("/start")) started = true;
+      if (call.path.startsWith("/api/hosted/jobs/local-reserved"))
+        return state("local-reserved", started ? "completed" : "awaiting_upload", started);
+    },
+  });
+  await until(() => !h.$("finish-upload").hidden);
+  h.select("wrong");
+  h.$("finish-upload").click();
+  await until(() => h.$("notice").textContent.includes("not the original"));
+  assert.equal(h.calls.filter(c => c.path.endsWith("/start")).length, 0);
+  assert.equal(h.$("finish-upload").disabled, false);
+  h.select(source);
+  h.$("finish-upload").click();
+  await until(() => h.$("run-status").textContent === "completed");
+  assert.equal(h.uploads.length, 0);
+  assert.equal(h.calls.filter(c => c.path.endsWith("/upload-grant")).length, 0);
+  assert.equal(h.calls.filter(c => c.path === "/api/hosted/jobs").length, 0);
+  const starts = h.calls.filter(c => c.path.endsWith("/start"));
+  assert.equal(starts.length, 1);
+  assert.equal(starts[0].headers["X-Argon-Job-Token"], "same-owner-token");
+});
+
+test("repeated resume clicks share one pending grant and upload, then unlock after failure", async (t) => {
+  const source = "original";
+  const grant = deferred();
+  let fail = true, started = false;
+  const h = await harness(t, {
+    activeJob: { job_id: "resume-once", job_token: "saved-token" },
+    fetch: async (call) => {
+      if (call.path.endsWith("/upload-grant")) {
+        if (fail) return grant.promise;
+        return { size_bytes: source.length, source_sha256: createHash("sha256").update(source).digest("hex"),
+          upload_path: "unchanged-reserved-path", upload_capability: "new-grant" };
+      }
+      if (call.path.endsWith("/start")) started = true;
+      if (call.path.startsWith("/api/hosted/jobs/resume-once"))
+        return state("resume-once", started ? "completed" : "awaiting_upload", started);
+    },
+  });
+  await until(() => !h.$("finish-upload").hidden);
+  h.select(source);
+  h.$("finish-upload").click();
+  await until(() => h.calls.some(c => c.path.endsWith("/upload-grant")));
+  assert.equal(h.$("finish-upload").disabled, true);
+  // Dispatch directly as well as clicking, to exercise the handler's in-flight
+  // guard independently of the native disabled-button behavior.
+  h.$("finish-upload").dispatchEvent(new h.w.Event("click"));
+  h.$("finish-upload").click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.calls.filter(c => c.path.endsWith("/upload-grant")).length, 1);
+  grant.reject(new Error("Grant connection interrupted"));
+  await until(() => h.$("notice").textContent.includes("Grant connection interrupted"));
+  assert.equal(h.$("finish-upload").disabled, false);
+  fail = false;
+  h.$("finish-upload").click();
+  await until(() => h.uploads.length === 1);
+  h.$("finish-upload").dispatchEvent(new h.w.Event("click"));
+  assert.equal(h.calls.filter(c => c.path.endsWith("/upload-grant")).length, 2);
+  h.uploads[0].resolve({});
+  await until(() => h.$("run-status").textContent === "completed");
+  assert.equal(h.uploads.length, 1);
+  assert.equal(h.calls.filter(c => c.path.endsWith("/start")).length, 1);
 });

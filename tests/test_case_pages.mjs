@@ -876,3 +876,88 @@ test("attempt selects a retry without changing the case timeline or original def
     assert.ok(!reads.includes(expected === "phase-02-retry" ? "/original.json" : "/retry.json"));
   }
 });
+
+test("saved evidence labels use source text, retain full findings, and skip publisher overlays", () => {
+  const instance = dom("cases/index.html");
+  const document = instance.window.document;
+  const frameFinding = "Gloved hands hold a needle driver next to a suture thread, with the tissue edge and retractor visible in the same source frame.";
+  const cropFinding = "The cropped region shows the needle tip beside the tissue edge and the adjoining suture thread.";
+  const saved = {
+    schema_version: 2, kind: "parallel_case_inspection", status: "completed", run: {},
+    clips: [{
+      id: "clip-persistent", status: "completed",
+      source_interval: { start_seconds: 100, end_seconds: 130 },
+      observations: [{
+        source_start_seconds: 101, source_end_seconds: 106,
+        on_screen_text: ["JOMI", "Accelerated Sequence", "11 Purse-String Suture for Esophageal Opening"],
+        visible_actions: ["Hands guide a suture needle."], visible_staff_count: 2,
+        staff_count_basis: "Two people are visible in this view; the rest of the room is off screen.",
+      }],
+      frame_checks: [{ frame_index: 0, decoded_source_seconds: 103.04, image_href: "/frame.png",
+        image_observation: { visible_description: frameFinding },
+        video_proposal: { visible_reason: "An earlier, unverified proposal." } }],
+      crops: [{ frame_index: 0, source_seconds: 103.04, image_href: "/crop.png",
+        observation: { visible_description: "A cropped source image.", added_visible_detail: [cropFinding] } }],
+    }],
+  };
+  const original = structuredClone(saved);
+  renderInspection(document.getElementById("inspection-output"), saved);
+  const card = document.querySelector(".clip-card");
+  assert.equal(card.dataset.clipId, "clip-persistent");
+  assert.equal(document.querySelector(".selected-clip-heading h3").textContent,
+    "11 Purse-String Suture for Esophageal Opening");
+  assert.match(card.getAttribute("aria-label"), /On-screen text: 11 Purse-String/);
+  assert.match(card.textContent, /00:01:40–00:02:10/);
+  assert.doesNotMatch(card.textContent, /JOMI|Accelerated Sequence/);
+  const thumbs = document.querySelectorAll(".evidence-thumb");
+  assert.match(thumbs[0].textContent, /Gloved hands hold a needle/);
+  assert.ok(thumbs[0].getAttribute("aria-label").includes(frameFinding));
+  assert.doesNotMatch(thumbs[0].getAttribute("aria-label"), /earlier, unverified/);
+  assert.match(thumbs[1].textContent, /Source crop 1/);
+  assert.ok(thumbs[1].title.includes(cropFinding));
+  thumbs[1].click();
+  assert.match(document.querySelector(".selected-evidence figcaption").textContent, /Source crop 1/);
+  assert.match(document.querySelector(".inspection-observations").textContent,
+    /Visible staff in this view: 2.*Count basis: Two people are visible/);
+  assert.ok([...document.querySelectorAll(".timestamp")].every((button) => button.hasAttribute("data-source-seek")));
+  assert.deepEqual(saved, original);
+  instance.window.close();
+});
+
+test("labels fall back to recorded visible actions and mark unverified frame proposals", () => {
+  const instance = dom("cases/index.html");
+  const document = instance.window.document;
+  const clip = {
+    id: "clip-001", status: "running", source_interval: { start_seconds: 1, end_seconds: 9 },
+    observations: [{ on_screen_text: ["JOMI", "Copyright", "Publisher logo"],
+      visible_actions: ["Hands remove the metal retractor."], staff_count_basis: "Exact headcount is not established." }],
+    frame_checks: [{ frame_index: 0, decoded_source_seconds: 3, image_href: "/source.png",
+      video_proposal: { visible_reason: "Inspect the retractor removal." } }],
+  };
+  const data = { schema_version: 2, kind: "parallel_case_inspection", clips: [clip], run: {} };
+  renderInspection(document.getElementById("inspection-output"), data);
+  assert.equal(document.querySelector(".selected-clip-heading h3").textContent, "Hands remove the metal retractor.");
+  assert.match(document.querySelector(".evidence-thumb").getAttribute("aria-label"), /Frame proposal: Inspect the retractor/);
+  assert.match(document.querySelector(".selected-evidence figcaption").textContent, /Proposed view:/);
+  assert.match(document.querySelector(".inspection-observations").textContent, /Visible staff in this view: Not established/);
+  clip.source_event = { id: "recorded-event", summary: "A recorded overview event for this exact selected interval." };
+  renderInspection(document.getElementById("inspection-output"), data);
+  assert.equal(document.querySelector(".selected-clip-heading h3").textContent, clip.source_event.summary);
+  instance.window.close();
+});
+
+test("a brief preceding chapter does not replace the repeatedly recorded phase title", () => {
+  const instance = dom("cases/index.html");
+  const document = instance.window.document;
+  renderInspection(document.getElementById("inspection-output"), {
+    schema_version: 2, kind: "parallel_case_inspection", run: {},
+    clips: [{ id: "clip-003", source_interval: { start_seconds: 10, end_seconds: 20 },
+      observations: [
+        { on_screen_text: ["10 Esophageal Transection", "JOMI"] },
+        { on_screen_text: ["11 Purse-String Suture", "JOMI"] },
+        { on_screen_text: ["11 Purse-String Suture", "Accelerated Sequence"] },
+      ] }],
+  });
+  assert.equal(document.querySelector(".selected-clip-heading h3").textContent, "11 Purse-String Suture");
+  instance.window.close();
+});

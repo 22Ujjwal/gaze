@@ -77,7 +77,7 @@
       ['method', 'Usage and provenance', () => [id('s-method')]],
     ],
     '/analyze/': [
-      ['access', 'Access', () => [...aux($('.page-heading'), id('notice')), id('unlock')]],
+      ['access', 'Access', () => [...aux($('.page-heading')), id('unlock')]],
       ['video', 'Your video', () => kids('workspace', ['#run-panel'])],
       ['run', 'Processing', () => only('workspace', '#run-panel')],
       ['clips', 'Clips & evidence', () => [id('parallel-panel')]],
@@ -98,7 +98,8 @@
   const jumps = {
     '/library/': [['#episodeShelf a, #episodeShelf button', 'watch'], ['#eventList button, #eventList a', 'watch']],
     '/documentary/': [['#manualEventsTableBody tr', 'watch'], ['#s-chapters button', 'watch'], ['#s-summary button', 'watch']],
-    '/cases/': [['.manual-event-block, #manualEventsTableBody tr', 'watch']],
+    '/cases/': [['.manual-event-block, #manualEventsTableBody tr, [data-source-seek]', 'watch']],
+    '/analyze/': [['[data-source-seek]', 'video']],
   };
   // Panels that reveal themselves step by step open as soon as they appear.
   const follow = { '/analyze/': true };
@@ -119,7 +120,7 @@
     <div class="rail-top"><a class="rail-brand" href="/" aria-label="Gaze by Argon home"><img src="/assets/mark.svg" alt="" width="32" height="32"><b>Gaze<span>by Argon</span></b></a>
       <button class="rail-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="${pinned}">${icons.panel}</button></div>
     <nav class="rail-nav" aria-label="Pages">${pages.map(nested).join('')}</nav>
-    <nav class="rail-more" aria-label="More">${more.map(link).join('')}
+    <nav class="rail-more" aria-label="More">${more.map(nested).join('')}
       <a class="rail-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer" title="Code">${icons.code}<span>Code ↗</span></a></nav>`;
   document.documentElement.classList.add('has-rail');
   document.documentElement.classList.toggle('rail-collapsed', !pinned);
@@ -175,7 +176,10 @@
   function show(key, { scroll = true, user = true } = {}) {
     const next = defs.find(def => def.key === key && available(def));
     if (!next) return false;
-    if (active && active !== next) pauseMedia(members(active));
+    if (active && active !== next) {
+      const remaining = new Set(members(next));
+      pauseMedia(members(active).filter(el => !remaining.has(el)));
+    }
     active = next;
     chosen = chosen || user;
     apply();
@@ -186,7 +190,15 @@
     if (user) try { history.replaceState(null, '', `#${key}`); } catch { /* ignore */ }
     return true;
   }
-  const panelOf = el => defs.find(def => members(def).some(m => m.contains(el)));
+  // Shared workspace containers belong to several panels. Prefer the closest
+  // explicit member so #inspection resolves to its own panel, not Watch.
+  const panelOf = el => {
+    for (let current = el; current; current = current.parentElement) {
+      const def = defs.find(candidate => members(candidate).includes(current));
+      if (def) return def;
+    }
+    return null;
+  };
   const fromHash = () => {
     const name = decodeURIComponent(location.hash.slice(1));
     if (!name) return false;
@@ -209,11 +221,18 @@
       if (def && available(def)) { pending = ''; show(def.key, { scroll: false }); if (id(name) && id(name) !== def.els()[0]) id(name).scrollIntoView(); }
     }
     if (!chosen || !active || !available(active)) active = defs.find(available) || null;
+    const hadAvailable = wasAvailable.size > 0;
+    const newlyAvailable = [];
     for (const def of defs) {
       const ok = available(def);
-      // A step that appears after the page loaded (e.g. the upload flow) takes over the view.
-      if (ok && !wasAvailable.has(def.key) && follow[here] && wasAvailable.size) { wasAvailable.add(def.key); show(def.key); continue; }
+      if (ok && !wasAvailable.has(def.key)) newlyAvailable.push(def);
       if (ok) wasAvailable.add(def.key); else wasAvailable.delete(def.key);
+    }
+    if (hadAvailable && follow[here] && newlyAvailable.length) {
+      // A saved summary may arrive alongside or after the clips. Keep the
+      // evidence gallery in front rather than replacing it with summary text.
+      const next = defs.find(def => def.key === 'clips' && available(def)) || newlyAvailable.at(-1);
+      show(next.key);
     }
     apply();
   };

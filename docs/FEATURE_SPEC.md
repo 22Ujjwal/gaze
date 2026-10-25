@@ -1,17 +1,42 @@
-# Argon Hospital: follow the evidence
+# Argon Hospital: review a recording, inspect its evidence
 
 Choose an original recording, find a case or procedure, inspect its source clips
 and compare how three approaches answer the same questions. This repository
 extends the released TRACER harness; it does not reproduce its private ICU study.
 
+## Three workflows
+
+| Workflow | User question | Evidence shown | What this demonstration establishes |
+|---|---|---|---|
+| ER catch-up | What happened while I was away? | Ordered case events, source clips and visible or spoken evidence | The Pitt is a fictional demonstration. It tests navigation and summarization, not clinical monitoring or a complete patient record |
+| Surgical education | What happened in this procedure, and where can I see it? | Chapters, procedure clips, source frames and crops with source times | Earlier and later views can be compared when documented. They do not establish a reconstructed organ, treatment success or a clinical outcome |
+| Observed team activity | Who is visibly doing what in this interval? | Actions, per-view visible staff counts, the count's basis and visibility limits | The footage can support activity review. Edited playback, off-camera work and uncertain identities prevent claims about individual productivity or operational savings |
+
+All three views reuse the same saved evidence. They do not create separate agents
+or invent missing records. A useful label comes from the saved event, chapter
+text or observed action; stable clip IDs and source timestamps remain available.
+
+The immediate delivery sequence is: preserve previous attempts, sync the current
+main branch, run the complete surgery and Pitt episode in separate local jobs,
+show each saved clip/frame/crop as it appears, then verify source seeking and
+panel navigation in the browser. These two runs are exploratory demonstrations,
+not a new accuracy benchmark. The fixed benchmark remains separate.
+
 ## Product flow
 
 | Surface | What belongs here |
 |---|---|
-| Overview | Two original recordings: Emergency documentary and JOMI gastrectomy. Each card opens its saved timeline and identifies available analysis |
+| Overview | Links to the three workflows and saved recording cards. Each card identifies its available analysis |
+| Library | Teammate-provided Pitt episode analyses; a newly processed complete episode remains a separate attempt with its own provenance |
 | Case evidence | Original video → selectable playable clips → source frame/crop gallery. Findings and accounting expand on demand; the full event timeline remains available below |
 | Benchmark | Actual answers, frozen references, tool traces and usage for direct Argon, Argon+TRACER and Argon+TRACER+recursive evidence. Published paper results occupy a separate context row |
 | Live demo | An uploaded-video job with saved stage progress, two concurrent model requests, playable clips and owner-only frame/crop images. Small jobs advance on polling; sources over 100 MiB require the local media worker, with the website showing progress |
+
+When cloud storage is suspended, the same demo runs on loopback with immutable
+local state and media. Two separate jobs can run on ports 8100 and 8101 with
+separate stores; each allows at most two background model requests. Model calls
+still go to Gemini. Extra API keys do not by themselves prove independent quota
+or increase concurrency. See the local commands in `HOSTED_JOBS.md`.
 
 No generated anatomy or illustrative images are presented as source evidence.
 The surgical video includes narration and introductory illustrations as well as

@@ -9,6 +9,35 @@ import {
   statusLabel,
 } from "./model.mjs";
 
+const evidenceText = (value) =>
+  typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
+const conciseEvidence = (value, limit = 76) => {
+  const text = evidenceText(value);
+  if (text.length <= limit) return text;
+  const head = text.slice(0, limit - 1);
+  return `${head.replace(/\s+\S*$/, "") || head}…`;
+};
+const overlayMetadata = /\b(?:jomi|watermark|logo|copyright|accelerated sequence|playback speed|slow motion)\b|©|https?:\/\/|www\./i;
+function clipEvidence(clip) {
+  const event = evidenceText(clip.source_event?.summary);
+  if (event) return { text: event, source: "Index event" };
+  const observations = clip.observations || [];
+  const screenTitles = new Map();
+  for (const row of observations) {
+    for (const text of new Set((row.on_screen_text || []).map(evidenceText))) {
+      if (text.length > 3 && text.length <= 220 && !overlayMetadata.test(text))
+        screenTitles.set(text, (screenTitles.get(text) || 0) + 1);
+    }
+  }
+  const onScreen = [...screenTitles].sort((a, b) => b[1] - a[1])[0]?.[0];
+  if (onScreen) return { text: onScreen, source: "On-screen text" };
+  const action = observations
+    .flatMap((row) => row.visible_actions || [])
+    .map(evidenceText)
+    .find(Boolean);
+  return { text: action || "", source: action ? "Saved visible action" : "" };
+}
+
 export function renderInspection(
   container,
   data,
@@ -44,6 +73,7 @@ export function renderInspection(
   const seek = (seconds, label = clock(seconds)) => {
     const button = node("button", label, "timestamp");
     button.type = "button";
+    button.dataset.sourceSeek = "";
     button.disabled = !Number.isFinite(seconds) || seconds < 0;
     button.addEventListener("click", () => onSeek(seconds));
     return button;
@@ -74,14 +104,23 @@ export function renderInspection(
   workspace.setAttribute("aria-label", "Selected clip evidence");
   container.append(strip, workspace);
   const cards = data.clips.map((clip, index) => {
+    const evidence = clipEvidence(clip);
     const button = node("button", null, "clip-card");
     button.type = "button";
+    button.dataset.clipId = clip.id;
+    if (evidence.text) {
+      button.title = `${evidence.source}: ${evidence.text}`;
+      button.setAttribute("aria-label", `Clip ${index + 1}, ${clip.id}. ${evidence.source}: ${evidence.text}. ${clock(clip.source_interval?.start_seconds)}–${clock(clip.source_interval?.end_seconds)}. ${statusLabel(clip.status)}.`);
+    }
     const cover = node("span", null, "clip-cover");
     if (!thumb(cover, clip.frame_checks?.[0]?.image_href, ""))
       cover.append(node("span", "▶", "clip-play-icon"));
     button.append(
       cover,
       node("span", `CLIP ${index + 1}`, "eyebrow"),
+      ...(evidence.text
+        ? [node("b", conciseEvidence(evidence.text), "clip-evidence-title")]
+        : []),
       node(
         "strong",
         `${clock(clip.source_interval?.start_seconds)}–${clock(clip.source_interval?.end_seconds)}`,
@@ -101,14 +140,19 @@ export function renderInspection(
     const clip = data.clips[index];
     if (!clip) return;
     selectedClipId = clip.id;
+    const evidence = clipEvidence(clip);
     for (const video of workspace.querySelectorAll("video")) video.pause();
     cards.forEach((card, i) =>
       card.setAttribute("aria-pressed", String(i === index)),
     );
     workspace.replaceChildren();
     const header = node("div", null, "selected-clip-heading");
+    const heading = node("h3", evidence.text ? conciseEvidence(evidence.text, 110) : `Clip ${index + 1}`);
+    heading.title = evidence.text ? `${evidence.source}: ${evidence.text}` : clip.id;
+    if (evidence.text) heading.setAttribute("aria-label", evidence.text);
+    heading.dataset.clipId = clip.id;
     header.append(
-      node("h3", `Clip ${index + 1}`),
+      heading,
       seek(clip.source_interval?.start_seconds, "Open in full recording ↗"),
     );
     workspace.append(header);
@@ -122,7 +166,7 @@ export function renderInspection(
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
-      video.setAttribute("aria-label", `Clip ${index + 1} source footage`);
+      video.setAttribute("aria-label", `Clip ${index + 1} source footage${evidence.text ? `: ${evidence.text}` : ""}`);
       if (
         viewState?.clipId === clip.id &&
         Number.isFinite(viewState.videoTime) &&
@@ -155,6 +199,7 @@ export function renderInspection(
     } else {
       const source = node("button", null, "clip-source-link");
       source.type = "button";
+      source.dataset.sourceSeek = "";
       thumb(
         source,
         clip.frame_checks?.[0]?.image_href,
@@ -184,6 +229,8 @@ export function renderInspection(
         seconds: frame.decoded_source_seconds,
         href: frame.image_href,
         description: frame.image_observation?.visible_description,
+        label: evidenceText(frame.image_observation?.visible_description) || evidenceText(frame.video_proposal?.visible_reason),
+        labelSource: frame.image_observation?.visible_description ? "Saved frame finding" : "Frame proposal",
         uncertainty: frame.image_observation?.uncertainty,
         data: frame,
       })),
@@ -193,6 +240,8 @@ export function renderInspection(
         seconds: crop.source_seconds,
         href: crop.image_href,
         description: crop.observation?.visible_description,
+        label: (crop.observation?.added_visible_detail || []).map(evidenceText).find(Boolean) || evidenceText(crop.observation?.visible_description),
+        labelSource: "Saved crop finding",
         uncertainty: crop.observation?.not_established?.join(" "),
         data: crop,
       })),
@@ -204,11 +253,13 @@ export function renderInspection(
     const buttons = items.map((item, i) => {
       const button = node("button", null, "evidence-thumb");
       button.type = "button";
-      const label = `${item.kind} ${item.index + 1}`;
+      const label = `${item.kind === "Crop" ? "Source crop" : item.kind} ${item.index + 1}`;
       if (!thumb(button, item.href, ""))
         button.append(node("span", "Image unavailable", "image-placeholder"));
       button.append(node("span", label));
-      button.setAttribute("aria-label", `${label} at ${clock(item.seconds)}`);
+      if (item.label) button.append(node("span", conciseEvidence(item.label, 44), "evidence-caption"));
+      button.setAttribute("aria-label", `${label} at ${clock(item.seconds)}${item.label ? `. ${item.labelSource}: ${item.label}` : ""}`);
+      if (item.label) button.title = `${item.labelSource}: ${item.label}`;
       button.addEventListener("click", () => selectEvidence(i));
       thumbnails.append(button);
       return button;
@@ -230,7 +281,7 @@ export function renderInspection(
         thumb(
           link,
           href,
-          `Actual ${item.kind.toLowerCase()} ${item.index + 1} at ${clock(item.seconds)}`,
+          `Actual source ${item.kind.toLowerCase()} ${item.index + 1} at ${clock(item.seconds)}${item.label ? `. ${item.labelSource}: ${item.label}` : ""}`,
         );
         figure.append(link);
       } else
@@ -243,7 +294,7 @@ export function renderInspection(
         );
       const caption = node("figcaption");
       caption.append(
-        node("strong", `${item.kind} ${item.index + 1}`),
+        node("strong", `${item.kind === "Crop" ? "Source crop" : item.kind} ${item.index + 1}${item.label ? ` · ${item.labelSource === "Frame proposal" ? "Proposed view: " : ""}${conciseEvidence(item.label, 64)}` : ""}`),
         seek(item.seconds),
       );
       figure.append(caption);
@@ -324,6 +375,10 @@ export function renderInspection(
         if (event[key]?.length) paragraph(row, label, event[key].join(" "));
       }
       paragraph(row, "Uncertainty", event.uncertainty);
+      if (event.visible_staff_count != null || event.staff_count_basis) {
+        paragraph(row, "Visible staff in this view", event.visible_staff_count ?? "Not established");
+        paragraph(row, "Count basis", event.staff_count_basis);
+      }
       list.append(row);
     }
     observations.append(list);

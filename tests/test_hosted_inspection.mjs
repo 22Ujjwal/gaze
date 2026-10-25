@@ -259,3 +259,23 @@ test("failed related tasks take priority over pending expansion", () => {
   });
   assert.equal(inspectionFromHosted(data).clips[0].status, "incomplete");
 });
+
+test("clip labels bind to the selected whole-video event ID, never nearby or unrelated events", () => {
+  const data = fixture();
+  data.tasks[0].result.events = [
+    { id: "unrelated", summary: "Another procedure in an unrelated interval." },
+    { id: "selected", summary: "Hands remove a retractor from the incision." },
+  ];
+  data.selection = { clips: [{ id: "clip-01", event_id: "selected" }] };
+  const original = structuredClone(data);
+  const clip = inspectionFromHosted(data).clips[0];
+  assert.deepEqual(clip.source_event, data.tasks[0].result.events[1]);
+  assert.equal(clip.id, "clip-01");
+  assert.equal(clip.source_interval.start_seconds, 100);
+  assert.deepEqual(data, original, "saved inputs must not be rewritten for labels");
+  data.selection.clips[0].event_id = "not-in-index";
+  assert.equal(inspectionFromHosted(data).clips[0].source_event, null);
+  data.tasks[0].status = "incomplete";
+  data.selection.clips[0].event_id = "selected";
+  assert.equal(inspectionFromHosted(data).clips[0].source_event, null);
+});
