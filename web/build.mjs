@@ -127,7 +127,9 @@ for (const file of ['marked-LICENSE', 'DOMPurify-LICENSE', 'DOMPurify-LICENSE-MP
   await mkdir(path.join(output, 'assets/vendor'), { recursive: true });
   await cp(path.join(root, '../live/assets/vendor', file), path.join(output, 'assets/vendor', file));
 }
-await build({ entryPoints: [path.join(root, 'analyze/app.js')], outfile: path.join(output, 'analyze/app.js'),
-  bundle: true, format: 'esm', platform: 'browser', target: ['es2022'], minify: true,
-  legalComments: 'eof', sourcemap: false });
+for (const page of ['analyze', 'tracer', 'library']) {
+  await build({ entryPoints: [path.join(root, `${page}/app.js`)], outfile: path.join(output, `${page}/app.js`),
+    bundle: true, format: 'esm', platform: 'browser', target: ['es2022'], minify: true,
+    external: ['../assets/state.mjs'], legalComments: 'eof', sourcemap: false });
+}
 console.log(`Built reviewed public assets in ${path.relative(process.cwd(), output)}`);

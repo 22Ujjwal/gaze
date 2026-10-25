@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -34,25 +35,35 @@ async function until(check) {
   assert.fail('Expected timeline state was not reached');
 }
 async function harness(t, { head = async () => ({ ok: false, headers: new Headers() }),
-  origin = 'http://127.0.0.1:8100' } = {}) {
+  origin = 'http://127.0.0.1:8100', episodes = Array.from({ length: 6 }, (_, i) => episode(i + 1)) } = {}) {
   const dom = new JSDOM(html, { url: `${origin}/tracer/`, runScripts: 'outside-only' });
   t.after(() => dom.window.close());
-  const w = dom.window, calls = [];
+  const w = dom.window, calls = [], objectUrls = [], revokedUrls = [];
   w.HTMLMediaElement.prototype.pause = () => {};
   w.HTMLMediaElement.prototype.load = () => {};
   w.HTMLMediaElement.prototype.play = async () => {};
+  w.URL.createObjectURL = file => {
+    const url = `blob:local-recording-${objectUrls.length}`;
+    objectUrls.push({ file, url });
+    return url;
+  };
+  w.URL.revokeObjectURL = url => revokedUrls.push(url);
   w.fetch = async (path, options = {}) => {
     calls.push({ path, ...options });
     if (path === './season.json') return { ok: true, json: async () => ({
       kind: 'saved_whole_video_season', default_episode: 's01e01',
-      episodes: Array.from({ length: 6 }, (_, i) => episode(i + 1)),
+      episodes,
     }) };
     return head(path, options);
   };
   w.eval(bundle.outputFiles[0].text);
   const $ = id => w.document.getElementById(id);
   await until(() => $('episodeSelect').options.length === 6);
-  return { w, $, calls };
+  const chooseFile = file => {
+    Object.defineProperty($('localRecording'), 'files', { configurable: true, value: [file] });
+    $('localRecording').dispatchEvent(new w.Event('change'));
+  };
+  return { w, $, calls, objectUrls, revokedUrls, chooseFile };
 }
 
 test('missing local originals preserve interactive text timeline and report without broken playback', async t => {
@@ -114,4 +125,65 @@ test('switching episodes aborts old checks and cannot attach an unrelated source
   assert.equal(h.$('captionHeading').textContent, 'Observation 2-0');
   assert.match(h.$('reportBody').textContent, /Saved episode 2 report/);
   assert.equal(h.$('sourceHash').textContent, '2'.repeat(64));
+});
+
+test('public timeline plays an explicitly selected different copy without uploading or changing provenance', async t => {
+  const h = await harness(t, { origin: 'https://argon-hospital.vercel.app' });
+  const file = new Blob(['a different local encoding']);
+  h.chooseFile(file);
+  await until(() => !h.$('useUnverifiedRecording').hidden);
+  assert.equal(h.$('sourcePlayer').hasAttribute('src'), false);
+  assert.equal(h.objectUrls.length, 0);
+  h.$('useUnverifiedRecording').click();
+  assert.equal(h.$('sourcePlayer').getAttribute('src'), 'blob:local-recording-0');
+  assert.equal(h.objectUrls[0].file, file);
+  assert.equal(h.$('localVideoFrame').hidden, false);
+  assert.match(h.$('localRecordingStatus').textContent, /alignment unverified/);
+  assert.match(h.$('playbackState').textContent, /alignment unverified/);
+  assert.equal(h.$('sourceHash').textContent, '1'.repeat(64));
+  h.$('eventButtons').children[1].click();
+  assert.equal(h.$('sourcePlayer').currentTime, 30);
+  assert.equal(h.$('captionHeading').textContent, 'Observation 1-1');
+  h.$('sourcePlayer').currentTime = 0;
+  h.$('reportBody').querySelector('.timestamp').click();
+  assert.equal(h.$('sourcePlayer').currentTime, 30);
+  assert.equal(h.calls.length, 1, 'Only the saved season JSON is fetched');
+  h.$('episodeSelect').value = 's01e02';
+  h.$('episodeSelect').dispatchEvent(new h.w.Event('change'));
+  assert.deepEqual(h.revokedUrls, ['blob:local-recording-0']);
+  assert.equal(h.$('sourcePlayer').hasAttribute('src'), false);
+  assert.equal(h.$('localVideoFrame').hidden, true);
+  assert.equal(h.$('useUnverifiedRecording').hidden, true);
+  assert.equal(h.$('sourceHash').textContent, '2'.repeat(64));
+  assert.equal(h.calls.length, 1, 'Changing episodes does not upload or fetch a private recording');
+});
+
+test('public timeline verifies an exact selected source without requiring mismatch consent', async t => {
+  const episodes = Array.from({ length: 6 }, (_, i) => episode(i + 1));
+  const hash = createHash('sha256').update('exact recording').digest('hex');
+  episodes[0].source.sha256 = hash;
+  const h = await harness(t, { origin: 'https://argon-hospital.vercel.app', episodes });
+  h.chooseFile(new Blob(['exact recording']));
+  await until(() => h.$('sourcePlayer').hasAttribute('src'));
+  assert.equal(h.$('sourcePlayer').getAttribute('src'), 'blob:local-recording-0');
+  assert.equal(h.$('useUnverifiedRecording').hidden, true);
+  assert.match(h.$('playbackState').textContent, /Verified source/);
+  assert.equal(h.$('sourceHash').textContent, hash);
+  assert.equal(episodes[0].source.sha256, hash);
+  assert.equal(h.calls.length, 1);
+});
+
+test('a pending localhost source check cannot replace a user-selected timeline recording', async t => {
+  let finishHead;
+  const h = await harness(t, { head: () => new Promise(resolve => { finishHead = resolve; }) });
+  h.chooseFile(new Blob(['selected local copy']));
+  assert.equal(h.calls[1].signal.aborted, true);
+  await until(() => !h.$('useUnverifiedRecording').hidden);
+  h.$('useUnverifiedRecording').click();
+  finishHead({ ok: true, headers: new Headers({ 'Content-Type': 'video/mp4' }) });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.$('sourcePlayer').getAttribute('src'), 'blob:local-recording-0');
+  assert.match(h.$('playbackState').textContent, /alignment unverified/);
+  assert.equal(h.$('sourceHash').textContent, '1'.repeat(64));
+  assert.equal(h.calls.length, 2, 'Only the season JSON and pre-existing HEAD were requested');
 });
