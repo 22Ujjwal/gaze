@@ -24,14 +24,14 @@
       <p class="study-status"><span class="status-dot"></span> Study setup · No scored surgical comparison yet</p>
     </section>
 
-    <section class="paper-stat" aria-label="Result from the TRACER paper">
+    <section class="paper-stat" aria-label="Result from the TRACER paper" id="s-result">
       <div><strong>61.0%</strong><span>TRACER harness</span></div>
       <div><strong>49.3%</strong><span>Same model, baseline</span></div>
       <p>TRACER paper, ICU video + EHR. Not our result.</p>
     </section>
 
     <section id="workflow" aria-labelledby="comparison-title" class="study-section">
-      <div class="study-section-heading"><h2 id="comparison-title">Two working paths. One proposed.</h2><span class="small-label">GEMINI ARGON IN ALL</span></div>
+      <div class="study-section-heading"><h2 id="comparison-title">Three approaches</h2><span class="small-label">GEMINI ARGON IN ALL</span></div>
       <div class="comparison-grid benchmark-arms">
         <article class="mode-card"><span class="small-label">A / WHOLE VIDEO</span><h3>Argon inspects the recording</h3><p class="study-path">Video + question → inspection → answer</p></article>
         <article class="mode-card"><span class="small-label">B / TRACER + ARGON</span><h3>Argon retrieves evidence</h3><p class="study-path">Video → index + reports → tools → answer</p></article>
@@ -39,7 +39,7 @@
       </div>
     </section>
 
-    <details class="fold study-design"><summary><span class="t">Study design</span><span class="peek">Procedure steps and order · 3 approaches, 1 only proposed</span></summary>
+    <details class="fold study-design" id="s-design"><summary><span class="t">Study design</span><span class="peek">Procedure steps and order · 3 approaches, 1 only proposed</span></summary>
     <section class="study-source" aria-labelledby="source-title">
       <div><p class="eyebrow">FIRST TEST</p><h2 id="source-title">Procedure steps and sequence</h2><p>Name each step, order them, cite the scene.</p></div>
       <aside><span class="small-label">CANDIDATE RECORDING</span><h3>Prophylactic total gastrectomy</h3><p>Massachusetts General Hospital · JOMI<br>17 chapters · Not analyzed here</p><a href="https://jomi.com/article/336/prophylactic-total-gastrectomy-for-cdh1-gene-mutation" target="_blank" rel="noopener noreferrer">Review the source ↗</a></aside>
@@ -55,7 +55,7 @@
 
     </details>
 
-    <details class="limitations study-details"><summary><span class="t">Method, limits and links</span><span class="peek">Not like-for-like; edited footage can’t show clinical efficiency</span></summary><div>
+    <details class="limitations study-details" id="s-method"><summary><span class="t">Method, limits and links</span><span class="peek">Not like-for-like; edited footage can’t show clinical efficiency</span></summary><div>
       <p><strong>Before a scored run.</strong> Needs a permitted local recording and independently checked questions. The publisher’s outline is for review, never the answer key.</p>
       <p><strong>Not like for like.</strong> A and B freeze source interval, audio and wording, but sampling and compute differ, so indexing alone is not isolated. Ours is a new video-only test, not a reproduction of the paper.</p>
       <p><strong>Deterministic vs model.</strong> Time conversion, timelines and retrieval are Python. Labels, reports and raw-video answers come from models.</p>
@@ -64,5 +64,6 @@
     </div></details>
   </main>
   <footer><span class="footer-brand">Argon Hospital</span><span>Built with <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a> and Gemini Argon</span><span>Research prototype · Source evidence before scores</span></footer>
+  <script src="/assets/shell.js" defer></script>
 </body>
 </html>

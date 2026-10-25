@@ -549,3 +549,40 @@ details>summary>.t.t{font-size:15px;letter-spacing:0;text-transform:none}
 .local-source-card+.video-footer{margin-top:8px}
 .demo-note .pill{white-space:normal;line-height:1.35;padding:6px 12px}
 details.feature-check>summary>.t.t{font-size:13px}
+
+/* Step 16: sidebar shell (assets/shell.js). Pages on top, "On this page" below, collapsible to an icon rail. */
+:root{--rail-open:248px;--rail-closed:68px}
+.rail{display:none}
+@media (min-width:1000px){
+  html.has-rail{--rail-w:var(--rail-open)}
+  html.has-rail.rail-collapsed{--rail-w:var(--rail-closed)}
+  html.has-rail body{padding-left:var(--rail-w);transition:padding-left .2s ease}
+  html.has-rail .site-header{display:none}
+  html.has-rail :target,html.has-rail [id]{scroll-margin-top:24px}
+  .rail{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--rail-w);padding:14px 12px;background:var(--paper);border-right:1px solid var(--line);z-index:60;transition:width .2s ease;overflow:hidden}
+  .rail-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 18px;min-height:40px}
+  .rail-brand{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink);white-space:nowrap;padding-left:4px}
+  .rail-brand b{font-weight:600}.rail-brand b span{font-weight:400;margin-left:2px}
+  .rail-toggle{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+  .rail-toggle:hover{background:var(--sage);color:var(--ink)}
+  .rail-nav,.rail-more{display:grid;gap:2px}
+  .rail-link{display:flex;align-items:center;gap:12px;height:40px;padding:0 10px;border-radius:10px;color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}
+  .rail-link svg{flex:none}
+  .rail-link:hover{background:var(--sage);color:var(--ink)}
+  .rail-link[aria-current="page"]{background:var(--sage);color:var(--ink)}
+  .rail-link[aria-current="page"] svg{color:var(--accent)}
+  .rail-sections{flex:1;min-height:0;overflow:auto;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+  .rail-label{margin:0 0 8px 10px;font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .rail-sections ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+  .rail-sections a{display:block;padding:7px 10px;border-radius:8px;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+  .rail-sections a:hover{background:var(--sage);color:var(--ink)}
+  .rail-sections a[aria-current]{background:var(--accent-tint);color:var(--accent);font-weight:600}
+  .rail-more{padding-top:12px;border-top:1px solid var(--line)}
+  .rail a:focus-visible,.rail button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  html.rail-collapsed .rail-brand,html.rail-collapsed .rail-link span,html.rail-collapsed .rail-sections{display:none}
+  html.rail-collapsed .rail-top{justify-content:center}
+  html.rail-collapsed .rail-link{justify-content:center;padding:0}
+  html.rail-collapsed .rail{padding-inline:14px}
+}
+@media (prefers-reduced-motion:reduce){.rail,html.has-rail body{transition:none}}
+.demo-note .pill{white-space:nowrap}
