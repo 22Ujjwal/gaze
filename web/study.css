@@ -570,7 +570,7 @@ details>summary>.t.t{font-size:15px;letter-spacing:0;text-transform:none}
 .demo-note .pill{white-space:normal;line-height:1.35;padding:6px 12px}
 details.feature-check>summary>.t.t{font-size:13px}
 
-/* Step 16: sidebar shell (assets/shell.js). Pages on top, "On this page" below, collapsible to an icon rail. */
+/* Step 16: sidebar shell (assets/shell.js). Pages on top, the current page's numbered panels nested under it, collapsible to an icon rail. */
 :root{--rail-open:248px;--rail-closed:68px}
 .rail{display:none}
 @media (min-width:1000px){
@@ -591,15 +591,18 @@ details.feature-check>summary>.t.t{font-size:13px}
   .rail-link:hover{background:var(--sage);color:var(--ink)}
   .rail-link[aria-current="page"]{background:var(--sage);color:var(--ink)}
   .rail-link[aria-current="page"] svg{color:var(--accent)}
-  .rail-sections{flex:1;min-height:0;overflow:auto;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-  .rail-label{margin:0 0 8px 10px;font-size:12px;color:var(--muted);letter-spacing:.02em}
-  .rail-sections ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
-  .rail-sections a{display:block;padding:7px 10px;border-radius:8px;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
-  .rail-sections a:hover{background:var(--sage);color:var(--ink)}
-  .rail-sections a[aria-current]{background:var(--accent-tint);color:var(--accent);font-weight:600}
+  .rail-nav{flex:1;min-height:0;overflow:auto;align-content:start}
+  .rail-panels{list-style:none;margin:2px 0 8px 21px;padding:0 0 0 12px;border-left:1px solid var(--line);display:grid;gap:1px}
+  .rail-panels li[hidden]{display:none}
+  .rail-panels a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+  .rail-panels a:hover{background:var(--sage);color:var(--ink)}
+  .rail-panels a[aria-current]{background:var(--accent-tint);color:var(--accent);font-weight:600}
+  .rail-panels kbd{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;border:1px solid var(--line);background:var(--paper);font:500 11px/1 var(--mono,ui-monospace,monospace);color:var(--muted)}
+  .rail-panels a[aria-current] kbd{border-color:var(--accent);color:var(--accent)}
+  html.has-panels [data-off]{display:none!important}
   .rail-more{padding-top:12px;border-top:1px solid var(--line)}
   .rail a:focus-visible,.rail button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  html.rail-collapsed .rail-brand,html.rail-collapsed .rail-link span,html.rail-collapsed .rail-sections{display:none}
+  html.rail-collapsed .rail-brand,html.rail-collapsed .rail-link span,html.rail-collapsed .rail-panels{display:none}
   html.rail-collapsed .rail-top{justify-content:center}
   html.rail-collapsed .rail-link{justify-content:center;padding:0}
   html.rail-collapsed .rail{padding-inline:14px}

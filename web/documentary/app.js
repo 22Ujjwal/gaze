@@ -165,6 +165,7 @@ function buildLanes() {
   new MutationObserver(decorateLanes).observe(stack, { childList: true });
   new MutationObserver(sync).observe(marker, { attributes: true, attributeFilter: ['style', 'hidden'] });
   decorateLanes();
+  addEventListener('resize', decorateLanes);
   new MutationObserver(decorateRows).observe(el('manualEventsTableBody'), { childList: true });
   decorateRows();
   sync();
