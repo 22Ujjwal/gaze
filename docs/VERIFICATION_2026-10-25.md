@@ -1,4 +1,7 @@
-# Workspace verification — 25 October 2026
+# Earlier upload verification — 25 October 2026
+
+This is a historical record of the earlier upload work. The current documentary,
+surgery and paired case evaluation are recorded in [case verification](VERIFICATION_CASES_2026-10-25.md).
 
 The public timeline replays a saved fictional recording. Hosted uploads run a
 separate whole-video Argon analysis. Neither path establishes clinical accuracy.

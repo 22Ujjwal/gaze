@@ -222,7 +222,7 @@ def run_agentic(prompt, prepared, folder):
             "provider": result, "usage": result.get("usage"), "models_served": [result.get("model_returned")], "cost_usd": None}
 
 
-def run_tracer(prompt, prepared, folder):
+def run_tracer(prompt, prepared, folder, *, extra_tools=()):
     configure_tracer(prepared)
     os.environ.update(TRACER_RESULTS_ROOT=str(folder), TRACER_CACHE_ROOT=str(folder / "cache"))
     from tracer import config
@@ -233,6 +233,12 @@ def run_tracer(prompt, prepared, folder):
     registry, provenance = tracer_registry(prepared)
     if provenance != prepared["report_tool_adapter"]:
         raise ValueError("Report-tool adapter changed after the run plan was frozen.")
+    allowed = resolve("reports_video")
+    for tool in extra_tools:
+        if tool.name in registry or tool.name != tool.declaration.name:
+            raise ValueError("An extension must declare a new, matching tool name.")
+        registry[tool.name] = tool
+        allowed.append(tool.name)
     ledger = ModelLedger(folder / "model-calls.jsonl")
     client = gemini.get_gemini_client()
     original_generate = client.models.generate_content
@@ -246,7 +252,7 @@ def run_tracer(prompt, prepared, folder):
     gemini.get_files_client = ledger.instrument_factory(original_factory, role="video_tool", include_files=True)
     prompt_cache.get_or_create = no_cache
     try:
-        output = agent.run_ablated(prompt, prepared["patient_id"], resolve("reports_video"), MODEL, registry, max_turns=25)
+        output = agent.run_ablated(prompt, prepared["patient_id"], allowed, MODEL, registry, max_turns=25)
     finally:
         gemini.get_files_client, prompt_cache.get_or_create = original_factory, original_cache
         client.models.generate_content = original_generate
@@ -263,23 +269,29 @@ def run_tracer(prompt, prepared, folder):
             "report_tool_adapter": provenance,
             "accounting_incomplete": uncertain, "unresolved_file_uploads": sorted(uploaded - deleted - {None}), "remote_deletion_verified": False,
             "settings": {"tool_config": "reports_video", "max_turns": 25, "tool_call_threshold": 25,
+                         "extension_tools": [tool.name for tool in extra_tools],
                          "prompt_cache": False, "sampling": "upstream provider defaults", "video_fps": video.DEFAULT_FPS,
                          "malformed_call_retries": agent.MAX_MALFORMED_RETRIES, "outer_attempt_retries": 0,
                          "repo_root": str(config.REPO_ROOT), "data_root": str(config.data_root())},
             "system_prompt_sha256": sha256_file(folder / "system-prompt.txt")}
 
 
-def run(manifest, out, tracer_repo=DEFAULT_TRACER_REPO, *, runners=None, inspector=None):
+def run(manifest, out, tracer_repo=DEFAULT_TRACER_REPO, *, runners=None, inspector=None, extensions=None):
     out = Path(out)
     if out.exists():
         raise ValueError("Run directory exists; automatic resume and retry are disabled.")
     prepared = plan(manifest, tracer_repo, inspector)
+    runners = runners or {"agentic": run_agentic, "tracer": run_tracer}
+    if not runners or any(arm not in (*ARMS, "tracer_recursive") for arm in runners):
+        raise ValueError("Unknown benchmark arm.")
+    prepared["arms"] = list(runners)
+    if extensions is not None:
+        prepared["extensions"] = extensions
     out.mkdir(parents=True, exist_ok=False)
     save(out / "plan.json", prepared)
-    runners = runners or {"agentic": run_agentic, "tracer": run_tracer}
     for q in prepared["manifest"]["questions"]:
         prompt = question_prompt(q, prepared)
-        for arm in ARMS:
+        for arm in prepared["arms"]:
             folder = out / f"q{q['id']}" / arm
             folder.mkdir(parents=True)
             (folder / "prompt.txt").write_text(prompt)
@@ -315,7 +327,7 @@ def score(run_path, references, out, tracer_repo=DEFAULT_TRACER_REPO):
     if set(gold) != {str(q["id"]) for q in questions} or any(gold[str(q["id"])] not in q["options"] for q in questions):
         raise ValueError("Reference letters must match every frozen question.")
     records, totals, completeness, accounting = {}, {}, {}, {}
-    for arm in ARMS:
+    for arm in prepared.get("arms", ARMS):
         rows, outcomes = [], []
         for q in questions:
             correct = gold[str(q["id"])]
@@ -346,6 +358,7 @@ def score(run_path, references, out, tracer_repo=DEFAULT_TRACER_REPO):
     report = {"manifest_sha256": prepared["manifest_sha256"], "references_sha256": sha256_file(references),
               "status": "completed" if fully_attempted else "incomplete", "completeness": completeness,
               "build_accounting": prepared["build_accounting"], "question_accounting": accounting,
+              "extension_accounting": prepared.get("extensions", {}),
               "scoring": "upstream deterministic extraction; attempted failures/unparseable answers count wrong; incomplete plans have no aggregate accuracy",
               "systems": totals if fully_attempted else None, "trials": records}
     save(out, report)

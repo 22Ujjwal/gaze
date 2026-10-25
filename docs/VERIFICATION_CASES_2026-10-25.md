@@ -1,0 +1,122 @@
+# Real-video verification — 25 October 2026
+
+The comparison uses actual model calls on one edited documentary case. All three
+approaches returned the correct option on all three questions. **This pilot
+provides no evidence of an accuracy improvement.** Direct Argon used fewer
+reported tokens than either TRACER path for this input.
+
+## Paired case result
+
+The same 411 seconds of audiovisual content and the same three five-option
+questions were used in each arm. Reference letters were frozen before answering.
+They were prepared through AI-assisted source-frame review, not independent
+human annotation. No EHR was supplied.
+
+| Approach | Correct | Answer tokens | Index tokens | Recursive preparation | Answering + method preparation |
+|---|---:|---:|---:|---:|---:|
+| Direct Argon | 3/3 | 31,637 | 0 | 0 | 31,637 |
+| Argon + TRACER | 3/3 | 420,619 | 58,894 | 0 | 479,513 |
+| Argon + TRACER + recursive evidence | 3/3 | 115,346 | 58,894 | 64,351 | 238,591 |
+
+These are provider token counters, not verified dollar costs. Whole-documentary
+case selection is shared: 198,082 tokens, plus 126,692 reported tokens from prior
+discovery and one historical failed request with unknown usage. Therefore a
+complete all-in total is unknown. The UI retains these components separately;
+it does not replace unknown usage with zero or count the failed recursive
+attempt twice.
+
+C actually called `get_case_inspection` on every question; the third answer also
+called the original video tool. All nine attempted answers completed. No answer
+was resampled after scoring. Option order was fixed, and compute/encoding differ
+between pipelines. Three easy visible-event questions do not establish clinical
+performance, robustness or general superiority.
+
+The grade checks the final option, not every claim. For example, the ordinary
+TRACER answer to the third question labels an interval `00:06:00–00:06:08` but gives a
+numeric range starting at 300 seconds, an internal timestamp inconsistency.
+The saved response is preserved. A correct choice does not validate its complete
+rationale or timing.
+
+- [Comparison and actual answers](../web/benchmark/jockey/comparison.json)
+- [Source, frozen-reference and usage provenance](../web/benchmark/jockey/provenance.json)
+- [Actual seven-bin TRACER index](../web/benchmark/jockey/timeline.json)
+- [Protocol](BENCHMARK_PROTOCOL.md)
+
+## Sources and deeper inspection
+
+The Emergency documentary index contains 12 case stories, 77 events and 21
+chapters. The jockey case selects original intervals 288–588, 588–632 and
+2398–2465 seconds. Its second pass returned 47 observations, six independently
+prompted frame checks and three actual pixel crops.
+
+The first recursive attempt stopped on a string-valued coordinate. Its raw
+output and eight requests remain unchanged. A separate recovery normalized only
+the canonical integer string, then made the one previously unstarted crop call.
+The combined nine requests used 64,351 tokens, including the failed attempt.
+
+The complete JOMI gastrectomy rendition is 6,484.92 seconds with audio. One
+whole-file call returned 55 proposed events and 18 chapters using 235,872 tokens.
+Its raw JSON failed the schema: 18 chapter titles were absent and two event IDs
+were too long. A separate mechanical display adaptation derives titles from the
+existing IDs and shortens two IDs; it changes no narrative or timestamps and
+makes no extra model call. The original failed validation is retained.
+
+Six source-frame spot checks were made before publishing the surgery index.
+They are not exhaustive annotation or clinician review. The public review notes
+include an apparent phase-boundary mismatch at 1900 seconds and distinguish
+narrated pathology/outcome claims from verified records.
+
+The deeper surgical pass used the 2935–3200-second source interval (265 seconds).
+A policy frozen before reading the full-video result chose the longest eligible
+operative event of at most 300 seconds; ties used earliest time then event ID.
+The selected first-pass prose was not included in the inspection prompts.
+
+This pass returned 15 observations, two actual 960×540 source frames and one
+pixel crop. Total usage was 31,525 tokens across three generation requests:
+25,180 for video, 3,365 for frame checks and 2,980 for the crop. Combined with the
+whole-file index, reported usage was 267,397 tokens. The source frames decoded
+at 3025.024288888889 and 3183.015611111111 seconds; the second visibly contains
+an accelerated-sequence label. Neither duration nor visible hands establishes
+operative elapsed time, staffing counts or efficiency.
+
+The video stage initially stopped because its top-level key was `" observations"`
+with a leading space. A separate audited recovery renamed exactly that key,
+revalidated the entire result and made only the two previously unstarted image
+requests. The raw response and original directory remain byte-identical. No
+clinical claim, timestamp, score or desired answer was used to repair it.
+
+The surgical video and second frame check disagree about the visible instrument
+(scissors versus needle driver). Both model observations remain visible; the
+export does not resolve the disagreement by rewriting either answer.
+
+- [Surgical phase evidence](../web/cases/gastrectomy-inspection/analysis.json)
+- [Selection and recovery provenance](../web/cases/gastrectomy-inspection/provenance.json)
+
+## What the website proves
+
+The public site renders reviewed saved outputs. Its overview contains both
+original publisher players. A surgery event at 2935 seconds was selected in the
+browser and the publisher player displayed 48:55. The documentary inspection
+loaded all nine verified images. At a 390-pixel viewport, the overview had no
+horizontal overflow. The benchmark maps its montage clock to original footage;
+its activity matrix is the actual saved TRACER output.
+
+The live upload flow still runs one whole-video job. It does not host the local
+recursive pipeline. There is no validated 3D anatomy reconstruction, real-time
+camera stream, staffing-efficiency measurement, clinical outcome evaluation or
+scored surgical benchmark. Original downloaded video and raw provider traces
+remain local; source embeds and reviewed evidence excerpts are published.
+
+## Checks before deployment
+
+- `python -m pytest -q tests web/tests`: 383 tests and 67 subtests passed.
+- `node --test live/tests/*.test.mjs tests/*.mjs web/tests/*.mjs`: 54 passed.
+- Ruff undefined/unused checks for the new Python modules: passed.
+- Explicit build allowlist, private-path/credential scan and `git diff --check`: passed.
+- Browser checks: both source players, 55-event surgery timeline, 77-event
+  documentary timeline, all 12 evidence images, four comparison rows, tool I/O,
+  original-source mapping and mobile overview.
+
+The upstream TRACER checkout remains clean at the pinned revision. The local
+recursive workflow and published saved artifacts were exercised on actual
+source footage. Automated tests alone are not the evidence for those runs.

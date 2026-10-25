@@ -1,0 +1,53 @@
+{
+  "question": {
+    "id": 2,
+    "question": "Near the end of the supplied footage, which order of settings is shown, ignoring the intervening interview close-ups?",
+    "options": {
+      "A": "Garden with dogs, then hospital bedside care, then a sofa at home.",
+      "B": "Hospital bedside care, then a sofa at home, then a garden with dogs.",
+      "C": "A sofa at home, then hospital bedside care, then a garden with dogs.",
+      "D": "Hospital bedside care, then a garden with dogs, then a sofa at home.",
+      "E": "Only hospital bedside care is shown; no garden or sofa scene appears."
+    }
+  },
+  "prompt": "This is published demonstration footage, not a patient chart. The complete source spans 0–411 seconds. Audio availability: True. The TRACER clock 2000-01-01 00:00 UTC maps to source second 0; calendar dates are indexing keys. No EHR or second camera is supplied. Cite supporting source-relative intervals in HH:MM:SS. Distinguish visibly observed actions from dialogue/narration and state uncertain evidence. Do not assume people across edits are the same person. Then select the option as instructed below.\n\nQUESTION: Near the end of the supplied footage, which order of settings is shown, ignoring the intervening interview close-ups?\n\nOPTIONS:\nA) Garden with dogs, then hospital bedside care, then a sofa at home.\nB) Hospital bedside care, then a sofa at home, then a garden with dogs.\nC) A sofa at home, then hospital bedside care, then a garden with dogs.\nD) Hospital bedside care, then a garden with dogs, then a sofa at home.\nE) Only hospital bedside care is shown; no garden or sofa scene appears.\n\nYou must choose exactly one option even if uncertain — never refuse.\nEnd your reply with a line in exactly this form:\nAnswer: <LETTER>",
+  "answer": "Near the end of the supplied demonstration footage, the settings appear in the following visibly observed order (ignoring the intervening interview close-ups):\n\n1. **Hospital bedside care (00:05:00–00:06:06):** Medical personnel in PPE attend to a patient lying on a hospital bed/stretcher and transport the bed into an elevator.\n2. **A garden with dogs (00:06:08–00:06:18):** A man and a woman are seen outdoors on a grassy lawn interacting with and holding two small dachshund-type dogs. (Without continuous tracking, we do not assume the individuals across edits are the same person as the hospital patient, though narration/interview context may suggest a connection.)\n3. **A sofa at home (00:06:22–00:06:26, 00:06:34–00:06:38, and 00:06:44):** A man and a woman are seated together indoors on a grey sectional sofa holding the two dogs.\n\nThis sequence matches Option D.\n\nAnswer: D",
+  "status": "completed",
+  "usage": {
+    "total_tokens": 6048,
+    "total_cached_tokens": 0,
+    "total_thought_tokens": 255,
+    "total_input_tokens": 668,
+    "total_output_tokens": 310,
+    "total_tool_use_tokens": 4815,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 668
+      }
+    ],
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 310
+      }
+    ],
+    "tool_use_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 910
+      },
+      {
+        "modality": "video",
+        "tokens": 3905
+      }
+    ]
+  },
+  "models_served": [
+    "gemini-4-argon"
+  ],
+  "elapsed_seconds": 96.24921354139224,
+  "tool_calls": [],
+  "navigation_calls": 1,
+  "source_clock": "This benchmark uses 411 seconds of input video. Map these seconds through the recorded composition segments to the original source clock."
+}

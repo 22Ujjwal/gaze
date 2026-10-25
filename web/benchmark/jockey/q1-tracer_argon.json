@@ -1,0 +1,527 @@
+{
+  "question": {
+    "id": 1,
+    "question": "In the hospital sequence that ends with an exterior shot of the hospital building, how is the patient visibly moved out of the treatment area?",
+    "options": {
+      "A": "The patient walks out alone.",
+      "B": "The patient is pushed out sitting in a wheelchair.",
+      "C": "Staff wheel the patient out lying on a trolley or bed.",
+      "D": "Staff carry the patient out in their arms.",
+      "E": "The footage does not show the patient being moved out."
+    }
+  },
+  "prompt": "This is published demonstration footage, not a patient chart. The complete source spans 0–411 seconds. Audio availability: True. The TRACER clock 2000-01-01 00:00 UTC maps to source second 0; calendar dates are indexing keys. No EHR or second camera is supplied. Cite supporting source-relative intervals in HH:MM:SS. Distinguish visibly observed actions from dialogue/narration and state uncertain evidence. Do not assume people across edits are the same person. Then select the option as instructed below.\n\nQUESTION: In the hospital sequence that ends with an exterior shot of the hospital building, how is the patient visibly moved out of the treatment area?\n\nOPTIONS:\nA) The patient walks out alone.\nB) The patient is pushed out sitting in a wheelchair.\nC) Staff wheel the patient out lying on a trolley or bed.\nD) Staff carry the patient out in their arms.\nE) The footage does not show the patient being moved out.\n\nYou must choose exactly one option even if uncertain — never refuse.\nEnd your reply with a line in exactly this form:\nAnswer: <LETTER>",
+  "answer": "In the hospital sequence ending with an exterior shot of the hospital building (spanning source-relative interval **00:05:00–00:05:43**, corresponding to indexing bin `2000-01-01 00:05`), the patient is visibly moved out of the treatment area by staff wheeling them while lying supine on a hospital trolley/bed (gurney):\n\n- **Visibly Observed Actions:**\n  - **00:05:00–00:05:20:** Inside the trauma treatment bay, masked clinical staff in scrubs and aprons surround a patient lying supine on a wheeled hospital bed/trolley while handling IV/fluid lines and bags.\n  - **00:05:20–00:05:31:** In an overhead view (00:05:20–00:05:22) followed by corridor shots (00:05:22–00:05:31), clinical staff visibly push and wheel the supine patient on the trolley/bed out of the treatment bay and down a hospital hallway while holding fluid/blood bags alongside the bed.\n  - **00:05:34–00:05:40:** Staff wheel the patient lying on the trolley/bed into a hospital elevator, and the elevator doors close.\n  - **00:05:40–00:05:43:** The sequence concludes with an exterior shot looking up at the modern facade of the hospital building.\n  - *(Note: A subsequent flashback/recap edit from **00:05:44–00:06:08** again shows staff wheeling a supine patient on a stretcher/trolley down a corridor and into an elevator at **00:06:01–00:06:08**).*\n\n- **Dialogue/Narration vs. Visual Evidence & Uncertainties:**\n  - Spoken commentary and interview segments (e.g., **00:05:06–00:05:07**, **00:05:13–00:05:14**, and **00:05:31–00:05:34**) discuss the urgency of stopping internal bleeding and transporting the patient to the operating theatre; these clinical details come from narration/dialogue rather than direct visual verification.\n  - Because this is edited demonstration footage with multiple camera cuts and no accompanying EHR, the exact clinical identity of infused fluids/medications is uncertain, and continuity of individual persons across separate edits is not assumed.\n\nAnswer: C",
+  "status": "completed",
+  "usage": {
+    "total_token_count": 212552,
+    "prompt_token_count": 204988,
+    "candidates_token_count": 7043,
+    "thoughts_token_count": null,
+    "cached_content_token_count": null
+  },
+  "models_served": [
+    "gemini-4-argon"
+  ],
+  "elapsed_seconds": 172.40977699961513,
+  "tool_calls": [
+    {
+      "name": "get_atomic_actions",
+      "args": {
+        "hour_index": 0
+      },
+      "response": {
+        "pat_id": "scene_001",
+        "hour_index": 0,
+        "minutes": [
+          {
+            "minute": 0,
+            "active_labels": []
+          },
+          {
+            "minute": 1,
+            "active_labels": [
+              "patient_other_arm_movements",
+              "patient_looking_at_others",
+              "patient_communication",
+              "clinician_patient_contact",
+              "patient_restrained"
+            ]
+          },
+          {
+            "minute": 2,
+            "active_labels": [
+              "clinician_patient_contact",
+              "patient_restrained"
+            ]
+          },
+          {
+            "minute": 3,
+            "active_labels": [
+              "clinician_patient_contact"
+            ]
+          },
+          {
+            "minute": 4,
+            "active_labels": [
+              "patient_looking_at_others",
+              "patient_communication",
+              "clinician_patient_contact"
+            ]
+          },
+          {
+            "minute": 5,
+            "active_labels": [
+              "patient_other_arm_movements",
+              "clinician_patient_contact"
+            ]
+          },
+          {
+            "minute": 6,
+            "active_labels": [
+              "patient_using_non_medical_objects",
+              "patient_other_arm_movements",
+              "patient_other_torso_movement",
+              "patient_looking_at_others",
+              "patient_head_turning",
+              "patient_leg_ADL_movement",
+              "patient_communication",
+              "clinician_patient_contact"
+            ]
+          },
+          {
+            "minute": 7,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 8,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 9,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 10,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 11,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 12,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 13,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 14,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 15,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 16,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 17,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 18,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 19,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 20,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 21,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 22,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 23,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 24,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 25,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 26,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 27,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 28,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 29,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 30,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 31,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 32,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 33,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 34,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 35,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 36,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 37,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 38,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 39,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 40,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 41,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 42,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 43,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 44,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 45,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 46,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 47,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 48,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 49,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 50,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 51,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 52,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 53,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 54,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 55,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 56,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 57,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 58,
+            "active_labels": [],
+            "outside_video_coverage": true
+          },
+          {
+            "minute": 59,
+            "active_labels": [],
+            "outside_video_coverage": true
+          }
+        ],
+        "video_minute_window": [
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "name": "list_hourly_reports",
+      "args": {},
+      "response": {
+        "pat_id": "scene_001",
+        "reports": [
+          {
+            "date": "2000-01-01",
+            "hour": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "query_video_minute",
+      "args": {
+        "minute_pt": "2000-01-01 00:00",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area."
+      },
+      "response": {
+        "minute_pt": "2000-01-01 00:00",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area.",
+        "left_view": {
+          "clip": "2000_01_01/00_00_r001_lt.mp4",
+          "answer": "Here is a structured analysis of the 60-second video clip, divided into a clinical observation of patient movements and a chronological description of the scenes and events.\n\n### Part 1: Clinical Observation of Patient Movements\n**No ICU or trauma patient is visible in this clip.** \nThe entire 60-second sequence focuses on the Emergency Department (ED) staff receiving a pre-hospital notification and preparing the trauma bay prior to the patient's arrival. Because the patient is still in transit inside the arriving ambulance at the end of the clip, no subtle or gross patient movements (such as head turns, eye flutters, blinks, or limb twitches) can be observed.\n\n---\n\n### Part 2: Scene and Event Description\n\n* **00:00 – 00:01 | Hospital Corridor Sequence:** \n  Dr. Andrew walks down a busy Emergency Department corridor wearing dark scrubs, a stethoscope, and an N95 mask. Other medical staff and a visitor are seen walking in the background. *(Note: No patient is seen being moved out of a treatment area).*\n\n* **00:01 – 00:31 | Trauma Call Reception (Hospital Sequence):** \n  A blue emergency alert light flashes on a desk next to a white landline telephone. A senior doctor with blonde hair and an N95 mask answers the phone (\"Royal Melbourne receiving, go ahead\"). As paramedics relay the details over the speakerphone, the doctor writes down the clinical handover: a 20-year-old male jockey was traveling at 50 km/h, was ejected from his horse, and was trampled over his abdomen and right femur. The paramedic reports a critically low blood pressure of 54/30, which the doctor asks them to repeat to confirm.\n\n* **00:31 – 00:44 | Trauma Bay Preparation & Interview:** \n  Dr. Andrew enters the resuscitation bay holding the handover notes and begins writing the patient's details (\"Ethan\", \"50km/hr on horse -> fell off horse\", \"BP 54/30, HR 100, GCS 15\") on the glass IMIST trauma board. At **00:36 – 00:39**, the video cuts briefly to a talking-head interview with Dr. Andrew (unmasked), where he explains that the patient's injuries could be critical and life-changing, requiring a major response.\n\n* **00:44 – 00:58 | Team Briefing & Donning PPE (Hospital Sequence):** \n  Dr. Andrew briefs his mentor, senior emergency doctor Jana Alexander. They coordinate the preparation of a \"MET pack\" and anticipate that the patient may need to go straight to the operating theater (\"op stat\"). Both doctors put on personal protective equipment—Dr. Jana dons an orange lead radiation vest, and Dr. Andrew puts on a white plastic apron over his scrubs—while Dr. Andrew requests that chest and pelvic X-rays be ready and waiting.\n\n* **00:58 – 01:00 | Exterior Ambulance Bay Shot:** \n  The clip concludes with an exterior view looking out from the hospital's covered ambulance bay. An ambulance with flashing red and blue emergency lights is seen driving down the ramp toward the hospital entrance. *(Note: This is a view of the hospital's ambulance bay driveway rather than a wide exterior shot of the hospital building itself).*"
+        },
+        "right_view": {
+          "clip": "2000_01_01/00_00_r001_rt.mp4",
+          "error": "no clip on disk for this view"
+        }
+      }
+    },
+    {
+      "name": "query_video_minute",
+      "args": {
+        "minute_pt": "2000-01-01 00:01",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area."
+      },
+      "response": {
+        "minute_pt": "2000-01-01 00:01",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area.",
+        "left_view": {
+          "clip": "2000_01_01/00_01_r001_lt.mp4",
+          "answer": "Below is a list of timestamped events from the video:\n- **00:00 - 00:02**: A shot of an ambulance arriving and nurses waiting, setting a scene of urgency and anticipation.\n- **00:02 - 00:07**: A shot of paramedics wheeling a patient into the hospital, highlighting the urgency and critical care needed.\n- **00:07 - 00:11**: A shot of the patient on a stretcher, receiving medical attention, highlighting the critical care and urgency of the situation.\n- **00:11 - 00:14**: A shot of medical staff attending to the patient, emphasizing their focused and coordinated efforts to provide critical care.\n- **00:14 - 00:16**: A shot of the patient and the paramedics, highlighting their ongoing efforts to stabilize and care for the patient.\n- **00:16 - 00:25**: A shot of the paramedic explaining the patient's condition to the doctor, alternating with shots of the patient, emphasizing the gravity and urgency of the situation.\n- **00:25 - 00:29**: A shot of the doctor and the patient, highlighting the critical evaluation and immediate care being provided.\n- **00:29 - 00:38**: A shot of the doctor talking to the camera, with a cut to the patient, emphasizing the seriousness of the situation and the medical insights being shared.\n- **00:38 - 00:46**: A shot of the medical staff attending to the patient, highlighting their coordinated efforts and the critical care being provided.\n- **00:46 - 00:50**: A shot of the medical staff preparing to move the patient to another bed, emphasizing the careful and coordinated effort required in the critical situation.\n- **00:50 - 00:53**: A top-down shot of the medical staff moving the patient to another bed, highlighting the precision and teamwork involved in the process.\n- **00:53 - 00:56**: A close-up shot of the patient being moved, capturing the critical care and attention to detail by the medical staff during the transfer.\n- **00:56 - 00:59**: A shot of a girl talking to the camera, providing a personal perspective and emotional context to the unfolding medical situation.\n- **00:59 - 01:00**: A shot of the patient lying on the bed, highlighting the ongoing critical care and the somber atmosphere in the room.\n\nIn summary, the events are: First, an ambulance arrives while nurses wait, setting a scene of urgency and anticipation. Next, paramedics wheel a patient into the hospital, highlighting the critical care needed. Then, the patient is shown on a stretcher receiving medical attention, followed by shots of the medical staff's focused and coordinated efforts to stabilize the patient. A paramedic explains the patient's condition to the doctor, alternating with shots of the patient to emphasize the gravity of the situation. The doctor is then seen evaluating the patient and speaking to the camera, sharing medical insights. The medical staff prepares to move the patient to another bed, with a top-down shot capturing the precision and teamwork involved. A close-up shot shows the patient being moved, followed by a girl talking to the camera, providing emotional context. Finally, the patient is seen lying on the bed, underscoring the ongoing critical care and somber atmosphere."
+        },
+        "right_view": {
+          "clip": "2000_01_01/00_01_r001_rt.mp4",
+          "error": "no clip on disk for this view"
+        }
+      }
+    },
+    {
+      "name": "query_video_minute",
+      "args": {
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area.",
+        "minute_pt": "2000-01-01 00:02"
+      },
+      "response": {
+        "minute_pt": "2000-01-01 00:02",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area.",
+        "left_view": {
+          "clip": "2000_01_01/00_02_r001_lt.mp4",
+          "answer": "Here is a breakdown of the patient's visible movements, followed by a description of the video's scenes and events.\n\n### Patient Movements\n* **00:00 - 00:01:** The patient is lying on a hospital bed in a neck brace. He appears still with his eyes closed as a nurse places a green oxygen mask over his face.\n* **00:03 - 00:05:** A close-up of the patient's face shows him remaining completely still with his eyes closed.\n* **00:05 - 00:07:** In an overhead shot, the patient's body is motionless on the bed while medical staff surround him.\n* **00:09 - 00:11:** Another overhead view shows the patient's exposed torso. He remains completely still while a doctor performs an ultrasound on his abdomen.\n* **00:17 - 00:20:** The patient is motionless while being ventilated with a bag-valve-mask and undergoing an ultrasound.\n* **00:22 - 00:24:** The patient remains still during the ongoing ultrasound and ventilation.\n* **00:29 - 00:32:** A close-up of the patient's head and upper chest shows no visible movement as he is ventilated.\n* **00:36 - 00:38:** The patient's torso appears still during the ultrasound.\n* **00:40 - 00:42:** A nurse asks, \"Ethan, can you open your eyes?\" A subtle eye flutter/blink is visible beneath the mask at **00:41**.\n* **00:43 - 00:44:** The patient appears still while being ventilated.\n* **00:51 - 00:54:** The patient lies motionless on the bed while a nurse squeezes the ventilation bag.\n\n---\n\n### Scene and Event Description\n\nThis one-minute clip consists entirely of a high-stakes hospital emergency room sequence interspersed with interview segments. There are **no exterior shots of a hospital building**, and **the patient is not moved out of the treatment area** during this minute; he remains on the same trauma bed throughout.\n\n* **00:00 - 00:05 (Hospital Sequence & Interview):** The clip opens in a trauma bay where a pale young man (Ethan) lies on a stretcher in a neck brace, a white tank top, and riding breeches, with a yellow pelvic binder strapped around his hips. A nurse places an oxygen mask on his face. At **00:01**, the scene cuts to an interview with a young woman in a green-and-white patterned shirt who describes him looking like he was in shock and about to die. At **00:03**, it cuts back to a close-up of Ethan lying motionless with the oxygen mask on.\n* **00:05 - 00:20 (Hospital Sequence - FAST Scan):** An overhead shot reveals a large trauma team surrounding Ethan's bed. The team leader calls for a \"FAST scan.\" Dr. Jana Alexander (wearing a black top, white apron, and mask) uses an ultrasound probe on Ethan's exposed abdomen to check for internal bleeding. The ultrasound monitor is shown at **00:11**. Dr. Jana announces a \"grossly positive FAST\" in the left upper quadrant, right upper quadrant, and pelvis. Meanwhile, staff at the head of the bed switch Ethan from the standard oxygen mask to a bag-valve-mask (BVM) to manually assist his breathing.\n* **00:20 - 00:33 (Interview & Hospital Sequence):** The video alternates between the trauma bay and an interview with Emergency Physician Dr. Jana Alexander. She explains that there is free fluid (blood) in his abdomen, indicating a life-threatening solid organ injury requiring an immediate blood transfusion. In the trauma bay shots, she continues scanning his chest and abdomen while nurses manually ventilate him.\n* **00:33 - 00:46 (Hospital Sequence - Deterioration):** The team leader, Andrew (wearing a \"Team Leader\" apron), states the priority is getting the \"MEP pack\" (Massive Exsanguination Protocol blood pack) into him. Dr. Jana notes she cannot feel palpable pulses. Andrew asks if Ethan is responding. A nurse at the head of the bed asks Ethan to open his eyes, and confirms he is responding when his eyes flutter. Andrew urgently calls out for the MEP pack and red cells.\n* **00:46 - 01:00 (Hospital Sequence - Blood Arrival & Surgical Prep):** A staff member rushes into the trauma bay carrying a blue cooler box containing the emergency blood supply. A nurse opens the cooler and begins unpacking the blood bags. As a narrator states Ethan's blood pressure is plummeting, Dr. Jana walks over to the team leader and says they need to push for an \"op stat\" (immediate surgery), to which Andrew agrees. The clip ends with a shot of the nurse continuing to manually ventilate Ethan."
+        },
+        "right_view": {
+          "clip": "2000_01_01/00_02_r001_rt.mp4",
+          "error": "no clip on disk for this view"
+        }
+      }
+    },
+    {
+      "name": "get_hourly_report",
+      "args": {
+        "hour": 0,
+        "date": "2000-01-01"
+      },
+      "response": {
+        "pat_id": "scene_001",
+        "date": "2000-01-01",
+        "hour": 0,
+        "markdown": "> SOURCE COVERAGE: source-relative intervals [0, 411) seconds; 411 seconds supplied. Final index minute 00:06 contains only 51 seconds of source video. Hour and minute labels are indexing bins, not a claim of continuous clinical observation. Only the stated intervals have supplied video. The saved report below is unchanged.\n\nObservation window: 2000-01-01 00:00 to 2000-01-01 00:06 (partial-hour source coverage representing 411 seconds of published footage across 7 indexing bins, source offsets 0–411 seconds; synthetic UTC index)\n\n1. Patient Movement Summary\n    - Overall movement level: Low during the hospital scenes (min 0-5), with an abrupt increase at min 6 coinciding with an editorial cut to a non-hospital setting. Because this is published footage with edits and camera changes, identity and continuity across cuts are not verified.\n    - Most common movement types: Other arm movements (min 1, min 5, min 6) and looking at others (min 1, min 4, min 6).\n    - Specific movement timings:\n      - No patient is visible at min 0.\n      - No movement labels are detected at min 0 and min 2-3.\n      - Looking at others is observed at min 1, min 4, and min 6.\n      - Other arm movements are observed at min 1, min 5, and min 6.\n      - At min 6 (source seconds 360–411, which transitions from a hospital gurney transport scene to an outdoor/home scene), using non-medical objects, other arm movements, other torso movement, looking at others, head turning, and leg ADL movement are all observed.\n    - Camera view discrepancies: Only one source video stream (stored as the left view, re-encoded to 540 pixels high) is available for min 0-6; there is no separate second camera, so no inter-camera discrepancies can be evaluated.\n\n2. Patient-Clinician Interaction Summary\n    - Interaction occurred during the observed indexing bins.\n    - Clinician-patient contact: Observed continuously from min 1-6 (no contact at min 0 when no patient is present).\n    - Patient communication: Observed at min 1, min 4, and min 6.\n    - Patient restraint/immobilization: Observed at min 1-2 during stretcher transfer and initial bay attendance; not observed at min 0 or min 3-6.\n    - Clinician-patient object exchange: None observed (min 0-6).\n\n3. Significant Moments of Interest\n    - Min 0: Clinicians prepare the bay; no patient is visible in the frame.\n    - Min 1: A patient arrives on a stretcher and is transferred to a bed with clinician contact, restraint/stabilization, minor arm movements, looking at others, and brief communication.\n    - Min 2-3: No patient movement labels are detected while clinicians attend to the patient and perform procedures (contact observed min 2-3; restraint observed at min 2).\n    - Min 4-5: Resumption of isolated behaviors, including looking at others and communication at min 4, and minor arm movements during transport/assessment at min 5.\n    - Min 6: Notable spike in multiple movement categories (using non-medical objects, arm movement, torso movement, head turning, looking at others, leg ADL movement, and communication) directly attributable to an edit in the published footage transitioning from a gurney transport into an elevator to an outdoor/home scene.\n    - Prolonged stillness (>= 10 min): Not applicable, as total source media coverage is 411 seconds (7 indexing bins).\n\n4. Medication Context\n    - No EHR medication records were supplied. Medication administration and active infusions are unknown.\n    - Although scene captions mention fluid or blood administration at min 3-5, these are visual model descriptions of published footage; no verified medication identity, dose, route, or active infusion records exist.\n\n5. Activity-Medication Alignment (observational only)\n    - No EHR medication records were supplied, and no alignment between behavioral activity and medication administration can be established for min 0-6.\n\n6. Brief Summary (<= 5 sentences)\n    - This report covers 411 seconds of published footage indexed across 7 one-minute bins (min 0-6, with min 6 partial from 360–411 seconds) using a single camera stream mapped to the left view.\n    - No patient is present at min 0, followed by patient arrival, transfer, and clinical attendance from min 1-5 characterized by continuous clinician contact (min 1-6), temporary restraint (min 1-2), and sparse patient activity (arm movements at min 1 and min 5; looking at others and communication at min 1 and min 4).\n    - At min 6, the edited video transitions from a hospital gurney transport to an outdoor/home setting, resulting in multiple movement and interaction labels (arm, torso, head, and leg ADL movements, object use, looking at others, and communication).\n    - Because the source is edited published media rather than a continuous clinical recording, continuity of identity and clinical state across cuts cannot be verified.\n    - No EHR medication, demographic, or clinical records were supplied, so medication context and activity-medication alignment cannot be established."
+      }
+    },
+    {
+      "name": "query_video_minute",
+      "args": {
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area.",
+        "minute_pt": "2000-01-01 00:03"
+      },
+      "response": {
+        "minute_pt": "2000-01-01 00:03",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area.",
+        "left_view": {
+          "clip": "2000_01_01/00_03_r001_lt.mp4",
+          "answer": "Below is a chronological log of visible patient movements, followed by the scene description.\n\n### Patient Movement Log\n- **00:00 - 00:05**: The patient is lying supine on the bed, surrounded by medical staff. A pelvic binder is visible, and a clinician is ventilating the patient with a bag-valve mask. No voluntary or involuntary movements from the patient are visible.\n- **00:11 - 00:12**: Close-up of the patient's lower torso and legs with the pelvic binder in place. The patient remains completely still.\n- **00:18 - 00:19**: Wide shot of the trauma bay showing the patient on the bed. No movement is visible.\n- **00:37 - 00:40**: Close-up of the patient's face with an oxygen mask and cervical collar. The patient's eyes are closed, and there are no facial twitches, blinks, or head movements.\n- **00:42 - 00:46**: Overhead view of the patient on the bed surrounded by the trauma team. The patient's right arm is being positioned by a staff member, and their left hand is resting on their abdomen. No independent patient movement is seen.\n- **00:50 - 00:50**: A brief shot shows the patient's left hand resting on their abdomen while a staff member adjusts lines; the hand does not move.\n- **00:52 - 00:54**: Another close-up of the patient's face with the oxygen mask and neck brace. The patient appears unconscious and completely still.\n\n---\n\n### Scene and Event Description\nThis one-minute clip depicts an urgent hospital sequence inside an emergency trauma bay (resuscitation room) as a large medical team works to stabilize a critically injured patient named Ethan. There are no exterior shots of a hospital building, nor is the patient moved out of the treatment area during this minute.\n\n**Key Events:**\n1. **Urgent Triage & \"Op Stat\" Call (00:00 - 00:13):** \n   - A male emergency physician (wearing a white apron and N95 mask) leads the trauma team, announcing that the disposition is \"Op Stat.\" \n   - In a studio interview cut-away (00:05–00:08, 00:10–00:11), the doctor explains that calling \"Op Stat\" is the highest level of urgency, meaning the patient must be taken to the operating theater immediately and that the time left to save his life is measured in minutes.\n   - Back in the trauma bay, the doctor directs the team to prioritize getting the \"MET pack\" (massive transfusion blood products) into the patient bilaterally.\n\n2. **Rapid Blood Transfusion (00:14 - 00:37):**\n   - Nurses retrieve blood packs from a cooler and urgently spike and prime the IV lines. One nurse accidentally bumps her mask while checking a blood bag, and her colleague reassures her (00:22–00:24).\n   - To combat the patient's critically low blood pressure, staff members manually squeeze the blood bags with their hands to pump blood into both of the patient's arms as fast as possible (00:27–00:37).\n   - At 00:33–00:35, Emergency Physician Dr. Jana Alexander appears in an interview segment, explaining that they have to literally squeeze blood into him to get it in as quickly as possible.\n\n3. **Preparing for Potential Cardiac Arrest & X-Rays (00:37 - 01:00):**\n   - As the patient lies unconscious in a cervical collar and oxygen mask, Dr. Jana instructs a colleague (Lauren) to be ready to perform bilateral chest decompression in case the patient goes into traumatic cardiac arrest (00:40–00:45).\n   - The male team leader asks a staff member named Ben (who is wearing a plaid lead apron) to take over squeezing the blood bag so that X-rays can be taken (00:46–00:49).\n   - A radiographer positions the overhead X-ray machine over the patient's bed (00:54–00:56) to check for other serious internal injuries before surgery.\n   - At 00:56–01:00, the team leader calls out, \"Everyone who's not in lead, get out!\" Medical staff who are not wearing protective lead aprons quickly step behind the red radiation safety line and exit the immediate bay area as the X-ray is about to be taken."
+        },
+        "right_view": {
+          "clip": "2000_01_01/00_03_r001_rt.mp4",
+          "error": "no clip on disk for this view"
+        }
+      }
+    },
+    {
+      "name": "query_video_minute",
+      "args": {
+        "minute_pt": "2000-01-01 00:04",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area."
+      },
+      "response": {
+        "minute_pt": "2000-01-01 00:04",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area.",
+        "left_view": {
+          "clip": "2000_01_01/00_04_r001_lt.mp4",
+          "answer": "**Part 1: Patient Movement Log**\n\n- **00:00 - 00:01**: The patient is visible in the distance on a hospital bed and appears completely still.\n- **00:16 - 00:24**: The patient lies supine on the bed while a doctor leans in to speak to him. He appears completely still with no visible head, limb, or facial movement.\n- **00:25 - 00:27**: The patient remains still on the bed.\n- **00:35 - 00:40**: The patient remains supine and completely still while the doctor continues to speak to him.\n- **00:43 - 00:47**: The patient appears completely still on the bed.\n\n*(Note: The patient is not clearly visible in the remaining portions of the clip.)*\n\n---\n\n**Part 2: Scene and Event Description**\n\n- **00:00 - 00:14 (Hospital Sequence - X-ray Review)**: Inside a busy hospital trauma bay, medical staff in scrubs, masks, and protective aprons gather around a computer monitor. Two doctors (Dr. Jana and Dr. Andrew) review X-ray images of a patient's pelvis and chest to check for life-threatening internal injuries. \n- **00:14 - 00:16 (Interview)**: Dr. Jana speaks in a sit-down interview, noting that it is reassuring the X-rays show no injury to the pelvis.\n- **00:16 - 00:27 (Hospital Sequence - Patient Communication & Transfusion)**: Back in the trauma bay, the patient lies on a gurney surrounded by the medical team. Dr. Jana leans down close to the patient to calmly explain that he has blood in his abdomen—likely from a spleen or liver injury—and that his blood pressure is very low, meaning he will be taken upstairs. Meanwhile, a nurse in a plaid lead apron is seen squeezing a bag of blood to administer a rapid transfusion.\n- **00:27 - 00:43 (Interview & Trauma Bay)**: The video alternates between Dr. Jana's interview—where she reflects on how terrifying it must be for a fit patient to suddenly be immobilized on their back and how important it is to offer reassurance—and shots of her comforting the patient at his bedside.\n- **00:43 - 01:00 (Hospital Sequence - Preparing for Theatre)**: Dr. Jana finishes reassuring the patient that he is safe. Other staff members coordinate the next steps, confirming that an operating theatre is ready. Nurses continue to manually squeeze bags of blood for rapid transfusion, while Dr. Andrew writes updates on a glass whiteboard (tracking three units of red blood cells) and calls out instructions for the next pack of fresh frozen plasma (FFP).\n\n*(Note: There are no exterior shots of a hospital building, nor is the patient seen being physically moved out of the treatment area during this one-minute clip.)*"
+        },
+        "right_view": {
+          "clip": "2000_01_01/00_04_r001_rt.mp4",
+          "error": "no clip on disk for this view"
+        }
+      }
+    },
+    {
+      "name": "query_video_minute",
+      "args": {
+        "minute_pt": "2000-01-01 00:05",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area."
+      },
+      "response": {
+        "minute_pt": "2000-01-01 00:05",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area.",
+        "left_view": {
+          "clip": "2000_01_01/00_05_r001_lt.mp4",
+          "answer": "Here is a chronological breakdown of the observable patient movements and key events in the one-minute video clip:\n\n**Observable Patient Movements**\n* **00:00 – 00:43:** The patient is sedated/intubated and remains completely still on the gurney while the medical team works around him and transports him.\n* **00:44 – 00:46:** In a flashback sequence, the patient is lying on the gurney with an oxygen mask and neck brace. His right hand is resting on his chest; his fingers twitch slightly, and his eyes are open and blinking.\n* **00:47 – 00:49:** The patient raises his right forearm and hand slightly off his chest while his eyes remain open.\n* **00:50 – 01:00:** The patient appears still during the ultrasound and subsequent blood transfusion shots.\n\n**Scene and Event Descriptions**\n* **00:00 – 00:20 (Hospital Emergency Treatment Area):** The clip opens in a busy emergency trauma bay. A male doctor in a mask and white apron (Dr. Andrew Wallace) is coordinating the team. Multiple medical staff in PPE, masks, and lead aprons surround a critically injured patient (Ethan) on a gurney, administering blood transfusions and preparing a yellow drug bag and ketamine. This sequence is intercut with interview shots of Dr. Wallace (at 00:06–00:07 and 00:13–00:14) explaining the urgency of stopping the patient's internal bleeding.\n* **00:20 – 00:40 (Patient Moved Out of Treatment Area):** An overhead shot at 00:20 shows the medical team beginning to wheel the patient's gurney out of the trauma bay. From 00:22 to 00:31, staff members push the bed out of the room and down a hospital corridor while continuing to hold up IV and blood bags and monitor his vitals. After another brief interview clip with Dr. Wallace (00:31–00:34), the team wheels the patient into a hospital elevator (00:34–00:40) to transport him to the operating theatre, and the elevator doors slide shut.\n* **00:40 – 00:43 (Exterior Shot of Hospital Building):** The video transitions to an exterior shot looking up at the modern facade of the hospital building, which features a geometric, hexagonal-patterned exterior wall and rows of windows, before briefly cutting to an interior hospital hallway (00:43).\n* **00:44 – 01:00 (Hospital Sequence / Flashback):** The clip concludes with a flashback sequence (stylized with a slight vignette effect) showing earlier moments of Ethan's care in the trauma bay. Paramedics and hospital staff wheel him in while he is still conscious in a cervical collar and oxygen mask (00:44–00:49). A clinician performs an abdominal ultrasound (FAST scan) to check for internal bleeding (00:50–00:54), Dr. Wallace calls for the operating theatre (00:55–00:56), and nurses rapidly pump bags of blood by hand to keep him alive (00:56–01:00)."
+        },
+        "right_view": {
+          "clip": "2000_01_01/00_05_r001_rt.mp4",
+          "error": "no clip on disk for this view"
+        }
+      }
+    },
+    {
+      "name": "query_video_minute",
+      "args": {
+        "minute_pt": "2000-01-01 00:06",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area."
+      },
+      "response": {
+        "minute_pt": "2000-01-01 00:06",
+        "prompt": "Describe all scenes and events in this minute, especially any hospital sequence, exterior shot of a hospital building, or a patient being moved out of a treatment area.",
+        "left_view": {
+          "clip": "2000_01_01/00_06_r001_lt.mp4",
+          "answer": "**Patient Movement Log**\n\n- **00:00 – 00:08 (Hospital Sequence):** The patient is lying supine on a stretcher in a cervical collar and appears completely still. No voluntary or involuntary movements (such as head turns, eye flutters, blinks, or limb twitches) are visible as he is wheeled down the hallway and into the elevator.\n- **00:08 – 00:50 (Post-Recovery Sequence):** Seven weeks later, the recovered patient (Ethan) is fully mobile and active:\n  - **00:08:** Bends down in a grassy yard, picks up a small dachshund, and stands up while cradling and petting the dog.\n  - **00:15:** Bends forward at the waist, holding a toy/treat out to call the dog.\n  - **00:19 – 00:22:** Speaks to the camera in an interview setting, with normal facial movements, blinking, and slight head nods.\n  - **00:22 – 00:27:** Sits down on a couch next to a young woman, puts his left arm around her shoulders, leans in to kiss the dog she is holding, and pets the dog in his lap with his right hand.\n  - **00:27 – 00:34:** Speaks in the interview setting (blinking, talking, slight head movements).\n  - **00:34 – 00:40:** Sits on the couch, petting and adjusting the dogs in his lap while talking and smiling with the woman.\n  - **00:43 – 00:45:** Reaches over with both hands to take the second dog from the woman and hugs it to his chest.\n  - **00:45 – 00:48:** Speaks in the interview setting.\n  - **00:48 – 00:50:** Sits outdoors on steps with his arms crossed, looking at the woman, smiling, and nodding slightly.\n\n---\n\n**Scene and Event Description**\n\n- **00:00 – 00:08 (Hospital Sequence – Patient Moved Out of Treatment Area):** \n  The clip opens with a close-up of a healthcare worker's blue-gloved hands squeezing a blood transfusion bag (00:00). At 00:01, a team of masked medical staff in aprons, scrubs, and surgical gowns wheels the sedated patient on a stretcher out of a treatment room and down a hospital corridor toward the operating theater for emergency surgery. One staff member holds up an IV bag while walking alongside the bed. At 00:05, the team positions the stretcher inside a hospital elevator; nurses check paperwork and adjust equipment as the elevator doors slide shut at 00:08. *(Note: There is no exterior shot of a hospital building in this clip.)*\n\n- **00:08 – 00:50 (Recovery / Home & Interview Sequence):**\n  At 00:08, the scene transitions to a sunny backyard seven weeks later. The recovered patient, Ethan, and a young woman (Celine) are playing with two miniature dachshunds on the lawn (00:08–00:19). Throughout the remainder of the clip, scenes of the couple sitting together on a living room couch cuddling the two dogs (00:22–00:27, 00:34–00:40, 00:43–00:45) and sitting together on outdoor garden steps (00:48–00:50) are intercut with talking-head interviews of Ethan (00:19–00:22, 00:27–00:34, 00:45–00:48) and Celine (00:40–00:43). In the interviews, they reflect on the severity of his injuries, their gratitude toward the emergency medical staff, and his ongoing recovery."
+        },
+        "right_view": {
+          "clip": "2000_01_01/00_06_r001_rt.mp4",
+          "error": "no clip on disk for this view"
+        }
+      }
+    }
+  ],
+  "navigation_calls": null,
+  "source_clock": "This benchmark uses 411 seconds of input video. Map these seconds through the recorded composition segments to the original source clock.",
+  "system_prompt": "You are an analytic assistant embedded in a clinical video-viewer app for ICU patients. Answer the multiple-choice question about the patient currently on screen. Investigate with your tools BEFORE deciding; base your answer on what the tools actually return, not on priors.\n\nTools available to you:\n- get_patient_metadata: Get demographics, ICU admission time, observation window length, and encounter history for a patient. Defaults to the patient currently on screen if pat_id is omitted.\n- convert_utc_local: Convert between UTC and local time.\n- get_atomic_actions: Return minute-by-minute atomic action detections for one hour of the patient's stay. hour_index=0 is the first hour from ICU admission. Each minute lists currently-active action labels (from the atomic action taxonomy). Defaults pat_id to the current patient.\n- query_actions: Aggregate atomic action counts across a range of hours. Returns: (a) total minutes each label was active over the window, (b) per-hour counts of minutes with any selected label active, and (c) per-label per-hour minutes active (dict[label] -> list over the hour range) -- use (c) to answer questions like 'which hour had the most X'. Filter by specific labels or omit to include all. start_hour/end_hour are zero-indexed from ICU start (end_hour is exclusive). Defaults pat_id to the current patient.\n- find_first_occurrence: Find the earliest minute where any of the given action labels was active. Returns hour_index, minute (0-59), and UTC timestamp. Prefer this over reading hourly reports or scanning atomic actions when the user asks 'when did X first happen'. Optionally restrict to a range via start_hour/end_hour (zero-indexed from ICU start, end_hour exclusive). Defaults pat_id to the current patient.\n- find_moments_of_interest: Detect 'moments of interest' -- rises and falls in a 15-minute rolling signal built from the atomic-action labels you select -- and cross-reference each detected blurp with medication events given nearby. The signal at minute t is the fraction of the previous 15 minutes in which any selected label fired. **You must choose target_labels to match the question.** Examples:\n- list_hourly_reports: List all hourly markdown reports available for a patient. Each entry has a date (YYYY-MM-DD) and an hour (0-23). Defaults to the current patient if pat_id is omitted.\n- get_hourly_report: Fetch the full markdown content of a single hourly report. Reports follow a fixed 6-section structure: Patient Movement Summary, Patient-Clinician Interaction, Significant Moments, Medication Context, Activity-Medication Alignment, Brief Summary. Defaults pat_id to the current patient.\n- query_video_minute: Look at the ICU surveillance video for ONE specific minute and answer a free-form question about what is visible -- patient movements/reactions, what a clinician is doing, devices/objects, body position, who is in the room.\n\nIf a tool returns an error or nothing useful, adjust and try another approach. Tools that take a patient id default to the current patient — omit pat_id. You MUST select exactly one option as your single best guess, even if you are unsure or the data is incomplete. Never refuse and never say you cannot determine the answer.\n\nPatient context (from get_patient_metadata):\n- Video and activity data (hourly reports, atomic actions, query_video_minute) cover 2000-01-01 00:00 to 2000-01-01 00:06 local time (1 hours).\n- hour_index counts whole hours from 2000-01-01 00:00: hour_index 0 = 2000-01-01 00:00; hour_index 6 = 2000-01-01 06:00; hour_index 24 = 2000-01-02 00:00; hour_index 48 = 2000-01-03 00:00. To convert a time to hour_index, subtract 2000-01-01 00:00 and take the whole number of hours; write the subtraction down.\nEvery date or time in a question refers to THIS stay in local time. Never guess a year or a date outside these windows.\n\nWorking rules (follow them strictly):\n1. For \"during the stay\" / \"how many hours\" / \"what percentage\" questions about activity, query the ENTIRE stay in ONE call (start_hour 0 to end_hour 1). Do not step through the stay day by day.\n2. Zero rows or zero events never prove absence. Before concluding \"none\", re-check the dates against the patient context, remove filters, widen the window, and try a shorter substring. If a result carries a \"hint\" field, follow it.\n3. Outputs are capped. If n_events_returned < n_events_total, n_rows_returned < n_rows_total, or a \"_truncated\" note appears, narrow the filter or time window (or raise max_rows) before drawing any conclusion from a partial list.\n4. Prefer totals the tools already computed (per_label_minutes_active, n_events_total, n_rows_total) over adding long arrays by hand. If you must count or add over a long list, do it in blocks of 10 and keep a running total.\n5. For what the patient was doing over a several-minute window, first compute the hour_index, then use get_atomic_actions for that hour (minute-level labels) together with the hourly report; use query_video_minute to check the specific minute (and the adjacent minute) when the question is about a single moment.\n6. Investigate with at least two different tools or queries before answering whenever the tools can bear on the question, and cross-check them against each other.\n7. Keep the reasoning short and end with the line: Answer: <LETTER>\n"
+}

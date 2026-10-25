@@ -1,0 +1,53 @@
+{
+  "question": {
+    "id": 1,
+    "question": "In the hospital sequence that ends with an exterior shot of the hospital building, how is the patient visibly moved out of the treatment area?",
+    "options": {
+      "A": "The patient walks out alone.",
+      "B": "The patient is pushed out sitting in a wheelchair.",
+      "C": "Staff wheel the patient out lying on a trolley or bed.",
+      "D": "Staff carry the patient out in their arms.",
+      "E": "The footage does not show the patient being moved out."
+    }
+  },
+  "prompt": "This is published demonstration footage, not a patient chart. The complete source spans 0–411 seconds. Audio availability: True. The TRACER clock 2000-01-01 00:00 UTC maps to source second 0; calendar dates are indexing keys. No EHR or second camera is supplied. Cite supporting source-relative intervals in HH:MM:SS. Distinguish visibly observed actions from dialogue/narration and state uncertain evidence. Do not assume people across edits are the same person. Then select the option as instructed below.\n\nQUESTION: In the hospital sequence that ends with an exterior shot of the hospital building, how is the patient visibly moved out of the treatment area?\n\nOPTIONS:\nA) The patient walks out alone.\nB) The patient is pushed out sitting in a wheelchair.\nC) Staff wheel the patient out lying on a trolley or bed.\nD) Staff carry the patient out in their arms.\nE) The footage does not show the patient being moved out.\n\nYou must choose exactly one option even if uncertain — never refuse.\nEnd your reply with a line in exactly this form:\nAnswer: <LETTER>",
+  "answer": "In the hospital sequence concluding with an exterior shot of the hospital building (00:05:40–00:05:43), the footage visibly shows the patient being moved out of the treatment area as follows:\n\n- **Visibly observed actions:** Between 00:05:20 and 00:05:31, medical staff push the patient out of the emergency treatment bay while the patient is lying flat on a wheeled hospital trolley/bed (labeled \"Howard Wright\"), with staff holding blood/fluid bags and monitoring equipment alongside the bed. Between 00:05:34 and 00:05:39, the patient on the wheeled trolley/bed is seen inside a lift (\"PATIENT TRANSFER\") as the elevator doors close, followed immediately by an exterior view of the hospital building at 00:05:40–00:05:43 (this departure sequence is also briefly replayed in desaturated recap shots from 00:06:01 to 00:06:07).\n- **Dialogue and narration:** At 00:05:19–00:05:21, staff state, \"We're ready to go. Right, okay. You are coming up and I will go up with them.\" From 00:05:22 to 00:05:39, narration and interview commentary state that the doctor stays with the patient for the trip to theater and that the emergency department is leaving it to the trauma surgeons.\n- **Uncertain evidence:** Because the footage cuts between different camera angles (00:05:20–00:05:39) and does not provide continuous single-camera tracking or an EHR, continuity across edits is inferred from visual context rather than verified by an unbroken shot.\n\nAnswer: C",
+  "status": "completed",
+  "usage": {
+    "total_tokens": 14145,
+    "total_cached_tokens": 0,
+    "total_thought_tokens": 3030,
+    "total_input_tokens": 643,
+    "total_output_tokens": 492,
+    "total_tool_use_tokens": 9980,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 643
+      }
+    ],
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 492
+      }
+    ],
+    "tool_use_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 1695
+      },
+      {
+        "modality": "video",
+        "tokens": 8285
+      }
+    ]
+  },
+  "models_served": [
+    "gemini-4-argon"
+  ],
+  "elapsed_seconds": 78.47166249994189,
+  "tool_calls": [],
+  "navigation_calls": 2,
+  "source_clock": "This benchmark uses 411 seconds of input video. Map these seconds through the recorded composition segments to the original source clock."
+}
