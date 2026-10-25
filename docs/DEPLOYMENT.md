@@ -8,9 +8,9 @@ Vercel project `argon-hospital` belongs to account `ali-maq`, under the
 The repository remains private. Saved examples and documentation are publicly
 readable; hosted jobs require team access and a session-bound job token.
 
-The first Git-triggered production deployment was verified for commit `d8ffe84`: GitHub
-reported **Vercel / success — Deployment has completed**. This verifies the
-owner-to-main deployment path; each teammate's preview access remains to be checked.
+GitHub deploys `main` to production. A successful deployment confirms the website
+build, not media availability or a completed model run. Each teammate's deployment
+access is separate from their GitHub repository access.
 
 ## Make a change
 
@@ -34,24 +34,46 @@ to work around it. Individual teammate preview access has not yet been tested.
 
 `vercel.json` runs `node web/build.mjs` and serves `web/dist`.
 The build clears that output folder, copies the explicit reviewed asset list in
-[`web/build.mjs`](../web/build.mjs), and bundles the hosted upload client. Public
+[`web/build.mjs`](../web/build.mjs), and bundles the analysis and recording players. Public
 assets include the saved evidence and TRACER pages, feature catalog, source list
 and analysis form. They contain no Gemini key, patient records, raw private
-traces or downloaded source video. Saved source playback uses the official
-YouTube embed.
+traces or downloaded full source videos. YouTube-backed examples use the official
+embed. The Pitt pages contain saved analyses, not the episode recordings.
+
+On Library or TRACER, **Open your recording** reads a file directly in the
+browser and compares its SHA-256 with the saved analysis source. It does not
+upload to Vercel or Gemini. A different encoding requires explicit opt-in and
+remains labeled **alignment unverified**. The analysis hash is not replaced by
+the chosen file's hash. Playback selection is cleared on reload or episode change.
 
 The deployment also includes `api/handler.py` and `api/upload-token.mjs`. Those
 server-side functions validate session/job access, use private Blob storage and
-submit one background Gemini Interaction. The Gemini credential stays on the
-server. New uploads do not build a TRACER timeline. See
+submit background Gemini Interactions. The Gemini credential stays on the
+server. The recorded workflow builds a whole-video index, then inspects selected
+clips, frames and crops; it does not recreate the paper's minute-level TRACER run. See
 [HOSTED_JOBS.md](HOSTED_JOBS.md) for configuration, retention and recovery.
 
-The hosted form enforces 100 MiB and three hours; these are bounds, not validated
-long-video capability. Production browser tests completed a six-second synthetic
-recording and the complete 218.87-second fictional SNL source. Both recorded
-model usage and accepted resource-deletion requests. The latter is not an
-independent deletion guarantee. [Verification evidence](VERIFICATION_2026-10-25.md)
-records the actual runs and remaining limits.
+The current workflow accepts sources up to 2 GiB and three hours; sources over
+100 MiB require the local media worker. These are admission limits, not a promise
+of exhaustive inspection or a completed run. The whole-video pass selects a
+bounded set of clips for deeper analysis. [HOSTED_JOBS.md](HOSTED_JOBS.md) documents
+the worker, concurrency, retained evidence and incomplete-run recovery.
+
+## Moving to a teammate's Vercel team
+
+The teammate must invite the signed-in deployer to their Vercel team. An email
+address alone does not authorize deployment. Confirm the target appears in
+`vercel teams ls` before changing project ownership or configuration.
+
+Vercel supports project transfer when the deployer owns the source team and is
+a member of the destination team. Review the destination, domains, environment
+variables and billing before transferring. Blob storage has a separate transfer
+process; moving the website does not upload recordings from a developer's disk.
+See [Vercel's transfer documentation](https://vercel.com/docs/projects/transferring-projects).
+
+Keep the current project running until the destination's build, model access,
+private storage, worker and playback have each been verified. Never commit API
+keys or full episode files to make them available on a new deployment.
 
 Local manual deployment uses the same configuration:
 

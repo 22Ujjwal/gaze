@@ -73,6 +73,12 @@ Open <http://127.0.0.1:8097/>. The static server cannot run the hosted
 upload API. [Deployment instructions](docs/DEPLOYMENT.md) cover Vercel and team
 previews.
 
+The public Library and TRACER pages can also play a recording from your device:
+choose an episode, then **Open your recording**. No file is uploaded. An exact
+SHA-256 match enables playback immediately. A different copy requires an explicit
+choice and stays labeled **alignment unverified**; the saved analysis and its
+source hash are never changed. Reloading or switching episodes clears playback.
+
 For new model runs, configure the key locally:
 
 ```bash

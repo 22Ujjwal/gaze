@@ -36,6 +36,11 @@
         <div class="library-player-column">
           <div id="libraryVideoFrame" class="library-video-frame" hidden><video id="libraryVideo" controls playsinline preload="metadata" aria-label="Selected local episode video"></video></div>
           <div id="libraryProtected" class="library-protected" role="status"><img src="/assets/mark.svg" alt="" width="46" height="46"><strong id="libraryAvailabilityTitle">Original video not published</strong><p id="libraryAvailabilityDetail">This site does not host the original recording. Its saved analysis and provenance remain available below.</p></div>
+          <div class="local-recording-picker">
+            <label for="localRecording">Open your recording <input id="localRecording" type="file" accept="video/*,.mp4,.webm,.mov,.mkv" aria-describedby="localRecordingStatus"></label>
+            <p id="localRecordingStatus" role="status">Choose the matching episode. The file stays on this device; nothing is uploaded.</p>
+            <button id="useUnverifiedRecording" type="button" hidden>Use this copy · alignment unverified</button>
+          </div>
           <div class="player-meta"><span id="playbackLabel">Saved result · text evidence only</span><span id="detailDuration" class="mono"></span></div>
         </div>
         <aside class="result-summary" aria-label="Selected analysis summary"><p class="eyebrow">SAVED RESULT</p><h3 id="resultHeading"></h3><p id="resultSummary"></p><dl><div><dt>Model</dt><dd id="resultModel"></dd></div><div><dt>Total tokens</dt><dd id="resultTokens"></dd></div><div><dt>Remote cleanup</dt><dd id="resultCleanup"></dd></div><div><dt>Source SHA-256</dt><dd id="resultHash" class="mono"></dd></div></dl></aside>

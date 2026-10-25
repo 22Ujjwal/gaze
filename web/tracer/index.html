@@ -38,6 +38,11 @@
             <h3 id="sourceAvailabilityTitle">Original video not published</h3>
             <p id="sourceAvailabilityDetail">This site does not host the original recording. Explore its saved timeline and model report below.</p>
           </div>
+          <div class="local-recording-picker">
+            <label for="localRecording">Open your recording <input id="localRecording" type="file" accept="video/*,.mp4,.webm,.mov,.mkv" aria-describedby="localRecordingStatus"></label>
+            <p id="localRecordingStatus" role="status">Choose the matching episode. The file stays on this device; nothing is uploaded.</p>
+            <button id="useUnverifiedRecording" type="button" hidden>Use this copy · alignment unverified</button>
+          </div>
           <div class="video-footer"><span id="playbackState">Saved result · Text evidence only</span><span class="mono" id="playbackDuration">Loading…</span></div>
         </div>
         <aside class="caption-column" aria-labelledby="captionHeading">
