@@ -1,0 +1,77 @@
+/* Adapter styles use the existing Argon Hospital tokens and page chrome. */
+.tracer-intro { display: flex; gap: 48px; align-items: center; justify-content: space-between; padding: 48px 0 36px; }
+.tracer-intro h1 { font-size: clamp(30px, 3.5vw, 48px); letter-spacing: -1.6px; margin: 14px 0; }
+.tracer-intro > div > p:last-child { color: var(--muted); max-width: 530px; }
+.tracer-workspace { margin-bottom: 24px; }
+.recording-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr); }
+.source-column { padding: 24px; }
+.caption-column { padding: 26px 24px; border-left: 1px solid var(--line); background: #fafbf7; }
+.caption-column h3 { font-family: var(--mono); font-size: 23px; margin: 10px 0 22px; }
+#minuteCaption h4 { margin-bottom: 8px; }
+#minuteCaption p { font-size: 14px; line-height: 1.7; }
+.selected-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0; }
+.selected-actions .pill { font-size: 10px; }
+.timeline-section, .report-section { padding: 26px; border-top: 1px solid var(--line); }
+.timeline-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.timeline-heading h3 { font-size: 22px; margin-top: 4px; }
+.timeline-explanation, .report-note { font-size: 12px; line-height: 1.6; color: var(--muted); margin: 12px 0 18px; }
+.bin-buttons { display: flex; gap: 5px; margin-bottom: 18px; }
+.bin-buttons button { flex-basis: 0; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: 10px 5px; background: var(--bg); font-family: var(--mono); font-size: 11px; }
+.bin-buttons button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+.zoom-indicator { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+.zoom-indicator > div { display: flex; gap: 5px; }
+.zoom-indicator button { border: 1px solid var(--line); background: white; color: var(--ink); padding: 5px 9px; border-radius: 4px; font-size: 12px; }
+.zoom-indicator button:disabled { opacity: .45; }
+.hm-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 9px; font-size: 11px; }
+.hm-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.hm-legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+.zoomable-region { user-select: none; }
+.zoomable-region.panning { cursor: grabbing; }
+.activity-heatmap { height: 300px; width: 100%; border: 1px solid var(--line); border-radius: 4px 4px 0 0; overflow: hidden; cursor: crosshair; }
+.activity-heatmap canvas { width: 100%; height: 100%; display: block; }
+.timeline { height: 14px; position: relative; background: var(--sage); border: 1px solid var(--line); border-top: 0; cursor: pointer; }
+.timeline-progress { height: 100%; width: 0; background: #b7cfa7; pointer-events: none; }
+.timeline-marker { position: absolute; width: 3px; height: 20px; top: -3px; background: var(--green); pointer-events: none; }
+.timeline-labels { display: flex; justify-content: space-between; font: 11px var(--mono); padding-top: 7px; }
+.heatmap-hover { min-height: 20px; font-size: 11px; color: var(--muted); margin: 12px 0; }
+.seek-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.seek-label output { font-family: var(--mono); color: var(--ink); }
+#sourceSeek { width: 100%; accent-color: var(--green); margin: 10px 0; }
+.activity-table-details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.activity-table-details summary { font-size: 12px; cursor: pointer; font-weight: 600; }
+.table-scroll { overflow: auto; margin-top: 12px; }
+#activityTable { border-collapse: collapse; width: 100%; font-size: 11px; }
+#activityTable caption { text-align: left; font-size: 11px; color: var(--muted); padding: 10px 0; }
+#activityTable th, #activityTable td { text-align: left; border-bottom: 1px solid var(--line); padding: 8px; white-space: nowrap; }
+#activityTable td { text-align: center; font-family: var(--mono); }
+#activityTable button { border: 0; background: var(--sage); color: var(--green); border-radius: 3px; padding: 5px; font: inherit; }
+.report-section { background: #fafbf7; }
+.answer-text { font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+.answer-text h1, .answer-text h2, .answer-text h3 { font-size: 17px; letter-spacing: -.3px; line-height: 1.4; margin: 22px 0 10px; }
+.answer-text p { margin: 10px 0; }
+.answer-text ul, .answer-text ol { padding-left: 24px; margin: 10px 0; }
+.answer-text li { margin: 6px 0; }
+.timestamp { padding: 1px 5px; border: 1px solid #cadac1; border-radius: 4px; background: var(--sage); color: var(--green); font: 12px var(--mono); }
+.tracer-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; font-size: 12px; color: var(--muted); padding: 4px 0 24px; }
+.tracer-notes a:not(.secondary-button), .tracer-error a { text-decoration: underline; text-underline-offset: 3px; }
+.tracer-notes .secondary-button { justify-self: start; margin: 0; }
+.tracer-error { background: #fff3e9; border: 1px solid #d8aa7e; padding: 16px; margin: 0 0 20px; }
+@media (max-width: 850px) {
+  .tracer-intro { align-items: flex-start; gap: 24px; }
+  .tracer-intro .demo-note { width: 250px; }
+  .recording-grid { grid-template-columns: 1fr; }
+  .caption-column { border-left: 0; border-top: 1px solid var(--line); }
+  .caption-column h3 { margin-bottom: 12px; }
+}
+@media (max-width: 600px) {
+  .tracer-intro { display: block; padding: 30px 0; }
+  .tracer-intro .demo-note { width: auto; margin-top: 24px; }
+  .source-column, .caption-column, .timeline-section, .report-section { padding: 18px; }
+  .bin-buttons { flex-wrap: wrap; }
+  .bin-buttons button { flex: 1 1 40% !important; }
+  .timeline-heading { align-items: flex-start; flex-wrap: wrap; }
+  .timeline-heading h3 { font-size: 20px; }
+  .zoom-indicator { align-items: flex-start; flex-wrap: wrap; }
+  .activity-heatmap { height: 330px; }
+  .tracer-notes { grid-template-columns: 1fr; }
+}

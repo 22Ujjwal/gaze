@@ -141,7 +141,7 @@ def test_actual_live_frontend_and_assets_are_served(app):
     assert client.get("/").location == "/live/"
     page = client.get("/live/")
     assert page.status_code == 200 and page.mimetype == "text/html"
-    for filename in ("styles.css", "app.js", "state.mjs", "mark.svg"):
+    for filename in ("styles.css", "app.js", "state.mjs", "mark.svg", "marked.esm.js", "purify.es.mjs"):
         response = client.get(f"/live/assets/{filename}")
         assert response.status_code == 200, filename
         assert response.data == (serve_live.LIVE_ROOT / "assets" / filename).read_bytes()

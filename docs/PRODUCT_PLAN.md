@@ -1,180 +1,88 @@
-# Argon Hospital: build plan
+# Delivery plan
 
-The product target is the full released TRACER workflow: complete-stay video
-and optional clinical records, minute-level actions and captions, hourly
-reports, evidence tools, question answering and reproducible evaluation.
-The [paper feature map](TRACER_PARITY.md) defines the scope against actual code.
-The team should be able to inspect each answer's evidence in a shared application.
-The current public site is a saved-result demonstration; a local upload app now
-runs new whole-video analyses.
+The [product contract](FEATURE_SPEC.md) defines the reader workflow and evidence
+rules. The [paper capability map](TRACER_PARITY.md) tracks the broader TRACER
+scope. This file assigns the next work; GitHub issues and the
+[team board](https://github.com/users/Ali-Maq/projects/2/) hold its live status.
 
-The immediate experiment is narrower: does giving Argon the complete video
-answer our questions better, faster, or more cheaply than TRACER's minute-level
-index and retrieval workflow? We will measure that difference rather than assume
-that a longer context is better.
+## Current delivery
 
-## What exists
+The documentary viewer lets a reader follow case stories, select events and
+check the source scene. Its saved output has 12 stories, 77 events, 21 chapters
+and five review notes. The original TRACER example and protected upload service
+remain separate paths. See [run evidence](DOCUMENTARY_WORKFLOW.md) and
+[hosted limits](HOSTED_JOBS.md).
 
-The local adapter prepares a video without inventing an EHR, preserves audio and
-the final partial minute, and reuses TRACER's perception, timeline, reports,
-tools and viewer. It records source hashes, prompts, model responses, tool
-results, usage and file operations. The supplied SNL scene completed the local
-workflow; [FEATURE_SPEC.md](FEATURE_SPEC.md) records the checks and limitations.
+## Ownership
 
-The SNL example is fictional, edited footage with multiple characters. TRACER
-assumes a continuous bedside scene. Its activity labels and reports have not
-been validated for this example. A successful API call is not an accuracy result.
+| Owner | Work | Issues |
+|---|---|---|
+| Raheel (`raheeldeal`) | Product scope, source permissions, reference questions and acceptance review | #1, #2 |
+| Ujjwal (`22Ujjwal`) | Frontend, evidence comparison and upload/job states | #3, #4, #8 |
+| Ali (`Ali-Maq`) | Video ingestion, model execution, evaluation, hosting and caching | #5–7, #9–12 |
 
-## Two paths through the same evidence
+`uagarwal310` has repository access; no work area has been assigned yet.
+Changes that cross these boundaries should identify the affected issue and
+owner in the pull request. The [initial ticket payloads](TICKETS.json) and
+[issue mapping](ISSUES.json) preserve the original assignments.
+
+## Next experiment: same source, same questions
+
+Compare whole-video Argon with TRACER's minute index and retrieval workflow.
+The existing runs performed different work, so their token totals do not show
+that either approach is more accurate or cheaper.
 
 ```text
-Original video + source metadata + fixed questions
-                    |
-          verified source manifest
-                    |
-        +-----------+------------------+
-        |                              |
-        v                              v
-Whole-video Argon                 TRACER + Argon
-complete selected video           minute clips, audio retained
-+ question                        -> perception and timeline
--> answer with source offsets     -> report
-                                  -> question agent and tools
-                                  -> answer with source offsets
-        |                              |
-        +---------------+--------------+
-                        v
-                 comparison record
-     answer, returned evidence, references, latency,
-     all preprocessing/question calls, tokens and errors
-                        |
-                        v
-           shared evidence viewer / evaluation
+Source + fixed questions + audio policy
+                 |
+        +--------+---------+
+        |                  |
+ Whole-video Argon    TRACER indexing
+        |            -> question agent and tools
+        +--------+---------+
+                 |
+ Answers + returned evidence + latency + usage + failures
+                 |
+ Compare against held-out reference answers and source intervals
 ```
 
-“Whole video” means the complete selected interval is supplied to the model in
-one video context. It does not mean every frame was inspected. Save the actual
-duration, audio handling, sampling settings, requested/served model and usage.
-Model limits must come from the current official documentation and a real API
-check, not from the model name or an assumed context length.
+1. **Raheel / #2:** freeze 5–10 questions with independently checked answers,
+   source intervals and a rubric. Include sequence, audio-dependent and
+   unanswerable questions. Keep references out of inference inputs.
+2. **Ujjwal / #4:** show each answer beside its cited scene, reference and review
+   findings. Preserve source offsets across both paths.
+3. **Ali / #6:** run both paths with the same source interval, audio access and
+   question wording. Save prompts, settings, source identity and all failures.
+   Include TRACER preprocessing in first-question cost; report additional
+   questions separately.
+4. Score answer correctness, evidence support and timestamp error separately.
+   Resolve disputed examples with the reference author. A model judge, if used,
+   is an additional measurement. Report individual results as well as averages.
 
-Both paths use the same original source interval, audio policy and question
-wording. Their prompts and settings are saved. TRACER's index construction is
-part of its cost: report first-question cost including preprocessing and
-additional-question cost separately. Give neither path reference answers or
-future evidence unavailable to the other. Keep the current TRACER adapter as a
-named baseline instead of silently changing it while comparing results.
+Provider token totals are not invoice cost. Any dollar estimate needs a dated
+pricing source. Full-video input does not prove every frame was inspected.
+This small comparison is a pilot, not a clinical-performance claim.
 
-## What we will demonstrate
+## Remaining delivery gates
 
-- Answers to visible or audible events, with source-relative timestamps.
-- The evidence actually returned to the answering model, distinct from the
-  whole source available for inspection.
-- Side-by-side answers from whole-video Argon and TRACER + Argon.
-- Latency, complete provider-reported token usage and failures for each path.
-- A clear distinction between saved demonstrations and newly executed runs.
-
-There is no real-patient diagnosis or outcome claim in this milestone. We are
-not recreating MAI-DxO, implementing a clinical judge, or validating treatment
-decisions. Private patient records, a public video library, Harbor and Langfuse
-integration remain outside this delivery.
-
-## Team ownership
-
-| Owner | GitHub | Responsibility |
+| Area | Acceptance gate | Issues |
 |---|---|---|
-| Raheel | `raheeldeal` | Product scope, source permissions, evaluation questions and acceptance review |
-| Ujjwal | `22Ujjwal` | Shared frontend, evidence comparison, upload/job states |
-| Ali | `Ali-Maq` | Video ingestion, Argon integration, execution, usage and caching |
+| Hosted jobs | Larger permitted recordings, interruption recovery and unattended cleanup are verified without duplicate billed submissions | #7–9 |
+| Complete stays | Two aligned synthetic camera streams and optional EHR pass provenance/schema checks; missing intervals stay visible | #10 |
+| Full TRACER interface | Actions, captions, hourly reports, EHR queries and all eleven tool traces can be inspected | #4, #8, #10 |
+| Released evaluations | Perception, MCQ, baselines/ablations and cohort scripts run with documented synthetic inputs and limits | #11 |
+| Growing recordings | Closed-minute ingestion, partial-hour reports, duplicate/restart handling and evidence cutoffs are tested | #12 |
 
-`uagarwal310` has repository access; a work area has not been assigned yet.
-The issue owner coordinates the work and review even when another contributor
-implements part of it.
+Original research videos, clinical tables, annotations and questions are not
+published. Synthetic checks establish interface behavior, not reproduction of
+paper results. Keep upstream behaviors documented, including unknown labels
+becoming zero in the packed activity index; any stricter variant needs a named
+configuration and comparison.
 
-## Delivery sequence
+## Pull request contract
 
-| Milestone | Exit condition | Tickets |
-|---|---|---|
-| Share the working prototype | Repository instructions work; Vercel opens a clearly labeled saved demo; pushes produce deploy previews | AH-01, AH-03 |
-| Compare the two video paths | Whole-video inference completes; frozen questions run on both paths; evidence and usage can be compared | AH-02, AH-04, AH-05, AH-06 |
-| Import a complete stay | Two aligned synthetic camera streams and optional EHR pass schema/provenance checks; missing intervals stay inspectable | AH-10 |
-| Expose the complete TRACER workflow | Actions, captions, hourly reports, EHR queries and all eleven tool traces can be inspected in the shared UI | AH-04, AH-08, AH-10 |
-| Make released research workflows runnable | Perception, MCQ, baseline/ablation and cohort workflows run on synthetic fixtures with documented inputs and limitations | AH-11 |
-| Run new jobs through the website | Authenticated users submit bounded media jobs; progress, failure and results survive page reload; media cleanup is recorded | AH-07, AH-08, AH-09 |
-| Process growing recordings | Closed-minute ingestion, partial-hour reporting, duplicate/restart behavior and evidence cutoffs are tested | AH-12 |
-
-The local upload slice of AH-07/08 is implemented; authenticated shared hosting
-remains open. Frontend work can use versioned synthetic stay fixtures while Ali
-builds the full-stay importer. Raheel can freeze the question set in parallel.
-Dependencies in [TICKETS.json](TICKETS.json) identify completion gates, not a
-reason to wait before agreeing on interfaces.
-
-## Hosting boundary
-
-The first Vercel deployment serves the frontend and an explicitly publishable
-saved result. It must not expose local raw traces, environment variables,
-patient data or copyrighted video files by copying the run directory. A link or
-permitted embed of the original source is different from redistributing it.
-Use a synthetic fixture if an export is not cleared for sharing.
-
-```text
-GitHub pull request -> Vercel preview
-GitHub main update  -> Vercel production frontend
-
-Later live execution:
-browser -> authenticated job API -> bounded worker -> Gemini
-                                -> private media/result storage
-browser <- job status and authorized result
-```
-
-Vercel hosting alone does not move the local Flask process or its files online.
-The current viewer is single-user and stores selected-scene state globally.
-A shared live service therefore needs an explicit backend and job boundary;
-the static demo must never present replayed output as a live model response.
-
-## Paper parity and extensions
-
-Reuse the released perception runner, timeline builder, report generator,
-eleven tools, agent and viewer before writing alternatives. Reuse the released
-evaluation and cohort scripts with their expected schemas. The original
-videos, clinical tables, annotations and question set are not published, so
-synthetic tests establish interface correctness, not reproduction of the
-paper's reported clinical performance.
-
-Keep whole-video Argon, a hosted job service and incremental recording input
-labeled as our extensions. Keep known upstream limits visible: unknown/missing
-observations can become zero in the packed timeline; tool budgets are checked
-after batches; one activity window is centered rather than strictly historical.
-A stricter implementation must have a distinct configuration and comparison.
-
-## Evaluation contract
-
-Before collecting comparison answers, freeze 5–10 questions with human-written
-reference answers, supporting source intervals and a scoring rubric. Include
-sequence/order questions, audio-dependent questions where intelligible, and
-questions that cannot be answered from the footage. Keep references separate
-from inference inputs. Save the dataset version and source hash with every run.
-
-Score answer correctness, evidence support and timestamp accuracy separately.
-A reference author reviews disputed examples; an optional model judge is a
-separate, named measurement rather than the sole ground truth. Report each
-question and failure, not just an average. A handful of questions is a pilot,
-not evidence of general or clinical superiority.
-
-Token totals are not dollar cost. If pricing is available, save the dated rate
-source and distinguish a calculated estimate from an invoice. Unknown counters
-stay unknown; cached and thinking counters are not added to totals twice.
-
-## Definition of done
-
-Each issue has one owner, a small reviewable change and concrete acceptance
-checks. The pull request links the issue, states what now works and includes
-test evidence. Changes to inputs, prompts, settings or result schemas are
-versioned. Failure paths are visible, and incomplete runs are not shown as
-successful. Secrets, downloaded media and private run directories stay out of
-Git. Documentation describes shipped behavior and clearly names what remains.
-
-The initial GitHub ticket payloads are in [TICKETS.json](TICKETS.json). GitHub
-issues and the [project board](https://github.com/users/Ali-Maq/projects/2/)
-are the live status source; [ISSUES.json](ISSUES.json) includes the expanded
-paper-parity tickets. This plan describes the current delivery scope.
+Each change states the problem, behavior, affected owner and validation. Version
+changes to prompts, inputs and result schemas. Preserve prior results and
+visible failures. Keep keys, downloaded media, private patient records and raw
+run directories out of Git. The public build uses an explicit asset list.
+GitHub previews and main deployments follow the [deployment guide](DEPLOYMENT.md).

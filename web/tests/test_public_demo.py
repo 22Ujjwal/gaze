@@ -44,7 +44,10 @@ class PublicDemoTest(unittest.TestCase):
         html = (WEB / "index.html").read_text()
         for match in re.findall(r'(?:src|href)="([^"#][^"]*)"', html):
             if not match.startswith(("https:", "http:")):
-                self.assertTrue((WEB / match).is_file(), match)
+                target = WEB / match.lstrip('/')
+                if match.endswith('/'):
+                    target /= 'index.html'
+                self.assertTrue(target.is_file(), match)
         whole = self.data["whole_video_run"]
         self.assertIn(whole["status"], ("pending", "complete"))
         if whole["status"] == "complete":
@@ -58,7 +61,8 @@ class PublicDemoTest(unittest.TestCase):
             self.assertFalse(whole["accuracy_measured"])
             self.assertIsNone(whole["dollar_cost"])
         self.assertIn("saved video analysis", html)
-        self.assertIn("does not upload videos or call Gemini", html)
+        self.assertIn("This page replays a completed local run", html)
+        self.assertIn('href="/analyze/"', html)
 
     def test_build_publishes_only_reviewed_assets(self):
         # A stale output must not survive a new deployment.
@@ -66,11 +70,24 @@ class PublicDemoTest(unittest.TestCase):
         output.mkdir(exist_ok=True)
         (output / "stale-private-trace.json").write_text("test sentinel")
         subprocess.run(["node", str(WEB / "build.mjs")], check=True, capture_output=True)
-        expected = {"index.html", "styles.css", "app.js", "demo.json", "assets/mark.svg"}
+        expected = {"index.html", "styles.css", "app.js", "demo.json", "assets/mark.svg",
+                    "analyze/index.html", "analyze/styles.css", "analyze/app.js",
+                    "features/index.html", "features/app.js", "features/features.json", "sources/index.html",
+                    "tracer/index.html", "tracer/styles.css", "tracer/app.js", "tracer/source-time.mjs",
+                    "tracer/timeline.mjs", "tracer/demo.json", "tracer/provenance.json", "tracer/LICENSE.txt",
+                    "documentary/index.html", "documentary/styles.css", "documentary/app.js",
+                    "documentary/model.mjs", "documentary/events.mjs", "documentary/provenance.json", "documentary/analysis.json",
+                    "assets/state.mjs", "assets/marked.esm.js", "assets/purify.es.mjs",
+                    "assets/vendor/marked-LICENSE", "assets/vendor/DOMPurify-LICENSE",
+                    "assets/vendor/DOMPurify-LICENSE-MPL", "assets/vendor/README.md"}
         actual = {str(path.relative_to(output)) for path in output.rglob("*") if path.is_file()}
         self.assertEqual(actual, expected)
         for name in expected:
-            self.assertEqual((output / name).read_bytes(), (WEB / name).read_bytes())
+            if (WEB / name).is_file() and name != 'analyze/app.js':
+                self.assertEqual((output / name).read_bytes(), (WEB / name).read_bytes())
+            if name.endswith(('.json', '.html', '.js', '.mjs')):
+                forbidden = re.search(r'/Users/|AIza[0-9A-Za-z_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----\s+[A-Za-z0-9+/]{32,}', (output / name).read_text())
+                self.assertIsNone(forbidden, f'Private data found in {name}')
 
 
 if __name__ == "__main__":

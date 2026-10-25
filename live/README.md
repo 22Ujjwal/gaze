@@ -21,13 +21,26 @@ The browser preview provides an early size/duration check. The backend must stil
 validate the file before model use. A retry after an uncertain submission response
 reuses the same request ID when file metadata, question and media kind are unchanged.
 
-Analysis text is inserted as text, never HTML. Source timestamps within the known
-duration become seek buttons. No confidence scores or progress percentages are
-invented. Provider counters and deletion verification remain unknown when absent.
+Analysis Markdown is parsed by pinned Marked and sanitized by pinned DOMPurify
+before insertion. Only a narrow set of formatting tags is allowed; images, active
+content and non-HTTP(S) links are removed. Source timestamps within the known
+duration become locally constructed seek buttons. Raw downloaded JSON is unchanged.
+No confidence scores or progress percentages are invented. Provider counters and
+deletion verification remain unknown when absent.
 
 Offline checks:
 
+The DOM security tests use jsdom and require Node 22.22.2+, 24.15+, or 26+ as
+specified in `package.json`. Browser use does not require Node.
+
 ```bash
 node --check live/assets/app.js
-node --test live/tests/state.test.mjs
+npm ci --prefix live --ignore-scripts
+npm test --prefix live
 ```
+
+The local server needs no npm install at runtime: the two browser dependencies are
+vendored with licenses under `live/assets/`. See `assets/vendor/README.md` for exact
+versions and the update procedure. `renderAnalysis(container, markdown,
+{durationSeconds, onTimestamp})` is exported from `state.mjs` for reuse in other
+evidence views.

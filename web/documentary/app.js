@@ -1,0 +1,210 @@
+import { renderAnalysis, counter } from '../assets/state.mjs';
+import { createDocumentaryTimeline } from './events.mjs';
+import { clock, validTime, CATEGORIES, threadLabel } from './model.mjs';
+
+const el = id => document.getElementById(id);
+let data;
+let timeline;
+let player;
+let ready = false;
+
+function sourceUrl(seconds = 0) {
+  const url = new URL(`https://www.youtube-nocookie.com/embed/${data.source.youtube_id}`);
+  url.searchParams.set('rel', '0');
+  url.searchParams.set('enablejsapi', '1');
+  url.searchParams.set('origin', location.origin);
+  if (seconds > 0) url.searchParams.set('start', Math.floor(seconds));
+  return url.href;
+}
+
+function setPosition(seconds) {
+  if (!Number.isFinite(seconds)) return;
+  const position = Math.max(0, Math.min(data.source.duration_seconds, seconds));
+  timeline.setPosition(position);
+  el('sourceLink').href = `https://www.youtube.com/watch?v=${data.source.youtube_id}&t=${Math.floor(position)}s`;
+}
+
+function seek(seconds) {
+  if (!validTime(seconds, null, data.source.duration_seconds)) return;
+  setPosition(seconds);
+  el('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (ready) {
+    player.seekTo(seconds, true);
+    player.playVideo();
+  } else {
+    el('sourcePlayer').src = sourceUrl(seconds);
+  }
+}
+
+function selectEvent(event) {
+  el('selectionLabel').textContent = 'MODEL-REPORTED EVENT';
+  el('selectionTitle').textContent = `${clock(event.start_seconds)}${event.end_seconds != null ? `–${clock(event.end_seconds)}` : ''}`;
+  el('selectionText').textContent = event.summary || '';
+  el('selectionEvidence').textContent = [event.category?.replaceAll('_', ' '), event.evidence_type?.replaceAll('_', ' ')].filter(Boolean).join(' · ');
+  el('selectionUncertainty').hidden = !event.uncertainty;
+  el('selectionUncertainty').textContent = event.uncertainty ? `Uncertainty: ${event.uncertainty}` : '';
+}
+
+function list(id, values, fallback) {
+  const rows = Array.isArray(values) ? values.filter(value => typeof value === 'string' && value.trim()) : [];
+  el(id).replaceChildren(...(rows.length ? rows : [fallback]).map(value => {
+    const item = document.createElement('li');
+    item.textContent = value;
+    return item;
+  }));
+}
+
+function renderChapters() {
+  const structure = data.analysis.recording_structure;
+  el('recordingStructure').textContent = typeof structure === 'string' ? structure : Array.isArray(structure) ? structure.filter(value => typeof value === 'string').join(' ') : '';
+  el('chapters').replaceChildren(...(data.analysis.chapters || []).map(chapter => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chapter';
+    const time = document.createElement('span');
+    time.className = 'chapter-time';
+    time.textContent = clock(chapter.start_seconds);
+    const title = document.createElement('strong');
+    title.textContent = chapter.title || 'Untitled chapter';
+    button.append(time, title);
+    button.disabled = !validTime(chapter.start_seconds, chapter.end_seconds, data.source.duration_seconds);
+    button.addEventListener('click', () => {
+      el('selectionLabel').textContent = 'MODEL-REPORTED CHAPTER';
+      el('selectionTitle').textContent = chapter.title || 'Chapter';
+      el('selectionText').textContent = chapter.summary || '';
+      el('selectionEvidence').textContent = `${clock(chapter.start_seconds)}–${clock(chapter.end_seconds)}`;
+      el('selectionUncertainty').hidden = true;
+      seek(chapter.start_seconds);
+    });
+    return button;
+  }));
+}
+
+function renderThreadDetails() {
+  el('threadDetails').replaceChildren(...(data.analysis.patient_threads || []).map(thread => {
+    const article = document.createElement('article');
+    const title = document.createElement('h4');
+    title.textContent = threadLabel(thread);
+    const summary = document.createElement('p');
+    summary.textContent = thread.summary || '';
+    const basis = document.createElement('p');
+    basis.className = 'section-note';
+    basis.textContent = `Continuity basis reported by model: ${thread.continuity_basis || 'Not provided; continuity is not established.'}`;
+    article.append(title, summary, basis);
+    return article;
+  }));
+}
+
+function renderRun() {
+  const run = data.run || {};
+  function fact(label, value) {
+    const term = document.createElement('dt');
+    const description = document.createElement('dd');
+    term.textContent = label;
+    description.textContent = value;
+    el('runFacts').append(term, description);
+  }
+  fact('Requested model', run.model_requested || 'Not reported');
+  fact('Returned model', run.model_returned || 'Not reported');
+  fact('Processing mode', run.processing || 'Not reported');
+  fact('Thinking / output cap', `${run.settings?.thinking_level || 'Not reported'} / ${counter(run.settings?.max_output_tokens)}`);
+  fact('Source duration', clock(data.source.duration_seconds));
+  fact('Source transport', data.source.transport || 'Not reported');
+  fact('Processing calls / results', `${counter(run.navigation_calls)} / ${counter(run.navigation_results)}`);
+  fact('Provider-reported total tokens', counter(run.usage?.total_tokens));
+  for (const [key, label] of [['total_input_tokens', 'Input'], ['total_output_tokens', 'Output'], ['total_thought_tokens', 'Thought'], ['total_tool_use_tokens', 'Tool use'], ['total_cached_tokens', 'Cached']]) {
+    if (run.usage && Object.hasOwn(run.usage, key)) fact(`${label} tokens`, counter(run.usage[key]));
+  }
+  fact('Run created', run.created_at_utc || 'Not reported');
+  for (const [index, attempt] of (run.prior_attempts || []).entries()) {
+    fact(`Earlier attempt ${index + 1}`, `${attempt.status || 'Unknown status'} · ${counter(attempt.usage?.total_tokens)} reported tokens · ${counter(attempt.navigation_calls)} processing calls`);
+  }
+  el('processingSteps').replaceChildren(...(run.processing_steps || []).map(step => {
+    const item = document.createElement('li');
+    item.textContent = typeof step.type === 'string' ? step.type.replaceAll('_', ' ') : 'Unspecified step type';
+    return item;
+  }));
+  el('usageNote').textContent = 'The main total is for this saved index. Earlier attempts are listed separately, including failures with unreported usage; unknown is not zero. Token categories may overlap, and reported totals are not invoice cost. Cleanup outcomes are retained in the downloadable JSON.';
+  el('runDetails').hidden = false;
+}
+
+function renderReview() {
+  const review = data.content_review;
+  if (!review?.findings?.length) return;
+  el('reviewTitle').textContent = `Content review: ${review.findings.length} unresolved issues in the model output`;
+  el('reviewScope').textContent = review.scope || '';
+  el('reviewFindings').replaceChildren(...review.findings.map(finding => {
+    const row = document.createElement('li');
+    const note = document.createElement('p');
+    note.textContent = finding.note;
+    row.append(note);
+    for (const id of finding.event_ids || []) {
+      const event = data.analysis.events.find(item => item.id === id);
+      if (!event) continue;
+      const button = document.createElement('button');
+      button.className = 'timestamp';
+      button.type = 'button';
+      button.textContent = `${id} · ${clock(event.start_seconds)}`;
+      button.addEventListener('click', () => { selectEvent(event); seek(event.start_seconds); });
+      row.append(button);
+    }
+    return row;
+  }));
+  el('contentReview').hidden = false;
+}
+
+function connectPlayer() {
+  el('sourcePlayer').src = sourceUrl();
+  window.onYouTubeIframeAPIReady = () => {
+    player = new window.YT.Player('sourcePlayer', { events: {
+      onReady() { ready = true; el('playbackState').textContent = 'Official source · timeline follows playback'; },
+      onError() { ready = false; el('playbackState').textContent = 'Playback unavailable here — open source on YouTube'; },
+    } });
+  };
+  const script = document.createElement('script');
+  script.src = 'https://www.youtube.com/iframe_api';
+  script.onerror = () => { el('playbackState').textContent = 'Automatic playback synchronization unavailable'; };
+  document.head.append(script);
+  window.setInterval(() => {
+    if (ready && player.getPlayerState() === 1) setPosition(player.getCurrentTime());
+  }, 500);
+}
+
+async function init() {
+  try {
+    const response = await fetch('./analysis.json');
+    if (!response.ok) throw new Error('Saved documentary analysis unavailable');
+    data = await response.json();
+    if (data.kind !== 'saved_agentic_documentary' || data.source?.youtube_id !== 'Uc-VmUuK-No' || !Number.isFinite(data.source.duration_seconds) || data.source.duration_seconds <= 0 || !Array.isArray(data.analysis?.events)) throw new Error('Unsupported evidence envelope');
+    el('workspace').hidden = false;
+    el('sourceTitle').textContent = data.source.title || 'Emergency documentary';
+    el('indexCounts').textContent = `${data.analysis.patient_threads.length} case stories · ${data.analysis.events.length} events · ${data.analysis.chapters.length} chapters`;
+    el('workspaceTitle').textContent = data.source.title || 'Emergency documentary';
+    el('duration').textContent = `${clock(data.source.duration_seconds)} · saved whole-video analysis`;
+    el('sourceEnd').textContent = clock(data.source.duration_seconds);
+    timeline = createDocumentaryTimeline({ data, onSelect: selectEvent, onSeek: seek });
+    for (const category of CATEGORIES) {
+      const option = document.createElement('option');
+      option.value = category;
+      option.textContent = category.replaceAll('_', ' ');
+      el('eventCategory').append(option);
+    }
+    const apply = () => timeline.applyFilters({ category: el('eventCategory').value, search: el('eventSearch').value });
+    el('eventCategory').addEventListener('change', apply);
+    el('eventSearch').addEventListener('input', apply);
+    renderChapters();
+    renderThreadDetails();
+    renderAnalysis(el('summary'), data.analysis.summary || '', { durationSeconds: data.source.duration_seconds, onTimestamp: seek });
+    list('unresolved', data.analysis.unresolved_questions, 'No additional unresolved questions were listed in this output.');
+    list('limitations', data.analysis.limitations, 'No additional limitations were listed in this output. This does not establish accuracy or exhaustive coverage.');
+    renderRun();
+    renderReview();
+    setPosition(0);
+    connectPlayer();
+  } catch (error) {
+    el('loadError').hidden = false;
+    el('workspace').hidden = true;
+    console.error('Documentary evidence could not be loaded:', error);
+  }
+}
+init();

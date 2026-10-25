@@ -1,4 +1,4 @@
-# Only the static web build belongs in a CLI deployment.
+# Static assets plus the explicit hosted API dependencies belong in deployment.
 .git/
 .vercel/
 .env*
@@ -26,12 +26,19 @@ node_modules/
 __pycache__/
 **/__pycache__/
 .pytest_cache/
-scripts/
-live/
+live/tests/
+live/node_modules/
+live/index.html
+live/assets/app.js
+live/assets/styles.css
+live/assets/mark.svg
+live/package.json
+live/package-lock.json
 tests/
 docs/
-README.md
+/README.md
 web/README.md
 web/tests/
 web/dist/
+/vendor/
 .DS_Store

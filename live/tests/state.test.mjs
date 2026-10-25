@@ -26,6 +26,33 @@ test('hour timestamps and end boundaries use source seconds', () => {
   assert.deepEqual(timestampParts('03:39', 218.87), [{ text: '03:39' }]);
 });
 
+test('elapsed minutes above 99 and hour notation resolve to the same source time', () => {
+  const text = 'At 100:00, then 126:05 or 02:06:05.';
+  const parts = timestampParts(text, 7565);
+  assert.equal(parts.map(part => part.text).join(''), text);
+  assert.deepEqual(parts.filter(part => 'seconds' in part).map(part => part.seconds), [6000, 7565, 7565]);
+  assert.deepEqual(timestampParts('126:05.761', 7565.761), [{ text: '126:05.761', seconds: 7565.761 }]);
+  assert.deepEqual(timestampParts('126:05.762', 7565.761), [{ text: '126:05.762' }]);
+  assert.deepEqual(timestampParts('100:00', 5999), [{ text: '100:00' }]);
+});
+
+test('malformed timestamps cannot produce partial seek links', () => {
+  for (const text of ['126:60', '01:60:00', '01:126:05', '01:02:003', '01:02:03:04',
+    '126:05.5.1', '1.126:05', '126:05x', 'case126:05']) {
+    assert.deepEqual(timestampParts(text, 10800), [{ text }], text);
+  }
+  for (const duration of [undefined, NaN, Infinity, -1]) {
+    assert.deepEqual(timestampParts('126:05', duration), [{ text: '126:05' }]);
+  }
+});
+
+test('fractional timestamps retain their exact source position and bounds', () => {
+  assert.deepEqual(timestampParts('03:38.87', 218.87), [{ text: '03:38.87', seconds: 218.87 }]);
+  assert.deepEqual(timestampParts('03:38.88', 218.87), [{ text: '03:38.88' }]);
+  assert.deepEqual(timestampParts('01:02:03.125', 4000), [{ text: '01:02:03.125', seconds: 3723.125 }]);
+  assert.deepEqual(timestampParts('00:59.99', 60), [{ text: '00:59.99', seconds: 59.99 }]);
+});
+
 test('unknown token usage is never shown as zero', () => {
   for (const value of [undefined, null, NaN, -1, '0']) assert.equal(counter(value), 'Not reported');
   assert.equal(counter(0), '0');

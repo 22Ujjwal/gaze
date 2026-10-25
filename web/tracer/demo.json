@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "kind": "saved_fictional_tracer_recording",
+  "source": {
+    "title": "MAHAspital – SNL",
+    "url": "https://www.youtube.com/watch?v=FUBVuvstPCs",
+    "youtube_id": "FUBVuvstPCs",
+    "duration_seconds": 218.87,
+    "sha256": "7ab9c162fbea649a2b6ad55fb803fbdae97f02662cae2fa330508cf9314aa421"
+  },
+  "model": "gemini-4-argon",
+  "upstream_commit": "e19c9a2cb937e18c3822153c8ebf364d5471142d",
+  "clock_note": "UTC values are synthetic indexing keys. Display and citations use elapsed source time, not clinical dates.",
+  "clinical_data_supplied": false,
+  "camera_views": 1,
+  "caption_note": "Reviewed public paraphrases of the saved model captions; activity bits are unchanged.",
+  "activity_labels": [
+    "patient_grabbing_medical_equipment",
+    "patient_using_non_medical_objects",
+    "patient_gesticulating",
+    "patient_adjusting_bedding",
+    "patient_other_arm_movements",
+    "patient_position_change",
+    "patient_other_torso_movement",
+    "patient_looking_at_others",
+    "patient_head_turning",
+    "patient_leg_ADL_movement",
+    "patient_leg_in_bed_movement",
+    "patient_communication",
+    "clinician_patient_contact",
+    "clinician_patient_object_exchange",
+    "patient_restrained"
+  ],
+  "bins": [
+    {
+      "id": "2000_01_01/00_00_r001_lt.mp4",
+      "start_seconds": 0,
+      "end_seconds": 60,
+      "duration_seconds": 60,
+      "index_utc": "2000-01-01T00:00:00+00:00",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "caption": "The model describes staff speaking with and examining different characters in hospital beds, with visible head movement and contact."
+    },
+    {
+      "id": "2000_01_01/00_01_r001_lt.mp4",
+      "start_seconds": 60,
+      "end_seconds": 120,
+      "duration_seconds": 60,
+      "index_utc": "2000-01-01T00:01:00+00:00",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "caption": "The model identifies a light-up mask placed on a character’s face and staff holding the character, followed by a cut to conversation."
+    },
+    {
+      "id": "2000_01_01/00_02_r001_lt.mp4",
+      "start_seconds": 120,
+      "end_seconds": 180,
+      "duration_seconds": 60,
+      "index_utc": "2000-01-01T00:02:00+00:00",
+      "bits": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "caption": "The model describes weightlifting and a separate wheelchair scene involving a bottle. These are separate fictional interactions."
+    },
+    {
+      "id": "2000_01_01/00_03_r001_lt.mp4",
+      "start_seconds": 180,
+      "end_seconds": 218.87,
+      "duration_seconds": 38.87,
+      "index_utc": "2000-01-01T00:03:00+00:00",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caption": "The model describes staff characters exercising, then a title card and end screen. The trailing 38.87 seconds are included."
+    }
+  ],
+  "timeline_bounds": {
+    "start_utc": "2000-01-01T00:00:00+00:00",
+    "end_utc": "2000-01-01T00:03:38.870000+00:00"
+  },
+  "report": {
+    "id": "saved-report-excerpt",
+    "start_seconds": 0,
+    "end_seconds": 218.87,
+    "kind": "public_excerpt",
+    "source_sha256": "3a2bd08120a84279880c29d482a4b484e15d17a202f96e3271628581228ac59c",
+    "markdown": "## Movement and interaction\n\n- **00:00–02:00:** The report describes head movement, torso movement and staff interaction across edited scenes.\n- **02:00–03:00:** It records object use and arm movement.\n- **03:00–03:38.87:** The final partial bin is included; the report identifies a closing sequence and end screen.\n\n## Missing clinical context\n\nNo EHR or medication records were supplied. Medication administration is **unknown**. This short, edited fictional recording cannot establish prolonged stillness or a clinical outcome.\n"
+  }
+}
