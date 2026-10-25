@@ -200,3 +200,35 @@ test('a pending localhost source check cannot replace a user-selected library re
   assert.equal(h.$('resultHash').textContent, '1'.repeat(64));
   assert.equal(h.calls.length, 2, 'Only the season JSON and pre-existing HEAD were requested');
 });
+
+test('changing the episode or local copy cancels deferred playback from the previous recording', async t => {
+  const h = await harness(t, { origin: 'https://argon-hospital.vercel.app' });
+  const video = h.$('libraryVideo');
+  let playCalls = 0;
+  video.play = async () => { playCalls += 1; };
+  async function openCopy(text) {
+    h.chooseFile(new Blob([text]));
+    await until(() => !h.$('useUnverifiedRecording').hidden);
+    h.$('useUnverifiedRecording').click();
+  }
+  await openCopy('first episode');
+  h.$('eventList').querySelector('button').click();
+  assert.equal(typeof video.onloadedmetadata, 'function');
+  h.$('episodeShelf').querySelectorAll('button')[1].click();
+  await openCopy('second episode');
+  assert.equal(video.onloadedmetadata, null);
+  video.dispatchEvent(new h.w.Event('loadedmetadata'));
+  assert.equal(video.currentTime, 0, 'Old requested seek must not move the new episode');
+  assert.equal(playCalls, 0);
+
+  Object.defineProperty(video, 'readyState', { configurable: true, value: 1 });
+  Object.defineProperty(video, 'seeking', { configurable: true, value: true });
+  h.$('eventList').querySelector('button').click();
+  assert.equal(typeof video.onseeked, 'function');
+  await openCopy('replacement encoding of second episode');
+  assert.equal(video.onseeked, null);
+  video.dispatchEvent(new h.w.Event('seeked'));
+  assert.equal(playCalls, 0, 'Old seek completion must not autoplay the replacement file');
+  assert.equal(h.$('resultHash').textContent, '2'.repeat(64));
+  assert.equal(h.calls.length, 1);
+});
