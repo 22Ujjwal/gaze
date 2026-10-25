@@ -222,3 +222,56 @@ button.timestamp { border-color: var(--line-strong); }
 /* 9. Last tinted panels follow the neutral surface token. Table text reads at 13 px. */
 .selected-card, .caption-column, .manual-event-lane, .mode-card.proposed-arm { background: var(--sage); }
 .manual-events-table td, #activityTable td { font-size: 13px; }
+
+/* =====================================================================
+   REVAMP STEP 2: color roles. One job per color, nothing decorative.
+     blue  = labels, links, active navigation, key figures
+     amber = caution about what is unverified
+     green = completed / saved status
+     black = the primary pill button
+   Delete this block to return to the neutral Step 1 look.
+   ===================================================================== */
+:root {
+  --accent: #1a4fd6;
+  --accent-tint: #e9effd;
+  --caution-ink: #7a4a00;
+  --caution-bg: #fff4dc;
+  --caution-line: #efd9a4;
+  --ok-ink: #1f6f4a;
+  --ok-bg: #e6f4ec;
+}
+
+/* Section labels and links carry the accent. */
+.eyebrow, .small-label { color: var(--accent); }
+.model-box .small-label { color: #c9c4c0; }
+.video-footer a, .text-button, .overview-text-link, .tracer-notes a, .tracer-error a,
+.limitations summary:hover, .evidence-bottom .text-button { color: var(--accent); }
+.overview-text-link, .tracer-notes a:not(.secondary-button) { text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.secondary-button { color: var(--ink); }
+.site-header nav a.active, .site-header nav a[aria-current] { color: var(--ink); }
+.workspace-nav nav a[aria-current] { box-shadow: inset 0 -2px var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible { outline-color: var(--accent); }
+.step-number, .inspection-steps .step-number { color: var(--accent); }
+.timeline-progress { background: var(--accent); }
+
+/* Key figures. */
+.metric-grid strong { color: var(--accent); }
+
+/* Caution: what is model-reported and unverified reads as a highlighted note. */
+.overview-note, .annotation, .fine-print {
+  display: inline-block;
+  max-width: 62ch;
+  padding: 10px 14px;
+  border: 1px solid var(--caution-line);
+  border-radius: 12px;
+  background: var(--caution-bg);
+  color: var(--caution-ink);
+  line-height: 1.55;
+}
+
+/* Status: saved/complete reads green, scope reads blue. */
+.success-chip { color: var(--ok-ink); }
+.success-chip:before, .status-dot { background: #2f8f5f; }
+.demo-note .pill, .study-status { color: var(--accent); }
+.demo-note .pill { background: var(--accent-tint); border-color: transparent; }
