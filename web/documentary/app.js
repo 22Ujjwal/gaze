@@ -96,6 +96,59 @@ function buildSeekbar() {
   });
 }
 
+let nowId = null;
+function eventAt(seconds) {
+  let found = null;
+  for (const event of data.analysis.events) {
+    if (!Number.isFinite(event.start_seconds) || event.start_seconds > seconds) continue;
+    const end = Number.isFinite(event.end_seconds) ? event.end_seconds : event.start_seconds + 20;
+    if (seconds <= end && (!found || event.start_seconds >= found.start_seconds)) found = event;
+  }
+  return found;
+}
+
+// Keeps the evidence card in step with playback so the page reads as alive without clicks.
+function updateNow(seconds) {
+  const event = eventAt(seconds);
+  if (!event || event.id === nowId) return;
+  nowId = event.id;
+  selectEvent(event);
+  const index = (data.analysis.patient_threads || []).findIndex(thread => thread.id === event.thread_id);
+  el('selectionLabel').textContent = `NOW PLAYING · ${index >= 0 ? `CASE ${index + 1}` : 'UNLINKED'}`;
+}
+
+// Lane labels read "Case 1"; the full storyline name expands on hover. Re-runs after each upstream re-render.
+function decorateLanes() {
+  const stack = el('manualEventsStack');
+  const playhead = el('lanePlayhead');
+  playhead.style.height = `${stack.offsetHeight}px`;
+  for (const label of stack.querySelectorAll('.manual-event-lane-label:not([data-short])')) {
+    const full = label.textContent;
+    const at = full.indexOf(':');
+    label.dataset.short = '1';
+    label.dataset.rest = at > 0 ? full.slice(at + 1).trim() : '';
+    label.title = full;
+    label.textContent = at > 0 ? full.slice(0, at) : full.replace(' storyline', '');
+  }
+  // Keep each label in the emptier end of its lane so it never hides a marker.
+  for (const lane of stack.querySelectorAll('.manual-event-lane')) {
+    const lefts = [...lane.querySelectorAll('.manual-event-block')].map(block => parseFloat(block.style.left));
+    const label = lane.querySelector('.manual-event-lane-label');
+    label.classList.toggle('at-end', lefts.some(left => left < 10) && !lefts.some(left => left > 88));
+  }
+}
+
+function buildLanes() {
+  const stack = el('manualEventsStack');
+  const marker = el('positionMarker');
+  const playhead = el('lanePlayhead');
+  const sync = () => { playhead.hidden = marker.hidden; playhead.style.left = marker.style.left; };
+  new MutationObserver(decorateLanes).observe(stack, { childList: true });
+  new MutationObserver(sync).observe(marker, { attributes: true, attributeFilter: ['style', 'hidden'] });
+  decorateLanes();
+  sync();
+}
+
 function selectEvent(event) {
   el('selectionLabel').textContent = 'MODEL-REPORTED EVENT';
   el('selectionTitle').textContent = `${clock(event.start_seconds)}${event.end_seconds != null ? `–${clock(event.end_seconds)}` : ''}`;
@@ -226,7 +279,11 @@ function connectPlayer() {
   script.onerror = () => { el('playbackState').textContent = 'Automatic playback synchronization unavailable'; };
   document.head.append(script);
   window.setInterval(() => {
-    if (ready && player.getPlayerState() === 1) setPosition(player.getCurrentTime());
+    if (ready && player.getPlayerState() === 1) {
+      const now = player.getCurrentTime();
+      setPosition(now);
+      updateNow(now);
+    }
   }, 500);
 }
 
@@ -253,6 +310,8 @@ async function init() {
     el('eventCategory').addEventListener('change', apply);
     el('eventSearch').addEventListener('input', apply);
     buildSeekbar();
+    buildLanes();
+    el('sourceSeek').addEventListener('input', () => updateNow(Number(el('sourceSeek').value)));
     renderChapters();
     renderThreadDetails();
     renderAnalysis(el('summary'), data.analysis.summary || '', { durationSeconds: data.source.duration_seconds, onTimestamp: seek });

@@ -491,3 +491,19 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 #sourceSeek::-moz-range-thumb{width:4px;height:52px;border:0;border-radius:2px;background:var(--accent)}
 #sourceSeek:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
 .seek-bubble{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:5px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:3;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+
+/* Step 13: compact lanes, short labels, hover focus, one playhead across every lane. */
+.zoomable-region{position:relative}
+.manual-events-stack{gap:3px}
+.manual-event-lane{height:28px;padding-top:0;background:var(--sage);border-radius:8px}
+.manual-event-lane-track{position:absolute;inset:0;height:auto}
+.manual-event-block{top:5px;bottom:5px;z-index:1;border-radius:4px}
+.manual-event-lane-label{top:50%;left:6px;transform:translateY(-50%);padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.88);font-size:12px;z-index:0;max-width:none;overflow:visible}
+.manual-event-lane:hover .manual-event-lane-label[data-rest]:not([data-rest=""])::after{content:" · " attr(data-rest);font-weight:400;color:var(--muted)}
+.manual-event-lane:hover .manual-event-lane-label{z-index:3;background:var(--paper);box-shadow:0 1px 6px #0002}
+.manual-events-stack:has(.manual-event-lane:hover) .manual-event-lane:not(:hover){opacity:.35}
+.manual-event-lane{transition:opacity .15s}
+.lane-playhead{position:absolute;top:0;width:2px;background:var(--accent);z-index:5;pointer-events:none;transform:translateX(-1px);box-shadow:0 0 0 1px var(--paper)}
+.lane-playhead[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.manual-event-lane{transition:none}}
+.manual-event-lane-label.at-end{left:auto;right:6px}
