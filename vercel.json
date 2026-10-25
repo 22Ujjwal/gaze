@@ -3,6 +3,12 @@
   "framework": null,
   "buildCommand": "node web/build.mjs",
   "outputDirectory": "web/dist",
-  "functions": { "api/handler.py": { "maxDuration": 300, "includeFiles": "scripts/**" } },
+  "functions": {
+    "api/handler.py": {
+      "maxDuration": 300,
+      "includeFiles": "scripts/**",
+      "excludeFiles": "{web/**,live/**,node_modules/**,tests/**,docs/**}"
+    }
+  },
   "rewrites": [{ "source": "/api/hosted/:path*", "destination": "/api/handler" }]
 }
