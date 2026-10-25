@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "saved_whole_video_analysis",
+  "source": {
+    "title": "The Pitt — S01E04 · 10:00 A.M.",
+    "duration_seconds": 2982.56,
+    "sha256": "44cd6f649a6d6844292d2ae2722c2d2d863a46e69a55f31c156e770c0b7f8e41",
+    "published": false
+  },
+  "model": "gemini-4-argon",
+  "analysis_mode": "whole_video_static",
+  "clinical_data_supplied": false,
+  "events": [
+    {"start_seconds": 11, "end_seconds": 67, "short_title": "Ambulance discussion", "title": "Ambulance theft discussion", "tags": ["staff interaction", "ambulance bay"], "summary": "Hospital staff and paramedics discuss a stolen ambulance near the entrance while other staff gather nearby."},
+    {"start_seconds": 150, "end_seconds": 384, "short_title": "Palliative extubation", "title": "Palliative extubation of an elderly patient", "tags": ["airway", "family conversation"], "summary": "A senior physician explains comfort-focused extubation to the patient’s adult children, removes the airway tube, and provides supportive care."},
+    {"start_seconds": 385, "end_seconds": 556, "short_title": "Patient examination", "title": "Young patient examination and resident feedback", "tags": ["exam", "communication"], "summary": "Two physicians examine a young woman and later discuss how empathy and phrasing affected the encounter."},
+    {"start_seconds": 556, "end_seconds": 573, "short_title": "Ear irrigation", "title": "Ear canal irrigation", "tags": ["procedure", "wheelchair"], "summary": "A physician irrigates a seated patient’s ear canal and an insect appears in the collection basin."},
+    {"start_seconds": 599, "end_seconds": 719, "short_title": "Chest trauma", "title": "Initial trauma care for chest injury", "tags": ["trauma", "ultrasound"], "summary": "A trauma team evaluates a man with visible chest injury, performs ultrasound, and administers an ultrasound-guided chest-wall block."},
+    {"start_seconds": 720, "end_seconds": 894, "short_title": "Comfort care", "title": "Airway suctioning and physician reaction", "tags": ["comfort care", "staff wellbeing"], "summary": "The physician returns to manage airway secretions, then steps away and becomes visibly emotional before composing himself."},
+    {"start_seconds": 994, "end_seconds": 2326, "short_title": "Laceration repair", "title": "Forearm laceration repair", "tags": ["suturing", "documentation"], "summary": "Across several scenes, a physician supervises a medical student as she anesthetizes, sutures, dresses, and documents a forearm wound."},
+    {"start_seconds": 1049, "end_seconds": 1491, "short_title": "BiPAP complication", "title": "Respiratory complication and decompression", "tags": ["respiratory", "urgent procedure"], "summary": "A chest-trauma patient deteriorates after positive-pressure support. A physician performs urgent decompression and places a catheter."},
+    {"start_seconds": 1096, "end_seconds": 1385, "short_title": "Infant examination", "title": "Infant examination and hair tourniquet", "tags": ["pediatrics", "diagnostic exam"], "summary": "Clinicians evaluate a crying infant, inspect the feet, and identify a swollen toe caused by a hair tourniquet."},
+    {"start_seconds": 1386, "end_seconds": 1857, "short_title": "Agitated patient", "title": "Restraint and sedation of an agitated patient", "tags": ["team response", "sedation"], "summary": "Staff coordinate a controlled restraint so a medical student can administer an intramuscular sedative injection."},
+    {"start_seconds": 2031, "end_seconds": 2488, "short_title": "Adolescent evaluation", "title": "Adolescent reproductive-health evaluation", "tags": ["ultrasound", "consultation"], "summary": "A physician reviews an adolescent patient’s history and later performs an abdominal ultrasound during the planned evaluation."},
+    {"start_seconds": 2327, "end_seconds": 2674, "short_title": "Abdominal pain", "title": "Pediatric abdominal-pain evaluation", "tags": ["pediatrics", "exam"], "summary": "Two physicians assess a young patient with prolonged abdominal pain and explain a structural finding that can be addressed surgically."},
+    {"start_seconds": 2703, "end_seconds": 2892, "short_title": "Closing emergencies", "title": "End-of-life confirmation and waiting-room emergency", "tags": ["end of life", "emergency response"], "summary": "The physician confirms the elderly patient’s death with family present. Soon afterward, a person in the waiting room collapses and staff mobilize."}
+  ],
+  "report": {
+    "markdown": "## Summary\n\nThis edited fictional drama episode follows multiple concurrent emergency-department storylines. The saved analysis identifies end-of-life care, patient examinations, trauma treatment, minor procedures, pediatric evaluations, staff supervision, and an emergency in the waiting room.\n\n## Evidence boundaries\n\n- The footage is scripted television, not an authentic clinical record.\n- Visible props, monitors, images, medications, and doses cannot be treated as verified medical data.\n- Several diagnostic results are discussed without the underlying images being shown clearly.\n- Outcomes for patients still in the department at the end of the episode are not established by this recording.\n\n## Run notes\n\nThe model inspected the complete **00:00–49:42.56** source in one bounded static-video request. It returned a concise chronology with timestamped observations. The public page contains only the reviewed text fixture and provenance; the local source video is not published."
+  },
+  "run": {
+    "status": "completed",
+    "prompt_tokens": 313418,
+    "output_tokens": 2673,
+    "total_tokens": 316091,
+    "remote_cleanup": "deletion_accepted",
+    "finished_at_utc": "2026-10-25T20:28:39Z"
+  }
+}

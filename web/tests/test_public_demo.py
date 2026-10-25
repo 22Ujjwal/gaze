@@ -11,6 +11,24 @@ WEB = Path(__file__).resolve().parents[1]
 class PublicDemoTest(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((WEB / "demo.json").read_text())
+        self.whole_video = json.loads((WEB / "tracer" / "whole-video.json").read_text())
+
+    def test_whole_video_fixture_is_bounded_and_never_publishes_media(self):
+        data = self.whole_video
+        self.assertEqual(data["kind"], "saved_whole_video_analysis")
+        self.assertFalse(data["source"]["published"])
+        self.assertEqual(data["run"]["status"], "completed")
+        self.assertEqual(data["run"]["prompt_tokens"] + data["run"]["output_tokens"],
+                         data["run"]["total_tokens"])
+        self.assertEqual(data["run"]["remote_cleanup"], "deletion_accepted")
+        self.assertTrue(data["events"])
+        for event in data["events"]:
+            self.assertGreaterEqual(event["start_seconds"], 0)
+            self.assertGreater(event["end_seconds"], event["start_seconds"])
+            self.assertLessEqual(event["end_seconds"], data["source"]["duration_seconds"])
+        page = (WEB / "tracer" / "index.html").read_text()
+        self.assertIn("Local video not published", page)
+        self.assertNotIn("<video", page)
 
     def test_usage_reconciles_and_missing_cost_stays_unknown(self):
         run = self.data["tracer_run"]
@@ -74,7 +92,7 @@ class PublicDemoTest(unittest.TestCase):
                     "analyze/index.html", "analyze/styles.css", "analyze/app.js",
                     "features/index.html", "features/app.js", "features/features.json", "sources/index.html",
                     "tracer/index.html", "tracer/styles.css", "tracer/app.js", "tracer/source-time.mjs",
-                    "tracer/timeline.mjs", "tracer/demo.json", "tracer/provenance.json", "tracer/LICENSE.txt",
+                    "tracer/timeline.mjs", "tracer/demo.json", "tracer/whole-video.json", "tracer/provenance.json", "tracer/LICENSE.txt",
                     "documentary/index.html", "documentary/styles.css", "documentary/app.js",
                     "documentary/model.mjs", "documentary/events.mjs", "documentary/provenance.json", "documentary/analysis.json",
                     "assets/state.mjs", "assets/marked.esm.js", "assets/purify.es.mjs",

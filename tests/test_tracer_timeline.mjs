@@ -8,7 +8,17 @@ import { binAt, elapsed } from '../web/tracer/source-time.mjs';
 const require = createRequire(new URL('../live/package.json', import.meta.url));
 const { JSDOM } = require('jsdom');
 const data = JSON.parse(readFileSync(new URL('../web/tracer/demo.json', import.meta.url)));
-const html = readFileSync(new URL('../web/tracer/index.html', import.meta.url), 'utf8');
+// The published page now presents a whole-video event timeline. Keep a small,
+// purpose-built DOM here to regression-test the reusable legacy heatmap module.
+const html = `<!doctype html><html><body>
+  <div id="minuteCaption"><span id="minuteCaptionText"></span></div>
+  <div id="zoomableRegion"><div id="activityHeatmap"><canvas id="heatmapCanvas"></canvas></div>
+    <div id="timeline"><div id="timelineProgress"></div><div id="timelineMarker"></div></div></div>
+  <div id="heatmapLegend"></div><div id="heatmapHover"></div>
+  <span id="startLabel"></span><span id="endLabel"></span><span id="zoomLabel"></span>
+  <button id="zoomIn"></button><button id="zoomOut"></button><button id="zoomResetBtn"></button>
+  <input id="sourceSeek" type="range" min="0" max="218.87" step="0.01">
+</body></html>`;
 
 function mount() {
   const dom = new JSDOM(html, { url: 'https://example.test/tracer/', pretendToBeVisual: true });

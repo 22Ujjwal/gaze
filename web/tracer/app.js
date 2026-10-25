@@ -1,144 +1,96 @@
 import { renderAnalysis } from '../assets/state.mjs';
-import { createTracerTimeline } from './timeline.mjs';
 import { elapsed } from './source-time.mjs';
 
 const byId = id => document.getElementById(id);
-let player = null;
-let playerReady = false;
-let timeline = null;
 let data = null;
 
-function embedUrl(seconds = 0) {
-  const url = new URL(`https://www.youtube-nocookie.com/embed/${data.source.youtube_id}`);
-  url.searchParams.set('enablejsapi', '1');
-  url.searchParams.set('rel', '0');
-  url.searchParams.set('origin', window.location.origin);
-  if (seconds > 0) url.searchParams.set('start', Math.floor(seconds));
-  return url.href;
+function eventAt(seconds) {
+  const position = Math.max(0, Math.min(data.source.duration_seconds, seconds));
+  const containing = data.events.findIndex(event => position >= event.start_seconds && position < event.end_seconds);
+  if (containing !== -1) return containing;
+  let nearest = 0;
+  for (const [index, event] of data.events.entries()) {
+    if (event.start_seconds <= position) nearest = index;
+  }
+  return nearest;
 }
 
 function showPosition(seconds) {
-  if (!timeline || !Number.isFinite(seconds)) return;
-  const position = Math.max(0, Math.min(data.source.duration_seconds, seconds));
-  const { index, report } = timeline.setPosition(position);
-  const bin = data.bins[index];
+  if (!data) return;
+  const position = Math.max(0, Math.min(data.source.duration_seconds, Number(seconds) || 0));
+  const index = eventAt(position);
+  const event = data.events[index];
+  byId('sourceSeek').value = String(position);
   byId('selectedTime').value = elapsed(position);
-  byId('selectedRange').textContent = `${elapsed(bin.start_seconds)}–${elapsed(bin.end_seconds)}`;
-  byId('sourceLink').href = `${data.source.url}&t=${Math.floor(position)}s`;
-  for (const [buttonIndex, button] of [...byId('binButtons').children].entries()) {
-    button.setAttribute('aria-pressed', String(buttonIndex === index));
-  }
-  const actions = data.activity_labels.filter((_, actionIndex) => bin.bits[actionIndex]);
-  byId('selectedActions').replaceChildren(...actions.map(label => {
+  byId('timelineProgress').style.width = `${position / data.source.duration_seconds * 100}%`;
+  byId('timelineMarker').style.left = `${position / data.source.duration_seconds * 100}%`;
+  byId('selectedRange').textContent = `${elapsed(event.start_seconds)}–${elapsed(event.end_seconds)}`;
+  byId('captionHeading').textContent = event.title;
+  byId('minuteCaptionText').textContent = event.summary;
+  byId('selectedActions').replaceChildren(...event.tags.map(label => {
     const tag = document.createElement('span');
     tag.className = 'pill';
-    tag.textContent = label.replace(/_/g, ' ');
+    tag.textContent = label;
     return tag;
   }));
-  byId('reportCoverage').textContent = report
-    ? `${elapsed(data.report.start_seconds)}–${elapsed(data.report.end_seconds)}`
-    : 'No saved report for this interval';
-}
-
-function seek(seconds) {
-  showPosition(seconds);
-  if (playerReady) {
-    player.seekTo(Math.min(seconds, data.source.duration_seconds), true);
-    player.playVideo();
-  } else {
-    // Standard embed start parameter still works when the IFrame API is blocked.
-    // It does not copy the source file to this host or call the model.
-    byId('sourcePlayer').src = embedUrl(seconds);
+  for (const [buttonIndex, button] of [...byId('eventButtons').children].entries()) {
+    button.setAttribute('aria-pressed', String(buttonIndex === index));
   }
 }
 
-function renderIntervals() {
-  byId('binButtons').replaceChildren(...data.bins.map((bin, index) => {
+function renderEvents() {
+  byId('eventButtons').replaceChildren(...data.events.map((event, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.style.flexGrow = bin.duration_seconds;
     button.setAttribute('aria-pressed', String(index === 0));
-    button.textContent = `${elapsed(bin.start_seconds)}–${elapsed(bin.end_seconds)}`;
-    button.addEventListener('click', () => seek(bin.start_seconds));
+    const time = document.createElement('span');
+    time.textContent = elapsed(event.start_seconds);
+    const title = document.createElement('strong');
+    title.textContent = event.short_title;
+    button.append(time, title);
+    button.addEventListener('click', () => showPosition(event.start_seconds));
     return button;
   }));
-  const table = byId('activityTable');
-  const header = document.createElement('tr');
-  const first = document.createElement('th');
-  first.scope = 'col';
-  first.textContent = 'TRACER action label';
-  header.append(first);
-  for (const bin of data.bins) {
-    const cell = document.createElement('th');
-    cell.scope = 'col';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = `${elapsed(bin.start_seconds)}–${elapsed(bin.end_seconds)}`;
-    button.setAttribute('aria-label', `Play source interval ${button.textContent}`);
-    button.addEventListener('click', () => seek(bin.start_seconds));
-    cell.append(button);
-    header.append(cell);
-  }
-  table.tHead.replaceChildren(header);
-  table.tBodies[0].replaceChildren(...data.activity_labels.map((label, index) => {
-    const row = document.createElement('tr');
-    const title = document.createElement('th');
-    title.scope = 'row';
-    title.textContent = label.replace(/_/g, ' ');
-    row.append(title);
-    for (const bin of data.bins) {
-      const cell = document.createElement('td');
-      cell.textContent = String(bin.bits[index]);
-      row.append(cell);
-    }
-    return row;
-  }));
 }
 
-function connectSourcePlayer() {
-  byId('sourcePlayer').src = embedUrl();
-  window.onYouTubeIframeAPIReady = () => {
-    player = new window.YT.Player('sourcePlayer', {
-      events: {
-        onReady() {
-          playerReady = true;
-          byId('playbackState').textContent = 'Official source · playback follows timeline';
-        },
-        onError() {
-          playerReady = false;
-          byId('playbackState').textContent = 'Playback unavailable here — open source on YouTube';
-        },
-      },
-    });
-  };
-  const script = document.createElement('script');
-  script.src = 'https://www.youtube.com/iframe_api';
-  script.onerror = () => { byId('playbackState').textContent = 'Embedded source · automatic position sync unavailable'; };
-  document.head.append(script);
-  window.setInterval(() => {
-    if (playerReady && typeof player.getCurrentTime === 'function' && player.getPlayerState() === 1) {
-      showPosition(player.getCurrentTime());
-    }
-  }, 500);
+function hydratePage() {
+  const duration = elapsed(data.source.duration_seconds);
+  byId('recordingTitle').textContent = data.source.title;
+  byId('recordingMeta').textContent = `Fictional footage · ${duration}`;
+  byId('timelineTitle').textContent = data.source.title;
+  byId('coverage').textContent = `00:00–${duration}`;
+  byId('endLabel').textContent = duration;
+  byId('sourceSeek').max = String(data.source.duration_seconds);
+  byId('reportCoverage').textContent = `00:00–${duration}`;
+  byId('sourceHash').textContent = data.source.sha256;
+  byId('modelName').textContent = data.model;
+  byId('tokenCount').textContent = data.run.total_tokens.toLocaleString();
+  renderEvents();
+  renderAnalysis(byId('reportBody'), data.report.markdown, {
+    durationSeconds: data.source.duration_seconds,
+    onTimestamp: showPosition,
+  });
+  showPosition(0);
 }
 
 async function init() {
   try {
-    const response = await fetch('./demo.json');
+    const response = await fetch('./whole-video.json');
     if (!response.ok) throw new Error('Saved recording unavailable');
     data = await response.json();
-    if (data.kind !== 'saved_fictional_tracer_recording' || data.source.youtube_id !== 'FUBVuvstPCs') throw new Error('Unexpected public fixture');
-    timeline = createTracerTimeline({ data, onSeek: seek });
-    renderIntervals();
-    renderAnalysis(byId('reportBody'), data.report.markdown, {
-      durationSeconds: data.source.duration_seconds, onTimestamp: seek,
+    if (data.kind !== 'saved_whole_video_analysis' || !Array.isArray(data.events) || !data.events.length) {
+      throw new Error('Unexpected public fixture');
+    }
+    hydratePage();
+    byId('sourceSeek').addEventListener('input', event => showPosition(event.target.value));
+    byId('timeline').addEventListener('click', event => {
+      const rect = event.currentTarget.getBoundingClientRect();
+      showPosition((event.clientX - rect.left) / rect.width * data.source.duration_seconds);
     });
-    showPosition(0);
-    connectSourcePlayer();
   } catch (error) {
     byId('loadError').hidden = false;
     byId('minuteCaptionText').textContent = 'Saved observations could not be loaded.';
-    console.error('TRACER recording initialization failed:', error);
+    console.error('Saved recording initialization failed:', error);
   }
 }
 
