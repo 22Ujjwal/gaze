@@ -28,6 +28,7 @@ from imageio_ffmpeg import get_ffmpeg_exe
 from werkzeug.exceptions import HTTPException
 
 from scripts.hosted_storage import BlobStore
+from scripts.hosted_request_cache import RequestCachedStore
 from scripts.hosted_workflow import Workflow
 from scripts import hosted_media
 from scripts.agentic_video import (create_client, create_video_interaction,
@@ -71,7 +72,7 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
                       ACCESS=os.environ.get("ARGON_DEMO_ACCESS_CODE", ""),
                       ORIGIN=os.environ.get("ARGON_ALLOWED_ORIGIN", "https://argon-hospital.vercel.app"))
     app.config.update(config or {})
-    storage = store or BlobStore()
+    storage = RequestCachedStore(store or BlobStore())
     inspect = inspector or (lambda path: inspect_media(get_ffmpeg_exe(), path))
     media = workflow_media or hosted_media
 

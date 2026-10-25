@@ -6,7 +6,6 @@ run concurrently, while one authenticated HTTP request advances state at a time.
 """
 from __future__ import annotations
 
-import base64
 import hashlib
 import json
 from pathlib import Path
@@ -16,10 +15,10 @@ import time
 from google.genai import types
 
 from scripts import hosted_media
-from scripts.agentic_video import interaction_request, normalize_interaction, get_video_interaction
-from scripts.analyze_full_video import MODEL, CONTEXT_TOKENS
+from scripts.agentic_video import interaction_request, normalize_interaction, get_video_interaction, safe_payload
+from scripts.analyze_full_video import MODEL, CONTEXT_TOKENS, _error
 from scripts.documentary_analysis import DocumentaryAnalysis, Event, validate_analysis
-from scripts.case_inspection import crop_prompt, CropAnalysis
+from scripts.case_inspection import crop_prompt, CropAnalysis, normalize_frame_coordinates
 from scripts.export_case_inspection import usage
 
 MAX_ACTIVE = 2
@@ -39,6 +38,21 @@ def pure_helpers():
 def error(exc):
     code = getattr(exc, 'status_code', None) or getattr(exc, 'code', None)
     return {'class': type(exc).__name__, 'status': code if type(code) is int else None}
+
+
+def image_result(response):
+    """Preserve the GenerateContent response using the common stage envelope."""
+    payload = safe_payload(response)
+    token_usage = dict(payload.get('usage_metadata') or {})
+    if 'total_token_count' in token_usage:
+        token_usage['total_tokens'] = token_usage['total_token_count']
+    candidates = payload.get('candidates') or []
+    finished = bool(candidates) and all(row.get('finish_reason') == 'STOP' for row in candidates)
+    text = response.text or ''
+    return {'status': 'completed' if finished and text else 'incomplete',
+            'model_returned': payload.get('model_version'), 'output_text': text,
+            'usage': token_usage, 'navigation_calls': 0, 'navigation_results': 0,
+            'api_route': 'generate_content', 'provider_response': payload}
 
 
 def whole_prompt(duration, focus=None):
@@ -158,13 +172,15 @@ class Workflow:
     def initialize(self):
         if not self.root_read('upload') or self.root_read('terminal'):
             return
-        self.write('protocol', {'version': 1, 'max_active': MAX_ACTIVE, 'max_clips': MAX_CLIPS,
+        self.write('protocol', {'version': 2, 'max_active': MAX_ACTIVE, 'max_clips': MAX_CLIPS,
             'max_frames_per_clip': MAX_FRAMES, 'max_crops_per_clip': MAX_CROPS,
             'selection': 'first_visible_nontransition_event_per_source_quarter_v1',
             'question_blind': not bool(self.meta.get('question')),
             'focus_scope': 'whole_video_only; clip/frame/crop prompts remain independent',
             'study_scope': 'exploratory_upload; not a frozen benchmark arm', 'advancement': 'authenticated_poll_requests',
             'thinking_level': 'high', 'image_resolution': 'high',
+            'video_api': 'background_interactions', 'image_api': 'generate_content',
+            'image_execution': 'one synchronous request per HTTP advance; 60-second timeout; no retry',
             'output_limit': {'whole_video': 16384, 'clip': 16384, 'frames': 8192, 'crop': 8192}})
         self.write('tasks/whole', {'id': 'whole', 'kind': 'whole_video'})
 
@@ -314,17 +330,20 @@ class Workflow:
                 data = self.store.read_range(asset['blob_path'], 0, asset['size_bytes']-1)
                 if hashlib.sha256(data).hexdigest() != asset['sha256']:
                     raise ValueError('Saved image hash mismatch.')
-                inputs.append({'type': 'image', 'data': base64.b64encode(data).decode(), 'mime_type': 'image/png', 'resolution': 'high'})
+                inputs.append({'type': 'image', 'artifact_id': artifact_id, 'sha256': asset['sha256'],
+                               'mime_type': 'image/png', 'resolution': 'high'})
                 parts.append(types.Part.from_bytes(data=data, mime_type='image/png'))
             inputs.append({'type': 'text', 'text': prompt})
             parts.append(types.Part(text=prompt))
-            request = {'model': MODEL, 'background': True, 'store': True, 'input': inputs,
+            # Argon's agent backend rejects image input. The same Argon model's
+            # GenerateContent route accepts images; do not resubmit to Interactions.
+            request = {'model': MODEL, 'api_route': 'generate_content', 'input': inputs,
                        'generation_config': {'max_output_tokens': 8192, 'thinking_level': 'high'}}
         return request, parts
 
     def _submit(self, task):
         task_id = task['id']
-        received, returned_id, submitted = False, None, False
+        received, returned_id, submitted, returned_result = False, None, False, None
         try:
             request, parts = self._request(task)
             if request is None:
@@ -339,19 +358,39 @@ class Workflow:
                 return
             # Save prompt/config, never inline image bytes or private provider URIs in API views.
             prompt = request['input'][-1]['text']
+            route = request.get('api_route', 'interactions')
+            settings = {**request['generation_config'], 'api_route': route}
+            if route == 'generate_content':
+                settings.update(media_resolution='high', automatic_continuation=False, timeout_seconds=60)
             self.save(task_id, 'request', {'prompt': prompt, 'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest(),
-                                         'generation_config': request['generation_config'], 'model': MODEL})
+                                         'generation_config': settings, 'model': MODEL,
+                                         'images': [row for row in request['input'] if row['type'] == 'image']})
             if not self.save(task_id, 'submission-claim', {'at': time.time()}):
                 return
             submitted = True
+            if route == 'generate_content':
+                response = self.client.models.generate_content(model=MODEL,
+                    contents=[types.Content(role='user', parts=parts)],
+                    config=types.GenerateContentConfig(max_output_tokens=8192,
+                        thinking_config=types.ThinkingConfig(thinking_level='high'),
+                        media_resolution=types.MediaResolution.MEDIA_RESOLUTION_HIGH,
+                        automatic_continuation=False, response_mime_type='application/json',
+                        http_options=types.HttpOptions(timeout=60_000, retry_options=types.HttpRetryOptions(attempts=1))))
+                received = True
+                returned_result = image_result(response)
+                self._record_result(task, returned_result)
+                return
             result = self.client.interactions.create(**request, timeout=60)
             received, returned_id = True, result.id
             if not returned_id or not self.save(task_id, 'interaction', {'id': returned_id, 'at': time.time()}):
                 raise ValueError('Could not persist provider interaction.')
         except Exception as exc:
             definitive = not received and error(exc)['status'] in {400, 401, 403, 404, 422, 429}
+            # Actionable sanitized provider details stay private, not in API views.
+            self.save(task_id, 'provider-error', _error(exc))
             if submitted and not definitive:
-                self.save(task_id, 'attention', {'error': error(exc), 'returned_interaction_id': returned_id})
+                self.save(task_id, 'attention', {'error': error(exc), 'returned_interaction_id': returned_id,
+                                               'returned_provider_result': returned_result})
             else:
                 self.save(task_id, 'final', {'status': 'failed', 'error': error(exc)})
 
@@ -378,6 +417,7 @@ class Workflow:
                     parsed = pure_helpers().validate_clip(raw, task['end_seconds']-task['start_seconds'], max_frames=MAX_FRAMES)
                 elif task['kind'] == 'frames':
                     parsed = pure_helpers().validate_frames(raw, len(task['times']))
+                    final['format_repairs'] = normalize_frame_coordinates(raw)[1]
                 else:
                     parsed = CropAnalysis.model_validate_json(raw).model_dump(mode='json')
                 final['parsed'] = parsed
@@ -425,6 +465,7 @@ class Workflow:
                 'usage': final.get('usage'), 'error': final.get('error'), 'model_returned': final.get('model_returned'),
                 'format_repairs': final.get('format_repairs'),
                 'prompt': request.get('prompt'), 'settings': request.get('generation_config'), 'token_preflight': self.task(task['id'], 'tokens'),
+                'image_inputs': request.get('images') or None,
                 'navigation_calls': final.get('navigation_calls'), 'navigation_results': final.get('navigation_results'),
             }.items() if value is not None})
         for asset in self.artifacts():

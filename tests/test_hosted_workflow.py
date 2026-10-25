@@ -1,10 +1,10 @@
 """No-provider tests for persisted dependency scheduling and private evidence."""
 import hashlib
 import json
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from google.genai import types
 
 from api.handler import create_app
 from scripts.hosted_workflow import select_clips
@@ -72,9 +72,10 @@ class Media:
 class Provider:
     def __init__(self):
         self.calls, self.running, self.max_running, self.deleted, self.uploads = {}, set(), 0, [], 0
+        self.image_attempts = 0
         self.fail_kind, self.no_crop, self.invalid_index = None, False, False
         self.files = SimpleNamespace(upload=self.upload,get=lambda **_:SimpleNamespace(state='ACTIVE',uri='https://generativelanguage.googleapis.com/files/test'),delete=self.file_delete)
-        self.models = SimpleNamespace(count_tokens=lambda **_:SimpleNamespace(total_tokens=25))
+        self.models = SimpleNamespace(count_tokens=lambda **_:SimpleNamespace(total_tokens=25), generate_content=self.generate)
         self.interactions = SimpleNamespace(create=self.create,get=self.get,delete=self.delete,cancel=self.cancel)
 
     def upload(self, **_):
@@ -86,6 +87,7 @@ class Provider:
         kind = ('whole_video' if 'Inspect this entire recording' in prompt else
                 'clip' if 'Inspect the entire supplied' in prompt else
                 'frames' if 'actual decoded video frames independently' in prompt else 'crop')
+        assert kind in {'whole_video', 'clip'}, 'Argon Interactions rejects images'
         assert request['generation_config']['thinking_level'] == 'high'
         assert request['generation_config']['max_output_tokens'] == (16384 if kind in ('whole_video','clip') else 8192)
         assert request['background'] is True and request['store'] is True
@@ -96,6 +98,29 @@ class Provider:
         self.running.add(number)
         self.max_running = max(self.max_running,len(self.running))
         return SimpleNamespace(id=number)
+
+    def generate(self, *, model, contents, config):
+        self.image_attempts += 1
+        prompt = contents[0].parts[-1].text
+        kind = 'frames' if 'actual decoded video frames independently' in prompt else 'crop'
+        assert model == 'gemini-4-argon'
+        assert config.thinking_config.thinking_level == 'HIGH'
+        assert config.media_resolution == 'MEDIA_RESOLUTION_HIGH'
+        assert config.max_output_tokens == 8192 and config.automatic_continuation is False
+        assert config.http_options.timeout == 60000 and config.http_options.retry_options.attempts == 1
+        assert config.response_mime_type == 'application/json'
+        assert all(part.inline_data is not None for part in contents[0].parts[:-1])
+        if kind == self.fail_kind:
+            raise TimeoutError('Secret provider URL should never leave server')
+        data = frame_result(not self.no_crop) if kind == 'frames' else {
+            'visible_description':'Hand detail.','added_visible_detail':['Visible fingers.'],
+            'not_established':['Motion.'],'same_frame_consistency':'Same source frame.'}
+        self.calls[f'image-{len(self.calls)}'] = (kind, {'input':[{'type':'text','text':prompt}]})
+        self.max_running = max(self.max_running, len(self.running)+1)
+        return types.GenerateContentResponse(model_version=model,
+            candidates=[types.Candidate(finish_reason='STOP', content=types.Content(role='model',
+                parts=[types.Part(text=json.dumps(data))]))],
+            usage_metadata=types.GenerateContentResponseUsageMetadata(total_token_count=100))
 
     def get(self, id, **_):
         kind,_ = self.calls[id]
@@ -159,7 +184,7 @@ def test_full_graph_parallelism_usage_and_source_retention(setup_flow):
     assert result['progress']=={'completed_tasks':13,'total_tasks':13,'active_tasks':0,'max_active_tasks':2}
     assert result['usage']=={'reported_total_tokens':1300,'generation_attempts':13,'usage_complete':True,'invoice_cost':None}
     assert len(result['artifacts'])==12 and result['media_retained']
-    assert len(provider.deleted)==18  # 13 interactions +5videoFiles
+    assert len(provider.deleted)==10  # Five video Interactions +five video Files; images are synchronous.
     assert job['upload_path'] in store.files
     assert 'PRIVATE_SIGNATURE' not in json.dumps(result)
     assert 'generativelanguage.googleapis' not in json.dumps(result)
@@ -456,3 +481,69 @@ def test_completed_parent_is_preparing_until_children_or_terminal_are_persisted(
         if result['released']:
             break
     assert result['released'] and result['status']=='completed'
+
+
+def test_image_route_records_hashes_usage_and_no_interaction_resource(setup_flow):
+    _,_,_,store,provider,job=setup_flow
+    result=finish(setup_flow)
+    images=[task for task in result['tasks'] if task['kind'] in {'frames','crop'}]
+    assert len(images)==8 and provider.image_attempts==8
+    assert result['protocol']['video_api']=='background_interactions'
+    assert result['protocol']['image_api']=='generate_content'
+    for task in images:
+        assert task['settings']['api_route']=='generate_content'
+        assert task['settings']['automatic_continuation'] is False
+        assert task['usage']['total_tokens']==100
+        assert all(len(row['sha256'])==64 and 'data' not in row for row in task['image_inputs'])
+        path=f"hosted/jobs/{job['job_id']}/workflow/state/{task['id']}/"
+        assert store.get(path+'interaction.json') is None
+        saved=store.get(path+'provider-result.json')
+        assert saved['provider_response']['usage_metadata']['total_token_count']==100
+        assert saved['model_returned']=='gemini-4-argon'
+
+
+def test_unknown_image_request_is_not_retried_or_released(setup_flow):
+    _,_,call,store,provider,job=setup_flow
+    provider.fail_kind='frames'
+    result=finish(setup_flow)
+    assert result['recovery_required'] and not result['released']
+    assert provider.image_attempts==1
+    for _ in range(3):
+        assert job_call(call,job).json['recovery_required']
+    assert provider.image_attempts==1 and provider.deleted==[]
+    assert job_call(call,job,'DELETE').status_code==409
+    assert job['upload_path'] in store.files
+
+
+def test_image_response_then_persistence_failure_retains_response_without_retry(setup_flow):
+    _,_,call,store,provider,job=setup_flow
+    original=store.create
+    class PersistenceDenied(Exception):
+        status_code=403
+    def deny_response(path,value):
+        if path.endswith('/state/frames-clip-001/provider-result.json'):
+            raise PersistenceDenied('private storage path')
+        return original(path,value)
+    store.create=deny_response
+    result=finish(setup_flow)
+    assert result['recovery_required'] and not result['released']
+    saved=store.get(f"hosted/jobs/{job['job_id']}/workflow/state/frames-clip-001/attention.json")
+    assert saved['returned_provider_result']['usage']['total_tokens']==100
+    assert saved['returned_provider_result']['status']=='completed'
+    store.create=original
+    for _ in range(3):
+        assert job_call(call,job).json['recovery_required']
+    assert provider.image_attempts==1 and provider.deleted==[]
+    assert 'returned_provider_result' not in json.dumps(result)
+
+
+def test_incomplete_generate_content_retains_reported_usage():
+    from scripts.hosted_workflow import image_result
+    response=types.GenerateContentResponse(model_version='gemini-4-argon',
+        candidates=[types.Candidate(finish_reason='MAX_TOKENS',
+            content=types.Content(parts=[types.Part(text='{"frames":')]))],
+        usage_metadata=types.GenerateContentResponseUsageMetadata(total_token_count=250))
+    result=image_result(response)
+    assert result['status']=='incomplete' and result['usage']['total_tokens']==250
+    assert result['output_text']=='{"frames":'
+    assert result['provider_response']['candidates'][0]['finish_reason']=='MAX_TOKENS'
