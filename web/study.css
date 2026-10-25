@@ -548,3 +548,4 @@ summary .t{font-size:15px}
 details>summary>.t.t{font-size:15px;letter-spacing:0;text-transform:none}
 .local-source-card+.video-footer{margin-top:8px}
 .demo-note .pill{white-space:normal;line-height:1.35;padding:6px 12px}
+details.feature-check>summary>.t.t{font-size:13px}
