@@ -1,4 +1,4 @@
-/* Adapter styles use the existing Argon Hospital tokens and page chrome. */
+/* Adapter styles use the existing Gaze tokens and page chrome. */
 .tracer-intro { display: flex; gap: 48px; align-items: center; justify-content: space-between; padding: 48px 0 36px; }
 .tracer-intro h1 { font-size: clamp(30px, 3.5vw, 48px); letter-spacing: -1.6px; margin: 14px 0; }
 .tracer-intro > div > p:last-child { color: var(--muted); max-width: 530px; }
