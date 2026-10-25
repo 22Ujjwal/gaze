@@ -456,3 +456,16 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 /* Documentary table: short storyline label, uncertainty on its own amber line. */
 .manual-events-table .source-cell{white-space:nowrap;font-weight:600;width:1%}
 .row-uncertainty{display:block;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--caution-bg);color:var(--caution-ink);font-size:12.5px}
+
+/* Step 11: one disclosure pattern for long content ("fold"). */
+.fold{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--paper)}
+.fold>summary{cursor:pointer;list-style:none;padding:14px 20px;font-weight:600;font-size:15px;display:flex;gap:12px;align-items:baseline}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary span{font-weight:400;font-size:13px;color:var(--muted);margin-right:auto}
+.fold>summary::after{content:"+";font:400 18px/1 var(--mono);color:var(--muted);margin-left:auto}
+.fold[open]>summary::after{content:"–"}
+.fold>summary:hover{background:var(--sage);border-radius:12px}
+.fold[open]>summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.fold>*:not(summary){margin-left:20px;margin-right:20px}
+.fold>*:last-child{margin-bottom:20px}
+.fold>summary+*{margin-top:16px}
