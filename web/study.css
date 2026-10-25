@@ -355,3 +355,33 @@ input::placeholder, textarea::placeholder { color: #6e6967; }
   .manual-events-table td:nth-child(3)::before { content: "End  "; color: var(--muted); font-family: var(--sans, inherit); }
   .manual-events-table td:nth-child(4) { grid-column: 1 / -1; margin-top: 8px; font-size: 14px; line-height: 1.6; }
 }
+
+/* Step 5: Sources page structure — grouped, candidates collapsed. Revert: delete this block + sources/index.html change. */
+.group-title{font-size:13px;font-weight:600;letter-spacing:0;color:var(--ink);margin:36px 0 12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.group-title span{font-weight:400;color:var(--muted)}
+.source-group{display:grid;gap:10px}
+.source-row{background:var(--paper);border:1px solid var(--line);border-radius:12px;transition:border-color .15s,background .15s}
+.source-row:hover,.source-row[open]{border-color:var(--line-strong)}
+.source-row>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:130px 1fr auto 20px;gap:20px;align-items:center;padding:16px 22px}
+.source-row>summary::-webkit-details-marker{display:none}
+.source-row>summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--muted);text-align:center}
+.source-row[open]>summary::after{content:"–"}
+.source-row .source-duration{font-size:20px;margin:0}
+.source-row .row-main{display:grid;gap:2px}
+.source-row .row-main strong{font-size:16px;font-weight:600}
+.state-chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.row-body{padding:0 22px 20px 172px}
+.row-body p{margin:8px 0}
+.source-notes{padding:0;background:var(--sage)}
+.source-notes>summary{cursor:pointer;padding:16px 22px;font-weight:600;font-size:15px}
+.source-notes>p{padding:0 22px}
+.source-notes[open]{padding-bottom:12px}
+@media (max-width:760px){
+  .source-row>summary{grid-template-columns:1fr 20px;gap:6px 12px;padding:14px 16px}
+  .source-row .source-duration{grid-column:1}
+  .source-row .row-main{grid-column:1}
+  .state-chip{grid-column:1;justify-self:start}
+  .source-row>summary::after{grid-column:2;grid-row:1}
+  .row-body{padding:0 16px 16px}
+}
+.source-notes>p,.row-body p,.source-card p,.sources-intro>p{max-width:75ch}
