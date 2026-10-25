@@ -620,7 +620,7 @@ input::placeholder {
   font-size: 13px;
   line-height: 1.9;
   color: #4c6245;
-  white-space: pre-wrap;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 .timestamp {
@@ -897,3 +897,68 @@ footer > span:first-child {
     scroll-behavior: auto;
   }
 }
+
+.answer-text h1,
+.answer-text h2,
+.answer-text h3,
+.answer-text h4,
+.answer-text h5,
+.answer-text h6 {
+  font-family: Manrope, sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+  line-height: 1.4;
+  margin: 1.5em 0 0.65em;
+  color: var(--ink);
+}
+.answer-text h1 { font-size: 22px; }
+.answer-text h2 { font-size: 19px; }
+.answer-text h3 { font-size: 16px; }
+.answer-text h4,
+.answer-text h5,
+.answer-text h6 { font-size: 14px; }
+.answer-text > :first-child { margin-top: 0; }
+.answer-text p { margin: 0 0 1em; }
+.answer-text ul,
+.answer-text ol { padding-left: 1.5em; margin: 0.7em 0 1.25em; }
+.answer-text li { padding-left: 0.2em; margin: 0.45em 0; }
+.answer-text li > p { margin: 0.35em 0; }
+.answer-text strong { font-weight: 700; color: #304e39; }
+.answer-text a { color: #47743b; text-decoration: underline; text-underline-offset: 3px; }
+.answer-text blockquote {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border-left: 3px solid #cbdcc0;
+  color: #6c805c;
+  background: #f6f9f1;
+}
+.answer-text blockquote > :last-child { margin-bottom: 0; }
+.answer-text code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: #eff3e9;
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+.answer-text pre {
+  white-space: pre;
+  overflow: auto;
+  background: #eff3e9;
+  border: 1px solid #dfe7d6;
+  border-radius: 5px;
+  padding: 13px;
+  margin: 1em 0;
+}
+.answer-text pre code { background: none; padding: 0; }
+.answer-text hr { border: 0; border-top: 1px solid #dfe7d6; margin: 1.5em 0; }
+.answer-text table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.answer-text th,
+.answer-text td { border: 1px solid #dfe7d6; text-align: left; padding: 7px 10px; vertical-align: top; }
+.answer-text th { background: #f1f5eb; font-weight: 600; }

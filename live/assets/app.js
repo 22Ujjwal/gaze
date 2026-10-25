@@ -1,4 +1,4 @@
-import { cleanupLabel, counter, formatBytes, formatDuration, isTerminal, resultWarnings, savedInput, timestampParts } from './state.mjs';
+import { cleanupLabel, counter, formatBytes, formatDuration, isTerminal, renderAnalysis, resultWarnings, savedInput } from './state.mjs';
 
 const $ = id => document.getElementById(id);
 const storageKey = 'argon-hospital-local-job-v1';
@@ -258,24 +258,14 @@ async function loadResult(jobId, version) {
   $('result-warning').hidden = warnings.length === 0;
   const answer = typeof payload.analysis === 'string' && payload.analysis.trim() ? payload.analysis : 'No analysis text was returned. Inspect the saved JSON for the run outcome.';
   const duration = result.source?.duration_seconds;
-  const fragment = document.createDocumentFragment();
-  for (const part of timestampParts(answer, duration)) {
-    if (typeof part.seconds !== 'number') fragment.append(document.createTextNode(part.text));
-    else {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'timestamp';
-      button.textContent = part.text;
-      button.setAttribute('aria-label', `Seek source video to ${part.text}`);
-      button.addEventListener('click', () => {
-        $('source-video').currentTime = part.seconds;
-        $('source-video').scrollIntoView({ block: 'center', behavior: 'smooth' });
-        $('source-video').play().catch(() => { /* Browser may require another play gesture. */ });
-      });
-      fragment.append(button);
-    }
-  }
-  $('analysis-answer').replaceChildren(fragment);
+  renderAnalysis($('analysis-answer'), answer, {
+    durationSeconds: duration,
+    onTimestamp(seconds) {
+      $('source-video').currentTime = seconds;
+      $('source-video').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      $('source-video').play().catch(() => { /* Browser may require another play gesture. */ });
+    },
+  });
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   downloadUrl = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
   $('download-result').href = downloadUrl;

@@ -305,7 +305,7 @@ def create_app(root: Path, *, runner=analyze_full_video, inspector=inspect_media
     @app.get("/live/assets/<name>")
     def live_asset(name):
         asset = live_root / "assets" / name
-        if name not in {"styles.css", "app.js", "state.mjs", "mark.svg"} or not asset.is_file():
+        if name not in {"styles.css", "app.js", "state.mjs", "mark.svg", "marked.esm.js", "purify.es.mjs"} or not asset.is_file():
             return failure("not_found", "Asset not found.", 404)
         return send_file(asset)
 
