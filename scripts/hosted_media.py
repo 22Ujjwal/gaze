@@ -29,6 +29,14 @@ def validate_source(path):
     sizes = re.findall(r'Video:.*?\b(\d{2,5})x(\d{2,5})\b', result.stderr)
     if not sizes or any(int(w) * int(h) > MAX_PIXELS for w, h in sizes):
         raise ValueError('Hosted extraction requires video no larger than 1920×1080 pixels in area.')
+    # AAC can lose its named channel layout through atrim/asetpts in the bundled
+    # FFmpeg. Carry the probed layout to the encoder rather than downmixing or
+    # guessing positions from a channel count. Only the mapped first audio stream
+    # matters; arbitrary metadata is never used as a command-line option.
+    audio = re.search(r'Stream .*?Audio:.*?\b\d+ Hz,\s*([^,\n]+)', result.stderr)
+    layout = audio.group(1).strip() if audio else None
+    if layout and re.fullmatch(r'(?:mono|stereo|[1-9]\.\d(?:\([a-z]+\))?)', layout):
+        media['audio_layout'] = layout
     return media
 
 
@@ -51,7 +59,12 @@ def clip(source, target, start, end):
         raise ValueError('Clip bounds are invalid.')
     ffmpeg = get_ffmpeg_exe()
     media, inputs = _source_media(ffmpeg, source)
-    validate_source(source)
+    validated = validate_source(source)
+    layout = validated.get('audio_layout')
+    audio_options = ['-channel_layout:a', layout] if layout else []
+    channel_parts = re.match(r'(\d)\.(\d)', layout or '')
+    channels = sum(map(int, channel_parts.groups())) if channel_parts else 2
+    audio_bitrate = f'{max(128, 64 * channels)}k'
     if end > media['duration_seconds']:
         raise ValueError('Clip exceeds source bounds.')
     # Input seeking limits decoding; copyts preserves the measured source clock.
@@ -60,7 +73,7 @@ def clip(source, target, start, end):
                '-vf', f'trim=start={start}:end={end},showinfo,setpts=PTS-{start}/TB',
                '-af', f'atrim=start={start}:end={end},asetpts=PTS-{start}/TB',
                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
-               '-c:a', 'aac', '-b:a', '128k', '-fps_mode', 'vfr', '-t', str(end-start),
+               '-c:a', 'aac', '-b:a', audio_bitrate, *audio_options, '-fps_mode', 'vfr', '-t', str(end-start),
                '-fs', str(MAX_BYTES+1), '-movflags', '+faststart', str(target)])
     frames = _decoded_frames(log)
     if any(not start-0.001 <= row['decoded_source_seconds'] < end for row in frames):
@@ -70,8 +83,10 @@ def clip(source, target, start, end):
         raise ValueError('Encoded clip duration indicates truncation or an unsupported timing gap.')
     if media['has_audio'] and not encoded['has_audio']:
         raise ValueError('Source audio was lost during clip extraction.')
+    if layout and validate_source(target).get('audio_layout') != layout:
+        raise ValueError('Source audio channel layout changed during clip extraction.')
     return descriptor(target, mime_type='video/mp4', encoded_duration_seconds=encoded['duration_seconds'],
-                      has_audio=encoded['has_audio'], source_start_seconds=start,
+                      has_audio=encoded['has_audio'], audio_layout=layout, source_start_seconds=start,
                       source_end_seconds=end, first_decoded_source_seconds=frames[0]['decoded_source_seconds'],
                       last_decoded_source_seconds=frames[-1]['decoded_source_seconds'],
                       clock_note='Source seek with retained timestamps; derived video is re-encoded. Source time is not elapsed care time.')
