@@ -54,11 +54,11 @@
         <div class="timeline event-track" id="timeline" aria-label="Seek analysis by elapsed source time"><div class="timeline-progress" id="timelineProgress"></div><div class="timeline-marker" id="timelineMarker"></div></div>
         <div class="timeline-labels"><span>00:00</span><span id="endLabel">49:42.56</span></div>
         <label class="seek-label" for="sourceSeek">Source position <output id="selectedTime" for="sourceSeek">00:00</output></label><input id="sourceSeek" type="range" min="0" max="2982.56" step="0.01" value="0" aria-label="Inspect analysis by elapsed seconds">
-        <details class="inline-help"><summary>How to read this timeline</summary><p>Times are elapsed from the local source. Selecting a timestamp changes the evidence card; it does not stream or publish the source video. The gaps between events remain part of the source but were not promoted into the model’s concise event list.</p></details>
+        <details class="inline-help"><summary><span class="t">How to read this timeline</span><span class="peek">Click a time for evidence; gaps are not in the event list</span></summary><p>Times are elapsed from the local source. Selecting a timestamp changes the evidence card; it does not stream or publish the source video. The gaps between events remain part of the source but were not promoted into the model’s concise event list.</p></details>
       </section>
       <section class="report-section" aria-labelledby="reportHeading"><div class="timeline-heading"><div><p class="eyebrow">SAVED MODEL REPORT</p><h3 id="reportHeading">What the run summarized</h3></div><span class="pill" id="reportCoverage">00:00–49:42.56</span></div><article id="reportBody" class="answer-text"></article></section>
     </section>
-    <details class="run-details"><summary>Run details <span>Model, tokens, source hash, analysis mode, download</span></summary>
+    <details class="run-details"><summary><span class="t">Run details</span><span class="peek" id="tracerRunPeek">One saved whole-video request</span></summary>
     <section class="run-provenance" aria-labelledby="runHeading">
       <div><p class="eyebrow">RUN PROVENANCE</p><h2 id="runHeading">Bounded and reproducible</h2></div>
       <dl><div><dt>Model</dt><dd id="modelName">gemini-4-argon</dd></div><div><dt>Total tokens</dt><dd id="tokenCount">316,091</dd></div><div><dt>Source SHA-256</dt><dd id="sourceHash" class="mono">Loading…</dd></div><div><dt>Remote cleanup</dt><dd>Deletion accepted by provider API</dd></div></dl>

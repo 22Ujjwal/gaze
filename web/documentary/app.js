@@ -241,10 +241,25 @@ function renderRun() {
   el('runDetails').hidden = false;
 }
 
+// Closed disclosures show their key numbers, read from the saved analysis.
+function renderPeeks() {
+  const a = data.analysis;
+  const run = data.run || {};
+  const set = (id, text) => { const node = el(id); if (node) node.textContent = text; };
+  set('storylinePeek', `${a.patient_threads.length} storylines · all shown`);
+  set('eventsPeek', `${a.events.length} model-reported events in source-time order`);
+  set('threadPeek', `${a.patient_threads.length} storylines, each with a stated continuity basis`);
+  set('chaptersPeek', `${a.chapters.length} model-reported chapters · ${hms(data.source.duration_seconds)}`);
+  set('summaryPeek', `Saved summary · ${(a.unresolved_questions || []).length} unresolved questions · ${(a.limitations || []).length} limits`);
+  if (run.usage?.total_tokens) set('runPeek', `${run.model_returned || 'Model'} · ${counter(run.usage.total_tokens)} tokens reported · not invoice cost`);
+}
+
 function renderReview() {
   const review = data.content_review;
   if (!review?.findings?.length) return;
-  el('reviewTitle').textContent = `Content review: ${review.findings.length} unresolved issues in the model output`;
+  el('reviewTitle').textContent = `Content review · ${review.findings.length} unresolved`;
+  const first = String(review.findings[0].note || '');
+  el('reviewPeek').textContent = `e.g. ${first.length > 70 ? `${first.slice(0, 70).trim()}…` : first}`;
   el('reviewScope').textContent = review.scope || '';
   el('reviewFindings').replaceChildren(...review.findings.map(finding => {
     const row = document.createElement('li');
@@ -318,6 +333,7 @@ async function init() {
     list('unresolved', data.analysis.unresolved_questions, 'No additional unresolved questions were listed in this output.');
     list('limitations', data.analysis.limitations, 'No additional limitations were listed in this output. This does not establish accuracy or exhaustive coverage.');
     renderRun();
+    renderPeeks();
     renderReview();
     setPosition(0);
     connectPlayer();

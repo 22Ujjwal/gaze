@@ -511,3 +511,27 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 .workspace .fold,.workspace .inline-help{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;margin:0}
 .workspace .fold[open]>summary{border-bottom:0;border-radius:0}
 .workspace .fold>summary:hover{border-radius:0}
+
+/* Step 14: one disclosure summary — [title] [muted peek of the key facts] [chevron]. Peek hides once open. */
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary{display:flex;align-items:baseline;gap:14px;cursor:pointer;list-style:none;font-size:15px}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary::-webkit-details-marker{display:none}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary .t{flex:none;font-weight:600;color:var(--ink);margin:0}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary .peek{flex:1;min-width:0;margin:0;font-weight:400;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary::after,
+.source-row>summary::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s;font:inherit;align-self:center}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)[open]>summary::after,
+.source-row[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)[open]>summary .peek{display:none}
+.source-row .row-main .peek{display:block;font-size:13px;color:var(--muted);white-space:normal}
+.source-row[open] .row-main .peek{display:none}
+.feature-check>summary .peek{max-width:44ch}
+@media (prefers-reduced-motion:reduce){:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary::after{transition:none}}
+/* Documentary/Tracer workspace: disclosures are flush dividers aligned to the content edge. */
+.workspace :is(.fold,.inline-help,.event-vocabulary,.storyline-notes,#unplacedPanel){border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;margin:0}
+.workspace :is(.fold,.inline-help,.event-vocabulary,.storyline-notes,#unplacedPanel)>summary{padding:14px 0;border:0;border-radius:0;background:transparent}
+.workspace :is(.fold,.inline-help,.event-vocabulary,.storyline-notes,#unplacedPanel)>summary:hover{background:transparent}
+.workspace :is(.fold,.inline-help,.event-vocabulary,.storyline-notes,#unplacedPanel)>*:not(summary){margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+.workspace .fold>summary+*,.workspace .inline-help>summary+*{margin-top:0}
+.workspace .event-vocabulary{margin-top:8px}
+summary .t{font-size:15px}
+.chapter-section,.summary-section{padding:0;border:0;background:transparent;margin:0}
