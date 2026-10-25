@@ -193,7 +193,7 @@ class PublicDemoTest(unittest.TestCase):
         output.mkdir(exist_ok=True)
         (output / "stale-private-trace.json").write_text("test sentinel")
         subprocess.run(["node", str(WEB / "build.mjs")], check=True, capture_output=True)
-        expected = {"index.html", "styles.css", "study.css", "demo.json", "assets/mark.svg", "benchmark/index.html",
+        expected = {"index.html", "styles.css", "study.css", "demo.json", "assets/mark.svg", "assets/shell.js", "benchmark/index.html",
                     "library/index.html", "library/styles.css", "library/app.js",
                     "benchmark/app.js", "benchmark/timeline.js", "benchmark/timeline.css", "benchmark/jockey/timeline.json",
                     "cases/index.html", "cases/catalog.js", "cases/model.mjs", "cases/app.js", "cases/styles.css", "cases/catalog.json",

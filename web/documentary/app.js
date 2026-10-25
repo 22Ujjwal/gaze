@@ -2,6 +2,11 @@ import { renderAnalysis, counter } from '../assets/state.mjs';
 import { createDocumentaryTimeline } from './events.mjs';
 import { clock, validTime, CATEGORIES, threadLabel } from './model.mjs';
 
+const hms = seconds => {
+  const s = Math.max(0, Math.floor(seconds));
+  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
+};
+
 const el = id => document.getElementById(id);
 let data;
 let timeline;
@@ -21,19 +26,149 @@ function setPosition(seconds) {
   if (!Number.isFinite(seconds)) return;
   const position = Math.max(0, Math.min(data.source.duration_seconds, seconds));
   timeline.setPosition(position);
+  el('sourcePosition').value = hms(position);
+  el('seekFill').style.width = `${(position / data.source.duration_seconds) * 100}%`;
+  const chapter = chapterAt(position);
+  const range = el('sourceSeek');
+  range.setAttribute('aria-valuetext', `${hms(position)}${chapter ? `, ${chapter.title}` : ''}`);
+  el('seekNow').textContent = chapter ? chapter.title : 'Full recording';
   el('sourceLink').href = `https://www.youtube.com/watch?v=${data.source.youtube_id}&t=${Math.floor(position)}s`;
 }
 
 function seek(seconds) {
   if (!validTime(seconds, null, data.source.duration_seconds)) return;
   setPosition(seconds);
-  el('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const frame = el('sourcePlayer').getBoundingClientRect();
+  if (frame.top < 0 || frame.bottom > window.innerHeight) el('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (ready) {
     player.seekTo(seconds, true);
     player.playVideo();
   } else {
     el('sourcePlayer').src = sourceUrl(seconds);
   }
+}
+
+function chapterAt(seconds) {
+  const chapters = data.analysis.chapters || [];
+  return chapters.find(chapter => seconds >= chapter.start_seconds && seconds < chapter.end_seconds) || chapters[chapters.length - 1];
+}
+
+function buildSeekbar() {
+  const duration = data.source.duration_seconds;
+  const wrap = el('seekWrap');
+  el('seekChapters').replaceChildren(...(data.analysis.chapters || []).map(chapter => {
+    const part = document.createElement('i');
+    const end = Math.min(chapter.end_seconds, duration);
+    part.style.flexGrow = String(Math.max(0, end - chapter.start_seconds));
+    return part;
+  }));
+  const bins = new Array(120).fill(0);
+  for (const event of data.analysis.events) {
+    if (!Number.isFinite(event.start_seconds)) continue;
+    const end = Number.isFinite(event.end_seconds) ? event.end_seconds : event.start_seconds;
+    const from = Math.floor((event.start_seconds / duration) * 120);
+    const to = Math.floor((end / duration) * 120);
+    for (let bin = Math.max(0, from); bin <= Math.min(119, to); bin += 1) bins[bin] += 1;
+  }
+  const peak = Math.max(1, ...bins);
+  el('seekDensity').replaceChildren(...bins.map(count => {
+    const tick = document.createElement('i');
+    tick.style.height = `${Math.round((count / peak) * 100)}%`;
+    return tick;
+  }));
+  const bubble = el('seekBubble');
+  const track = wrap.querySelector('.seek-track');
+  track.addEventListener('pointermove', pointer => {
+    const box = track.getBoundingClientRect();
+    const fraction = Math.max(0, Math.min(1, (pointer.clientX - box.left) / box.width));
+    const chapter = chapterAt(fraction * duration);
+    bubble.hidden = false;
+    bubble.style.left = `${fraction * 100}%`;
+    bubble.textContent = `${hms(fraction * duration)}${chapter ? ` · ${chapter.title}` : ''}`;
+  });
+  track.addEventListener('pointerleave', () => { bubble.hidden = true; });
+  el('sourceSeek').addEventListener('keydown', key => {
+    const step = key.shiftKey ? 60 : 10;
+    const delta = key.key === 'ArrowRight' ? step : key.key === 'ArrowLeft' ? -step : 0;
+    if (!delta) return;
+    key.preventDefault();
+    seek(Math.max(0, Math.min(duration, Number(el('sourceSeek').value) + delta)));
+  });
+}
+
+let nowId = null;
+function eventAt(seconds) {
+  let found = null;
+  for (const event of data.analysis.events) {
+    if (!Number.isFinite(event.start_seconds) || event.start_seconds > seconds) continue;
+    const end = Number.isFinite(event.end_seconds) ? event.end_seconds : event.start_seconds + 20;
+    if (seconds <= end && (!found || event.start_seconds >= found.start_seconds)) found = event;
+  }
+  return found;
+}
+
+// Keeps the evidence card in step with playback so the page reads as alive without clicks.
+function updateNow(seconds) {
+  const event = eventAt(seconds);
+  if (!event || event.id === nowId) return;
+  nowId = event.id;
+  selectEvent(event);
+  const index = (data.analysis.patient_threads || []).findIndex(thread => thread.id === event.thread_id);
+  el('selectionLabel').textContent = `NOW PLAYING · ${index >= 0 ? `CASE ${index + 1}` : 'UNLINKED'}`;
+}
+
+// Lane labels read "Case 1"; the full storyline name expands on hover. Re-runs after each upstream re-render.
+function decorateLanes() {
+  const stack = el('manualEventsStack');
+  const playhead = el('lanePlayhead');
+  playhead.style.height = `${stack.offsetHeight}px`;
+  for (const label of stack.querySelectorAll('.manual-event-lane-label:not([data-short])')) {
+    const full = label.textContent;
+    const at = full.indexOf(':');
+    label.dataset.short = '1';
+    label.dataset.rest = at > 0 ? full.slice(at + 1).trim() : '';
+    label.title = full;
+    label.textContent = at > 0 ? full.slice(0, at) : full.replace(' storyline', '');
+  }
+  // Keep each label in the emptier end of its lane so it never hides a marker.
+  for (const lane of stack.querySelectorAll('.manual-event-lane')) {
+    const lefts = [...lane.querySelectorAll('.manual-event-block')].map(block => parseFloat(block.style.left));
+    const label = lane.querySelector('.manual-event-lane-label');
+    label.classList.toggle('at-end', lefts.some(left => left < 10) && !lefts.some(left => left > 88));
+  }
+}
+
+// Table rows: short "Case N" source label, and the uncertainty note set apart from the event text.
+function decorateRows() {
+  const body = el('manualEventsTableBody');
+  for (const row of body.querySelectorAll('tr:not([data-short])')) {
+    row.dataset.short = '1';
+    const src = row.querySelector('.source-cell');
+    if (src) { src.title = src.textContent; src.textContent = src.textContent.split(':')[0]; }
+    const text = row.lastElementChild;
+    const note = text && text.textContent.indexOf(' Uncertainty:');
+    if (note > 0) {
+      const full = text.textContent;
+      const span = document.createElement('span');
+      span.className = 'row-uncertainty';
+      span.textContent = full.slice(note + 1);
+      text.replaceChildren(document.createTextNode(full.slice(0, note)), span);
+    }
+  }
+}
+
+function buildLanes() {
+  const stack = el('manualEventsStack');
+  const marker = el('positionMarker');
+  const playhead = el('lanePlayhead');
+  const sync = () => { playhead.hidden = marker.hidden; playhead.style.left = marker.style.left; };
+  new MutationObserver(decorateLanes).observe(stack, { childList: true });
+  new MutationObserver(sync).observe(marker, { attributes: true, attributeFilter: ['style', 'hidden'] });
+  decorateLanes();
+  addEventListener('resize', decorateLanes);
+  new MutationObserver(decorateRows).observe(el('manualEventsTableBody'), { childList: true });
+  decorateRows();
+  sync();
 }
 
 function selectEvent(event) {
@@ -128,10 +263,25 @@ function renderRun() {
   el('runDetails').hidden = false;
 }
 
+// Closed disclosures show their key numbers, read from the saved analysis.
+function renderPeeks() {
+  const a = data.analysis;
+  const run = data.run || {};
+  const set = (id, text) => { const node = el(id); if (node) node.textContent = text; };
+  set('storylinePeek', `${a.patient_threads.length} storylines · filter by case`);
+  set('eventsPeek', `${a.events.length} model-reported events in source-time order`);
+  set('threadPeek', `${a.patient_threads.length} storylines, each with a stated continuity basis`);
+  set('chaptersPeek', `${a.chapters.length} model-reported chapters over ${hms(Math.round(data.source.duration_seconds))}`);
+  set('summaryPeek', `Saved summary · ${(a.unresolved_questions || []).length} unresolved questions · ${(a.limitations || []).length} limits`);
+  if (run.usage?.total_tokens) set('runPeek', `${run.model_returned || 'Model'} · ${counter(run.usage.total_tokens)} tokens reported · not invoice cost`);
+}
+
 function renderReview() {
   const review = data.content_review;
   if (!review?.findings?.length) return;
-  el('reviewTitle').textContent = `Content review: ${review.findings.length} unresolved issues in the model output`;
+  el('reviewTitle').textContent = `Content review · ${review.findings.length} unresolved`;
+  const first = String(review.findings[0].note || '');
+  el('reviewPeek').textContent = `e.g. ${first.length > 72 ? `${first.slice(0, 72).replace(/\s+\S*$/, '')}…` : first}`;
   el('reviewScope').textContent = review.scope || '';
   el('reviewFindings').replaceChildren(...review.findings.map(finding => {
     const row = document.createElement('li');
@@ -166,7 +316,11 @@ function connectPlayer() {
   script.onerror = () => { el('playbackState').textContent = 'Automatic playback synchronization unavailable'; };
   document.head.append(script);
   window.setInterval(() => {
-    if (ready && player.getPlayerState() === 1) setPosition(player.getCurrentTime());
+    if (ready && player.getPlayerState() === 1) {
+      const now = player.getCurrentTime();
+      setPosition(now);
+      updateNow(now);
+    }
   }, 500);
 }
 
@@ -181,7 +335,7 @@ async function init() {
     el('indexCounts').textContent = `${data.analysis.patient_threads.length} case stories · ${data.analysis.events.length} events · ${data.analysis.chapters.length} chapters`;
     el('workspaceTitle').textContent = data.source.title || 'Emergency documentary';
     el('duration').textContent = `${clock(data.source.duration_seconds)} · saved whole-video analysis`;
-    el('sourceEnd').textContent = clock(data.source.duration_seconds);
+    el('sourceEnd').textContent = hms(data.source.duration_seconds);
     timeline = createDocumentaryTimeline({ data, onSelect: selectEvent, onSeek: seek });
     for (const category of CATEGORIES) {
       const option = document.createElement('option');
@@ -192,12 +346,16 @@ async function init() {
     const apply = () => timeline.applyFilters({ category: el('eventCategory').value, search: el('eventSearch').value });
     el('eventCategory').addEventListener('change', apply);
     el('eventSearch').addEventListener('input', apply);
+    buildSeekbar();
+    buildLanes();
+    el('sourceSeek').addEventListener('input', () => updateNow(Number(el('sourceSeek').value)));
     renderChapters();
     renderThreadDetails();
     renderAnalysis(el('summary'), data.analysis.summary || '', { durationSeconds: data.source.duration_seconds, onTimestamp: seek });
     list('unresolved', data.analysis.unresolved_questions, 'No additional unresolved questions were listed in this output.');
     list('limitations', data.analysis.limitations, 'No additional limitations were listed in this output. This does not establish accuracy or exhaustive coverage.');
     renderRun();
+    renderPeeks();
     renderReview();
     setPosition(0);
     connectPlayer();

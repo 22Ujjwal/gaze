@@ -75,6 +75,7 @@ function hydratePage() {
   byId('sourceHash').textContent = data.source.sha256;
   byId('modelName').textContent = data.model;
   byId('tokenCount').textContent = data.run.total_tokens.toLocaleString();
+  byId('tracerRunPeek').textContent = `${data.model} · ${data.run.total_tokens.toLocaleString()} tokens reported · one saved whole-video request`;
   byId('remoteCleanup').textContent = data.run.remote_cleanup === 'deletion_accepted'
     ? 'Deletion accepted by provider API' : 'Deletion was not confirmed';
   if (player) {
