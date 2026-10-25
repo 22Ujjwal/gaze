@@ -27,7 +27,7 @@
 
     <div id="loadError" class="tracer-error" role="alert" hidden>Could not load the saved analysis. Reload or inspect <a href="whole-video.json">the public JSON</a>.</div>
     <section class="workspace tracer-workspace" aria-labelledby="timelineTitle">
-      <div class="workspace-heading"><div><p class="eyebrow">RECORDING WORKSPACE</p><h2 id="timelineTitle">The Pitt — S01E04</h2></div><span class="source-label">Single source · Saved analysis</span></div>
+      <div class="workspace-heading sr-only"><h2 id="timelineTitle">The Pitt — S01E04</h2></div>
       <div class="recording-grid">
         <div class="source-column">
           <div class="video-frame local-video-frame" id="localVideoFrame" hidden><video id="sourcePlayer" controls preload="metadata" playsinline aria-label="The Pitt S01E04 local source video"></video></div>
@@ -49,20 +49,22 @@
 
       <section class="timeline-section" aria-labelledby="activityHeading">
         <div class="timeline-heading"><div><p class="eyebrow">CHRONOLOGICAL EVIDENCE</p><h3 id="activityHeading">Episode event timeline</h3></div><span id="coverage" class="mono">00:00–49:42.56</span></div>
-        <p class="timeline-explanation">Select an event window to inspect its saved observation. The gaps between events remain part of the source but were not promoted into the model’s concise event list.</p>
+        <p class="timeline-explanation">Select an event window to inspect its saved observation.</p>
         <div id="eventButtons" class="event-buttons" aria-label="Select a model event"></div>
         <div class="timeline event-track" id="timeline" aria-label="Seek analysis by elapsed source time"><div class="timeline-progress" id="timelineProgress"></div><div class="timeline-marker" id="timelineMarker"></div></div>
         <div class="timeline-labels"><span>00:00</span><span id="endLabel">49:42.56</span></div>
         <label class="seek-label" for="sourceSeek">Source position <output id="selectedTime" for="sourceSeek">00:00</output></label><input id="sourceSeek" type="range" min="0" max="2982.56" step="0.01" value="0" aria-label="Inspect analysis by elapsed seconds">
-        <p class="annotation">Times are elapsed from the local source. Selecting a timestamp changes the evidence card; it does not stream or publish the source video.</p>
+        <details class="inline-help"><summary>How to read this timeline</summary><p>Times are elapsed from the local source. Selecting a timestamp changes the evidence card; it does not stream or publish the source video. The gaps between events remain part of the source but were not promoted into the model’s concise event list.</p></details>
       </section>
       <section class="report-section" aria-labelledby="reportHeading"><div class="timeline-heading"><div><p class="eyebrow">SAVED MODEL REPORT</p><h3 id="reportHeading">What the run summarized</h3></div><span class="pill" id="reportCoverage">00:00–49:42.56</span></div><p class="report-note">A reviewed public rendering of the saved whole-video response. Timestamp controls navigate the evidence timeline above.</p><article id="reportBody" class="answer-text"></article></section>
     </section>
+    <details class="run-details"><summary>Run details <span>Model, tokens, source hash, analysis mode, download</span></summary>
     <section class="run-provenance" aria-labelledby="runHeading">
       <div><p class="eyebrow">RUN PROVENANCE</p><h2 id="runHeading">Bounded and reproducible</h2></div>
       <dl><div><dt>Model</dt><dd id="modelName">gemini-4-argon</dd></div><div><dt>Total tokens</dt><dd id="tokenCount">316,091</dd></div><div><dt>Source SHA-256</dt><dd id="sourceHash" class="mono">Loading…</dd></div><div><dt>Remote cleanup</dt><dd>Deletion accepted by provider API</dd></div></dl>
     </section>
     <section class="tracer-notes"><p><strong>Analysis mode:</strong> one static whole-video request at 1 FPS with medium media resolution and medium thinking. This is not a minute-level TRACER perception run.</p><p>This is fictional edited footage. The output summarizes what the model observed; it is not a clinical benchmark or factual medical record.</p><a class="secondary-button" href="whole-video.json" download="argon-the-pitt-s01e04-analysis.json">Download public evidence JSON ↓</a></section>
+    </details>
   </main>
   <footer><span class="footer-brand">Argon Hospital</span><span>Built on <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a> · <a href="LICENSE.txt">Apache-2.0 viewer license</a></span><span>Fictional footage. Research prototype.</span></footer>
 </body>

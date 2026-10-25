@@ -385,3 +385,16 @@ input::placeholder, textarea::placeholder { color: #6e6967; }
   .row-body{padding:0 16px 16px}
 }
 .source-notes>p,.row-body p,.source-card p,.sources-intro>p{max-width:75ch}
+
+/* Step 6: Tracer page — one voice, secondary info collapsed. */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.inline-help,.run-details{border:1px solid var(--line);border-radius:12px;margin:16px 0;background:var(--paper)}
+.inline-help>summary,.run-details>summary{cursor:pointer;padding:12px 18px;font-size:14px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+.inline-help>summary::-webkit-details-marker,.run-details>summary::-webkit-details-marker{display:none}
+.inline-help>summary::after,.run-details>summary::after{content:"+";font:400 18px/1 var(--mono);color:var(--muted);margin-left:auto}
+.inline-help[open]>summary::after,.run-details[open]>summary::after{content:"–"}
+.run-details>summary span{font-weight:400;color:var(--muted);font-size:13px}
+.inline-help>p{padding:0 18px 14px;margin:0;color:var(--muted);font-size:14px}
+.run-details>.run-provenance{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.run-details>.tracer-notes{padding:4px 28px 24px}
+@media (max-width:760px){.run-details>summary span{display:none}}
