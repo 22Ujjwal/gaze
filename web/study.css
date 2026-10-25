@@ -406,3 +406,22 @@ summary{cursor:pointer}
 summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 :target{scroll-margin-top:88px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Step 8 (panel review): label tracking, measure caps, one chip shape, no side stripe, 44px taps. */
+.eyebrow,.small-label{letter-spacing:.04em}
+.answer-text,.report-section p,.section-note,.timeline-explanation,.study-lead,.documentary-intro p,.tracer-notes p,.evidence-card p{max-width:72ch}
+.demo-note{border-left:0;background:var(--sage);border-radius:12px;padding:20px}
+.pill,.state-chip,.observation-tags span{display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border-radius:999px;font-size:12px;line-height:1.2}
+.proposed-arm{border:1px solid var(--line);background:var(--accent-tint)}
+@media (max-width:760px){
+  .segment-button,.event-buttons button,.text-button,.video-footer a{min-height:44px}
+}
+#recordingStructure,#summary p,#summary li,#unresolved li,#limitations li{max-width:72ch}
+.storyline-filters,.manual-events-table-wrapper{border:0;box-shadow:none;background:transparent;border-radius:0}
+.selected-card{border:0;box-shadow:none}
+/* ch is the width of "0"; prose averages narrower, so 62ch lands near 80 characters. */
+#recordingStructure,#summary p,#summary li,#unresolved li,#limitations li,#reportBody p,.answer-text,.study-lead,.section-note{max-width:62ch}
+/* Documentary: title already shown above; keep heading for screen readers, show only the duration. */
+#workspace.workspace .workspace-heading>div{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#workspace.workspace .workspace-heading{justify-content:flex-end;padding-bottom:8px}
+#recordingStructure,#summary p,#summary li,#unresolved li,#limitations li{max-width:56ch}
