@@ -117,7 +117,9 @@ def test_public_route_has_no_chat_camera_or_downloaded_video_endpoint():
     # Keep checking that the local copyrighted source is not published.
     assert "Local video not published" in html
     assert "<iframe" not in html
-    assert "<video" not in html
+    # A local-only player is allowed; its source is assigned only on loopback.
+    video_tag = html.split("<video", 1)[1].split(">", 1)[0]
+    assert "src=" not in video_tag
     assert "chatSend" not in html
     assert "swapView" not in html
     assert "/api/patient" not in script
