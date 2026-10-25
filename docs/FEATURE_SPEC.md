@@ -11,7 +11,7 @@ extends the released TRACER harness; it does not reproduce its private ICU study
 | Overview | Two original recordings: Emergency documentary and JOMI gastrectomy. Each card opens its saved timeline and identifies available analysis |
 | Case evidence | Original video → selectable playable clips → source frame/crop gallery. Findings and accounting expand on demand; the full event timeline remains available below |
 | Benchmark | Actual answers, frozen references, tool traces and usage for direct Argon, Argon+TRACER and Argon+TRACER+recursive evidence. Published paper results occupy a separate context row |
-| Live demo | An uploaded-video job with saved stage progress, two concurrent model requests, playable clips and owner-only frame/crop images. Polling advances the job; it is not an unattended worker |
+| Live demo | An uploaded-video job with saved stage progress, two concurrent model requests, playable clips and owner-only frame/crop images. Small jobs advance on polling; sources over 100 MiB require the local media worker, with the website showing progress |
 
 No generated anatomy or illustrative images are presented as source evidence.
 The surgical video includes narration and introductory illustrations as well as

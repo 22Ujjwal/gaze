@@ -5,7 +5,8 @@ The gated Vercel demo accepts a permitted recording and runs **whole-video inspe
 ```text
 Browser → team access code → HttpOnly owner session
         → reserve source hash + immutable request ID
-        → direct upload to private Blob (100 MiB maximum)
+        → direct upload to private Blob (2 GiB maximum)
+        → ≤100 MiB: Vercel advances work; larger sources: verified local media worker
         → validate source → Gemini Files
         → whole-video background Interaction → validated event index
         → fixed selection: first eligible event in each source quarter
@@ -27,17 +28,17 @@ Each clip can propose up to four frame times. FFmpeg extracts actual source pixe
 
 At most **two provider requests are in flight**: two background video Interactions, or one video Interaction alongside one synchronous image request. Each poll advances one preparation/submission step or reads at most two running Interactions. An image step waits for one GenerateContent response, with a 60-second timeout and no retry; it is not a background Interaction. Media work is one bounded extraction per poll; provider deletion handles at most two workflow resources per poll. There is no fire-and-forget thread, fake completion percentage, Gemini Batch request, or Live API connection.
 
-The new configuration uses high thinking, 16,384 output tokens for whole-video/clip calls, and high-resolution image input with 8,192 output tokens for frame/crop calls. Image continuation is disabled. The maximum graph has 25 generation attempts: one whole pass, four clip calls, four frame batches, and sixteen crops. Actual branches can be much smaller. Every stage saves its exact prompt, settings and API route, token estimate, returned model, validated output, and reported usage; image inputs also retain their artifact IDs and hashes. Unknown usage stays unknown; no invoice dollar cost is claimed.
+The new configuration uses high thinking, 32,768 output tokens for whole-video/clip calls, and high-resolution image input with 8,192 output tokens for frame/crop calls. Image continuation is disabled. The maximum graph has 25 generation attempts: one whole pass, four clip calls, four frame batches, and sixteen crops. Actual branches can be much smaller. Every stage saves its exact prompt, settings and API route, token estimate, returned model, validated output, and reported usage; image inputs also retain their artifact IDs and hashes. Unknown usage stays unknown; no invoice dollar cost is claimed.
 
 ## Limits and retention
 
 - Accept only footage the uploader is permitted to process, without private patient data. A shared team access code is not institutional identity or a compliant clinical deployment.
-- Source limits are **100 MiB, three hours, and 2,073,600 pixels per video frame**. Only self-contained MOV/MP4-family or Matroska/WebM containers are decoded. Playlists and external-track dependencies are rejected. These limits do not prove a three-hour source will finish within hosting resources.
+- Source limits are **2 GiB, three hours, and 2,073,600 pixels per video frame**. Sources above 100 MiB require the explicitly configured local media worker; they are not downloaded or decoded inside Vercel Functions. Only self-contained MOV/MP4-family or Matroska/WebM containers are decoded. Playlists and external-track dependencies are rejected. These limits do not prove a three-hour source will finish within hosting resources.
 - Source bytes go directly from the browser to private Blob, then to Gemini Files. The whole-video pass receives those original bytes. Selected clips are re-encoded; exact frames and crops use decoded original-source pixels. Hashes and source-time mappings are retained.
 - Hosted FFmpeg commands time out after 75 seconds; probes have separate 20/30-second limits. Derived files cannot exceed 100 MiB, and a PNG cannot exceed 4 MiB. A large/complex recording can fail these limits. This is not a scalable transcoding service.
 - Every generation gets a `count_tokens` preflight. It is a static/default estimate, not a forecast of agentic navigation usage. It conservatively rejects a count plus reserved output above the model context limit. Actual usage comes from the provider response.
 - Video `background=True` requires `store=True`. Provider Files and video Interactions stay available until the whole workflow stops; polling then requests deletion. Image GenerateContent calls create no Files or Interactions resource in this implementation. Private source and derived media remain until explicit **Delete** or operator removal; gallery access itself is limited by the eight-hour session. State and result JSON remain for audit.
-- **Closing the page pauses orchestration, not an already submitted provider request.** Reopen with the same owner session/job token to resume. There is no unattended queue worker, cleanup scheduler, or orphan sweep. This remains a supervised demo.
+- **For sources up to 100 MiB, closing the page pauses orchestration, not an already submitted provider request.** Reopen with the same owner session/job token to resume. For larger sources, the local worker continues while its process is running; the page reads progress and displays artifacts as they are saved. This is an explicitly operated media worker, not a managed queue service or cleanup scheduler.
 
 ## Persistence and failure behavior
 
@@ -47,7 +48,7 @@ A repeat request ID must match the original source hash, size, workflow, media k
 
 An interrupted operation or uncertain provider submission requires operator recovery. The API does not steal the claim or retry an operation that may have been billed. A provider ID/file name or image response returned before a storage failure is retained privately when possible; it is not mistaken for a provider rejection. An image timeout has no cancellable Interaction ID, so it stops automatic advancement and keeps its usage unknown. Cleanup cannot release a job with unknown resources. Explicit cancellation still stops known running interactions and queued branches when a peer has an unknown outcome. Cancellation intent is durable, so later polls cannot start new generations. Known returned output and usage are retained; unknown resources keep the job and active account claim blocked for operator recovery.
 
-**Known access limitation:** the signed cookie and job capability expire after eight hours. Re-authentication preserves a still-valid owner session, but after session expiry it creates a new owner. That owner cannot retrieve or delete the earlier job's retained media; expired job capabilities also cannot control the old job. Recovery or removal then requires an operator. Files do not expire automatically, and an unfinished old job can keep the shared active slot occupied. Finish and delete media before access expires; this demo has no durable identity renewal or automatic retention cleanup. Upload grants expire after fifteen minutes. A verified completion callback removes an upload that arrives after cancellation or an explicit media-deletion request. Completed parallel jobs retain their source for playback; legacy one-pass jobs still clean it up. The callback cannot guarantee recovery from permanently lost callbacks.
+**Known access limitation:** the signed cookie and job capability expire after eight hours. Re-authentication preserves a still-valid owner session, but after session expiry it creates a new owner. That owner cannot retrieve or delete the earlier job's retained media; expired job capabilities also cannot control the old job. Recovery or removal then requires an operator. Files do not expire automatically, and an unfinished old job can keep the shared active slot occupied. Finish and delete media before access expires; this demo has no durable identity renewal or automatic retention cleanup. Upload grants expire after fifteen minutes for small sources and two hours for worker-sized sources. A verified completion callback removes an upload that arrives after cancellation or an explicit media-deletion request. Completed parallel jobs retain their source for playback; legacy one-pass jobs still clean it up. The callback cannot guarantee recovery from permanently lost callbacks.
 
 ## HTTP contract
 
@@ -59,14 +60,32 @@ All routes enforce the configured origin and host (or exact Vercel deployment UR
 | `POST /api/hosted/session` | `{access_code}` creates a Secure, HttpOnly, SameSite=Strict owner cookie. |
 | `POST /api/hosted/jobs` | `{filename,size_bytes,source_sha256,workflow,question?,media_kind?,request_id,rights_confirmed:true}` reserves a job and scoped upload capability. |
 | `POST /api/upload-token` | Existing Vercel Blob client-upload token exchange. |
-| `POST /api/hosted/jobs/{id}/start` | Validates Blob bytes/hash/container/duration and uploads the original to Gemini Files. |
-| `GET /api/hosted/jobs/{id}` | Advances bounded work and returns persisted progress. |
+| `POST /api/hosted/jobs/{id}/start` | For a small source, validates and transfers bytes to Gemini Files. For a large source, records `worker-requested.json`; an operator worker validates its exact local original and executes the same start route. |
+| `GET /api/hosted/jobs/{id}` | Advances small-source work. For a worker job, returns persisted progress without starting provider or media work. |
 | `GET /api/hosted/jobs/{id}/media/{artifact_id}` | Owner-cookie-authenticated clip/frame/crop bytes; supports one HTTP range of at most 4 MiB. No private Blob URL or query token is exposed. |
-| `DELETE /api/hosted/jobs/{id}` | Cancels known active work, requests provider cleanup, and removes source/derived media. It preserves a completed run's original result. Repeat/poll if cleanup is pending. |
+| `DELETE /api/hosted/jobs/{id}` | Cancels small-source work or queues cancellation for an active worker job. The worker checks cancellation before each step. Released jobs can delete retained Blob media directly. Original result JSON is preserved. |
 
 New polling responses add `workflow`, `tasks`, `artifacts`, `selection`, `protocol`, `progress`, `usage`, and `media_retained`. Each task has an ID, kind, real status, validated `result`, prompt/settings, usage and any sanitized error. Artifact records contain hashes, measured source times, pixel bounds and authenticated `media_url`. Task kinds are `whole_video`, `clip`, `frames`, `crop`; stages are `whole_video`, `clips`, `frames`, `crops`, `finished`, `attention_required` plus upload stages. Task totals grow only when validated parent outputs establish their children. `released` means the active account slot is free; it does not mean saved media was deleted.
 
 The new API never returns opaque provider signatures, private resource URLs, internal paths, or inline image payloads. Full normalized provider responses stay in private state. The media proxy bounds each response below Vercel's 4.5 MB limit; currently it may read preceding Blob bytes for a range seek, so seeking near the end is not bandwidth-optimal.
+
+## Operating the large-source worker
+
+`scripts/hosted_worker.py` reuses `create_app`, the existing authenticated routes and cross-process operation claims. It processes only the latest active job with an explicit browser queue marker and an exact match to the operator-supplied source SHA-256, size and suffix. It does not choose an arbitrary local path from a remote request. All state and derived media use the same private Blob store; only reads of that reserved original resolve to the verified local file. The original is copied and hashed incrementally into private temporary files and is never modified or deleted.
+
+The worker needs the same private environment configuration as the hosted project: `GEMINI_API_KEY`, `ARGON_SESSION_SECRET`, `ARGON_DEMO_ACCESS_CODE`, and `BLOB_READ_WRITE_TOKEN` (or `VERCEL_BLOB_READ_WRITE_TOKEN`). Load these through the existing private configuration; do not put values in a command, ticket or repository.
+
+```sh
+python -m scripts.hosted_worker \
+  --source /absolute/path/to/original.mp4 \
+  --sha256 <verified-source-sha256> \
+  --size-bytes <exact-byte-count> \
+  --out data/local/full-surgery-worker-new-attempt
+```
+
+An optional `--job` pins the worker to one known job ID. Without it, it waits up to 15 minutes for the matching browser-queued active job. Use a new output directory for every worker attempt; the progress snapshots are immutable. It never automatically retries an uncertain upload or generation. A known saved upload is polled rather than uploaded again. `worker-started.json` records verified source metadata, and `worker-cancel-requested.json` stops new work before the next API step.
+
+The original Files upload uses a 1,200-second HTTP timeout and one attempt, because it does not run inside a Vercel request. Background video operations and synchronous image calls retain their explicit 60-second HTTP deadlines; the background video computation itself can continue longer.
 
 ## Deployment and verification
 

@@ -1,6 +1,7 @@
 import { upload } from "@vercel/blob/client";
 import { renderInspection } from "../cases/app.js";
 import { inspectionFromHosted } from "./inspection.mjs";
+import { hashSource } from "./source-hash.mjs";
 import {
   renderAnalysis,
   formatDuration,
@@ -144,6 +145,9 @@ function render(data, job) {
     frames: "Checking source frames.",
     crops: "Inspecting selected crops.",
     awaiting_upload: "Waiting for the reserved source upload.",
+    queued_worker: "Upload complete. Waiting for the media worker.",
+    worker_starting: "Media worker connected. Sending the complete recording to Gemini.",
+    cancelling: "Cancellation requested. Waiting for the media worker to finish cleanup.",
     transferring: "Copying the source to Gemini.",
     processing: "Gemini is preparing the video.",
     preparing_next_stage: "Preparing the next stage.",
@@ -156,6 +160,8 @@ function render(data, job) {
   $("stage-description").textContent = stages[data.stage] || data.stage;
   $("run-facts").replaceChildren();
   fact("Model", data.result?.model_returned || config.model);
+  if (data.execution === "external_worker")
+    fact("Processing", "Local media worker · results appear here as each stage finishes");
   if (data.source) {
     fact("Source duration", formatDuration(data.source.duration_seconds));
     fact("Source size", formatBytes(data.source.size_bytes));
@@ -182,7 +188,9 @@ function render(data, job) {
           ? "Cleanup requested. Result records remain private; deletion is not independently verified."
           : terminal.has(data.status)
             ? "Cleanup is not complete. Keep polling or use “Cancel / retry cleanup”."
-            : "Keep this tab available to follow the run and finish cleanup.";
+            : data.execution === "external_worker"
+              ? "The media worker processes the recording. This page updates as clips and images are ready."
+              : "Keep this tab available to follow the run and finish cleanup.";
   $("cancel").hidden = Boolean(data.released) && !data.media_retained;
   $("cancel").textContent =
     data.released && data.media_retained
@@ -322,14 +330,17 @@ async function preview(file) {
   $("source-summary").textContent =
     `${file.name} · ${formatBytes(file.size)} · Playback stays in your browser.`;
   if (file.size <= (config?.max_upload_bytes || 104857600)) {
-    const digest = await crypto.subtle.digest(
-      "SHA-256",
-      await file.arrayBuffer(),
-    );
-    if (previewUrl === thisUrl)
-      previewHash = [...new Uint8Array(digest)]
-        .map((byte) => byte.toString(16).padStart(2, "0"))
-        .join("");
+    const digest = await hashSource(file, {
+      cancelled: () => previewUrl !== thisUrl,
+      onProgress: (fraction) => {
+        if (previewUrl === thisUrl)
+          $("source-summary").textContent = `${file.name} · ${formatBytes(file.size)} · Checking source ${Math.round(fraction * 100)}%`;
+      },
+    });
+    if (previewUrl === thisUrl) {
+      previewHash = digest;
+      $("source-summary").textContent = `${file.name} · ${formatBytes(file.size)} · Source checked · Playback stays in your browser.`;
+    }
   }
 }
 async function initialize() {
@@ -341,7 +352,7 @@ async function initialize() {
       `Up to ${formatBytes(config.max_upload_bytes)} · ${formatDuration(config.max_duration_seconds)}`;
     const parallel = config.workflows?.includes("parallel_inspection");
     $("workflow-note").textContent = parallel
-      ? "Upload once. Explore selected clips and their source frames."
+      ? "Follow the full recording into selected clips, source frames and close-up crops."
       : "Whole-video analysis is available. Saved recordings also include clip and frame inspection.";
     if (current && config.authenticated) {
       $("resume").hidden = false;
@@ -369,7 +380,7 @@ $("unlock-form").addEventListener("submit", async (event) => {
 });
 $("video-file").addEventListener("change", () => {
   const file = $("video-file").files[0];
-  if (file) previewReady = preview(file);
+  if (file) previewReady = preview(file).catch((error) => notice(`Could not check source: ${error.message}`));
 });
 $("analysis-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -505,6 +516,7 @@ $("cancel").addEventListener("click", async () => {
   $("upload-progress").hidden = true;
   try {
     render(await api(`/jobs/${job.job_id}`, { method: "DELETE", job }), job);
+    if (result?.execution === "external_worker" && !result?.released) await poll(job);
   } catch (error) {
     if (isCurrent(job)) notice(error.message);
   }

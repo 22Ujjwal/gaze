@@ -130,7 +130,8 @@ async function harness(t, overrides = {}) {
     const file = {
       name: `${name}.mp4`,
       size: bytes.byteLength,
-      arrayBuffer: async () => bytes.buffer,
+      arrayBuffer: async () => { throw new Error("Whole source allocation is forbidden"); },
+      slice: (start, end) => ({ arrayBuffer: async () => bytes.slice(start, end).buffer }),
     };
     Object.defineProperty($("video-file"), "files", {
       configurable: true,
@@ -373,6 +374,34 @@ test("completed workflow without proposed frames ends explicitly instead of wait
       .getAttribute("aria-current"),
     "false",
   );
+});
+
+test("worker queue stays visible and polls cancellation until worker confirms", async (t) => {
+  let cancelling = false;
+  const h = await harness(t, {
+    config: { workflows: ["parallel_inspection"], max_upload_bytes: 2 * 1024 ** 3 },
+    fetch: (call) => {
+      if (call.path.endsWith("/start") || call.path === "/api/hosted/jobs/job-1") {
+        if (call.method === "DELETE") cancelling = true;
+        return { ...state("job-1", cancelling ? "cancelling" : "queued_worker"),
+          execution: "external_worker", workflow: "parallel_inspection", tasks: [], artifacts: [] };
+      }
+    },
+  });
+  h.select("full-source");
+  h.submit();
+  await until(() => h.uploads.length === 1);
+  h.uploads[0].resolve({});
+  await until(() => h.$("run-status").textContent === "queued worker");
+  assert.match(h.$("stage-description").textContent, /Waiting for the media worker/);
+  assert.match(h.$("cleanup-note").textContent, /media worker/);
+  assert.equal(h.$("start").disabled, true);
+  const reads = () => h.calls.filter(c => c.path === "/api/hosted/jobs/job-1" && c.method === "GET").length;
+  const before = reads();
+  h.$("cancel").click();
+  await until(() => reads() > before);
+  assert.equal(h.$("run-status").textContent, "cancelling");
+  assert.equal(h.$("start").disabled, true);
 });
 
 test("a completed first pass still shows preparation while its next tasks are being created", async (t) => {

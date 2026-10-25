@@ -36,7 +36,8 @@ from scripts.agentic_video import (create_client, create_video_interaction,
 from scripts.analyze_full_video import CONTEXT_TOKENS, MODEL, MIME_TYPES, build_prompt
 from scripts.prepare_video import inspect_media, sha256_file
 
-MAX_BYTES = 100 * 1024 * 1024
+SERVERLESS_MAX_BYTES = 100 * 1024 * 1024
+MAX_BYTES = 2 * 1024 * 1024 * 1024
 MAX_SECONDS = 3 * 60 * 60
 MAX_OUTPUT = 8192
 COOKIE = "argon_session"
@@ -70,7 +71,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
     app = Flask(__name__)
     app.config.update(MAX_CONTENT_LENGTH=32 * 1024, SECRET=os.environ.get("ARGON_SESSION_SECRET", ""),
                       ACCESS=os.environ.get("ARGON_DEMO_ACCESS_CODE", ""),
-                      ORIGIN=os.environ.get("ARGON_ALLOWED_ORIGIN", "https://argon-hospital.vercel.app"))
+                      ORIGIN=os.environ.get("ARGON_ALLOWED_ORIGIN", "https://argon-hospital.vercel.app"),
+                      EXECUTE_WORKER_JOBS=False)
     app.config.update(config or {})
     storage = RequestCachedStore(store or BlobStore())
     inspect = inspector or (lambda path: inspect_media(get_ffmpeg_exe(), path))
@@ -141,10 +143,18 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         finally:
             storage.create(prefix + f"done/{sequence:08d}.json", {"at": time.time()})
 
+    def delegated(meta):
+        return meta.get("execution") == "external_worker" and not app.config["EXECUTE_WORKER_JOBS"]
+
     def exclusive(fn):
         @wraps(fn)
         def wrapped(job):
-            authorize(job)
+            meta = authorize(job)
+            # Browser reads and queue markers must not contend with a worker's
+            # long source transfer or extraction. Released jobs have completed
+            # provider cleanup, so their retained media can be deleted here.
+            if delegated(meta) and not (fn.__name__ == "cancel" and read(job, "released")):
+                return fn(job)
             with operation(job):
                 return fn(job)
         return wrapped
@@ -203,7 +213,16 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
             recovery_required = recovery_required or extra["recovery_required"]
         if unknown_upload or attention:
             stage = "attention_required"
+        cancellation_requested = bool(read(job, "worker-cancel-requested")) and not terminal
+        if not terminal and not recovery_required:
+            if cancellation_requested:
+                stage = "cancelling"
+            elif read(job, "worker-requested") and stage == "awaiting_upload":
+                stage = "worker_starting" if read(job, "worker-started") else "queued_worker"
         return {**extra, "job_id": job, "status": terminal["status"] if terminal else stage, "stage": stage,
+                "execution": meta.get("execution", "serverless"),
+                "cancellation_requested": cancellation_requested,
+                "worker_started": read(job, "worker-started"),
                 "question": meta["question"], "media_kind": meta["media_kind"],
                 "recovery_required": recovery_required,
                 "source": read(job, "source"), "result": extra if terminal and extra else result,
@@ -322,14 +341,16 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
     @app.get("/api/hosted/config")
     def configuration():
         return jsonify(model=MODEL, processing="agentic", max_upload_bytes=MAX_BYTES,
+                       serverless_max_upload_bytes=SERVERLESS_MAX_BYTES,
+                       large_source_execution="external_worker",
                        max_duration_seconds=MAX_SECONDS, max_question_chars=2000,
                        authenticated=bool(verified(request.cookies.get(COOKIE), app.config["SECRET"], "session")),
                        direct_upload=True, patient_data_allowed=False,
                        workflows=["one_pass", "parallel_inspection"], max_active_tasks=2,
                        max_clips=4, max_frames_per_clip=4, max_crops_per_clip=4,
                        max_source_pixels=hosted_media.MAX_PIXELS,
-                       workflow_note="Polling advances stages; reopen to resume. Evidence remains private until deleted.",
-                       cleanup="Polling or explicit cancellation requests cleanup; closing the page does not.")
+                       workflow_note="Sources over 100 MiB need the connected media worker. Smaller jobs advance when polled. Evidence remains private until deleted.",
+                       cleanup="The worker advances large jobs independently. Smaller jobs need polling or explicit cancellation for cleanup.")
 
     @app.post("/api/hosted/session")
     def login():
@@ -350,7 +371,7 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         source_hash = body.get("source_sha256", "")
         suffix = Path(filename).suffix.lower() if isinstance(filename, str) else ""
         if suffix not in MIME_TYPES or type(size) is not int or not 0 < size <= MAX_BYTES:
-            raise ApiError("Choose a supported video no larger than 100 MiB.")
+            raise ApiError("Choose a supported video no larger than 2 GiB.")
         if not isinstance(source_hash, str) or not re.fullmatch(r"[a-f0-9]{64}", source_hash):
             raise ApiError("Compute the source SHA-256 before reserving this job.")
         question = body.get("question") or None
@@ -359,6 +380,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         selected_workflow = body.get("workflow", "one_pass")
         if selected_workflow not in {"one_pass", "parallel_inspection"}:
             raise ApiError("Unsupported workflow.")
+        if size > SERVERLESS_MAX_BYTES and selected_workflow != "parallel_inspection":
+            raise ApiError("Videos over 100 MiB require the full video, clips and frames workflow.")
         media_kind = body.get("media_kind", "general")
         request_id = body.get("request_id", "")
         if media_kind not in {"general", "fictional", "synthetic"} or not isinstance(request_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,100}", request_id):
@@ -370,10 +393,12 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
                 "source_sha256": source_hash,
                 "question": question.strip() if question else None, "media_kind": media_kind,
                 "workflow": selected_workflow,
+                "execution": "external_worker" if size > SERVERLESS_MAX_BYTES else "serverless",
                 "upload_path": f"hosted/uploads/{job}/source{suffix}"}
         existing = read(job, "request")
         if existing:
             existing.setdefault("workflow", "one_pass")
+            existing.setdefault("execution", "serverless")
         if existing and any(existing.get(k) != v for k, v in meta.items()):
             raise ApiError("This request ID belongs to different input. Use a new request ID.", 409)
         if not existing:
@@ -381,14 +406,17 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
             existing = read(job, "request")
             if existing:
                 existing.setdefault("workflow", "one_pass")
+                existing.setdefault("execution", "serverless")
             if not existing or any(existing.get(k) != v for k, v in meta.items()):
                 raise ApiError("A concurrent request used this request ID for different input.", 409)
         if not read(job, "terminal"):
             reserve(job)
+        upload_seconds = 2 * 3600 if meta["execution"] == "external_worker" else 900
         capability = sign({"scope": "upload", "job_id": job, "owner": owner, "pathname": meta["upload_path"],
-                           "size_bytes": size, "mime_type": meta["mime_type"], "exp": time.time() + 900})
+                           "size_bytes": size, "mime_type": meta["mime_type"], "exp": time.time() + upload_seconds})
         return jsonify(job_id=job, job_token=sign({"scope": "job", "job_id": job, "owner": owner, "exp": time.time() + 8 * 3600}),
                        upload_path=meta["upload_path"], upload_capability=capability,
+                       execution=meta["execution"],
                        status=view(job, meta)["status"]), 201
 
     @app.post("/api/hosted/jobs/<job>/start")
@@ -396,6 +424,10 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
     def start(job):
         meta = authorize(job)
         require_active(job)
+        if delegated(meta):
+            if not read(job, "terminal"):
+                write(job, "worker-requested", {"at": time.time()})
+            return jsonify(view(job, meta)), 202
         if read(job, "terminal") or read(job, "upload") or not write(job, "transfer-claim", {"at": time.time()}):
             return jsonify(view(job, meta)), 202
         client = client_factory()
@@ -405,7 +437,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
         try:
             with tempfile.TemporaryDirectory(prefix="argon-") as folder:
                 video = Path(folder) / ("source" + meta["suffix"])
-                size = storage.download(meta["upload_path"], video, MAX_BYTES)
+                source_limit = MAX_BYTES if meta.get("execution") == "external_worker" else SERVERLESS_MAX_BYTES
+                size = storage.download(meta["upload_path"], video, source_limit)
                 if size != meta["size_bytes"]:
                     raise ValueError("Uploaded byte count differs from reservation.")
                 source = {"size_bytes": size, "sha256": sha256_file(video), **inspect(video)}
@@ -439,6 +472,8 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
     @exclusive
     def poll(job):
         meta = authorize(job)
+        if delegated(meta):
+            return jsonify(view(job, meta))
         client = client_factory()
         try:
             advance(job, meta, client)
@@ -450,6 +485,19 @@ def create_app(*, store=None, client_factory=create_client, inspector=None, conf
     @exclusive
     def cancel(job):
         meta = authorize(job)
+        if delegated(meta) and not read(job, "released"):
+            write(job, "worker-cancel-requested", {"at": time.time()})
+            write(job, "worker-requested", {"at": time.time()})
+            # Pair this uncached read with the worker's post-release cancellation
+            # check: either side can finish deletion when cancellation and final
+            # release overlap. A request-local cached false would miss that race.
+            if storage.store.get(key(job, "released")):
+                with operation(job):
+                    return perform_cancel(job, meta)
+            return jsonify(view(job, meta)), 202
+        return perform_cancel(job, meta)
+
+    def perform_cancel(job, meta):
         client = client_factory()
         try:
             if meta.get("workflow") == "parallel_inspection":

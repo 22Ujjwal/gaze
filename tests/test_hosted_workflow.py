@@ -89,7 +89,7 @@ class Provider:
                 'frames' if 'actual decoded video frames independently' in prompt else 'crop')
         assert kind in {'whole_video', 'clip'}, 'Argon Interactions rejects images'
         assert request['generation_config']['thinking_level'] == 'high'
-        assert request['generation_config']['max_output_tokens'] == (16384 if kind in ('whole_video','clip') else 8192)
+        assert request['generation_config']['max_output_tokens'] == (32768 if kind in ('whole_video','clip') else 8192)
         assert request['background'] is True and request['store'] is True
         if kind == self.fail_kind:
             raise TimeoutError('Secret provider URL should never leave server')
@@ -183,6 +183,7 @@ def test_full_graph_parallelism_usage_and_source_retention(setup_flow):
     assert provider.max_running==2
     assert result['progress']=={'completed_tasks':13,'total_tasks':13,'active_tasks':0,'max_active_tasks':2}
     assert result['usage']=={'reported_total_tokens':1300,'generation_attempts':13,'usage_complete':True,'invoice_cost':None}
+    assert result['protocol']['output_limit']=={'whole_video':32768,'clip':32768,'frames':8192,'crop':8192}
     assert len(result['artifacts'])==12 and result['media_retained']
     assert len(provider.deleted)==10  # Five video Interactions +five video Files; images are synchronous.
     assert job['upload_path'] in store.files

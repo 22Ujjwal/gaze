@@ -351,3 +351,136 @@ def test_reserve_legacy_job_without_workflow_field(setup):
     store.records[f"hosted/jobs/{job['job_id']}/request.json"].pop('workflow')
     replay=reserve(call,store)
     assert isinstance(replay,dict) and replay['job_id']==job['job_id']
+
+
+def test_large_source_limit_and_executor_are_explicit(setup):
+    from api.handler import SERVERLESS_MAX_BYTES
+    _, _, call, store, provider, _ = setup
+    config = call('GET', '/api/hosted/config').json
+    assert config['max_upload_bytes'] == 2 * 1024**3
+    assert config['serverless_max_upload_bytes'] == SERVERLESS_MAX_BYTES
+    assert config['large_source_execution'] == 'external_worker'
+    assert reserve(call, store, size_bytes=SERVERLESS_MAX_BYTES + 1).status_code == 400
+    job = reserve(call, store, size_bytes=SERVERLESS_MAX_BYTES + 1, workflow='parallel_inspection')
+    assert job['execution'] == 'external_worker'
+    assert provider.uploads == 0 and provider.creates == 0
+
+
+def test_large_job_browser_only_queues_and_reads_without_worker_lock(setup):
+    from api.handler import SERVERLESS_MAX_BYTES
+    _, _, call, store, provider, _ = setup
+    job = reserve(call, store, size_bytes=SERVERLESS_MAX_BYTES + 1, workflow='parallel_inspection')
+    prefix = f"hosted/jobs/{job['job_id']}/"
+    first = job_call(call, job, 'POST', '/start')
+    assert first.status_code == 202 and first.json['stage'] == 'queued_worker'
+    assert store.get(prefix + 'worker-requested.json')
+    assert not store.get(prefix + 'transfer-claim.json')
+    assert not store.paths(prefix + 'operations/')
+    # A live worker may hold its lock during the complete source upload. The
+    # browser can still read completed evidence and request cancellation.
+    store.create(prefix + 'operations/claims/00000000.json', {'at': 1})
+    store.create(prefix + 'worker-started.json', {'at': 2})
+    assert job_call(call, job).json['stage'] == 'worker_starting'
+    assert job_call(call, job, 'POST', '/start').status_code == 202
+    cancelled = job_call(call, job, 'DELETE')
+    assert cancelled.status_code == 202 and cancelled.json['stage'] == 'cancelling'
+    assert cancelled.json['cancellation_requested']
+    assert store.get(prefix + 'worker-cancel-requested.json')
+    assert not store.get(prefix + 'terminal.json')
+    assert provider.uploads == provider.creates == provider.cancels == provider.deletes == 0
+    assert reserve(call, store, request_id='different-request').status_code == 409
+
+
+def test_worker_executes_existing_routes_and_larger_download_limit(setup, monkeypatch):
+    import api.handler as handler
+    from test_hosted_workflow import Media
+    app, _, call, store, provider, _ = setup
+    # Use a tiny threshold to exercise the real upload path without allocating
+    # a 100 MiB fixture. The production cap itself is asserted separately.
+    monkeypatch.setattr(handler, 'SERVERLESS_MAX_BYTES', 4)
+    job = reserve(call, store, workflow='parallel_inspection')
+    assert job['execution'] == 'external_worker'
+    job_call(call, job, 'POST', '/start')
+    downloads = []
+    original = store.download
+
+    def checked_download(path, target, limit):
+        downloads.append(limit)
+        return original(path, target, limit)
+
+    store.download = checked_download
+    app.config['EXECUTE_WORKER_JOBS'] = True
+    # Substitute only the decoder; storage, source hash, reservation, provider
+    # upload and operation serialization remain the actual handler paths.
+    monkeypatch.setattr(handler.hosted_media, 'validate_source', Media.validate_source)
+    result = job_call(call, job, 'POST', '/start')
+    assert result.status_code == 202 and result.json['stage'] == 'processing'
+    assert downloads == [MAX_BYTES]
+    assert provider.uploads == 1 and provider.creates == 0
+    prefix = f"hosted/jobs/{job['job_id']}/"
+    assert store.get(prefix + 'transfer-claim.json')
+    assert store.get(prefix + 'source.json')['sha256'] == hashlib.sha256(b'video').hexdigest()
+    assert len(store.paths(prefix + 'operations/claims/')) == 1
+
+
+def test_worker_can_cancel_queued_source_before_upload(setup, monkeypatch):
+    import api.handler as handler
+    app, _, call, store, provider, _ = setup
+    monkeypatch.setattr(handler, 'SERVERLESS_MAX_BYTES', 4)
+    job = reserve(call, store, workflow='parallel_inspection')
+    assert job_call(call, job, 'DELETE').status_code == 202
+    app.config['EXECUTE_WORKER_JOBS'] = True
+    result = job_call(call, job, 'DELETE')
+    assert result.status_code == 200 and result.json['status'] == 'cancelled'
+    assert result.json['released'] and not store.files
+    assert provider.uploads == provider.creates == 0
+
+
+def test_completed_external_media_can_be_deleted_without_worker(setup, monkeypatch):
+    import api.handler as handler
+    _, _, call, store, provider, _ = setup
+    monkeypatch.setattr(handler, 'SERVERLESS_MAX_BYTES', 4)
+    job = reserve(call, store, workflow='parallel_inspection')
+    prefix = f"hosted/jobs/{job['job_id']}/"
+    store.create(prefix + 'terminal.json', {'status': 'completed'})
+    store.create(prefix + 'released.json', {'at': 1})
+    for kind in ('file', 'interaction'):
+        store.create(prefix + f'cleanup-{kind}.json', {'api_accepted': True})
+    result = job_call(call, job, 'DELETE')
+    assert result.status_code == 200 and result.json['status'] == 'completed'
+    assert not result.json['media_retained'] and not store.files
+    assert store.get(prefix + 'workflow/media-deleted.json')
+    assert not store.get(prefix + 'worker-cancel-requested.json')
+    assert provider.uploads == provider.creates == provider.deletes == 0
+
+
+def test_legacy_execution_field_replays_as_serverless(setup):
+    _, _, call, store, _, _ = setup
+    job = reserve(call, store)
+    store.records[f"hosted/jobs/{job['job_id']}/request.json"].pop('execution')
+    assert reserve(call, store)['job_id'] == job['job_id']
+
+
+def test_cancel_finishes_cleanup_when_worker_releases_during_queue_write(setup, monkeypatch):
+    import api.handler as handler
+    _, _, call, store, provider, _ = setup
+    monkeypatch.setattr(handler, 'SERVERLESS_MAX_BYTES', 4)
+    job = reserve(call, store, workflow='parallel_inspection')
+    prefix = f"hosted/jobs/{job['job_id']}/"
+    original = store.create
+
+    def completing_worker(path, value):
+        created = original(path, value)
+        if path == prefix + 'worker-cancel-requested.json':
+            original(prefix + 'terminal.json', {'status': 'completed'})
+            original(prefix + 'released.json', {'at': 1})
+            for kind in ('file', 'interaction'):
+                original(prefix + f'cleanup-{kind}.json', {'api_accepted': True})
+        return created
+
+    store.create = completing_worker
+    result = job_call(call, job, 'DELETE')
+    assert result.status_code == 200 and result.json['status'] == 'completed'
+    assert not result.json['media_retained'] and not store.files
+    assert store.get(prefix + 'workflow/media-deleted.json')
+    assert provider.uploads == provider.creates == provider.deletes == 0
