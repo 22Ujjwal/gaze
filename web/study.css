@@ -263,8 +263,8 @@ select:focus-visible, textarea:focus-visible { outline-color: var(--accent); }
   display: inline-block;
   max-width: 62ch;
   padding: 10px 14px;
-  border: 1px solid var(--caution-line);
-  border-radius: 12px;
+  border: 0;
+  border-radius: 8px;
   background: var(--caution-bg);
   color: var(--caution-ink);
   line-height: 1.55;
