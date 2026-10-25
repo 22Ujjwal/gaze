@@ -89,3 +89,136 @@
   .benchmark-arms { grid-template-columns: 1fr; }
   .benchmark-arms .proposed-arm { grid-column: auto; }
 }
+
+/* =====================================================================
+   REVAMP STEP 1: neutral palette, pill buttons, legibility.
+   Visual only: no markup, script, copy or data changes. Delete this block
+   to return to the previous look.
+   ===================================================================== */
+
+/* 1. Tokens: the green/sage palette becomes off-white, black and warm gray. */
+:root {
+  --bg: #fdfcfc;
+  --paper: #fff;
+  --ink: #0b0b0b;
+  --muted: #5c5855;
+  --line: #e7e4e2;
+  --green: #0b0b0b;
+  --sage: #f5f3f2;
+  --lime: #fdfcfc;
+  --line-strong: #cfcac7;
+  --text-2: #5c5855;
+}
+body { background: var(--bg); }
+h1 span { color: var(--muted); }
+a:focus-visible, button:focus-visible, summary:focus-visible,
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+::selection { background: var(--ink); color: var(--bg); }
+
+/* 2. Header: hairline, black active mark, pill action. */
+.site-header { border-bottom-color: var(--line); }
+.brand img { filter: grayscale(1) brightness(0.3); }
+.site-header nav a:hover, .site-header nav a.active { color: var(--ink); }
+.repo-link, .secondary-button, .zoom-indicator button, .actions button {
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+}
+.repo-link:hover, .secondary-button:hover, .zoom-indicator button:hover:not(:disabled), .actions button:hover {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+/* 3. Buttons: black pills for the primary action, quiet pills elsewhere. */
+.overview-primary, .primary {
+  border-radius: 999px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  padding-inline: 22px;
+}
+.overview-primary:hover, .primary:hover { background: #2a2827; }
+.segment-button, .bin-buttons button, .event-buttons button {
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+}
+.event-buttons button { border-radius: 14px; }
+.segment-button:hover, .bin-buttons button:hover, .event-buttons button:hover { background: var(--sage); border-color: var(--ink); }
+.segment-button[aria-pressed="true"], .bin-buttons button[aria-pressed="true"], .event-buttons button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.segment-button[aria-pressed="true"]:after { border-top-color: var(--ink); }
+.event-buttons button[aria-pressed="true"] span { color: #d9d4d1; }
+#activityTable button { background: var(--sage); color: var(--ink); border-radius: 999px; }
+
+/* 4. Surfaces: flat warm-gray panels on off-white, no green tints. */
+.workspace, .mode-card { border-color: var(--line); }
+.evidence-card, .limitations, .flow-detail, .flow-node.selected { background: var(--sage); border-color: var(--line); }
+.flow-node { border-color: var(--line); }
+.flow-node:hover { border-color: var(--ink); }
+.flow-node.selected { border-color: var(--ink); }
+.run-panel { background: #fff; border-left-color: var(--line); }
+.model-box { background: var(--ink); }
+.pill { background: var(--sage); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 4px 10px; }
+.observation-tags span, .transport-tag { background: #fff; border-color: var(--line); color: var(--text-2); }
+.role-track { background: var(--sage); }
+.role-fill, .role-row:nth-child(n) .role-fill { background: var(--ink); }
+.role-row:nth-child(2) .role-fill { background: #77726f; }
+.role-row:nth-child(3) .role-fill { background: #a8a39f; }
+.role-row:nth-child(4) .role-fill { background: #cfcac7; }
+.neutral { background: var(--sage); border-color: var(--line); color: var(--text-2); }
+.workspace-nav nav a[aria-current] { box-shadow: inset 0 -2px var(--ink); }
+
+/* 5. Contrast: secondary text reaches 4.5:1 on every surface above. */
+.eyebrow, .small-label, .video-footer, .timeline-header span, .time-ruler, .run-date, .metric-grid span,
+.role-row-label, .run-facts div, .fine-print, .annotation, .flow-node small, .step-number,
+.mode-heading .mono, .mode-card .mode-foot, footer, .footer-brand, .source-label, .section-heading > p,
+.flow-detail p, .evidence-card p, .evidence-bottom, .mode-card > p, .mode-card ul, .limitations > div,
+.run-facts strong, .text-button, .secondary-button, .success-chip, .event-buttons button span,
+.hm-legend, .heatmap-hover, .zoom-indicator, .run-provenance dt, .interaction-hint, .source-ends,
+.seek-heading, .manual-events-table caption, #indexCounts, #manualEventsCount {
+  color: var(--text-2);
+}
+.video-footer a, .text-button, .secondary-button { color: var(--ink); }
+.pill, .observation-tags span { color: var(--ink); }
+
+/* 6. Legibility floor: no functional text below 12 px, body copy at 13 to 14 px.
+   !important is deliberate here: small-screen rules elsewhere shrink these further. */
+.eyebrow, .small-label, .pill, .video-footer, .timeline-header span, .segment-button, .time-ruler, .mono,
+.observation-tags span, .evidence-bottom, .text-button, .annotation, .success-chip, .run-date,
+.model-box p, .metric-grid span, .role-row-label, .run-facts div, .secondary-button, .fine-print,
+.flow-node small, .transport-tag, .mode-heading .mono, .mode-card .mode-foot, footer,
+.evidence-topline .eyebrow, .step-number, .selected-actions .pill, .bin-buttons button,
+.event-buttons button span, .zoom-indicator, .hm-legend, .heatmap-hover, #activityTable,
+#activityTable caption, .run-provenance dt, .inspection-steps .step-number, .seek-heading, .source-ends,
+.manual-event-lane-label, .interaction-hint, .manual-events-table caption, .manual-events-table .time-cell {
+  font-size: 12px !important;
+}
+.evidence-card p, .section-heading > p, .flow-detail p, .mode-card > p, .mode-card ul, .limitations > div,
+.limitations summary, .event-buttons button strong {
+  font-size: 14px !important;
+}
+.eyebrow { letter-spacing: 0.08em; }
+.time-ruler { height: 18px; }
+
+/* 7. Measure: long prose stops at a readable line length; any rule above wins. */
+:where(p, li, dd) { max-width: 75ch; }
+td, th { max-width: 64ch; }
+
+/* 8. Remaining green tints: neutralised. Data colors and status dots are kept. */
+.step-number, .inspection-steps .step-number { color: var(--muted); }
+.demo-note { border-left-color: var(--line-strong); }
+button.timestamp { border-color: var(--line-strong); }
+.timeline-progress { background: var(--ink); }
+
+/* 9. Last tinted panels follow the neutral surface token. Table text reads at 13 px. */
+.selected-card, .caption-column, .manual-event-lane, .mode-card.proposed-arm { background: var(--sage); }
+.manual-events-table td, #activityTable td { font-size: 13px; }
