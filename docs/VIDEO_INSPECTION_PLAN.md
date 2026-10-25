@@ -216,6 +216,23 @@ endpoint, not Interactions schema compatibility or static-video offsets. The
 crop was manually selected: no automatic selector, C controller or surgical
 score was involved.
 
+**Original-documentary check (25 October 2026).** A private exploratory run
+used the earliest procedure-category event in the saved index, with context:
+source **17:10–20:06**. Prior event descriptions, diagnoses and review notes
+were withheld from the prompts. Clip analysis selected **18:14**, claiming a
+useful view of a manual interaction. The exact extracted frame was an interview
+cutaway; the independent image pass returned `region:null`. The run stopped as
+`completed_without_crop`: no replacement frame, forced crop, answer retry or
+third model call. This preserves a cross-stage disagreement rather than hiding it.
+
+The two new Argon calls reported **14,503 tokens**, excluding the earlier
+whole-documentary pass, with zero trace-recording errors and unknown invoice
+cost. Frames came from a re-encoded source excerpt; the full recording's byte
+hash remains unknown. Details are retained privately in
+`data/local/documentary-inspection-20261025/inspection-review.json`. This is a
+component proof with no clinical score or independent clinical truth label;
+it does not establish a deployed or complete C controller.
+
 ## Fair evaluation and stopping
 
 - Keep A/B source, prompts, configuration and results frozen. Add C under a new
