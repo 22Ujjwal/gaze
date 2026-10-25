@@ -10,7 +10,7 @@ export const files = ['index.html', 'styles.css', 'study.css', 'demo.json', 'ass
   'analyze/index.html', 'analyze/styles.css', 'features/index.html', 'features/app.js',
   'features/features.json', 'sources/index.html',
   'tracer/index.html', 'tracer/styles.css', 'tracer/app.js', 'tracer/source-time.mjs',
-  'tracer/timeline.mjs', 'tracer/demo.json', 'tracer/whole-video.json', 'tracer/provenance.json', 'tracer/LICENSE.txt',
+  'tracer/timeline.mjs', 'tracer/demo.json', 'tracer/whole-video.json', 'tracer/season.json', 'tracer/provenance.json', 'tracer/LICENSE.txt',
   'documentary/index.html', 'documentary/styles.css', 'documentary/app.js',
   'documentary/model.mjs', 'documentary/events.mjs', 'documentary/provenance.json', 'documentary/analysis.json',
   'cases/index.html', 'cases/app.js', 'cases/catalog.js', 'cases/model.mjs', 'cases/styles.css', 'cases/catalog.json',
