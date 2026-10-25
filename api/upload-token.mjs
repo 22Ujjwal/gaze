@@ -25,7 +25,7 @@ export function authorizeUpload(req, pathname, token, secret, allowedOrigins) {
   const grant = verify(token, secret, 'upload');
   if (!session || !grant || grant.owner !== session.owner || grant.pathname !== pathname
       || !/^[a-f0-9]{32}$/.test(grant.job_id)
-      || !Number.isInteger(grant.size_bytes) || grant.size_bytes < 1 || grant.size_bytes > 100 * 1024 * 1024
+      || !Number.isInteger(grant.size_bytes) || grant.size_bytes < 1 || grant.size_bytes > 2 * 1024 * 1024 * 1024
       || pathname !== `hosted/uploads/${grant.job_id}/source${pathname.slice(pathname.lastIndexOf('.'))}`) {
     throw new Error('Unauthorized upload');
   }
@@ -79,7 +79,8 @@ export default async function handler(req, res) {
         const meta = await readRecord(prefix + 'request.json');
         if (!meta || meta.owner !== grant.owner || meta.upload_path !== pathname
             || meta.size_bytes !== grant.size_bytes || meta.mime_type !== grant.mime_type
-            || await readRecord(prefix + 'terminal.json') || await readRecord(prefix + 'transfer-claim.json')) {
+            || await readRecord(prefix + 'terminal.json') || await readRecord(prefix + 'transfer-claim.json')
+            || await readRecord(prefix + 'worker-requested.json')) {
           throw new Error('Upload is no longer permitted');
         }
         const aliases = { 'video/mov': ['video/quicktime'], 'video/mpg': ['video/mpeg'] };

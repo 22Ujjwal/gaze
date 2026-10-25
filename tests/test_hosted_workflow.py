@@ -89,7 +89,7 @@ class Provider:
                 'frames' if 'actual decoded video frames independently' in prompt else 'crop')
         assert kind in {'whole_video', 'clip'}, 'Argon Interactions rejects images'
         assert request['generation_config']['thinking_level'] == 'high'
-        assert request['generation_config']['max_output_tokens'] == (16384 if kind in ('whole_video','clip') else 8192)
+        assert request['generation_config']['max_output_tokens'] == (32768 if kind in ('whole_video','clip') else 8192)
         assert request['background'] is True and request['store'] is True
         if kind == self.fail_kind:
             raise TimeoutError('Secret provider URL should never leave server')
@@ -183,6 +183,7 @@ def test_full_graph_parallelism_usage_and_source_retention(setup_flow):
     assert provider.max_running==2
     assert result['progress']=={'completed_tasks':13,'total_tasks':13,'active_tasks':0,'max_active_tasks':2}
     assert result['usage']=={'reported_total_tokens':1300,'generation_attempts':13,'usage_complete':True,'invoice_cost':None}
+    assert result['protocol']['output_limit']=={'whole_video':32768,'clip':32768,'frames':8192,'crop':8192}
     assert len(result['artifacts'])==12 and result['media_retained']
     assert len(provider.deleted)==10  # Five video Interactions +five video Files; images are synchronous.
     assert job['upload_path'] in store.files
@@ -547,3 +548,72 @@ def test_incomplete_generate_content_retains_reported_usage():
     assert result['status']=='incomplete' and result['usage']['total_tokens']==250
     assert result['output_text']=='{"frames":'
     assert result['provider_response']['candidates'][0]['finish_reason']=='MAX_TOKENS'
+
+
+def test_agentic_video_large_static_estimate_is_advisory_and_submits_once(setup_flow):
+    _, _, call, _, provider, job = setup_flow
+    from scripts.hosted_workflow import CONTEXT_TOKENS
+    provider.models.count_tokens = lambda **kwargs: SimpleNamespace(total_tokens=(
+        CONTEXT_TOKENS + 1 if any(part.file_data is not None for part in kwargs['contents']) else 25))
+    result = finish(setup_flow)
+    assert result['status'] == 'completed'
+    videos = [task for task in result['tasks'] if task['kind'] in {'whole_video', 'clip'}]
+    assert len(videos) == 5
+    for task in videos:
+        assert task['token_preflight']['input_tokens'] == CONTEXT_TOKENS + 1
+        assert task['token_preflight']['enforced'] is False
+        assert 'does not measure Interactions' in task['token_preflight']['reason']
+    assert result['protocol']['version'] == 3
+    assert len(provider.calls) == 13
+    for _ in range(3):
+        assert job_call(call, job).json['status'] == 'completed'
+    assert len(provider.calls) == 13  # Polling never resubmits the large video.
+
+
+def test_image_static_context_guard_still_prevents_generation(setup_flow):
+    _, _, _, _, provider, _ = setup_flow
+    from scripts.hosted_workflow import CONTEXT_TOKENS
+    provider.models.count_tokens = lambda **kwargs: SimpleNamespace(total_tokens=(
+        25 if any(part.file_data is not None for part in kwargs['contents']) else CONTEXT_TOKENS))
+    result = finish(setup_flow)
+    assert result['status'] == 'incomplete'
+    frames = [task for task in result['tasks'] if task['kind'] == 'frames']
+    assert len(frames) == 4
+    assert all(task['status'] == 'budget_exceeded' for task in frames)
+    assert all(task['token_preflight']['enforced'] is True for task in frames)
+    assert provider.image_attempts == 0
+    assert len(provider.calls) == 5
+
+
+def test_video_estimator_failure_is_recorded_without_blocking_agentic_route(setup_flow):
+    _, _, _, _, provider, _ = setup_flow
+
+    def measure(**kwargs):
+        if any(part.file_data is not None for part in kwargs['contents']):
+            raise TimeoutError('private estimator details must not escape')
+        return SimpleNamespace(total_tokens=25)
+
+    provider.models.count_tokens = measure
+    result = finish(setup_flow)
+    assert result['status'] == 'completed' and len(provider.calls) == 13
+    for task in result['tasks']:
+        if task['kind'] in {'whole_video', 'clip'}:
+            assert task['token_preflight']['input_tokens'] is None
+            assert task['token_preflight']['measurement_error'] == {'class': 'TimeoutError', 'status': None}
+            assert task['token_preflight']['enforced'] is False
+    assert 'private estimator details' not in json.dumps(result)
+
+
+def test_image_estimator_failure_stops_that_generation(setup_flow):
+    _, _, _, _, provider, _ = setup_flow
+
+    def measure(**kwargs):
+        return SimpleNamespace(total_tokens=(
+            25 if any(part.file_data is not None for part in kwargs['contents']) else None))
+
+    provider.models.count_tokens = measure
+    result = finish(setup_flow)
+    frames = [task for task in result['tasks'] if task['kind'] == 'frames']
+    assert result['status'] == 'incomplete' and len(frames) == 4
+    assert all(task['status'] == 'failed' and task['token_preflight']['enforced'] for task in frames)
+    assert provider.image_attempts == 0 and len(provider.calls) == 5

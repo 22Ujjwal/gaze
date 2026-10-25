@@ -56,3 +56,11 @@ test('late completion preserves a completed workflow until its owner requests de
   await cleanupLateUpload(event, dependencies);
   assert.deepEqual(removed, [path]);
 });
+
+test('large source grants remain exact and capped at two GiB', () => {
+  const large = size => sign({ scope: 'upload', owner: 'me', exp: Date.now() / 1000 + 60,
+    job_id: job, pathname: path, mime_type: 'video/mp4', size_bytes: size });
+  assert.equal(authorizeUpload(request, path, large(1_303_464_776), secret, [origin]).size_bytes, 1_303_464_776);
+  assert.equal(authorizeUpload(request, path, large(2 * 1024 ** 3), secret, [origin]).size_bytes, 2 * 1024 ** 3);
+  assert.throws(() => authorizeUpload(request, path, large(2 * 1024 ** 3 + 1), secret, [origin]));
+});

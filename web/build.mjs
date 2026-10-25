@@ -98,7 +98,22 @@ export const files = ['index.html', 'styles.css', 'study.css', 'demo.json', 'ass
   'cases/gastrectomy-workflow/media/clip-004-frame-01.gif',
   'cases/gastrectomy-workflow/media/clip-004-frame-02.gif',
   'cases/gastrectomy-workflow/media/clip-004-frame-03.gif',
-  'cases/gastrectomy-workflow/media/clip-004.mp4'];
+  'cases/gastrectomy-workflow/media/clip-004.mp4',
+  'cases/gastrectomy-phase-retry/analysis.json',
+  'cases/gastrectomy-phase-retry/images/clip-001-crop-00.png',
+  'cases/gastrectomy-phase-retry/images/clip-001-crop-01.png',
+  'cases/gastrectomy-phase-retry/images/clip-001-crop-02.png',
+  'cases/gastrectomy-phase-retry/images/clip-001-crop-03.png',
+  'cases/gastrectomy-phase-retry/images/clip-001-frame-00.png',
+  'cases/gastrectomy-phase-retry/images/clip-001-frame-01.png',
+  'cases/gastrectomy-phase-retry/images/clip-001-frame-02.png',
+  'cases/gastrectomy-phase-retry/images/clip-001-frame-03.png',
+  'cases/gastrectomy-phase-retry/media/clip-001-frame-00.gif',
+  'cases/gastrectomy-phase-retry/media/clip-001-frame-01.gif',
+  'cases/gastrectomy-phase-retry/media/clip-001-frame-02.gif',
+  'cases/gastrectomy-phase-retry/media/clip-001-frame-03.gif',
+  'cases/gastrectomy-phase-retry/media/clip-001.mp4',
+  'cases/gastrectomy-phase-retry/provenance.json'];
 await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, 'assets'), { recursive: true });
 for (const file of files) {

@@ -61,7 +61,7 @@ class Provider:
     def leave(self):
         with self.lock:self.active-=1
     def video(self,video,out,**kwargs):
-        assert kwargs['thinking']=='high' and kwargs['max_output_tokens']==16384
+        assert kwargs['thinking']=='high' and kwargs['max_output_tokens']==32768
         self.enter('video',kwargs['prompt_override'])
         try:
             out.mkdir();(out/'prompt.txt').write_text(kwargs['prompt_override'])
@@ -107,6 +107,9 @@ def test_parallel_four_frames_four_crops_and_real_previews(sources,tmp_path):
     assert result['run']['peak_provider_calls_in_flight']==2 and result['run']['provider_calls_in_flight']==0
     assert result['run']['generation_slots_started']==12 and result['run']['reported_tokens']==70
     assert result['run']['usage_complete'] and result['plan']['budget']['max_generation_requests']==12
+    assert result['plan']['budget']['video_output_tokens']==32768
+    assert all(stage['settings']['max_output_tokens']==(32768 if stage['role']=='video' else 8192)
+               for clip in result['clips'] for stage in clip['stages'])
     for clip in result['clips']:
         assert len(clip['frame_checks'])==len(clip['crops'])==len(clip['media']['previews'])==4
         assert clip['media']['clip']['sha256']==sha256_file(sources[2])

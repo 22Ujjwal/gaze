@@ -59,7 +59,7 @@ def clip(source, target, start, end):
     log = run(['-copyts', *inputs, '-map', '0:v:0', '-map', '0:a:0?',
                '-vf', f'trim=start={start}:end={end},showinfo,setpts=PTS-{start}/TB',
                '-af', f'atrim=start={start}:end={end},asetpts=PTS-{start}/TB',
-               '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23', '-pix_fmt', 'yuv420p',
+               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
                '-c:a', 'aac', '-b:a', '128k', '-fps_mode', 'vfr', '-t', str(end-start),
                '-fs', str(MAX_BYTES+1), '-movflags', '+faststart', str(target)])
     frames = _decoded_frames(log)

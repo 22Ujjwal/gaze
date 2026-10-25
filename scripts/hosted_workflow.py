@@ -20,11 +20,13 @@ from scripts.analyze_full_video import MODEL, CONTEXT_TOKENS, _error
 from scripts.documentary_analysis import DocumentaryAnalysis, Event, validate_analysis
 from scripts.case_inspection import crop_prompt, CropAnalysis, normalize_frame_coordinates
 from scripts.export_case_inspection import usage
+from scripts.prepare_video import sha256_file
 
 MAX_ACTIVE = 2
 MAX_CLIPS = 4
 MAX_FRAMES = 4
 MAX_CROPS = 4
+MAX_WORKER_SOURCE_BYTES = 2 * 1024 * 1024 * 1024
 DONE = {'completed', 'failed', 'cancelled', 'incomplete', 'budget_exceeded', 'skipped'}
 PROVIDER_DONE = DONE - {'skipped', 'budget_exceeded'}
 
@@ -172,7 +174,7 @@ class Workflow:
     def initialize(self):
         if not self.root_read('upload') or self.root_read('terminal'):
             return
-        self.write('protocol', {'version': 2, 'max_active': MAX_ACTIVE, 'max_clips': MAX_CLIPS,
+        self.write('protocol', {'version': 3, 'max_active': MAX_ACTIVE, 'max_clips': MAX_CLIPS,
             'max_frames_per_clip': MAX_FRAMES, 'max_crops_per_clip': MAX_CROPS,
             'selection': 'first_visible_nontransition_event_per_source_quarter_v1',
             'question_blind': not bool(self.meta.get('question')),
@@ -181,7 +183,9 @@ class Workflow:
             'thinking_level': 'high', 'image_resolution': 'high',
             'video_api': 'background_interactions', 'image_api': 'generate_content',
             'image_execution': 'one synchronous request per HTTP advance; 60-second timeout; no retry',
-            'output_limit': {'whole_video': 16384, 'clip': 16384, 'frames': 8192, 'crop': 8192}})
+            'token_preflight': {'video': 'advisory GenerateContent estimate; provider enforces agentic context',
+                                'images': 'enforced GenerateContent context guard'},
+            'output_limit': {'whole_video': 32768, 'clip': 32768, 'frames': 8192, 'crop': 8192}})
         self.write('tasks/whole', {'id': 'whole', 'kind': 'whole_video'})
 
     def artifacts(self):
@@ -192,7 +196,7 @@ class Workflow:
 
     def _download(self, asset, path):
         count = self.store.download(asset['blob_path'], path, hosted_media.MAX_BYTES)
-        if count != asset['size_bytes'] or hashlib.sha256(path.read_bytes()).hexdigest() != asset['sha256']:
+        if count != asset['size_bytes'] or sha256_file(path) != asset['sha256']:
             raise ValueError('Saved artifact does not match its manifest.')
 
     def _save_asset(self, artifact_id, path, fields):
@@ -257,8 +261,10 @@ class Workflow:
                     fields.update(source_seconds=parent['source_seconds'], parent_artifact_id=parent['id'])
                 else:
                     source = folder/('source'+self.meta['suffix'])
-                    self.store.download(self.meta['upload_path'], source, hosted_media.MAX_BYTES)
-                    if hashlib.sha256(source.read_bytes()).hexdigest() != self.meta['source_sha256']:
+                    source_limit = (MAX_WORKER_SOURCE_BYTES if self.meta.get('execution') == 'external_worker'
+                                    else hosted_media.MAX_BYTES)
+                    self.store.download(self.meta['upload_path'], source, source_limit)
+                    if sha256_file(source) != self.meta['source_sha256']:
                         raise ValueError('Original source hash changed.')
                     if what == 'clip':
                         fields = self.media.clip(source, target, task['start_seconds'], task['end_seconds'])
@@ -315,7 +321,7 @@ class Workflow:
             prompt = whole_prompt(duration, self.meta.get('question')) if kind == 'whole_video' else helpers.clip_prompt(duration, max_frames=MAX_FRAMES)
             mime = self.meta['mime_type'] if kind == 'whole_video' else 'video/mp4'
             request = interaction_request(video_uri=file.uri, mime_type=mime, prompt=prompt,
-                                          max_output_tokens=16384, thinking='high')
+                                          max_output_tokens=32768, thinking='high')
             parts = [types.Part(file_data=types.FileData(file_uri=file.uri, mime_type=mime)), types.Part(text=prompt)]
         else:
             if kind == 'frames':
@@ -348,17 +354,30 @@ class Workflow:
             request, parts = self._request(task)
             if request is None:
                 return
-            tokens = self.client.models.count_tokens(model=MODEL, contents=parts).total_tokens
-            if type(tokens) is not int or tokens < 0:
-                raise ValueError('Token preflight returned no count.')
+            route = request.get('api_route', 'interactions')
             cap = request['generation_config']['max_output_tokens']
-            self.save(task_id, 'tokens', {'input_tokens': tokens, 'kind': 'static_default_estimate', 'reserved_output': cap})
-            if tokens+cap > CONTEXT_TOKENS:
+            enforced = route == 'generate_content'
+            preflight = {'input_tokens': None, 'kind': 'static_default_estimate', 'reserved_output': cap,
+                         'context_limit': CONTEXT_TOKENS, 'enforced': enforced,
+                         'reason': ('GenerateContent input plus reserved output context guard.' if enforced else
+                                    'GenerateContent static count does not measure Interactions agentic context; '
+                                    'the provider enforces the actual request limit.')}
+            try:
+                tokens = self.client.models.count_tokens(model=MODEL, contents=parts).total_tokens
+                if type(tokens) is not int or tokens < 0:
+                    raise ValueError('Token preflight returned no count.')
+                preflight['input_tokens'] = tokens
+            except Exception as exc:
+                preflight['measurement_error'] = error(exc)
+                if enforced:
+                    self.save(task_id, 'tokens', preflight)
+                    raise
+            self.save(task_id, 'tokens', preflight)
+            if enforced and preflight['input_tokens']+cap > CONTEXT_TOKENS:
                 self.save(task_id, 'final', {'status': 'budget_exceeded', 'error': {'class': 'ContextLimit'}})
                 return
             # Save prompt/config, never inline image bytes or private provider URIs in API views.
             prompt = request['input'][-1]['text']
-            route = request.get('api_route', 'interactions')
             settings = {**request['generation_config'], 'api_route': route}
             if route == 'generate_content':
                 settings.update(media_resolution='high', automatic_continuation=False, timeout_seconds=60)

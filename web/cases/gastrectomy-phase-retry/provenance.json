@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "explicit_incomplete_phase_retry",
+  "original": {
+    "href": "/cases/gastrectomy-workflow/analysis.json",
+    "clip_id": "clip-002",
+    "status": "incomplete",
+    "reported_tokens": 90817,
+    "preserved": true
+  },
+  "retry": {
+    "href": "/cases/gastrectomy-phase-retry/analysis.json",
+    "clip_id": "clip-001",
+    "status": "completed",
+    "reported_tokens": 97211,
+    "generation_requests": 6,
+    "usage_complete": true
+  },
+  "source_interval_seconds": [
+    1980,
+    2215
+  ],
+  "source_sha256": "d10184a77f808b2bb5e9008cced2e5b784c6e4b4d701fa5322cd709a0ba5ec59",
+  "prompt_sha256": "6158640ed779f6880b2a0e40efce0daa441a489cd54f454039cf6d960ab50731",
+  "changed_generation_setting": {
+    "max_output_tokens": {
+      "before": 16384,
+      "after": 32768
+    }
+  },
+  "thinking_level": "high",
+  "same_prompt_and_input_verified": true,
+  "original_run_unchanged": true,
+  "original_file_count": 216,
+  "hash_manifest_sha256": {
+    "before": "49bb66a62d87396143aed125d942d18ec37a4d5d5cf995763f725cc32f0ca1ed",
+    "after": "49bb66a62d87396143aed125d942d18ec37a4d5d5cf995763f725cc32f0ca1ed"
+  },
+  "automatic_retry": false,
+  "prior_answers_or_scores_in_prompt": false,
+  "scored": false,
+  "started_at_utc": "2026-10-25T22:40:23.337739+00:00",
+  "finished_at_utc": "2026-10-25T22:45:17.496457+00:00",
+  "explanation": "The original provider response ended mid-JSON. One new attempt used the same source clip and prompt, with a larger video output budget. The original failed attempt remains available. The retry clip is numbered001 because it is a separate one-clip run; it corresponds to original clip002.",
+  "limitations": [
+    "A successful generation and valid JSON do not establish clinical accuracy.",
+    "This retry does not replace the original run or count as the new full-video live demonstration."
+  ]
+}

@@ -638,18 +638,21 @@ if (
       const picker = $("inspection-picker");
       for (const inspection of inspections) {
         const option = document.createElement("option");
-        option.value = inspection.case_id;
+        option.value = inspection.id || inspection.case_id;
         option.textContent = inspection.label || inspection.case_id;
         picker.append(option);
       }
       $("inspection-picker-label").hidden = false;
-      if (inspections.some((entry) => entry.case_id === query.get("story")))
-        picker.value = query.get("story");
+      const requested = inspections.find(
+        (entry) => entry.id === query.get("attempt") &&
+          (!query.get("story") || entry.case_id === query.get("story")),
+      ) || inspections.find((entry) => entry.case_id === query.get("story")) || inspections[0];
+      picker.value = requested.id || requested.case_id;
       let inspectionRevision = 0;
       const show = async () => {
         const revision = ++inspectionRevision;
         const selected = inspections.find(
-          (entry) => entry.case_id === picker.value,
+          (entry) => (entry.id || entry.case_id) === picker.value,
         );
         $("inspection-output")
           .querySelectorAll("video")
