@@ -9,6 +9,7 @@
     chart: icon('<path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/>'),
     zap: icon('<path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/>'),
     checks: icon('<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>'),
+    search: icon('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
     book: icon('<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>'),
     library: icon('<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>'),
     code: icon('<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>'),
@@ -111,8 +112,9 @@
   const instant = { top: 0, behavior: 'instant' };
   const decode = value => { try { return decodeURIComponent(value); } catch { return value; } };
 
-  // Case pages are opened from the overview, so they sit under it in the sidebar.
-  const owner = { '/cases/': '/' }[here] || here;
+  // Case pages are opened from the overview; give them their own entry so the sidebar names the page you are on.
+  if (here === '/cases/') pages.splice(1, 0, ['/cases/', 'Case evidence', 'search']);
+  const owner = here;
   const link = ([href, label, key]) => `<a class="rail-link" href="${href}"${href === owner ? ' aria-current="page"' : ''} title="${label}">${icons[key]}<span>${label}</span></a>`;
   const nested = ([href, label, key]) => link([href, label, key]) + (href === owner && defs.length ? '<ol class="rail-panels" aria-label="Panels on this page"></ol>' : '');
   const rail = document.createElement('aside');
