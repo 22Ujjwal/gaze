@@ -198,3 +198,22 @@ The integrated code, including the team's six-episode Pitt workspace and local
 video library, passed 476 Python tests plus 67 subtests and 71 JavaScript tests, including the final
 progress-badge correction. Ruff, the public build and a tracked-text credential
 pattern scan passed.
+
+A fresh hosted run on an **eight-second real surgical excerpt** then completed
+all nine generation tasks: one whole pass, two clips, two frame batches and four
+crops. It produced two playable clips, seven source frames and four crops,
+reported **74,583 tokens**, returned `gemini-4-argon` on every task, and needed
+no format correction or retry. Cleanup requests completed and the active job
+slot was released; retained media stayed private for inspection.
+
+This was an authenticated API exercise on the deployed Vercel preview, with
+source bytes placed directly into its reserved private Blob path. It verifies
+the deployed workflow and media service; it does not by itself retest the
+browser's client-upload exchange, validate three-hour uploads, or measure
+clinical accuracy. The earlier 983-second local inspection remains the larger
+real-video exercise. Original incomplete attempts remain unchanged.
+
+The authenticated media endpoint returned HTTP 206 for a 65,536-byte playable
+MP4 prefix and for a complete frame and crop; both image hashes matched their
+saved manifests. This checks that generated artifacts can actually be retrieved,
+not merely that task metadata says they exist.
