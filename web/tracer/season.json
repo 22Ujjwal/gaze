@@ -1,0 +1,907 @@
+{
+  "schema_version": 1,
+  "kind": "saved_whole_video_season",
+  "title": "The Pitt — Season 1 saved analyses",
+  "default_episode": "s01e04",
+  "episodes": [
+    {
+      "id": "s01e01",
+      "source": {
+        "title": "The Pitt — S01E01 · 7:00 A.M.",
+        "duration_seconds": 3180.68,
+        "sha256": "bfb142dec72fe920a10b753804025a3026cc44af6df77a4653a2998ff457bd7e",
+        "published": false,
+        "local_video": "source-s01e01.mp4"
+      },
+      "model": "gemini-4-argon",
+      "analysis_mode": "whole_video_static",
+      "clinical_data_supplied": false,
+      "events": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 97.0,
+          "short_title": "Opening Titles and Arrival",
+          "title": "Opening Titles and Arrival",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "On-screen text displays production credits and the title \"THE PITT,\" followed by \"HOUR ONE 7:00 AM - 8:00 AM\" as a bearded physician walks through city streets and enters a crowded hospital waiting room. He pauses at a wall of framed portraits, looking at a photograph of an older physician (later referenced in dialogue as Dr. Montgomery Adamson) before entering the clinical treatment area."
+        },
+        {
+          "start_seconds": 143.0,
+          "end_seconds": 211.0,
+          "short_title": "Restroom Scene",
+          "title": "Restroom Scene",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In a staff restroom, a female physician in a red cardigan (later identified as Dr. Collins) is seen leaning over a toilet. Charge nurse Dana enters and speaks with her; their dialogue indicates Dr. Collins is experiencing morning sickness and is waiting past twelve weeks to share her pregnancy news, while Dana notes that today is the four-year anniversary of Dr. Adamson's death."
+        },
+        {
+          "start_seconds": 212.0,
+          "end_seconds": 328.0,
+          "short_title": "Rooftop Conversation and Handoff",
+          "title": "Rooftop Conversation and Handoff",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Robinavitch joins another physician (Dr. Jack Abbot) on the hospital roof overlooking the city. In dialogue, Dr. Abbot describes his distress after unsuccessfully coding a 39-year-old military veteran hit by a driver. He steps back from the roof edge, and as they ride the elevator down, he verbally hands off several cases in the department."
+        },
+        {
+          "start_seconds": 415.0,
+          "end_seconds": 507.0,
+          "short_title": "Triage Tour and Hand Burn Case",
+          "title": "Triage Tour and Hand Burn Case",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A female physician (Dr. McKay) leads new trainees through the waiting room into a triage bay to see a woman wrapped in a blanket with two children nearby. The patient shows a reddened, blistered palm, stating in dialogue that she burned it on a Sterno can while making s'mores; Dr. McKay and a male nurse verbally agree on oral pain medications and a dressing."
+        },
+        {
+          "start_seconds": 508.0,
+          "end_seconds": 652.0,
+          "short_title": "Trainee Introductions and Rounding",
+          "title": "Trainee Introductions and Rounding",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Robinavitch introduces the new resident, intern, and medical students to the department and leads rapid rounds on several distinct patients: a man with a bandaged shoulder from a reported gunshot wound, an intubated patient mentioned in dialogue, a man in a wheelchair (Louie) whom staff discuss treating for alcohol withdrawal, and a man (Charlie) with facial injuries and a missing tooth from a reported bar fight, for whom Dr. Robinavitch verbally orders a chest X-ray."
+        },
+        {
+          "start_seconds": 653.0,
+          "end_seconds": 889.0,
+          "short_title": "Dual Transit Trauma Arrivals",
+          "title": "Dual Transit Trauma Arrivals",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Paramedics bring in two separate patients from a train station incident. The first is an unresponsive man (Sam Wallace) being ventilated with a bag-valve-mask, whom paramedics state slipped and hit his head after rescuing a woman; the team intubates him using a video laryngoscope in Trauma 1. The second patient is a screaming woman with a severe, bloody lower-leg injury (described in dialogue as a degloving injury and open fracture-dislocation); staff administer a nerve block in Trauma 2 while noting they do not yet know what language she speaks."
+        },
+        {
+          "start_seconds": 889.0,
+          "end_seconds": 1008.0,
+          "short_title": "Administrative Confrontation",
+          "title": "Administrative Confrontation",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "An administrator in a pink blazer (Gloria) confronts Dr. Robinavitch in the hallway. In dialogue, she criticizes the department's patient satisfaction metrics and his use of the nickname \"the Pitt,\" while he argues that hospital boarding and understaffing are the root problems."
+        },
+        {
+          "start_seconds": 1040.0,
+          "end_seconds": 1112.0,
+          "short_title": "Orthopedic Reduction and Student…",
+          "title": "Orthopedic Reduction and Student Syncope",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In Trauma 2, Dr. Collins and Dr. Langdon manipulate the injured woman's bloody lower leg while the trainees observe. Medical student Victoria Javadi faints to the floor (off-camera drop, followed by staff reaction) and later tells Dr. Robinavitch she tripped, though he sends her to the lounge and later assigns her to triage."
+        },
+        {
+          "start_seconds": 1113.0,
+          "end_seconds": 2410.0,
+          "short_title": "Triathlete Cardiac Arrest and…",
+          "title": "Triathlete Cardiac Arrest and Pericardiocentesis",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In triage, Dr. McKay examines a 31-year-old man (Otis Williams) who reports fatigue and shortness of breath two weeks after a triathlon. He loses consciousness on the exam chair; staff defibrillate him, move him to a treatment room, defibrillate him a second time, and Dr. Robinavitch pushes a syringe of medication while stating the monitor shows signs of hyperkalemia from rhabdomyolysis. Later (at 38:22), when a nurse reports Otis's blood pressure is crashing, Dr. Robinavitch and Dr. Collins perform an ultrasound-guided needle aspiration of fluid from his chest."
+        },
+        {
+          "start_seconds": 1549.0,
+          "end_seconds": 1718.0,
+          "short_title": "Nursing Home Arrivals and DNR…",
+          "title": "Nursing Home Arrivals and DNR Cessation",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Paramedics bring in an 89-year-old woman undergoing mechanical chest compressions via a LUCAS device, followed by a 79-year-old man (Mr. Spencer) with fever and cough. During the resuscitation of the 89-year-old woman, Dana enters with a tablet and announces the nursing home just faxed a Do Not Resuscitate (DNR) order; staff stop the machine, and Dr. Robinavitch leads a brief moment of silence that is interrupted by a student's loud phone ringtone."
+        },
+        {
+          "start_seconds": 1913.0,
+          "end_seconds": 2711.0,
+          "short_title": "Pediatric Lethargy and Language…",
+          "title": "Pediatric Lethargy and Language Identification",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. King and Dr. Langdon examine a lethargic 4-year-old boy (Tyler) who is difficult to rouse. Separately (at 34:47), Dr. Collins uses a world map on her smartphone with the leg-trauma patient, who points to Nepal. Returning to the boy's case (at 43:22), Dr. Langdon swabs a green gelatinous residue from the child's mouth; the father admits in dialogue that he had cannabis gummies in his coat pocket, which Dr. Langdon later states is confirmed by a lab call."
+        },
+        {
+          "start_seconds": 2272.0,
+          "end_seconds": 3180.0,
+          "short_title": "Staged Vomiting Case, Pursuit,…",
+          "title": "Staged Vomiting Case, Pursuit, and Flashback",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A teenage boy (David) brings his vomiting mother (Theresa) into the waiting room. After Dr. McKay expresses concern about their dynamic, Dr. Robinavitch asks David to step out; Theresa then states in dialogue that she induced vomiting with ipecac to get help for David after finding a list of girls he wanted to hurt. When Dr. Robinavitch and social worker Kiara question David, he runs out of the hospital. Dr. Robinavitch chases him to the street, returns to the chaotic waiting room, and experiences a brief, disorienting flashback of staff in COVID-19 personal protective equipment before the credits roll at 51:30."
+        }
+      ],
+      "report": {
+        "markdown": "### Concise Description\n\nThis video is an edited, fictional medical drama episode titled \"THE PITT,\" covering \"HOUR ONE: 7⁠:⁠00 AM - 8⁠:⁠00 AM\" in an emergency department. The footage follows an attending physician (referred to as Dr. Robinavitch or Robby), charge nurse Dana, residents, and incoming medical students/interns as they manage departmental crowding, administrative pressures, and multiple distinct simulated patient scenarios. Because this is dramatized television footage rather than a clinical record, all medical conditions, laboratory values, and treatments are portrayed through staged acting, props, and spoken dialogue.\n\n### Chronological Events\n\n1. **00:00 – 01:37: Opening Titles and Arrival**\n   On-screen text displays production credits and the title \"THE PITT,\" followed by \"HOUR ONE 7⁠:⁠00 AM - 8⁠:⁠00 AM\" as a bearded physician walks through city streets and enters a crowded hospital waiting room. He pauses at a wall of framed portraits, looking at a photograph of an older physician (later referenced in dialogue as Dr. Montgomery Adamson) before entering the clinical treatment area.\n\n2. **02:23 – 03:31: Restroom Scene**\n   In a staff restroom, a female physician in a red cardigan (later identified as Dr. Collins) is seen leaning over a toilet. Charge nurse Dana enters and speaks with her; their dialogue indicates Dr. Collins is experiencing morning sickness and is waiting past twelve weeks to share her pregnancy news, while Dana notes that today is the four-year anniversary of Dr. Adamson's death.\n\n3. **03:32 – 05:28: Rooftop Conversation and Handoff**\n   Dr. Robinavitch joins another physician (Dr. Jack Abbot) on the hospital roof overlooking the city. In dialogue, Dr. Abbot describes his distress after unsuccessfully coding a 39-year-old military veteran hit by a driver. He steps back from the roof edge, and as they ride the elevator down, he verbally hands off several cases in the department.\n\n4. **06:55 – 08:27: Triage Tour and Hand Burn Case**\n   A female physician (Dr. McKay) leads new trainees through the waiting room into a triage bay to see a woman wrapped in a blanket with two children nearby. The patient shows a reddened, blistered palm, stating in dialogue that she burned it on a Sterno can while making s'mores; Dr. McKay and a male nurse verbally agree on oral pain medications and a dressing.\n\n5. **08:28 – 10:52: Trainee Introductions and Rounding**\n   Dr. Robinavitch introduces the new resident, intern, and medical students to the department and leads rapid rounds on several distinct patients: a man with a bandaged shoulder from a reported gunshot wound, an intubated patient mentioned in dialogue, a man in a wheelchair (Louie) whom staff discuss treating for alcohol withdrawal, and a man (Charlie) with facial injuries and a missing tooth from a reported bar fight, for whom Dr. Robinavitch verbally orders a chest X-ray.\n\n6. **10:53 – 14:49: Dual Transit Trauma Arrivals**\n   Paramedics bring in two separate patients from a train station incident. The first is an unresponsive man (Sam Wallace) being ventilated with a bag-valve-mask, whom paramedics state slipped and hit his head after rescuing a woman; the team intubates him using a video laryngoscope in Trauma 1. The second patient is a screaming woman with a severe, bloody lower-leg injury (described in dialogue as a degloving injury and open fracture-dislocation); staff administer a nerve block in Trauma 2 while noting they do not yet know what language she speaks.\n\n7. **14:49 – 16:48: Administrative Confrontation**\n   An administrator in a pink blazer (Gloria) confronts Dr. Robinavitch in the hallway. In dialogue, she criticizes the department's patient satisfaction metrics and his use of the nickname \"the Pitt,\" while he argues that hospital boarding and understaffing are the root problems.\n\n8. **17:20 – 18:32: Orthopedic Reduction and Student Syncope**\n   In Trauma 2, Dr. Collins and Dr. Langdon manipulate the injured woman's bloody lower leg while the trainees observe. Medical student Victoria Javadi faints to the floor (off-camera drop, followed by staff reaction) and later tells Dr. Robinavitch she tripped, though he sends her to the lounge and later assigns her to triage.\n\n9. **18:33 – 25:07 & 38:22 – 40:10: Triathlete Cardiac Arrest and Pericardiocentesis**\n   In triage, Dr. McKay examines a 31-year-old man (Otis Williams) who reports fatigue and shortness of breath two weeks after a triathlon. He loses consciousness on the exam chair; staff defibrillate him, move him to a treatment room, defibrillate him a second time, and Dr. Robinavitch pushes a syringe of medication while stating the monitor shows signs of hyperkalemia from rhabdomyolysis. Later (at 38:22), when a nurse reports Otis's blood pressure is crashing, Dr. Robinavitch and Dr. Collins perform an ultrasound-guided needle aspiration of fluid from his chest.\n\n10. **25:49 – 28:38: Nursing Home Arrivals and DNR Cessation**\n    Paramedics bring in an 89-year-old woman undergoing mechanical chest compressions via a LUCAS device, followed by a 79-year-old man (Mr. Spencer) with fever and cough. During the resuscitation of the 89-year-old woman, Dana enters with a tablet and announces the nursing home just faxed a Do Not Resuscitate (DNR) order; staff stop the machine, and Dr. Robinavitch leads a brief moment of silence that is interrupted by a student's loud phone ringtone.\n\n11. **31:53 – 33:23 & 34:47 – 35:33 & 43:22 – 45:11: Pediatric Lethargy and Language Identification**\n    Dr. King and Dr. Langdon examine a lethargic 4-year-old boy (Tyler) who is difficult to rouse. Separately (at 34:47), Dr. Collins uses a world map on her smartphone with the leg-trauma patient, who points to Nepal. Returning to the boy's case (at 43:22), Dr. Langdon swabs a green gelatinous residue from the child's mouth; the father admits in dialogue that he had cannabis gummies in his coat pocket, which Dr. Langdon later states is confirmed by a lab call.\n\n12. **37:52 – 41:04 & 45:12 – 53:00: Staged Vomiting Case, Pursuit, and Flashback**\n    A teenage boy (David) brings his vomiting mother (Theresa) into the waiting room. After Dr. McKay expresses concern about their dynamic, Dr. Robinavitch asks David to step out; Theresa then states in dialogue that she induced vomiting with ipecac to get help for David after finding a list of girls he wanted to hurt. When Dr. Robinavitch and social worker Kiara question David, he runs out of the hospital. Dr. Robinavitch chases him to the street, returns to the chaotic waiting room, and experiences a brief, disorienting flashback of staff in COVID-19 personal protective equipment before the credits roll at 51:30.\n\n### What the Video Cannot Establish\n\n* **Authentic Clinical Data:** Because this is a scripted television production, the video cannot establish real physiological states, actual laboratory or imaging results, or genuine tissue pathology (all injuries and procedures use special effects and props).\n* **Medication Identities and Dosages:** While characters verbally state drug names and doses (e.g., ketamine, rocuronium, calcium gluconate, morphine), the actual contents and volumes of the prop vials and syringes cannot be independently verified from the video.\n* **Unseen Events and Veracity of Dialogue:** The video cannot verify the truth of patient or staff backstories spoken in dialogue (such as whether David actually wrote a threat list, how the train station fall occurred, or Dr. Abbot's prior shift events), nor can it establish patient outcomes beyond the end of the broadcast."
+      },
+      "run": {
+        "status": "completed",
+        "prompt_tokens": 334212,
+        "output_tokens": 1861,
+        "total_tokens": 336073,
+        "remote_cleanup": "deletion_accepted",
+        "finished_at_utc": "2026-10-25T21:12:24.133894+00:00"
+      }
+    },
+    {
+      "id": "s01e02",
+      "source": {
+        "title": "The Pitt — S01E02 · 8:00 A.M.",
+        "duration_seconds": 3012.26,
+        "sha256": "5f741a69b3ff2829e39c21a7b7a06781a1c472a7ab42f03ba3396aa6ec70b721",
+        "published": false,
+        "local_video": "source-s01e02.mp4"
+      },
+      "model": "gemini-4-argon",
+      "analysis_mode": "whole_video_static",
+      "clinical_data_supplied": false,
+      "events": [
+        {
+          "start_seconds": 17.0,
+          "end_seconds": 54.0,
+          "short_title": "Flashback and Shift Update",
+          "title": "Flashback and Shift Update",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A bearded physician (Dr. Robby) is briefly shown in a full powered air-purifying respirator/hazmat hood looking at an overcrowded quarantine ward before cutting to him in the present-day emergency department corridor speaking with a charge nurse. On-screen text displays \"HOUR TWO / 8:00 AM - 9:00 AM\". The nurse alerts him to a incoming respiratory distress patient, and Dr. Robby mentions that a troubled adolescent patient from earlier has left the department; they briefly discuss a list of targeted classmates the boy's mother had found."
+        },
+        {
+          "start_seconds": 55.0,
+          "end_seconds": 137.0,
+          "short_title": "Arrival of Unresponsive Young…",
+          "title": "Arrival of Unresponsive Young Adult (Nick Bradley)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Paramedics wheel in an intubated young man while ventilating him with a bag-valve mask. Staff transfer him to a trauma bed, attach monitors, check his pupils with a penlight, and perform a point-of-care ultrasound on his chest and abdomen. EMS reports the 19-year-old was found unresponsive in bed with pinpoint pupils and bradycardia that did not improve after naloxone. Staff note 6 mm non-reactive pupils, a Glasgow Coma Scale score of 3, and hypotension; the lead resident (Dr. Collins) orders push-dose epinephrine, a Foley catheter, and a CT scan."
+        },
+        {
+          "start_seconds": 138.0,
+          "end_seconds": 260.0,
+          "short_title": "Hallway Transfer and Case…",
+          "title": "Hallway Transfer and Case Presentation (Mr. Milton)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A medical student (Whitaker) and a nurse wheel an older Black male patient (Mr. Milton) out of an exam room into the hallway. Later (03:43), Whitaker presents his notes to Dr. Robby. Mr. Milton chats about wanting coffee or whiskey after his gallstone pain resolved. When Whitaker presents the case to Dr. Robby, he reports resolved right upper quadrant pain, gallstones seen on ultrasound, and a normal EKG ordered at a nurse's suggestion."
+        },
+        {
+          "start_seconds": 185.0,
+          "end_seconds": 207.0,
+          "short_title": "Cold Caloric Testing on…",
+          "title": "Cold Caloric Testing on Unresponsive Patient",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Back in the trauma bay, a physician injects liquid from a syringe into the ear canal of the intubated 19-year-old while observing his eyes. The team reports flaccid paralysis and no eye movement in response to ice water, indicating absent brainstem function, and prepares to transport him to CT."
+        },
+        {
+          "start_seconds": 274.0,
+          "end_seconds": 377.0,
+          "short_title": "Goals-of-Care Discussion for…",
+          "title": "Goals-of-Care Discussion for Elderly Sepsis Patient (Mr. Spencer)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Robby escorts an older man's adult son and daughter to his bedside, where the patient is on nasal cannula oxygen, and then steps into the hallway with them. Dr. Robby explains the patient has pneumonia and sepsis and notes an advance directive declining artificial life support and CPR. The siblings confirm they hold healthcare power of attorney and debate whether to intubate him if he deteriorates."
+        },
+        {
+          "start_seconds": 430.0,
+          "end_seconds": 810.0,
+          "short_title": "E-Scooter Trauma and Emergency…",
+          "title": "E-Scooter Trauma and Emergency Cricothyrotomy (Ben Kemper)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "EMS brings in a young man with severe facial bleeding and a cervical collar. A resident (Dr. Langdon) inserts an inflatable nasal pack and examines his upper jaw, which moves when manipulated. At 10:53, staff attempt video laryngoscopy (monitor shows swollen tissue), place a supraglottic airway, and a resident (Dr. King), guided by Dr. Robby and a surgical resident, performs an open incision on the neck and inserts a tracheostomy tube. EMS reports an unhelmeted e-scooter collision with a car door. Staff identify a \"floating face\" (LeFort III fracture) and laryngeal trauma; when swelling prevents intubation, they perform an open cricothyrotomy and confirm placement via end-tidal CO2 color change."
+        },
+        {
+          "start_seconds": 811.0,
+          "end_seconds": 939.0,
+          "short_title": "Post-CT Exam and Fentanyl…",
+          "title": "Post-CT Exam and Fentanyl Disclosure (Nick Bradley)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Robby meets Nick Bradley's parents as the patient returns from CT. A resident checks the patient's pupils with a penlight before Dr. Robby speaks with the parents outside the room. The resident quietly informs Dr. Robby that the patient's pupils are \"blown.\" Outside, Dr. Robby tells the parents that a urine screen was positive for fentanyl; the mother reacts with disbelief, insisting her son does not use drugs."
+        },
+        {
+          "start_seconds": 950.0,
+          "end_seconds": 2887.0,
+          "short_title": "Respiratory Decline and…",
+          "title": "Respiratory Decline and Intubation Preparation (Mr. Spencer)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "At 15:50, Dr. Robby checks on Mr. Spencer, who appears confused and tachypneic; staff later place him on a non-invasive mask (BiPAP). At 43:34, Dr. Robby speaks with the adult children again, then puts on gloves, removes the BiPAP mask, places a nasal cannula, and prepares a laryngoscope blade at the bedside. Dr. Robby warns the children that BiPAP is maxed out and explains the discomfort and risks of mechanical ventilation. Despite their father's written directive, the daughter threatens legal action if their power of attorney is not honored, and Dr. Robby reluctantly agrees to intubate."
+        },
+        {
+          "start_seconds": 1372.0,
+          "end_seconds": 1418.0,
+          "short_title": "Unhoused Patient Arrival and…",
+          "title": "Unhoused Patient Arrival and Rodent Incident",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "EMS wheels in an unresponsive older bearded man in layered clothing. As staff cut open his jacket, three rats emerge; one crawls onto a staff member's shoulder and falls to the floor. Staff react in surprise, joke that the patient \"tested positive for rats,\" and later (31:53) a resident and Dr. Langdon discuss the patient's symptoms as consistent with scurvy/vitamin C deficiency."
+        },
+        {
+          "start_seconds": 1419.0,
+          "end_seconds": 1543.0,
+          "short_title": "Pediatric Cannabis Ingestion and…",
+          "title": "Pediatric Cannabis Ingestion and Family Dispute",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Two physicians (Dr. Langdon and Dr. King) and a social worker speak with the parents of a sleeping young boy in an exam room. The mother becomes agitated, yells at her husband and staff, and security intervenes before Dr. Robby steps in to de-escalate. Staff inform the parents the 4-year-old tested positive for THC and must be admitted for observation, which requires mandatory reporting to child services. Dr. Robby tells the mother she may stay with her son only if she remains calm while her husband speaks with social work."
+        },
+        {
+          "start_seconds": 1724.0,
+          "end_seconds": 2214.0,
+          "short_title": "Sickle Cell Crisis and…",
+          "title": "Sickle Cell Crisis and High-Voltage Burn Fasciotomy",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "At 28:44, paramedics restrain a screaming woman on a gurney; a resident (Dr. Mohan) intervenes, calms her, and later (34:05) speaks with her and her wife at the bedside. At 29:35, a helicopter lands on the roof; flight medics bring in a burn patient. In the trauma bay, staff defibrillate him (30:51), measure forearm pressure with a needle device (35:36), and make a long surgical incision along his charred forearm (36:37). EMS labels the screaming woman \"drug-seeking,\" but Dr. Mohan identifies a vaso-occlusive sickle cell crisis (later noting a hemoglobin of 6) and orders high-dose IV opioids and an exchange transfusion. For the helicopter patient, medics report a high-voltage electrocution; staff identify compartment syndrome (pressure of 49) and perform a forearm fasciotomy."
+        },
+        {
+          "start_seconds": 2248.0,
+          "end_seconds": 2919.0,
+          "short_title": "Ambulance Bay Gunshot Wound and…",
+          "title": "Ambulance Bay Gunshot Wound and Hallway Cardiac Arrest",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "At 37:28, while Dr. King is outside, a van pulls up and dumps a man with a bloody abdomen onto the pavement; staff rush him inside, ultrasound his abdomen, and wheel him to the OR. At 39:05, Whitaker checks on Mr. Milton in the hallway, finds him unresponsive, and begins chest compressions. Staff attach pads, check rhythm, insert a supraglottic airway, and continue CPR through the end of the episode. Staff identify free abdominal fluid and a liver injury in the gunshot victim and take him to surgery. For Mr. Milton, staff note asystole and fixed, dilated pupils; despite Dr. Robby instructing them to call the code after three rounds of epinephrine, Whitaker continues compressions as a confused former janitor mops nearby. ---"
+        }
+      ],
+      "report": {
+        "markdown": "### Video Overview\nThis edited dramatic episode (\"The Pitt\" – Hour Two, 8⁠:⁠00 AM–9⁠:⁠00 AM) depicts multiple concurrent emergency department cases, staff interactions, and family discussions. Because this is staged television footage rather than a clinical record, all clinical events, diagnostic findings, and treatments are presented as dramatic portrayals and spoken dialogue.\n\n---\n\n### Chronological Events\n\n1. **00:17–00:54 – Flashback and Shift Update**\n   * **Visible action:** A bearded physician (Dr. Robby) is briefly shown in a full powered air-purifying respirator/hazmat hood looking at an overcrowded quarantine ward before cutting to him in the present-day emergency department corridor speaking with a charge nurse. On-screen text displays \"HOUR TWO / 8⁠:⁠00 AM - 9⁠:⁠00 AM\".\n   * **Spoken context:** The nurse alerts him to a incoming respiratory distress patient, and Dr. Robby mentions that a troubled adolescent patient from earlier has left the department; they briefly discuss a list of targeted classmates the boy's mother had found.\n\n2. **00:55–02:17 – Arrival of Unresponsive Young Adult (Nick Bradley)**\n   * **Visible action:** Paramedics wheel in an intubated young man while ventilating him with a bag-valve mask. Staff transfer him to a trauma bed, attach monitors, check his pupils with a penlight, and perform a point-of-care ultrasound on his chest and abdomen.\n   * **Spoken context:** EMS reports the 19-year-old was found unresponsive in bed with pinpoint pupils and bradycardia that did not improve after naloxone. Staff note 6 mm non-reactive pupils, a Glasgow Coma Scale score of 3, and hypotension; the lead resident (Dr. Collins) orders push-dose epinephrine, a Foley catheter, and a CT scan.\n\n3. **02:18–04:20 – Hallway Transfer and Case Presentation (Mr. Milton)**\n   * **Visible action:** A medical student (Whitaker) and a nurse wheel an older Black male patient (Mr. Milton) out of an exam room into the hallway. Later (03:43), Whitaker presents his notes to Dr. Robby.\n   * **Spoken context:** Mr. Milton chats about wanting coffee or whiskey after his gallstone pain resolved. When Whitaker presents the case to Dr. Robby, he reports resolved right upper quadrant pain, gallstones seen on ultrasound, and a normal EKG ordered at a nurse's suggestion.\n\n4. **03:05–03:27 – Cold Caloric Testing on Unresponsive Patient**\n   * **Visible action:** Back in the trauma bay, a physician injects liquid from a syringe into the ear canal of the intubated 19-year-old while observing his eyes.\n   * **Spoken context:** The team reports flaccid paralysis and no eye movement in response to ice water, indicating absent brainstem function, and prepares to transport him to CT.\n\n5. **04:34–06:17 – Goals-of-Care Discussion for Elderly Sepsis Patient (Mr. Spencer)**\n   * **Visible action:** Dr. Robby escorts an older man's adult son and daughter to his bedside, where the patient is on nasal cannula oxygen, and then steps into the hallway with them.\n   * **Spoken context:** Dr. Robby explains the patient has pneumonia and sepsis and notes an advance directive declining artificial life support and CPR. The siblings confirm they hold healthcare power of attorney and debate whether to intubate him if he deteriorates.\n\n6. **07:10–13:30 – E-Scooter Trauma and Emergency Cricothyrotomy (Ben Kemper)**\n   * **Visible action:** EMS brings in a young man with severe facial bleeding and a cervical collar. A resident (Dr. Langdon) inserts an inflatable nasal pack and examines his upper jaw, which moves when manipulated. At 10:53, staff attempt video laryngoscopy (monitor shows swollen tissue), place a supraglottic airway, and a resident (Dr. King), guided by Dr. Robby and a surgical resident, performs an open incision on the neck and inserts a tracheostomy tube.\n   * **Spoken context:** EMS reports an unhelmeted e-scooter collision with a car door. Staff identify a \"floating face\" (LeFort III fracture) and laryngeal trauma; when swelling prevents intubation, they perform an open cricothyrotomy and confirm placement via end-tidal CO2 color change.\n\n7. **13:31–15:39 – Post-CT Exam and Fentanyl Disclosure (Nick Bradley)**\n   * **Visible action:** Dr. Robby meets Nick Bradley's parents as the patient returns from CT. A resident checks the patient's pupils with a penlight before Dr. Robby speaks with the parents outside the room.\n   * **Spoken context:** The resident quietly informs Dr. Robby that the patient's pupils are \"blown.\" Outside, Dr. Robby tells the parents that a urine screen was positive for fentanyl; the mother reacts with disbelief, insisting her son does not use drugs.\n\n8. **15:50–17:49 & 43:34–48:07 – Respiratory Decline and Intubation Preparation (Mr. Spencer)**\n   * **Visible action:** At 15:50, Dr. Robby checks on Mr. Spencer, who appears confused and tachypneic; staff later place him on a non-invasive mask (BiPAP). At 43:34, Dr. Robby speaks with the adult children again, then puts on gloves, removes the BiPAP mask, places a nasal cannula, and prepares a laryngoscope blade at the bedside.\n   * **Spoken context:** Dr. Robby warns the children that BiPAP is maxed out and explains the discomfort and risks of mechanical ventilation. Despite their father's written directive, the daughter threatens legal action if their power of attorney is not honored, and Dr. Robby reluctantly agrees to intubate.\n\n9. **22:52–23:38 – Unhoused Patient Arrival and Rodent Incident**\n   * **Visible action:** EMS wheels in an unresponsive older bearded man in layered clothing. As staff cut open his jacket, three rats emerge; one crawls onto a staff member's shoulder and falls to the floor.\n   * **Spoken context:** Staff react in surprise, joke that the patient \"tested positive for rats,\" and later (31:53) a resident and Dr. Langdon discuss the patient's symptoms as consistent with scurvy/vitamin C deficiency.\n\n10. **23:39–25:43 – Pediatric Cannabis Ingestion and Family Dispute**\n    * **Visible action:** Two physicians (Dr. Langdon and Dr. King) and a social worker speak with the parents of a sleeping young boy in an exam room. The mother becomes agitated, yells at her husband and staff, and security intervenes before Dr. Robby steps in to de-escalate.\n    * **Spoken context:** Staff inform the parents the 4-year-old tested positive for THC and must be admitted for observation, which requires mandatory reporting to child services. Dr. Robby tells the mother she may stay with her son only if she remains calm while her husband speaks with social work.\n\n11. **28:44–30:51 & 35:34–36:54 – Sickle Cell Crisis and High-Voltage Burn Fasciotomy**\n    * **Visible action:** At 28:44, paramedics restrain a screaming woman on a gurney; a resident (Dr. Mohan) intervenes, calms her, and later (34:05) speaks with her and her wife at the bedside. At 29:35, a helicopter lands on the roof; flight medics bring in a burn patient. In the trauma bay, staff defibrillate him (30:51), measure forearm pressure with a needle device (35:36), and make a long surgical incision along his charred forearm (36:37).\n    * **Spoken context:** EMS labels the screaming woman \"drug-seeking,\" but Dr. Mohan identifies a vaso-occlusive sickle cell crisis (later noting a hemoglobin of 6) and orders high-dose IV opioids and an exchange transfusion. For the helicopter patient, medics report a high-voltage electrocution; staff identify compartment syndrome (pressure of 49) and perform a forearm fasciotomy.\n\n12. **37:28–40:09 & 42:44–48:39 – Ambulance Bay Gunshot Wound and Hallway Cardiac Arrest**\n    * **Visible action:** At 37:28, while Dr. King is outside, a van pulls up and dumps a man with a bloody abdomen onto the pavement; staff rush him inside, ultrasound his abdomen, and wheel him to the OR. At 39:05, Whitaker checks on Mr. Milton in the hallway, finds him unresponsive, and begins chest compressions. Staff attach pads, check rhythm, insert a supraglottic airway, and continue CPR through the end of the episode.\n    * **Spoken context:** Staff identify free abdominal fluid and a liver injury in the gunshot victim and take him to surgery. For Mr. Milton, staff note asystole and fixed, dilated pupils; despite Dr. Robby instructing them to call the code after three rounds of epinephrine, Whitaker continues compressions as a confused former janitor mops nearby.\n\n---\n\n### What the Video Cannot Establish\n* **Actual clinical data and measurements:** Vital signs, laboratory values (e.g., fentanyl screen, hemoglobin, potassium), imaging results, and compartment pressures are known only through spoken dialogue or brief props, not verifiable medical records.\n* **Medication identities and dosages:** Vials, syringes, IV bags, and inhalers shown on screen do not have readable labels; all drug names and doses (e.g., epinephrine, morphine, hydromorphone, propofol) are established solely by dialogue.\n* **Procedural authenticity:** Invasive procedures (cricothyrotomy, fasciotomy, defibrillation, CPR) use prosthetic effects and staged camera angles and cannot be used to verify real anatomical landmarks or physiological responses.\n* **Patient outcomes:** Several cases (Mr. Milton's ongoing resuscitation, Mr. Spencer's pending intubation, Nick Bradley's brain death testing, and the gunshot victim's surgery) remain unresolved when the episode ends at 48:40."
+      },
+      "run": {
+        "status": "completed",
+        "prompt_tokens": 316474,
+        "output_tokens": 2292,
+        "total_tokens": 318766,
+        "remote_cleanup": "deletion_accepted",
+        "finished_at_utc": "2026-10-25T21:19:46.915611+00:00"
+      }
+    },
+    {
+      "id": "s01e03",
+      "source": {
+        "title": "The Pitt — S01E03 · 9:00 A.M.",
+        "duration_seconds": 3008.8,
+        "sha256": "b27622c36486f642b70f85b4d564f6b9197c93b1cec39fbc7fa71c42b7227025",
+        "published": false,
+        "local_video": "source-s01e03.mp4"
+      },
+      "model": "gemini-4-argon",
+      "analysis_mode": "whole_video_static",
+      "clinical_data_supplied": false,
+      "events": [
+        {
+          "start_seconds": 11.0,
+          "end_seconds": 469.0,
+          "short_title": "Unsuccessful Resuscitation of Mr.…",
+          "title": "Unsuccessful Resuscitation of Mr. Milton",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A young male clinician (identified in dialogue as Whitaker) performs continuous chest compressions on an intubated older male patient while a female clinician (Mel) ventilates with a bag-valve mask. At 05:29, the senior attending physician (Dr. Robby) arrives to oversee the code. At 07:10, compressions are halted, a clinician turns off the bedside monitor, and a sheet is pulled over the patient. Staff state that a third dose of epinephrine has been administered and note the patient had roughly 30 minutes of downtime prior to arrival. Whitaker worries aloud that he broke the patient's ribs. After five minutes post-epinephrine with no cardiac rhythm, Dr. Robby calls an end to the resuscitation."
+        },
+        {
+          "start_seconds": 199.0,
+          "end_seconds": 246.0,
+          "short_title": "Pre-Operative Check with…",
+          "title": "Pre-Operative Check with Nepali-Speaking Patient",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In a separate exam room, a female physician (Dr. Collins) speaks with a female patient whose right foot is in a cast, using a tablet-based video remote interpreter. After leaving the room, Dr. Collins pauses in the hallway and places her hands over her abdomen. Through the interpreter, the patient reports no pain but mentions being thirsty; Dr. Collins offers lemon swabs since the patient cannot drink before surgery. The patient then asks when Dr. Collins's baby is due and congratulates her."
+        },
+        {
+          "start_seconds": 375.0,
+          "end_seconds": 512.0,
+          "short_title": "Parking Lot Overdose Reversal…",
+          "title": "Parking Lot Overdose Reversal (Jenna)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A distressed young woman runs into the waiting room, prompting a female physician (Dr. McKay) and a medical student (Javadi) to rush outside to a parked car. Inside the backseat, an unresponsive young woman (Jenna) is examined with a penlight and given an intranasal spray. She is transferred to a gurney and wheeled inside, where she abruptly wakes up gasping at 07:28 and is placed in a bed for monitoring. The friend reports Jenna is seizing and won't wake up. Dr. McKay notes pinpoint pupils and requests naloxone (Narcan). Once awake inside the hospital, Jenna initially denies taking anything before admitting she took half a Xanax pill to help her sleep; staff warn her about street pills containing fentanyl."
+        },
+        {
+          "start_seconds": 595.0,
+          "end_seconds": 614.0,
+          "short_title": "Sickle Cell Crisis Consultation",
+          "title": "Sickle Cell Crisis Consultation",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Robby and Resident Dr. Mohan review a chest X-ray on a mobile monitor outside the curtain of a young Black female patient lying in bed with nasal cannula oxygen and an apheresis/infusion machine running at the bedside. They discuss right middle lobe findings, considering pneumonia versus acute chest syndrome from vaso-occlusion, and agree to administer a third-generation cephalosporin and a macrolide antibiotic."
+        },
+        {
+          "start_seconds": 643.0,
+          "end_seconds": 807.0,
+          "short_title": "Post-Code Debriefing and Staff…",
+          "title": "Post-Code Debriefing and Staff Support",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "The medical team gathers around the deceased Mr. Milton's bed. They bow their heads for a moment of silence. Afterward, Dr. Robby speaks privately with a visibly shaken Whitaker. The team reviews the case, noting the patient initially presented with abdominal pain and a low risk score before suffering an unexpected arrest. Whitaker shares a few personal details he learned about the patient. Privately, Whitaker blames himself for the death, and Dr. Robby reassures him that standard care was followed and the outcome was unavoidable."
+        },
+        {
+          "start_seconds": 913.0,
+          "end_seconds": 1634.0,
+          "short_title": "Apnea Test and Brain Death…",
+          "title": "Apnea Test and Brain Death Discussion (Nick Bradley)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In an exam room, a respiratory therapist adjusts the ventilator on an intubated young male patient (Nick) while Dr. Robby speaks with the patient's parents. Later (26:09), Dr. Robby returns with a tablet to show the parents the lab results. Dr. Robby explains the apnea test procedure and later reports that Nick's carbon dioxide level rose to 82 without spontaneous breathing, indicating a lack of brainstem function. When the distraught mother asks if anything else can be done, Dr. Robby agrees to order a cerebral perfusion study as a final confirmatory test."
+        },
+        {
+          "start_seconds": 953.0,
+          "end_seconds": 1385.0,
+          "short_title": "Penetrating Chest Trauma and…",
+          "title": "Penetrating Chest Trauma and Emergency Thoracotomy (Hank)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A construction worker (Hank) walks into the ED clutching his chest with a large nail protruding from his left parasternal area. He is placed on a gurney in a trauma bay, his shirt is cut off, and a bedside ultrasound is performed. At 17:49,Javadi performs video-assisted endotracheal intubation under Dr. Collins's guidance. As the patient's vital signs deteriorate, a surgical resident (Dr. Garcia) performs a left anterolateral thoracotomy, inserts a rib spreader, extracts the nail with forceps (20:46), and sutures the heart before the patient is wheeled to the operating room. Hank loudly demands pain medication and explains he was shot with a nail gun during a scuffle. Ultrasound reveals a growing pericardial effusion and right ventricular collapse (tamponade). During the thoracotomy, clinicians identify and repair a puncture wound to the left ventricle while transfusing blood."
+        },
+        {
+          "start_seconds": 1286.0,
+          "end_seconds": 1350.0,
+          "short_title": "Acute STEMI Assessment (Mr.…",
+          "title": "Acute STEMI Assessment (Mr. Gellin)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In an adjacent bay, staff attach leads and draw blood from a middle-aged male patient (Mr. Gellin). Dr. Robby and Mel examine a printed 12-lead ECG strip. A nurse uses clippers to prep the patient's groin area. Staff report chest pain, hypertension, and 7 mm ST elevations (\"tombstones\") on the ECG. Dr. Robby informs the patient he is having a major heart attack due to a blocked artery and explains they are rushing him to the catheterization lab for a balloon angioplasty and stent, aiming to beat their 51-minute door-to-balloon target."
+        },
+        {
+          "start_seconds": 1691.0,
+          "end_seconds": 2106.0,
+          "short_title": "Medication Spill and Scrub…",
+          "title": "Medication Spill and Scrub Machine Mishap",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Whitaker retrieves a bottle of liquid antacid from the staff lounge cabinet and shakes it vigorously; the loose cap flies off, splattering white liquid all over his black scrubs (29:10). At 32:55, he attempts to get clean scrubs from an automated dispenser, which rejects his request. He later sneaks a hospital gown from the deceased patient's room, wears it in the hallway to return his soiled scrubs into the machine's chute, and retrieves a fresh pair. Dr. Mohan advises Whitaker to shake the bottle just before it explodes on him. A nurse explains the dispenser requires soiled scrubs to be returned before issuing new ones. Another trainee (Santos) teases Whitaker in the hallway about wearing a patient gown."
+        },
+        {
+          "start_seconds": 1906.0,
+          "end_seconds": 1974.0,
+          "short_title": "Waiting Room Confrontation",
+          "title": "Waiting Room Confrontation",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Nick Bradley's father speaks with Charge Nurse Dana at the desk, then notices a young man entering the unit and follows him to Jenna's bedside. The father yells at Jenna, shoves staff who try to intervene, and is physically restrained and escorted away by hospital security guards. Overhearing that Jenna survived a fentanyl overdose, Mr. Bradley accuses her of supplying the drugs that killed his son. Jenna yells back that Nick was the one who gave the pills to her."
+        },
+        {
+          "start_seconds": 2436.0,
+          "end_seconds": 2517.0,
+          "short_title": "Synchronized Cardioversion (Mr.…",
+          "title": "Synchronized Cardioversion (Mr. Quinn)",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Langdon and Dr. Robby evaluate a 35-year-old male patient on a monitor. Dr. Langdon performs a bedside cardiac ultrasound while a white liquid is injected into the patient's IV line. Once the patient's eyes close, a clinician charges a defibrillator, calls clear, and delivers a shock (41:36), after which the monitor shows a slower, regular rhythm. Staff note the patient has been in atrial fibrillation (rate 147) for 92 minutes after heavy nicotine vaping. After confirming no left atrial clot on ultrasound and sedating him with propofol, they perform a 200-joule cardioversion, restoring sinus rhythm."
+        },
+        {
+          "start_seconds": 2520.0,
+          "end_seconds": 2916.0,
+          "short_title": "Bereavement Letter and…",
+          "title": "Bereavement Letter and End-of-Life Care Decision",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Robby escorts Fiona, the sister of a deceased veteran (Raymond Orser), into a viewing room and reads a handwritten letter aloud to her while she weeps by the body (44:16). Later (47:02), Dr. Robby meets with the adult son and daughter of an elderly intubated patient (Mr. Spencer); the daughter cries and nods in agreement, embracing her brother and holding her father's hand. Dr. Robby reads a condolence letter from Dr. Jack Abbot praising Raymond's character and service. In Mr. Spencer's room, the son and Dr. Robby gently explain to the reluctant daughter that further invasive measures will only prolong her father's suffering, and she finally consents to compassionate extubation. ---"
+        }
+      ],
+      "report": {
+        "markdown": "### Concise Description\nThis 50-minute fictional television episode (*The Pitt*, \"Hour Three: 9⁠:⁠00 AM - 10⁠:⁠00 AM\") depicts a busy hour in a hospital emergency department. The edited footage follows multiple distinct characters and clinical scenarios, including an unsuccessful resuscitation, an outpatient opioid reversal, a penetrating chest trauma requiring emergency surgery, a cardiac arrest and ST-elevation myocardial infarction (STEMI) workup, a synchronized cardioversion, and several sensitive family discussions regarding brain death, end-of-life care, and bereavement.\n\n---\n\n### Chronological Events\n\n1. **00:11 – 07:49 | Unsuccessful Resuscitation of Mr. Milton**\n   * **Visible Actions:** A young male clinician (identified in dialogue as Whitaker) performs continuous chest compressions on an intubated older male patient while a female clinician (Mel) ventilates with a bag-valve mask. At 05:29, the senior attending physician (Dr. Robby) arrives to oversee the code. At 07:10, compressions are halted, a clinician turns off the bedside monitor, and a sheet is pulled over the patient.\n   * **Paraphrased Dialogue:** Staff state that a third dose of epinephrine has been administered and note the patient had roughly 30 minutes of downtime prior to arrival. Whitaker worries aloud that he broke the patient's ribs. After five minutes post-epinephrine with no cardiac rhythm, Dr. Robby calls an end to the resuscitation.\n\n2. **03:19 – 04:06 | Pre-Operative Check with Nepali-Speaking Patient**\n   * **Visible Actions:** In a separate exam room, a female physician (Dr. Collins) speaks with a female patient whose right foot is in a cast, using a tablet-based video remote interpreter. After leaving the room, Dr. Collins pauses in the hallway and places her hands over her abdomen.\n   * **Paraphrased Dialogue:** Through the interpreter, the patient reports no pain but mentions being thirsty; Dr. Collins offers lemon swabs since the patient cannot drink before surgery. The patient then asks when Dr. Collins's baby is due and congratulates her.\n\n3. **06:15 – 08:32 | Parking Lot Overdose Reversal (Jenna)**\n   * **Visible Actions:** A distressed young woman runs into the waiting room, prompting a female physician (Dr. McKay) and a medical student (Javadi) to rush outside to a parked car. Inside the backseat, an unresponsive young woman (Jenna) is examined with a penlight and given an intranasal spray. She is transferred to a gurney and wheeled inside, where she abruptly wakes up gasping at 07:28 and is placed in a bed for monitoring.\n   * **Paraphrased Dialogue:** The friend reports Jenna is seizing and won't wake up. Dr. McKay notes pinpoint pupils and requests naloxone (Narcan). Once awake inside the hospital, Jenna initially denies taking anything before admitting she took half a Xanax pill to help her sleep; staff warn her about street pills containing fentanyl.\n\n4. **09:55 – 10:14 | Sickle Cell Crisis Consultation**\n   * **Visible Actions:** Dr. Robby and Resident Dr. Mohan review a chest X-ray on a mobile monitor outside the curtain of a young Black female patient lying in bed with nasal cannula oxygen and an apheresis/infusion machine running at the bedside.\n   * **Paraphrased Dialogue:** They discuss right middle lobe findings, considering pneumonia versus acute chest syndrome from vaso-occlusion, and agree to administer a third-generation cephalosporin and a macrolide antibiotic.\n\n5. **10:43 – 13:27 | Post-Code Debriefing and Staff Support**\n   * **Visible Actions:** The medical team gathers around the deceased Mr. Milton's bed. They bow their heads for a moment of silence. Afterward, Dr. Robby speaks privately with a visibly shaken Whitaker.\n   * **Paraphrased Dialogue:** The team reviews the case, noting the patient initially presented with abdominal pain and a low risk score before suffering an unexpected arrest. Whitaker shares a few personal details he learned about the patient. Privately, Whitaker blames himself for the death, and Dr. Robby reassures him that standard care was followed and the outcome was unavoidable.\n\n6. **15:13 – 15:52 & 26:09 – 27:14 | Apnea Test and Brain Death Discussion (Nick Bradley)**\n   * **Visible Actions:** In an exam room, a respiratory therapist adjusts the ventilator on an intubated young male patient (Nick) while Dr. Robby speaks with the patient's parents. Later (26:09), Dr. Robby returns with a tablet to show the parents the lab results.\n   * **Paraphrased Dialogue:** Dr. Robby explains the apnea test procedure and later reports that Nick's carbon dioxide level rose to 82 without spontaneous breathing, indicating a lack of brainstem function. When the distraught mother asks if anything else can be done, Dr. Robby agrees to order a cerebral perfusion study as a final confirmatory test.\n\n7. **15:53 – 23:05 | Penetrating Chest Trauma and Emergency Thoracotomy (Hank)**\n   * **Visible Actions:** A construction worker (Hank) walks into the ED clutching his chest with a large nail protruding from his left parasternal area. He is placed on a gurney in a trauma bay, his shirt is cut off, and a bedside ultrasound is performed. At 17:49,Javadi performs video-assisted endotracheal intubation under Dr. Collins's guidance. As the patient's vital signs deteriorate, a surgical resident (Dr. Garcia) performs a left anterolateral thoracotomy, inserts a rib spreader, extracts the nail with forceps (20:46), and sutures the heart before the patient is wheeled to the operating room.\n   * **Paraphrased Dialogue:** Hank loudly demands pain medication and explains he was shot with a nail gun during a scuffle. Ultrasound reveals a growing pericardial effusion and right ventricular collapse (tamponade). During the thoracotomy, clinicians identify and repair a puncture wound to the left ventricle while transfusing blood.\n\n8. **21:26 – 22:30 | Acute STEMI Assessment (Mr. Gellin)**\n   * **Visible Actions:** In an adjacent bay, staff attach leads and draw blood from a middle-aged male patient (Mr. Gellin). Dr. Robby and Mel examine a printed 12-lead ECG strip. A nurse uses clippers to prep the patient's groin area.\n   * **Paraphrased Dialogue:** Staff report chest pain, hypertension, and 7 mm ST elevations (\"tombstones\") on the ECG. Dr. Robby informs the patient he is having a major heart attack due to a blocked artery and explains they are rushing him to the catheterization lab for a balloon angioplasty and stent, aiming to beat their 51-minute door-to-balloon target.\n\n9. **28:11 – 29:18 & 32:55 – 35:06 | Medication Spill and Scrub Machine Mishap**\n   * **Visible Actions:** Whitaker retrieves a bottle of liquid antacid from the staff lounge cabinet and shakes it vigorously; the loose cap flies off, splattering white liquid all over his black scrubs (29:10). At 32:55, he attempts to get clean scrubs from an automated dispenser, which rejects his request. He later sneaks a hospital gown from the deceased patient's room, wears it in the hallway to return his soiled scrubs into the machine's chute, and retrieves a fresh pair.\n   * **Paraphrased Dialogue:** Dr. Mohan advises Whitaker to shake the bottle just before it explodes on him. A nurse explains the dispenser requires soiled scrubs to be returned before issuing new ones. Another trainee (Santos) teases Whitaker in the hallway about wearing a patient gown.\n\n10. **31:46 – 32:54 | Waiting Room Confrontation**\n    * **Visible Actions:** Nick Bradley's father speaks with Charge Nurse Dana at the desk, then notices a young man entering the unit and follows him to Jenna's bedside. The father yells at Jenna, shoves staff who try to intervene, and is physically restrained and escorted away by hospital security guards.\n    * **Paraphrased Dialogue:** Overhearing that Jenna survived a fentanyl overdose, Mr. Bradley accuses her of supplying the drugs that killed his son. Jenna yells back that Nick was the one who gave the pills to her.\n\n11. **40:36 – 41:57 | Synchronized Cardioversion (Mr. Quinn)**\n    * **Visible Actions:** Dr. Langdon and Dr. Robby evaluate a 35-year-old male patient on a monitor. Dr. Langdon performs a bedside cardiac ultrasound while a white liquid is injected into the patient's IV line. Once the patient's eyes close, a clinician charges a defibrillator, calls clear, and delivers a shock (41:36), after which the monitor shows a slower, regular rhythm.\n    * **Paraphrased Dialogue:** Staff note the patient has been in atrial fibrillation (rate 147) for 92 minutes after heavy nicotine vaping. After confirming no left atrial clot on ultrasound and sedating him with propofol, they perform a 200-joule cardioversion, restoring sinus rhythm.\n\n12. **42:00 – 48:36 | Bereavement Letter and End-of-Life Care Decision**\n    * **Visible Actions:** Dr. Robby escorts Fiona, the sister of a deceased veteran (Raymond Orser), into a viewing room and reads a handwritten letter aloud to her while she weeps by the body (44:16). Later (47:02), Dr. Robby meets with the adult son and daughter of an elderly intubated patient (Mr. Spencer); the daughter cries and nods in agreement, embracing her brother and holding her father's hand.\n    * **Paraphrased Dialogue:** Dr. Robby reads a condolence letter from Dr. Jack Abbot praising Raymond's character and service. In Mr. Spencer's room, the son and Dr. Robby gently explain to the reluctant daughter that further invasive measures will only prolong her father's suffering, and she finally consents to compassionate extubation.\n\n---\n\n### What the Video Cannot Establish\n* **Actual Clinical Authenticity:** As a scripted television drama, all physiological readings, ultrasound/X-ray images, surgical visuals, and patient responses are simulated props and acting performances rather than genuine medical records.\n* **Exact Medication Identities and Dosages:** While characters verbally state drug names and doses (e.g., epinephrine, naloxone, morphine, propofol, cephalosporins), the actual contents and concentrations of the syringes, vials, and IV bags shown on screen cannot be independently verified.\n* **Unseen Patient Outcomes:** The video does not establish the final clinical outcomes for patients who leave the emergency department or remain under observation at the end of the episode (such as Hank in the OR, Mr. Gellin in the cath lab, Mr. Spencer's timeline after agreeing to extubation, or the missing teenager David)."
+      },
+      "run": {
+        "status": "completed",
+        "prompt_tokens": 316153,
+        "output_tokens": 2464,
+        "total_tokens": 318617,
+        "remote_cleanup": "deletion_accepted",
+        "finished_at_utc": "2026-10-25T21:28:06.019125+00:00"
+      }
+    },
+    {
+      "id": "s01e04",
+      "source": {
+        "title": "The Pitt — S01E04 · 10:00 A.M.",
+        "duration_seconds": 2982.56,
+        "sha256": "44cd6f649a6d6844292d2ae2722c2d2d863a46e69a55f31c156e770c0b7f8e41",
+        "published": false,
+        "local_video": "source-s01e04.mp4"
+      },
+      "model": "gemini-4-argon",
+      "analysis_mode": "whole_video_static",
+      "clinical_data_supplied": false,
+      "events": [
+        {
+          "start_seconds": 11,
+          "end_seconds": 67,
+          "short_title": "Ambulance discussion",
+          "title": "Ambulance theft discussion",
+          "tags": [
+            "staff interaction",
+            "ambulance bay"
+          ],
+          "summary": "Hospital staff and paramedics discuss a stolen ambulance near the entrance while other staff gather nearby."
+        },
+        {
+          "start_seconds": 150,
+          "end_seconds": 384,
+          "short_title": "Palliative extubation",
+          "title": "Palliative extubation of an elderly patient",
+          "tags": [
+            "airway",
+            "family conversation"
+          ],
+          "summary": "A senior physician explains comfort-focused extubation to the patient’s adult children, removes the airway tube, and provides supportive care."
+        },
+        {
+          "start_seconds": 385,
+          "end_seconds": 556,
+          "short_title": "Patient examination",
+          "title": "Young patient examination and resident feedback",
+          "tags": [
+            "exam",
+            "communication"
+          ],
+          "summary": "Two physicians examine a young woman and later discuss how empathy and phrasing affected the encounter."
+        },
+        {
+          "start_seconds": 556,
+          "end_seconds": 573,
+          "short_title": "Ear irrigation",
+          "title": "Ear canal irrigation",
+          "tags": [
+            "procedure",
+            "wheelchair"
+          ],
+          "summary": "A physician irrigates a seated patient’s ear canal and an insect appears in the collection basin."
+        },
+        {
+          "start_seconds": 599,
+          "end_seconds": 719,
+          "short_title": "Chest trauma",
+          "title": "Initial trauma care for chest injury",
+          "tags": [
+            "trauma",
+            "ultrasound"
+          ],
+          "summary": "A trauma team evaluates a man with visible chest injury, performs ultrasound, and administers an ultrasound-guided chest-wall block."
+        },
+        {
+          "start_seconds": 720,
+          "end_seconds": 894,
+          "short_title": "Comfort care",
+          "title": "Airway suctioning and physician reaction",
+          "tags": [
+            "comfort care",
+            "staff wellbeing"
+          ],
+          "summary": "The physician returns to manage airway secretions, then steps away and becomes visibly emotional before composing himself."
+        },
+        {
+          "start_seconds": 994,
+          "end_seconds": 2326,
+          "short_title": "Laceration repair",
+          "title": "Forearm laceration repair",
+          "tags": [
+            "suturing",
+            "documentation"
+          ],
+          "summary": "Across several scenes, a physician supervises a medical student as she anesthetizes, sutures, dresses, and documents a forearm wound."
+        },
+        {
+          "start_seconds": 1049,
+          "end_seconds": 1491,
+          "short_title": "BiPAP complication",
+          "title": "Respiratory complication and decompression",
+          "tags": [
+            "respiratory",
+            "urgent procedure"
+          ],
+          "summary": "A chest-trauma patient deteriorates after positive-pressure support. A physician performs urgent decompression and places a catheter."
+        },
+        {
+          "start_seconds": 1096,
+          "end_seconds": 1385,
+          "short_title": "Infant examination",
+          "title": "Infant examination and hair tourniquet",
+          "tags": [
+            "pediatrics",
+            "diagnostic exam"
+          ],
+          "summary": "Clinicians evaluate a crying infant, inspect the feet, and identify a swollen toe caused by a hair tourniquet."
+        },
+        {
+          "start_seconds": 1386,
+          "end_seconds": 1857,
+          "short_title": "Agitated patient",
+          "title": "Restraint and sedation of an agitated patient",
+          "tags": [
+            "team response",
+            "sedation"
+          ],
+          "summary": "Staff coordinate a controlled restraint so a medical student can administer an intramuscular sedative injection."
+        },
+        {
+          "start_seconds": 2031,
+          "end_seconds": 2488,
+          "short_title": "Adolescent evaluation",
+          "title": "Adolescent reproductive-health evaluation",
+          "tags": [
+            "ultrasound",
+            "consultation"
+          ],
+          "summary": "A physician reviews an adolescent patient’s history and later performs an abdominal ultrasound during the planned evaluation."
+        },
+        {
+          "start_seconds": 2327,
+          "end_seconds": 2674,
+          "short_title": "Abdominal pain",
+          "title": "Pediatric abdominal-pain evaluation",
+          "tags": [
+            "pediatrics",
+            "exam"
+          ],
+          "summary": "Two physicians assess a young patient with prolonged abdominal pain and explain a structural finding that can be addressed surgically."
+        },
+        {
+          "start_seconds": 2703,
+          "end_seconds": 2892,
+          "short_title": "Closing emergencies",
+          "title": "End-of-life confirmation and waiting-room emergency",
+          "tags": [
+            "end of life",
+            "emergency response"
+          ],
+          "summary": "The physician confirms the elderly patient’s death with family present. Soon afterward, a person in the waiting room collapses and staff mobilize."
+        }
+      ],
+      "report": {
+        "markdown": "## Summary\n\nThis edited fictional drama episode follows multiple concurrent emergency-department storylines. The saved analysis identifies end-of-life care, patient examinations, trauma treatment, minor procedures, pediatric evaluations, staff supervision, and an emergency in the waiting room.\n\n## Evidence boundaries\n\n- The footage is scripted television, not an authentic clinical record.\n- Visible props, monitors, images, medications, and doses cannot be treated as verified medical data.\n- Several diagnostic results are discussed without the underlying images being shown clearly.\n- Outcomes for patients still in the department at the end of the episode are not established by this recording.\n\n## Run notes\n\nThe model inspected the complete **00:00–49:42.56** source in one bounded static-video request. It returned a concise chronology with timestamped observations. The public page contains only the reviewed text fixture and provenance; the local source video is not published."
+      },
+      "run": {
+        "status": "completed",
+        "prompt_tokens": 313418,
+        "output_tokens": 2673,
+        "total_tokens": 316091,
+        "remote_cleanup": "deletion_accepted",
+        "finished_at_utc": "2026-10-25T20:28:27.475369+00:00"
+      }
+    },
+    {
+      "id": "s01e05",
+      "source": {
+        "title": "The Pitt — S01E05 · 11:00 A.M.",
+        "duration_seconds": 2842.97,
+        "sha256": "6f47024878076d24dd7f56a3b65a37cee1a1a8a14b9df508a7713bf741609702",
+        "published": false,
+        "local_video": "source-s01e05.mp4"
+      },
+      "model": "gemini-4-argon",
+      "analysis_mode": "whole_video_static",
+      "clinical_data_supplied": false,
+      "events": [
+        {
+          "start_seconds": 11.0,
+          "end_seconds": 235.0,
+          "short_title": "Seizure Management in Trauma Room",
+          "title": "Seizure Management in Trauma Room",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Staff wheel a convulsing male patient on a gurney into a trauma room. A female intern struggles to remove the plastic cap from a medication vial before drawing up fluid into a syringe and injecting it into the patient's IV line. A senior resident and an attending physician examine the patient's eyes with a penlight and auscultate his chest. The patient's convulsions cease, and the monitor displays a heart rate of 101, oxygen saturation of 98, and blood pressure of 124/76. Afterwards, the intern inspects the vial cap closely. Staff state the patient began seizing in the waiting area. The resident and intern disagree on whether to administer additional doses of lorazepam or switch to levetiracetam (Keppra), with the attending backing the resident's decision to give a total of 10 mg of lorazepam before loading levetiracetam. Later, the intern remarks to the resident that the vial cap was unusually difficult to remove."
+        },
+        {
+          "start_seconds": 93.0,
+          "end_seconds": 354.0,
+          "short_title": "Leg Wound Debridement and…",
+          "title": "Leg Wound Debridement and Arterial Bleed",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In an exam room, a female resident and a male medical student examine a middle-aged man's lower leg, which has a large abrasion and a fluid-filled blister. Later, the student uses forceps and scissors to snip the blister; a high-pressure stream of red fluid spurts onto his face and scrubs. He applies direct pressure with gauze while another female doctor enters, places a blood pressure cuff around the patient's thigh, and inflates it until the spurting stops. She then injects a local anesthetic near the wound. The patient states he injured his leg in a cycling accident ten days prior. The resident and student discuss cellulitis and debriding what they initially call a simple hematoma. When the bleeding occurs, the doctors explain to the alarmed patient that an underlying arterial laceration was hidden beneath the blister and use the inflated cuff as a tourniquet to prepare for suturing."
+        },
+        {
+          "start_seconds": 375.0,
+          "end_seconds": 1155.0,
+          "short_title": "Intern's Inquiries Regarding…",
+          "title": "Intern's Inquiries Regarding Medication Vial and Reporting",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "At the central nursing station, the female intern speaks with the charge nurse while holding a small vial. Later, in a supply corridor, the intern speaks with a male nurse while he restocks a cart. The intern tells the charge nurse that the lorazepam vial cap seemed resealed or melted, questioning if the medication was compromised; the nurse advises checking for manufacturer recalls. Later, the intern asks the male nurse a hypothetical question about bypassing a resident to report a patient-care issue to an attending; he advises only doing so if a patient is endangered."
+        },
+        {
+          "start_seconds": 474.0,
+          "end_seconds": 542.0,
+          "short_title": "Suturing the Arterial Bleed",
+          "title": "Suturing the Arterial Bleed",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Back in the cyclist's room, the resident slowly deflates the thigh cuff while the blood-splattered medical student uses a needle driver and forceps to place sutures into the leg wound. The attending physician briefly enters, observes the bloodstains on the wall, and speaks to the team. The resident guides the student through placing a figure-of-eight suture to close the bleeding arteriole. She tells the attending that the student made a life-saving catch, and the attending tells the student to change his soiled scrubs."
+        },
+        {
+          "start_seconds": 543.0,
+          "end_seconds": 1851.0,
+          "short_title": "Waiting Room Triage and Agitated…",
+          "title": "Waiting Room Triage and Agitated Patient",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A crowded waiting room is shown. A nurse and a medical student call back a woman with a bandaged hand, while an older man in a plaid shirt confronts them. Later, the man in the plaid shirt walks out of the clinical area back into the waiting room and sits down next to an older man in a hospital gown holding an IV pole. The man in the plaid shirt complains about waiting over five hours. The nurse brings him back briefly, and upon returning to the waiting room, he complains to the man next to him that staff only took his temperature and repeated his vital signs."
+        },
+        {
+          "start_seconds": 612.0,
+          "end_seconds": 1632.0,
+          "short_title": "Teenager's Ultrasound and…",
+          "title": "Teenager's Ultrasound and Medication Abortion Consultation",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A female resident shows a tablet displaying ultrasound images to the attending physician in the hallway. Later, the attending performs an abdominal ultrasound on a teenage girl in an exam room while an adult woman stands beside the bed and the resident observes. In the hallway, the resident explains that her ultrasound measurements place the teenager's pregnancy past the 11-week legal cutoff for a medication abortion, conflicting with an earlier doctor's lower measurements. Refusing to falsify records herself due to career risk, the resident watches as the attending takes over the case, performs a new scan, and announces a measurement of 10 weeks and 6 days to qualify the patient for the medication."
+        },
+        {
+          "start_seconds": 767.0,
+          "end_seconds": 1587.0,
+          "short_title": "Elderly Woman's Fall and…",
+          "title": "Elderly Woman's Fall and Caregiver Discussion",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "An adult woman helps an elderly woman with facial scratches through the entrance; staff seat the elderly woman in a wheelchair and take her vital signs. Later, in a treatment bay, a female doctor displays a shoulder X-ray on a monitor, and a nurse fits a sling onto the patient's left arm. The doctor then walks into the hallway with the patient's daughter. The patient and her daughter state she tripped into a rosebush, and the daughter mentions her mother takes risperidone for schizophrenia and requires constant care. Reviewing the X-ray, the doctor informs them of an undisplaced proximal humerus fracture requiring six weeks in a sling. In the hallway, the daughter cries while expressing exhaustion from sole caregiving, and the doctor empathetically discusses caregiver fatigue."
+        },
+        {
+          "start_seconds": 921.0,
+          "end_seconds": 2410.0,
+          "short_title": "Sickle Cell Acute Chest Syndrome…",
+          "title": "Sickle Cell Acute Chest Syndrome and Intubation",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A female resident auscultates the lungs of a Black female patient wearing a nasal cannula, who is accompanied by her wife. The attending arrives and speaks with them. Later, the resident and another female doctor sedate the patient via IV, use a video laryngoscope (displaying the vocal cords on a screen) to insert an endotracheal tube, inflate the cuff, and ventilate her with a bag-valve mask. The patient's wife hugs the resident afterward. The doctors explain that despite an exchange transfusion, the patient's oxygen saturation has dropped to 84% due to acute chest syndrome, requiring urgent intubation to prevent stroke or cardiac arrest. After the attending reprimands the resident in the hall for giving the couple too much time to decide, the doctors perform the procedure and confirm bilateral breath sounds and rising oxygen levels."
+        },
+        {
+          "start_seconds": 1156.0,
+          "end_seconds": 2084.0,
+          "short_title": "Burn Care and Social Work…",
+          "title": "Burn Care and Social Work Confrontation",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A female doctor treats a burn on a female patient's hand, applying anesthetic and bandages. During their conversation, the doctor lifts her pant leg to reveal an electronic ankle monitor. Later, as a nurse finishes bandaging the patient's hand, a medical student enters and speaks to the patient, prompting the patient to grab her bag and walk out of the bay. While treating the burn, the patient confesses to using a false address for her children's schooling and cries about feeling like a bad mother; the doctor shares her own history of recovering from addiction and regaining custody of her son. Later, when the student mentions arranging a hospital social worker for housing and food assistance, the patient angrily accuses the doctor of betrayal and leaves. The doctor then lectures the student on listening rather than judging."
+        },
+        {
+          "start_seconds": 1667.0,
+          "end_seconds": 2507.0,
+          "short_title": "Post-Tonsillectomy Hemorrhage and…",
+          "title": "Post-Tonsillectomy Hemorrhage and Retrograde Intubation",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Paramedics wheel in a teenage boy holding a basin with blood around his mouth. The attending and medical student examine his throat and administer a nebulizer. Later, while the student is on the phone, the patient coughs up a large amount of blood onto the student. Staff rush in, suction the airway, apply direct pressure with a sponge stick, and attempt video laryngoscopy. When the screen shows only blood, a surgeon preps the neck with a scalpel, while the attending inserts a needle into the patient's neck, threads a wire upward out of the mouth, and guides an endotracheal tube over the wire. Paramedics report the boy had a tonsillectomy 10 days ago and began bleeding. Initial nebulized TXA appears to clot the bleed, and the student calls the original hospital's ENT department, who refuse to come down. When massive re-bleeding obstructs the airway view, the attending successfully performs a retrograde intubation over a guidewire just before the surgeon cuts for a cricothyrotomy, stabilizing the patient for the operating room."
+        },
+        {
+          "start_seconds": 1926.0,
+          "end_seconds": 1974.0,
+          "short_title": "Missing Caregiver in Waiting Room",
+          "title": "Missing Caregiver in Waiting Room",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "The nurse wheels the elderly woman with the arm sling out toward the waiting area. The nurse dials a number on a mobile phone, holds it to her ear, and exchanges concerned looks with the female doctor. The patient asks where her daughter is. After the daughter's phone goes straight to voicemail, the nurse and doctor quietly question whether the overwhelmed daughter abandoned her mother at the hospital."
+        },
+        {
+          "start_seconds": 2641.0,
+          "end_seconds": 2751.0,
+          "short_title": "Interruption of Medication…",
+          "title": "Interruption of Medication Abortion",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "The female resident hands a small cup containing a pill to the teenage patient. Before the girl swallows it, another woman runs into the room, shouting. The two adult women argue while the teenager holds the pill in her hands, and the resident stands between them. The resident gives instructions for taking mifepristone and misoprostol. The woman who barges in reveals that she is the teenager's actual mother, while the woman who accompanied the girl is her aunt. As the teenager is a minor, the mother revokes consent and forbids the abortion."
+        }
+      ],
+      "report": {
+        "markdown": "### Concise Description\nThis fictional television episode (\"THE PITT: HOUR FIVE 11⁠:⁠00 AM - 12⁠:⁠00 PM\") depicts emergency department staff managing multiple distinct patient cases in a busy hospital setting. Throughout the video, physicians, residents, and medical students handle acute neurological, vascular, respiratory, orthopedic, and surgical emergencies, alongside complex interpersonal and ethical situations involving patients and their families.\n\n### Chronological Events\n\n1. **00:11 – 03:55: Seizure Management in Trauma Room**\n   * **Visible Actions:** Staff wheel a convulsing male patient on a gurney into a trauma room. A female intern struggles to remove the plastic cap from a medication vial before drawing up fluid into a syringe and injecting it into the patient's IV line. A senior resident and an attending physician examine the patient's eyes with a penlight and auscultate his chest. The patient's convulsions cease, and the monitor displays a heart rate of 101, oxygen saturation of 98, and blood pressure of 124/76. Afterwards, the intern inspects the vial cap closely.\n   * **Paraphrased Dialogue:** Staff state the patient began seizing in the waiting area. The resident and intern disagree on whether to administer additional doses of lorazepam or switch to levetiracetam (Keppra), with the attending backing the resident's decision to give a total of 10 mg of lorazepam before loading levetiracetam. Later, the intern remarks to the resident that the vial cap was unusually difficult to remove.\n\n2. **01:33 – 02:44 & 03:56 – 05:54: Leg Wound Debridement and Arterial Bleed**\n   * **Visible Actions:** In an exam room, a female resident and a male medical student examine a middle-aged man's lower leg, which has a large abrasion and a fluid-filled blister. Later, the student uses forceps and scissors to snip the blister; a high-pressure stream of red fluid spurts onto his face and scrubs. He applies direct pressure with gauze while another female doctor enters, places a blood pressure cuff around the patient's thigh, and inflates it until the spurting stops. She then injects a local anesthetic near the wound.\n   * **Paraphrased Dialogue:** The patient states he injured his leg in a cycling accident ten days prior. The resident and student discuss cellulitis and debriding what they initially call a simple hematoma. When the bleeding occurs, the doctors explain to the alarmed patient that an underlying arterial laceration was hidden beneath the blister and use the inflated cuff as a tourniquet to prepare for suturing.\n\n3. **06:15 – 06:56 & 18:33 – 19:15: Intern's Inquiries Regarding Medication Vial and Reporting**\n   * **Visible Actions:** At the central nursing station, the female intern speaks with the charge nurse while holding a small vial. Later, in a supply corridor, the intern speaks with a male nurse while he restocks a cart.\n   * **Paraphrased Dialogue:** The intern tells the charge nurse that the lorazepam vial cap seemed resealed or melted, questioning if the medication was compromised; the nurse advises checking for manufacturer recalls. Later, the intern asks the male nurse a hypothetical question about bypassing a resident to report a patient-care issue to an attending; he advises only doing so if a patient is endangered.\n\n4. **07:54 – 09:02: Suturing the Arterial Bleed**\n   * **Visible Actions:** Back in the cyclist's room, the resident slowly deflates the thigh cuff while the blood-splattered medical student uses a needle driver and forceps to place sutures into the leg wound. The attending physician briefly enters, observes the bloodstains on the wall, and speaks to the team.\n   * **Paraphrased Dialogue:** The resident guides the student through placing a figure-of-eight suture to close the bleeding arteriole. She tells the attending that the student made a life-saving catch, and the attending tells the student to change his soiled scrubs.\n\n5. **09:03 – 10:11 & 30:14 – 30:51: Waiting Room Triage and Agitated Patient**\n   * **Visible Actions:** A crowded waiting room is shown. A nurse and a medical student call back a woman with a bandaged hand, while an older man in a plaid shirt confronts them. Later, the man in the plaid shirt walks out of the clinical area back into the waiting room and sits down next to an older man in a hospital gown holding an IV pole.\n   * **Paraphrased Dialogue:** The man in the plaid shirt complains about waiting over five hours. The nurse brings him back briefly, and upon returning to the waiting room, he complains to the man next to him that staff only took his temperature and repeated his vital signs.\n\n6. **10:12 – 12:46 & 26:28 – 27:12: Teenager's Ultrasound and Medication Abortion Consultation**\n   * **Visible Actions:** A female resident shows a tablet displaying ultrasound images to the attending physician in the hallway. Later, the attending performs an abdominal ultrasound on a teenage girl in an exam room while an adult woman stands beside the bed and the resident observes.\n   * **Paraphrased Dialogue:** In the hallway, the resident explains that her ultrasound measurements place the teenager's pregnancy past the 11-week legal cutoff for a medication abortion, conflicting with an earlier doctor's lower measurements. Refusing to falsify records herself due to career risk, the resident watches as the attending takes over the case, performs a new scan, and announces a measurement of 10 weeks and 6 days to qualify the patient for the medication.\n\n7. **12:47 – 14:30 & 23:25 – 26:27: Elderly Woman's Fall and Caregiver Discussion**\n   * **Visible Actions:** An adult woman helps an elderly woman with facial scratches through the entrance; staff seat the elderly woman in a wheelchair and take her vital signs. Later, in a treatment bay, a female doctor displays a shoulder X-ray on a monitor, and a nurse fits a sling onto the patient's left arm. The doctor then walks into the hallway with the patient's daughter.\n   * **Paraphrased Dialogue:** The patient and her daughter state she tripped into a rosebush, and the daughter mentions her mother takes risperidone for schizophrenia and requires constant care. Reviewing the X-ray, the doctor informs them of an undisplaced proximal humerus fracture requiring six weeks in a sling. In the hallway, the daughter cries while expressing exhaustion from sole caregiving, and the doctor empathetically discusses caregiver fatigue.\n\n8. **15:21 – 17:36 & 36:02 – 40:10: Sickle Cell Acute Chest Syndrome and Intubation**\n   * **Visible Actions:** A female resident auscultates the lungs of a Black female patient wearing a nasal cannula, who is accompanied by her wife. The attending arrives and speaks with them. Later, the resident and another female doctor sedate the patient via IV, use a video laryngoscope (displaying the vocal cords on a screen) to insert an endotracheal tube, inflate the cuff, and ventilate her with a bag-valve mask. The patient's wife hugs the resident afterward.\n   * **Paraphrased Dialogue:** The doctors explain that despite an exchange transfusion, the patient's oxygen saturation has dropped to 84% due to acute chest syndrome, requiring urgent intubation to prevent stroke or cardiac arrest. After the attending reprimands the resident in the hall for giving the couple too much time to decide, the doctors perform the procedure and confirm bilateral breath sounds and rising oxygen levels.\n\n9. **19:16 – 23:24 & 32:55 – 34:44: Burn Care and Social Work Confrontation**\n   * **Visible Actions:** A female doctor treats a burn on a female patient's hand, applying anesthetic and bandages. During their conversation, the doctor lifts her pant leg to reveal an electronic ankle monitor. Later, as a nurse finishes bandaging the patient's hand, a medical student enters and speaks to the patient, prompting the patient to grab her bag and walk out of the bay.\n   * **Paraphrased Dialogue:** While treating the burn, the patient confesses to using a false address for her children's schooling and cries about feeling like a bad mother; the doctor shares her own history of recovering from addiction and regaining custody of her son. Later, when the student mentions arranging a hospital social worker for housing and food assistance, the patient angrily accuses the doctor of betrayal and leaves. The doctor then lectures the student on listening rather than judging.\n\n10. **27:47 – 29:28 & 34:45 – 41:47: Post-Tonsillectomy Hemorrhage and Retrograde Intubation**\n    * **Visible Actions:** Paramedics wheel in a teenage boy holding a basin with blood around his mouth. The attending and medical student examine his throat and administer a nebulizer. Later, while the student is on the phone, the patient coughs up a large amount of blood onto the student. Staff rush in, suction the airway, apply direct pressure with a sponge stick, and attempt video laryngoscopy. When the screen shows only blood, a surgeon preps the neck with a scalpel, while the attending inserts a needle into the patient's neck, threads a wire upward out of the mouth, and guides an endotracheal tube over the wire.\n    * **Paraphrased Dialogue:** Paramedics report the boy had a tonsillectomy 10 days ago and began bleeding. Initial nebulized TXA appears to clot the bleed, and the student calls the original hospital's ENT department, who refuse to come down. When massive re-bleeding obstructs the airway view, the attending successfully performs a retrograde intubation over a guidewire just before the surgeon cuts for a cricothyrotomy, stabilizing the patient for the operating room.\n\n11. **32:06 – 32:54: Missing Caregiver in Waiting Room**\n    * **Visible Actions:** The nurse wheels the elderly woman with the arm sling out toward the waiting area. The nurse dials a number on a mobile phone, holds it to her ear, and exchanges concerned looks with the female doctor.\n    * **Paraphrased Dialogue:** The patient asks where her daughter is. After the daughter's phone goes straight to voicemail, the nurse and doctor quietly question whether the overwhelmed daughter abandoned her mother at the hospital.\n\n12. **44:01 – 45:51: Interruption of Medication Abortion**\n    * **Visible Actions:** The female resident hands a small cup containing a pill to the teenage patient. Before the girl swallows it, another woman runs into the room, shouting. The two adult women argue while the teenager holds the pill in her hands, and the resident stands between them.\n    * **Paraphrased Dialogue:** The resident gives instructions for taking mifepristone and misoprostol. The woman who barges in reveals that she is the teenager's actual mother, while the woman who accompanied the girl is her aunt. As the teenager is a minor, the mother revokes consent and forbids the abortion.\n\n### What the Video Cannot Establish\n* **Authentic Clinical Data:** Because this is scripted, fictional entertainment, none of the monitors, ultrasound images, X-rays, or charts represent real patient data or verifiable electronic health records.\n* **Actual Medication Identities and Doses:** While characters verbally state drug names and dosages (e.g., lorazepam, levetiracetam, lidocaine, TXA, propofol, rocuronium, ketamine, mifepristone), the actual contents and concentrations of the vials, syringes, nebulizers, and pills shown on screen cannot be independently verified.\n* **True Physiological Status or Outcomes:** All symptoms (seizures, arterial spurting, hemoptysis, hypoxia) are simulated using special effects and acting; long-term patient outcomes beyond the depicted scenes cannot be established.\n* **Unseen Events:** Whether thelorazepam vial was actually tampered with, and whether the elderly patient's daughter permanently abandoned her or simply experienced a delay, remain unresolved within the timeframe of the video."
+      },
+      "run": {
+        "status": "completed",
+        "prompt_tokens": 298728,
+        "output_tokens": 2686,
+        "total_tokens": 301414,
+        "remote_cleanup": "deletion_accepted",
+        "finished_at_utc": "2026-10-25T21:36:08.473516+00:00"
+      }
+    },
+    {
+      "id": "s01e06",
+      "source": {
+        "title": "The Pitt — S01E06 · 12:00 P.M.",
+        "duration_seconds": 2782.7,
+        "sha256": "29987a3a58274f2bdb2e58685c56c04a19c781929a306a9317c840c7cc074805",
+        "published": false,
+        "local_video": "source-s01e06.mp4"
+      },
+      "model": "gemini-4-argon",
+      "analysis_mode": "whole_video_static",
+      "clinical_data_supplied": false,
+      "events": [
+        {
+          "start_seconds": 11.0,
+          "end_seconds": 55.0,
+          "short_title": "Dispute Over Minor's Medication",
+          "title": "Dispute Over Minor's Medication",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In an exam room, a teenage patient holds a small plastic cup containing a white pill. An adult woman identified in dialogue as the patient's mother snatches the cup, throws it into a red waste bin, and argues with another woman identified as the patient's aunt and with Dr. Collins. Dr. Robby enters, intervenes in the argument, and escorts the aunt out of the room to get coffee so the mother and daughter can speak privately."
+        },
+        {
+          "start_seconds": 150.0,
+          "end_seconds": 265.0,
+          "short_title": "Administrative Proposal and…",
+          "title": "Administrative Proposal and Metrics Discussion",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Robby re-enters the clinical area from the waiting room and meets hospital administrator Gloria and a regional manager from a contract management group. In dialogue, they discuss a proposal to take over the emergency department's operations and offer Dr. Robby a regional director role. After the representative leaves, Gloria tells Dr. Robby that he must improve patient satisfaction metrics using existing resources."
+        },
+        {
+          "start_seconds": 321.0,
+          "end_seconds": 413.0,
+          "short_title": "Ladder Fall Trauma Assessment",
+          "title": "Ladder Fall Trauma Assessment",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Paramedics wheel in a middle-aged male patient (Silas Dunn) immobilized in a cervical collar after a reported fall from an eight-foot ladder. The trauma team transfers him to a hospital bed. Dr. Santos performs an ultrasound examination on his chest and abdomen while Dr. Garcia checks his pupils and neurological responses. In dialogue, the team notes bruising and tenderness over the right ribs."
+        },
+        {
+          "start_seconds": 417.0,
+          "end_seconds": 550.0,
+          "short_title": "Stolen Ambulance Crash and…",
+          "title": "Stolen Ambulance Crash and Clavicle Reduction",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Police and paramedics bring in two young men from a crashed stolen ambulance. One patient in a wheelchair has thigh lacerations; the other (Miles), on a backboard, has chest and leg injuries and difficulty breathing. In the trauma bay, the clinicians state in dialogue that Miles has a posterior sternoclavicular dislocation compressing his trachea. Dr. Langdon injects a local anesthetic, applies a towel clip to the clavicle, and pulls upward to reduce the dislocation, after which the patient reports easier breathing."
+        },
+        {
+          "start_seconds": 551.0,
+          "end_seconds": 625.0,
+          "short_title": "Gluteal Injection Complications",
+          "title": "Gluteal Injection Complications",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In an exam room, Dr. Mohan examines a young woman lying prone with visibly irregular, lumpy contours on her buttocks. In dialogue, Dr. Mohan informs Dr. Robby that the patient received illicit silicone injections in a living room—possibly using hardware store caulk—and is now tachycardic and tachypneic, prompting a plan to scan for a pulmonary embolism."
+        },
+        {
+          "start_seconds": 806.0,
+          "end_seconds": 927.0,
+          "short_title": "Appendicitis Bedside Teaching and…",
+          "title": "Appendicitis Bedside Teaching and Family Reveal",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A senior surgeon, Dr. Shamsi, invites medical students Whitaker and Javadi, along with Dr. McKay, to a young male patient's bedside for teaching. Dr. Shamsi demonstrates the psoas sign by pressing on the patient's raised right leg and quizzes the students on non-operative antibiotic management of appendicitis. During the discussion, Dr. Shamsi refers to Javadi affectionately, revealing to the group that Javadi is her daughter; Dr. McKay then fakes a phone call to excuse Javadi from the room."
+        },
+        {
+          "start_seconds": 928.0,
+          "end_seconds": 1046.0,
+          "short_title": "Hemothorax Decompensation and…",
+          "title": "Hemothorax Decompensation and Staff Scalpel Injury",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "While being wheeled back from a CT scan, Silas Dunn becomes unresponsive. The team rushes him into a trauma room and prepares for a chest tube insertion after dialogue notes a worsening right hemothorax. Dr. Santos makes the chest incision under Dr. Garcia's supervision, but accidentally drops the scalpel, which falls and sticks upright into the top of Dr. Garcia's shoe. Dr. Garcia pulls the scalpel out, refuses Dr. Robby's offer to take over, and directs Whitaker to finish suturing the chest tube while she leaves with Dr. Santos to treat her foot wound."
+        },
+        {
+          "start_seconds": 1047.0,
+          "end_seconds": 1110.0,
+          "short_title": "Hip Dislocation Reduction",
+          "title": "Hip Dislocation Reduction",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "In a trauma room, Dr. Collins, Dr. Langdon, and Dr. Robby instruct medical student Javadi on reducing Miles's posterior hip dislocation using the \"Captain Morgan\" technique. Javadi steps onto a stool, places her knee under the patient's flexed knee while colleagues stabilize the pelvis, and levers the leg until an audible clunk occurs."
+        },
+        {
+          "start_seconds": 1161.0,
+          "end_seconds": 1295.0,
+          "short_title": "Brain Death Notification",
+          "title": "Brain Death Notification",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "A nurse hands Dr. Robby a tablet with cerebral perfusion scan results, stating in dialogue that there is no blood flow past the brain stem for patient Nick Bradley. Dr. Robby brings the patient's parents into a private consultation room, shows them the scan images on the tablet, and explains in dialogue that their son is brain dead."
+        },
+        {
+          "start_seconds": 1445.0,
+          "end_seconds": 1718.0,
+          "short_title": "Testicular Torsion Assessment and…",
+          "title": "Testicular Torsion Assessment and Manual Detorsion",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Collins evaluates a teenage male patient (Dillon) experiencing severe scrotal pain, accompanied by his mother. A nurse administers intranasal medication via a syringe. After performing an ultrasound and stating in dialogue that there is no blood flow to the testicle, Dr. Collins performs a manual detorsion under a sheet; when rotating outward increases pain, she rotates inward, and the patient reports immediate relief."
+        },
+        {
+          "start_seconds": 2123.0,
+          "end_seconds": 2374.0,
+          "short_title": "Organ Donation Discussion",
+          "title": "Organ Donation Discussion",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "Dr. Robby introduces a family support specialist to Nick Bradley's grieving parents in the consultation room. When the specialist brings up that Nick was a registered organ donor on his driver's license, his mother becomes distraught, yells at the specialist, and walks out of the room, followed shortly by the father."
+        },
+        {
+          "start_seconds": 2639.0,
+          "end_seconds": 2692.0,
+          "short_title": "Confrontation Outside Restroom",
+          "title": "Confrontation Outside Restroom",
+          "tags": [
+            "saved model observation"
+          ],
+          "summary": "The pregnant teenage patient's mother knocks on a locked restroom door where the patient is inside. When Dr. Collins approaches and asks if the teen is alright, the teen yells from inside that she wants the abortion pills. The patient's aunt arrives, and a physical and verbal altercation breaks out between the mother and aunt outside the restroom door, which Dr. Collins steps in to separate as the episode ends."
+        }
+      ],
+      "report": {
+        "markdown": "### Video Description\nThis edited fictional medical drama episode, titled *The Pitt* (\"Hour Six: 12⁠:⁠00 PM - 1⁠:⁠00 PM\"), depicts an emergency department staff managing multiple concurrent clinical and administrative situations. Across various examination rooms, trauma bays, and corridors, clinicians handle family disputes over a minor's pregnancy, corporate management proposals, trauma arrivals from a ladder fall and a stolen ambulance crash, complications from cosmetic injections, a pediatric appendicitis teaching consult, a brain death notification, a testicular torsion reduction, and a scalpel injury to a staff member.\n\n### Chronological Events\n\n1. **00:11 – 00:55 | Dispute Over Minor's Medication**\n   In an exam room, a teenage patient holds a small plastic cup containing a white pill. An adult woman identified in dialogue as the patient's mother snatches the cup, throws it into a red waste bin, and argues with another woman identified as the patient's aunt and with Dr. Collins. Dr. Robby enters, intervenes in the argument, and escorts the aunt out of the room to get coffee so the mother and daughter can speak privately.\n\n2. **02:30 – 04:25 | Administrative Proposal and Metrics Discussion**\n   Dr. Robby re-enters the clinical area from the waiting room and meets hospital administrator Gloria and a regional manager from a contract management group. In dialogue, they discuss a proposal to take over the emergency department's operations and offer Dr. Robby a regional director role. After the representative leaves, Gloria tells Dr. Robby that he must improve patient satisfaction metrics using existing resources.\n\n3. **05:21 – 06:53 | Ladder Fall Trauma Assessment**\n   Paramedics wheel in a middle-aged male patient (Silas Dunn) immobilized in a cervical collar after a reported fall from an eight-foot ladder. The trauma team transfers him to a hospital bed. Dr. Santos performs an ultrasound examination on his chest and abdomen while Dr. Garcia checks his pupils and neurological responses. In dialogue, the team notes bruising and tenderness over the right ribs.\n\n4. **06:57 – 09:10 | Stolen Ambulance Crash and Clavicle Reduction**\n   Police and paramedics bring in two young men from a crashed stolen ambulance. One patient in a wheelchair has thigh lacerations; the other (Miles), on a backboard, has chest and leg injuries and difficulty breathing. In the trauma bay, the clinicians state in dialogue that Miles has a posterior sternoclavicular dislocation compressing his trachea. Dr. Langdon injects a local anesthetic, applies a towel clip to the clavicle, and pulls upward to reduce the dislocation, after which the patient reports easier breathing.\n\n5. **09:11 – 10:25 | Gluteal Injection Complications**\n   In an exam room, Dr. Mohan examines a young woman lying prone with visibly irregular, lumpy contours on her buttocks. In dialogue, Dr. Mohan informs Dr. Robby that the patient received illicit silicone injections in a living room—possibly using hardware store caulk—and is now tachycardic and tachypneic, prompting a plan to scan for a pulmonary embolism.\n\n6. **13:26 – 15:27 | Appendicitis Bedside Teaching and Family Reveal**\n   A senior surgeon, Dr. Shamsi, invites medical students Whitaker and Javadi, along with Dr. McKay, to a young male patient's bedside for teaching. Dr. Shamsi demonstrates the psoas sign by pressing on the patient's raised right leg and quizzes the students on non-operative antibiotic management of appendicitis. During the discussion, Dr. Shamsi refers to Javadi affectionately, revealing to the group that Javadi is her daughter; Dr. McKay then fakes a phone call to excuse Javadi from the room.\n\n7. **15:28 – 17:26 | Hemothorax Decompensation and Staff Scalpel Injury**\n   While being wheeled back from a CT scan, Silas Dunn becomes unresponsive. The team rushes him into a trauma room and prepares for a chest tube insertion after dialogue notes a worsening right hemothorax. Dr. Santos makes the chest incision under Dr. Garcia's supervision, but accidentally drops the scalpel, which falls and sticks upright into the top of Dr. Garcia's shoe. Dr. Garcia pulls the scalpel out, refuses Dr. Robby's offer to take over, and directs Whitaker to finish suturing the chest tube while she leaves with Dr. Santos to treat her foot wound.\n\n8. **17:27 – 18:30 | Hip Dislocation Reduction**\n   In a trauma room, Dr. Collins, Dr. Langdon, and Dr. Robby instruct medical student Javadi on reducing Miles's posterior hip dislocation using the \"Captain Morgan\" technique. Javadi steps onto a stool, places her knee under the patient's flexed knee while colleagues stabilize the pelvis, and levers the leg until an audible clunk occurs.\n\n9. **19:21 – 21:35 | Brain Death Notification**\n   A nurse hands Dr. Robby a tablet with cerebral perfusion scan results, stating in dialogue that there is no blood flow past the brain stem for patient Nick Bradley. Dr. Robby brings the patient's parents into a private consultation room, shows them the scan images on the tablet, and explains in dialogue that their son is brain dead.\n\n10. **24:05 – 28:38 | Testicular Torsion Assessment and Manual Detorsion**\n    Dr. Collins evaluates a teenage male patient (Dillon) experiencing severe scrotal pain, accompanied by his mother. A nurse administers intranasal medication via a syringe. After performing an ultrasound and stating in dialogue that there is no blood flow to the testicle, Dr. Collins performs a manual detorsion under a sheet; when rotating outward increases pain, she rotates inward, and the patient reports immediate relief.\n\n11. **35:23 – 39:34 | Organ Donation Discussion**\n    Dr. Robby introduces a family support specialist to Nick Bradley's grieving parents in the consultation room. When the specialist brings up that Nick was a registered organ donor on his driver's license, his mother becomes distraught, yells at the specialist, and walks out of the room, followed shortly by the father.\n\n12. **43:59 – 44:52 | Confrontation Outside Restroom**\n    The pregnant teenage patient's mother knocks on a locked restroom door where the patient is inside. When Dr. Collins approaches and asks if the teen is alright, the teen yells from inside that she wants the abortion pills. The patient's aunt arrives, and a physical and verbal altercation breaks out between the mother and aunt outside the restroom door, which Dr. Collins steps in to separate as the episode ends.\n\n### What the Video Cannot Establish\n* **Actual Clinical Records and Diagnostics:** Because this is a scripted television drama, all medical charts, ultrasound screens, CT images, perfusion scans, and vital sign monitors are theatrical props and do not represent real patient data.\n* **Medication Identities and Dosages:** While characters verbally name medications (e.g., ketamine, rocuronium, morphine, lidocaine, Versed, ipecac) and handle pills, vials, and syringes, the actual chemical contents and dosages of the prop items cannot be verified from the video.\n* **Unseen Clinical Outcomes:** The long-term recovery, subsequent surgical procedures, or final dispositions of the characters (such as the teen locked in the bathroom, the patients awaiting admission, or the abandoned elderly patient) are not shown within this episode's timeframe."
+      },
+      "run": {
+        "status": "completed",
+        "prompt_tokens": 292421,
+        "output_tokens": 1635,
+        "total_tokens": 294056,
+        "remote_cleanup": "deletion_accepted",
+        "finished_at_utc": "2026-10-25T21:43:40.516106+00:00"
+      }
+    }
+  ]
+}

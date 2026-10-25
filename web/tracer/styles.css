@@ -3,6 +3,8 @@
 .tracer-intro h1 { font-size: clamp(30px, 3.5vw, 48px); letter-spacing: -1.6px; margin: 14px 0; }
 .tracer-intro > div > p:last-child { color: var(--muted); max-width: 530px; }
 .tracer-workspace { margin-bottom: 24px; }
+.episode-picker { display: grid; gap: 5px; min-width: min(320px, 45vw); color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.episode-picker select { width: 100%; border: 1px solid var(--line); border-radius: 5px; padding: 10px 34px 10px 11px; background: white; color: var(--ink); font: 12px var(--mono); text-transform: none; letter-spacing: 0; }
 .recording-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr); }
 .source-column { padding: 24px; }
 .local-source-card { min-height: 330px; display: grid; place-content: center; justify-items: center; text-align: center; padding: 44px; border: 1px solid var(--line); border-radius: 8px; background: radial-gradient(circle at 50% 20%, #eff5e9, #142c2a 78%); color: white; }
@@ -97,4 +99,6 @@
   .event-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .run-provenance { grid-template-columns: 1fr; }
   .run-provenance dl { grid-template-columns: 1fr; }
+  .workspace-heading { align-items: flex-start; flex-direction: column; }
+  .episode-picker { width: 100%; min-width: 0; }
 }

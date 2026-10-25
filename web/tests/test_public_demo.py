@@ -39,6 +39,7 @@ class PublicDemoTest(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((WEB / "demo.json").read_text())
         self.whole_video = json.loads((WEB / "tracer" / "whole-video.json").read_text())
+        self.season = json.loads((WEB / "tracer" / "season.json").read_text())
 
     def test_whole_video_fixture_is_bounded_and_never_publishes_media(self):
         data = self.whole_video
@@ -58,7 +59,27 @@ class PublicDemoTest(unittest.TestCase):
         self.assertIn("<video", page)
         app = (WEB / "tracer" / "app.js").read_text()
         self.assertIn("['127.0.0.1', 'localhost']", app)
-        self.assertIn("./source.mp4", app)
+        self.assertIn("data.source.local_video", app)
+
+    def test_season_fixture_has_six_complete_local_only_episodes(self):
+        season = self.season
+        self.assertEqual(season["kind"], "saved_whole_video_season")
+        self.assertEqual(season["default_episode"], "s01e04")
+        self.assertEqual([episode["id"] for episode in season["episodes"]],
+                         [f"s01e{number:02d}" for number in range(1, 7)])
+        for episode in season["episodes"]:
+            source = episode["source"]
+            self.assertFalse(source["published"])
+            self.assertRegex(source["local_video"], r"^source-s01e\d{2}\.mp4$")
+            self.assertEqual(episode["run"]["status"], "completed")
+            self.assertEqual(episode["run"]["remote_cleanup"], "deletion_accepted")
+            self.assertEqual(episode["run"]["prompt_tokens"] + episode["run"]["output_tokens"],
+                             episode["run"]["total_tokens"])
+            self.assertGreaterEqual(len(episode["events"]), 12)
+            for event in episode["events"]:
+                self.assertGreaterEqual(event["start_seconds"], 0)
+                self.assertGreater(event["end_seconds"], event["start_seconds"])
+                self.assertLessEqual(event["end_seconds"], source["duration_seconds"])
 
     def test_usage_reconciles_and_missing_cost_stays_unknown(self):
         run = self.data["tracer_run"]
@@ -186,7 +207,7 @@ class PublicDemoTest(unittest.TestCase):
                     "analyze/index.html", "analyze/styles.css", "analyze/app.js",
                     "features/index.html", "features/app.js", "features/features.json", "sources/index.html",
                     "tracer/index.html", "tracer/styles.css", "tracer/app.js", "tracer/source-time.mjs",
-                    "tracer/timeline.mjs", "tracer/demo.json", "tracer/whole-video.json", "tracer/provenance.json", "tracer/LICENSE.txt",
+                    "tracer/timeline.mjs", "tracer/demo.json", "tracer/whole-video.json", "tracer/season.json", "tracer/provenance.json", "tracer/LICENSE.txt",
                     "documentary/index.html", "documentary/styles.css", "documentary/app.js",
                     "documentary/model.mjs", "documentary/events.mjs", "documentary/provenance.json", "documentary/analysis.json",
                     "assets/state.mjs", "assets/marked.esm.js", "assets/purify.es.mjs",
