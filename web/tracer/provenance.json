@@ -1,0 +1,58 @@
+{
+  "repository": "https://github.com/zanedurante/tracer-harness",
+  "commit": "e19c9a2cb937e18c3822153c8ebf364d5471142d",
+  "source_path": "tracer/viewer/templates/index.html",
+  "template_sha256": "671b549a11e272df9e76aa9fcc4e882bf727edaf7c12199188ebb67d88ff6ed1",
+  "license": "Apache-2.0",
+  "excerpts": {
+    "taxonomy_and_legend": {
+      "start_line": 1766,
+      "end_line": 1809,
+      "sha256": "f38a634b5c67f9ab1313038470ff6aac88f1e595cdf16e49b0a47f11955c58df",
+      "published_sha256": "f38a634b5c67f9ab1313038470ff6aac88f1e595cdf16e49b0a47f11955c58df"
+    },
+    "caption": {
+      "start_line": 2550,
+      "end_line": 2572,
+      "sha256": "d18e83ec113544d5755564fa3ce7a81108dcb8fd34d8033f39a327a2ab235ed7",
+      "published_sha256": "d18e83ec113544d5755564fa3ce7a81108dcb8fd34d8033f39a327a2ab235ed7"
+    },
+    "view_window": {
+      "start_line": 3161,
+      "end_line": 3191,
+      "sha256": "64b69b371ed5ce25770dd375aad930e08e83e1261e1c23748908189e85592032",
+      "published_sha256": "64b69b371ed5ce25770dd375aad930e08e83e1261e1c23748908189e85592032"
+    },
+    "canvas_heatmap": {
+      "start_line": 3246,
+      "end_line": 3328,
+      "sha256": "f66cf1aa7c13874e7330c03b5d2754e5b80f4e7d26de82752ea4df11428232f5",
+      "adaptations": [
+        {
+          "original": "const fontSize = Math.min(8, rowH - 1);",
+          "replacement": "const fontSize = Math.min(11, rowH - 1);",
+          "reason": "Raise the canvas action-label font cap from 8px to 11px for readability; preserve the row-height clamp and all timeline logic."
+        }
+      ],
+      "published_sha256": "f94b8bdbf55a493f08a11253933681e57eb7cb5a3ff29ea2dc112dbcd6af1d98"
+    },
+    "render_scheduler": {
+      "start_line": 3836,
+      "end_line": 3845,
+      "sha256": "4329438f7a624469389b4793e8c2e5d1877a7f45a91a4ce5b4ce4c82da63a599",
+      "published_sha256": "4329438f7a624469389b4793e8c2e5d1877a7f45a91a4ce5b4ce4c82da63a599"
+    },
+    "zoom_and_pan": {
+      "start_line": 3882,
+      "end_line": 3972,
+      "sha256": "ad54537fa5b0a004de93d744fbd8702ff32c51ad6b86d5215bbc0213bbaa39e2",
+      "published_sha256": "ad54537fa5b0a004de93d744fbd8702ff32c51ad6b86d5215bbc0213bbaa39e2"
+    },
+    "report_selection": {
+      "start_line": 4669,
+      "end_line": 4680,
+      "sha256": "a3005ba667ff702a00a4cdd07b79d55e880ed612d7ef0fb161435d0c5ec65d24",
+      "published_sha256": "a3005ba667ff702a00a4cdd07b79d55e880ed612d7ef0fb161435d0c5ec65d24"
+    }
+  }
+}

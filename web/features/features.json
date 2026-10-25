@@ -1,0 +1,1012 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-10-25",
+  "upstream_revision": "e19c9a2cb937e18c3822153c8ebf364d5471142d",
+  "scope": "Project feature coverage, not a claim of paper reproduction or clinical validation.",
+  "status_definitions": {
+    "implemented": "Available on the public site for the precise scope described.",
+    "partial": "A working subset is available on the public site. The row names what remains missing or unvalidated.",
+    "local-only": "An executable local path has been exercised. Full acceptance or clinical validation may still be pending.",
+    "planned": "Not demonstrated end to end here, or missing integration/data/review. Released upstream code may already exist."
+  },
+  "features": [
+    {
+      "id": "D1",
+      "category": "Data & timeline",
+      "title": "Stay identity and time mapping",
+      "status": "local-only",
+      "summary": "Exercised with one fictional scene and a synthetic clock. No clinical admission importer.",
+      "acceptance": "Round-trip a known UTC/local timestamp; map each source second to its clip, view and stay. Show actual observation bounds separately from admission time. Test daylight-saving transitions for a clinical deployment.",
+      "sources": [
+        {
+          "label": "data layout",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/docs/DATA_LAYOUT.md"
+        },
+        {
+          "label": "data resolver",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/data.py"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "category": "Data & timeline",
+      "title": "Two-camera minute perception",
+      "status": "planned",
+      "summary": "Upstream supports both views. Our supplied video has one view; it is not a bilateral-camera validation.",
+      "acceptance": "A synthetic two-view fixture must preserve both outputs. A positive in either view sets the merged label; a missing view remains visible in provenance.",
+      "sources": [
+        {
+          "label": "perception runner",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/run_perception.py"
+        },
+        {
+          "label": "timeline builder",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/build_timeline.py"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "category": "Data & timeline",
+      "title": "15 action labels and captions",
+      "status": "local-only",
+      "summary": "Four clips produced validated labels and captions. Prediction accuracy is not measured.",
+      "acceptance": "Reject malformed/missing labels; retain the raw response and caption. Compare predictions against independent annotations before reporting accuracy.",
+      "sources": [
+        {
+          "label": "taxonomy",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/taxonomy/activity_key.csv"
+        },
+        {
+          "label": "perception prompt",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/prompts/perception_prompt.yaml"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "category": "Data & timeline",
+      "title": "Complete minute coverage and audio",
+      "status": "local-only",
+      "summary": "Full source covered, including the partial last minute; audio retained. Perception uses provider-default sampling.",
+      "acceptance": "Record requested sampling, original duration and exact clip offsets; verify no gap or dropped tail. Do not describe a partial minute as 60 seconds of observed footage.",
+      "sources": [
+        {
+          "label": "video loader",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/video.py"
+        },
+        {
+          "label": "perception runner",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/run_perception.py"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "category": "Data & timeline",
+      "title": "Compact action timeline",
+      "status": "local-only",
+      "summary": "Packed minute timeline built locally. Padded and unobserved slots must remain distinct in analysis.",
+      "acceptance": "Unpack a fixture and reproduce the input labels, view OR and hour boundaries exactly. Distinguish padded slots from observed minutes in any derived statistic.",
+      "sources": [
+        {
+          "label": "timeline builder",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/build_timeline.py"
+        },
+        {
+          "label": "common readers",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/common.py"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "category": "Data & timeline",
+      "title": "Unknown and missing observations",
+      "status": "local-only",
+      "summary": "Current binary timeline maps unknown and missing output to zero. Raw records retain uncertainty; zero is not proof of absence.",
+      "acceptance": "Explicitly display this loss of information. Test absent clip, blocked view and explicit negative separately. Any future coverage mask must be a documented extension, not a silent change to benchmark semantics.",
+      "sources": [
+        {
+          "label": "timeline builder",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/build_timeline.py"
+        },
+        {
+          "label": "perception evaluator",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/evaluate.py"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "category": "Data & timeline",
+      "title": "Hourly report with medication context",
+      "status": "local-only",
+      "summary": "One partial-hour report generated with explicit fictional/partial-coverage and empty-chart instructions.",
+      "acceptance": "All six sections must be present; inspect cited minutes and medication facts against the saved inputs. Save the exact prompt. Never turn “no records available” into “no medication administered.”",
+      "sources": [
+        {
+          "label": "report generator",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/reports/generate_reports.py"
+        },
+        {
+          "label": "report prompt",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/prompts/report_hourly_v1.yaml"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "category": "Data & timeline",
+      "title": "Report and caption provenance",
+      "status": "planned",
+      "summary": "Local code and upstream reader available.",
+      "acceptance": "A report must link to its minute records and EHR event inputs. A reviewer must be able to locate the caption for either available view and distinguish it from a human annotation.",
+      "sources": [
+        {
+          "label": "report generator",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/reports/generate_reports.py"
+        },
+        {
+          "label": "viewer",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/app.py"
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "category": "Data & timeline",
+      "title": "Incremental recording ingestion",
+      "status": "planned",
+      "summary": "Missing. The paper describes minute/hour processing in the background; the released drivers operate on supplied files/directories. Paper §2, runner, generator",
+      "acceptance": "Feed new minutes out of order and with retries; process each source revision once, track incomplete camera coverage, finalize an hour under an explicit lateness rule, and keep querying already indexed history during ingestion.",
+      "sources": [
+        {
+          "label": "Paper §2",
+          "url": "https://arxiv.org/html/2610.21266v1"
+        },
+        {
+          "label": "runner",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/run_perception.py"
+        },
+        {
+          "label": "generator",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/reports/generate_reports.py"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "category": "Data & timeline",
+      "title": "Clinical EHR import",
+      "status": "planned",
+      "summary": "Missing importer. The release accepts prepared tables/event lists; it does not ingest a hospital EHR or FHIR/OMOP export itself.",
+      "acceptance": "Produce a documented field/time mapping, stay linkage and source-row provenance. Verify a small hand-checked fixture before any clinical run.",
+      "sources": [
+        {
+          "label": "layout",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/docs/DATA_LAYOUT.md"
+        },
+        {
+          "label": "porting notes",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/docs/PORTING_NOTES.md"
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "category": "Evidence tools",
+      "title": "get_patient_metadata",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Stay ID → demographics, encounter information and observation window",
+      "acceptance": "Keep an admission timestamp outside the video window distinct from observed time; missing demographic fields remain missing.",
+      "sources": [
+        {
+          "label": "`get_patient_metadata`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/scaffold.py"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "Evidence tools",
+      "title": "convert_utc_local",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Datetime and target timezone → converted time",
+      "acceptance": "Round-trip timestamps through the configured IANA timezone; test an offset boundary.",
+      "sources": [
+        {
+          "label": "`convert_utc_local`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/scaffold.py"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "Evidence tools",
+      "title": "get_atomic_actions",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Zero-based hour index → minute rows with active labels",
+      "acceptance": "Confirm exact label decoding and outside_video_coverage flags; reject an invalid hour.",
+      "sources": [
+        {
+          "label": "`get_atomic_actions`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/timeline.py"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "category": "Evidence tools",
+      "title": "query_actions",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Label subset and half-open hour range → counts per label/hour",
+      "acceptance": "Recompute counts independently from a small matrix. Check the exclusive end boundary, coverage window and unknown label error.",
+      "sources": [
+        {
+          "label": "`query_actions`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/timeline.py"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "category": "Evidence tools",
+      "title": "find_first_occurrence",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Labels and hour range → first matching minute, labels and timestamp",
+      "acceptance": "Place positives at boundaries; verify the earliest in-range match and explicit found: false when absent.",
+      "sources": [
+        {
+          "label": "`find_first_occurrence`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/timeline.py"
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "category": "Evidence tools",
+      "title": "find_moments_of_interest",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Labels, time range, rise threshold and medication window → activity peaks with nearby medications and clip paths",
+      "acceptance": "Verify a known synthetic peak and nearby event; expose selected labels. The code uses a centered 15-minute rolling window, while the description says preceding minutes: preserve and document this discrepancy until an explicit compatibility decision.",
+      "sources": [
+        {
+          "label": "`find_moments_of_interest`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/timeline.py"
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "category": "Evidence tools",
+      "title": "list_hourly_reports",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Stay ID → available report dates/hours",
+      "acceptance": "Return only files that exist; no fabricated report for a missing hour.",
+      "sources": [
+        {
+          "label": "`list_hourly_reports`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/report.py"
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "category": "Evidence tools",
+      "title": "get_hourly_report",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Date and hour → report text",
+      "acceptance": "Retrieve the expected file across a date boundary; make an absent report an explicit error.",
+      "sources": [
+        {
+          "label": "`get_hourly_report`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/report.py"
+        }
+      ]
+    },
+    {
+      "id": "T9",
+      "category": "Evidence tools",
+      "title": "query_medications",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Time, drug/class filters and row cap → timestamped MAR rows",
+      "acceptance": "Validate dose, route, action and units against fixture rows; use literal substring matching and disclose truncation. Missing rows are not proof of no treatment.",
+      "sources": [
+        {
+          "label": "`query_medications`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/ehr_med.py"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "category": "Evidence tools",
+      "title": "query_flowsheet",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Optional measurement/time filter → discovery list or measurement rows",
+      "acceptance": "Discovery must reveal actual names. A RASS/CAM query must return recorded values and timestamps, not values inferred from video. Check row caps, missingness and empty filters.",
+      "sources": [
+        {
+          "label": "`query_flowsheet`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/ehr_flowsheet.py"
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "category": "Evidence tools",
+      "title": "query_video_minute",
+      "status": "planned",
+      "summary": "Released tool available; full project acceptance check is pending. Minute and an agent-authored question → per-view model answers/errors",
+      "acceptance": "Query both available views with the same question; retain missing-view errors, actual video/model usage and requested minute. Check upload cleanup on failure as well as success.",
+      "sources": [
+        {
+          "label": "`query_video_minute`",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/video.py"
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "category": "Agent & provenance",
+      "title": "Guided question prompt",
+      "status": "local-only",
+      "summary": "Local viewer reuses the guided prompt; open chat removes the multiple-choice answer-letter rule.",
+      "acceptance": "Save the assembled prompt and allowed tool list. Verify that a viewer conversation is not mislabeled as a benchmark MCQ trial.",
+      "sources": [
+        {
+          "label": "prompt assembly",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/prompt.py"
+        },
+        {
+          "label": "system prompt",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/prompts/system_prompt.md"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "category": "Agent & provenance",
+      "title": "Iterative tool calls",
+      "status": "local-only",
+      "summary": "Saved local run contains iterative calls and a nested raw-video question. No LangGraph rewrite.",
+      "acceptance": "Replay a synthetic tool sequence; inspect every argument/result, final response and error. Verify that returned native Gemini content is preserved across turns.",
+      "sources": [
+        {
+          "label": "agent",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/agent.py"
+        },
+        {
+          "label": "viewer chat",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/chat.py"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "category": "Agent & provenance",
+      "title": "Turn and tool-call budgets",
+      "status": "planned",
+      "summary": "Upstream default benchmark: 25 model turns and 25 tool calls. Viewer: 30 turns and 25 calls. Checks happen after each returned batch of calls.",
+      "acceptance": "Exercise exhaustion and multi-call batches; report actual counts and forced-final flag. Do not advertise a strict 25-call ceiling without preventing a batch from crossing it.",
+      "sources": [
+        {
+          "label": "agent",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/agent.py"
+        },
+        {
+          "label": "serving settings",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/configs/serving_settings.yaml"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "category": "Agent & provenance",
+      "title": "Separate agent and video models",
+      "status": "planned",
+      "summary": "Argon route exercised; other model configurations upstream only for this project.",
+      "acceptance": "Keep source data, prompt and tool set fixed when changing a model. Record requested/served model and the nested video-model setting.",
+      "sources": [
+        {
+          "label": "backends",
+          "url": "https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/backends"
+        },
+        {
+          "label": "serving settings",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/configs/serving_settings.yaml"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "category": "Agent & provenance",
+      "title": "Malformed calls and context errors",
+      "status": "planned",
+      "summary": "Upstream code available. OpenAI-compatible context caps differ from Gemini's full payload path.",
+      "acceptance": "Inject unknown tools, bad arguments, malformed calls and context overflow. Preserve explicit failed trials; never score a failed response as an ordinary correct answer.",
+      "sources": [
+        {
+          "label": "agent",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/agent.py"
+        },
+        {
+          "label": "porting notes",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/docs/PORTING_NOTES.md"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "category": "Agent & provenance",
+      "title": "Cache and resume identity",
+      "status": "planned",
+      "summary": "Upstream caches exist; local build/whole-file paths require fresh outputs. No general source-aware media cache has been implemented.",
+      "acceptance": "A changed source, prompt, model or setting must invalidate cached results. Restart must preserve finished work without quietly mixing experiments. Verify the key before enabling reuse.",
+      "sources": [
+        {
+          "label": "tool cache",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/tool_cache.py"
+        },
+        {
+          "label": "prompt cache",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/prompt_cache.py"
+        },
+        {
+          "label": "sweep",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/sweep.py"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "category": "Agent & provenance",
+      "title": "Model, tool and usage records",
+      "status": "local-only",
+      "summary": "Saved local records include four model-call roles, tools and Files operations. Tokens are not invoice dollars.",
+      "acceptance": "Sum preprocessing, question-agent and nested-video usage separately, then together. Include errors/retries where observable. Keep provider counters distinct from invoice dollars and avoid double-counting cached/thinking subsets.",
+      "sources": [
+        {
+          "label": "local ledger",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/model_ledger.py"
+        },
+        {
+          "label": "local viewer adapter",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/serve_video.py"
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "category": "Viewer",
+      "title": "Video player and camera controls",
+      "status": "partial",
+      "summary": "The public saved-recording page supports source playback, interval seeking and captions for one camera. Dual-camera switching and missing-view behavior are not validated.",
+      "acceptance": "A click on the timeline must open the correct interval; two-view test must retain synchronized minute identity. Missing clips must be visible.",
+      "sources": [
+        {
+          "label": "public player adapter",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/app.js"
+        },
+        {
+          "label": "source-time mapping",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/source-time.mjs"
+        },
+        {
+          "label": "viewer template",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/templates/index.html"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "category": "Viewer",
+      "title": "Action heatmap and timeline controls",
+      "status": "partial",
+      "summary": "The public page displays all 15 saved action labels, an accessible value table, zoom, pan and reset. Label toggles, rolling-window curves and the full clinical dashboard are not exposed.",
+      "acceptance": "Compare displayed counts with the stored matrix; verify zoom/reset, label toggles, rolling-window choices and unknown/coverage explanation.",
+      "sources": [
+        {
+          "label": "public timeline adapter",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/timeline.mjs"
+        },
+        {
+          "label": "public recording fixture",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/demo.json"
+        },
+        {
+          "label": "viewer template",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/templates/index.html"
+        },
+        {
+          "label": "viewer data endpoints",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/app.py"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "category": "Viewer",
+      "title": "Reports, medications and RASS",
+      "status": "partial",
+      "summary": "The public page shows a timestamp-linked excerpt of the saved report. No medication lanes, medication table or RASS records are supplied for the fictional scene.",
+      "acceptance": "Load a synthetic fixture with known medications and RASS rows; click through to the exact record/time. Empty EHR must stay empty.",
+      "sources": [
+        {
+          "label": "public report rendering",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/app.js"
+        },
+        {
+          "label": "public report excerpt",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/demo.json"
+        },
+        {
+          "label": "viewer",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/app.py"
+        },
+        {
+          "label": "viewer template",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/templates/index.html"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "category": "Viewer",
+      "title": "Chat, tool disclosure and transcripts",
+      "status": "local-only",
+      "summary": "Local chat and saved transcripts exercised. The reused global selected-stay app is not a multi-user service.",
+      "acceptance": "Show tool I/O and final answer; verify reset and durable transcript retrieval. Do not expose this global selected-stay, single-user app as a multi-user service.",
+      "sources": [
+        {
+          "label": "viewer chat",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/chat.py"
+        },
+        {
+          "label": "viewer template",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/templates/index.html"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "category": "Viewer",
+      "title": "Human annotation panels",
+      "status": "planned",
+      "summary": "UI hooks exist; annotations and the original internal browsing application are not released.",
+      "acceptance": "Use a clearly labeled synthetic annotation fixture. Never present a model caption as a human reference or claim the original internal application was reproduced.",
+      "sources": [
+        {
+          "label": "viewer template",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/templates/index.html"
+        },
+        {
+          "label": "porting notes",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/docs/PORTING_NOTES.md"
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "category": "Evaluation",
+      "title": "Five-option questions and answer placement",
+      "status": "planned",
+      "summary": "Upstream only; original questions unavailable.",
+      "acceptance": "Create an independent, reviewed question set; validate five distinct options. Run all placements, preserve failures and show position-level scores before averaging.",
+      "sources": [
+        {
+          "label": "MCQ construction",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/mcq.py"
+        },
+        {
+          "label": "sweep",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/sweep.py"
+        },
+        {
+          "label": "position statistics",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/position_stats.py"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "category": "Evaluation",
+      "title": "Modality and temporal breakdowns",
+      "status": "planned",
+      "summary": "Upstream only; original category CSV unavailable.",
+      "acceptance": "Freeze category labels with the references. Report counts, per-stay and per-category performance; do not imply a video-only example evaluates EHR reasoning.",
+      "sources": [
+        {
+          "label": "breakdown",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/breakdown.py"
+        },
+        {
+          "label": "layout",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/docs/DATA_LAYOUT.md"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "category": "Evaluation",
+      "title": "Text-only versus full harness",
+      "status": "planned",
+      "summary": "Upstream only as a matched Argon experiment.",
+      "acceptance": "Same questions, placements, model and scoring; verify text-only receives no patient tools/data. Report the full configuration for each result.",
+      "sources": [
+        {
+          "label": "tool configurations",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/configs/tool_configs.yaml"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "category": "Evaluation",
+      "title": "Single tool-family ablations",
+      "status": "planned",
+      "summary": "Upstream only.",
+      "acceptance": "Assert the exact allowed tool set for each row. Scaffold is present except in text-only. Keep background records fixed.",
+      "sources": [
+        {
+          "label": "tool configurations",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/configs/tool_configs.yaml"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "category": "Evaluation",
+      "title": "Cumulative tool-family ablations",
+      "status": "planned",
+      "summary": "Upstream only.",
+      "acceptance": "Change only the permitted tool families, retain identical trials, and show each step rather than comparing unrelated runs.",
+      "sources": [
+        {
+          "label": "tool configurations",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/configs/tool_configs.yaml"
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "category": "Evaluation",
+      "title": "Sampled-frame long-context baseline",
+      "status": "planned",
+      "summary": "Upstream only. Argon's complete-file CLI is a separate extension, not this baseline.",
+      "acceptance": "Reproduce the chosen frame count, spacing, size and optional EHR inclusion. Save frame indices and counted input tokens.",
+      "sources": [
+        {
+          "label": "frame bundle",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/bundle.py"
+        },
+        {
+          "label": "baseline drivers",
+          "url": "https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/standalone"
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "category": "Evaluation",
+      "title": "Caption-then-answer baseline",
+      "status": "planned",
+      "summary": "Upstream only.",
+      "acceptance": "Build captions once, record any context-driven subsampling, and answer matched questions with/without EHR. Include captioning cost.",
+      "sources": [
+        {
+          "label": "caption driver",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/socratic_caption.py"
+        },
+        {
+          "label": "baseline drivers",
+          "url": "https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/standalone"
+        },
+        {
+          "label": "baseline prompts",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/prompts/baselines.md"
+        }
+      ]
+    },
+    {
+      "id": "E8",
+      "category": "Evaluation",
+      "title": "Agent and video-model comparisons",
+      "status": "planned",
+      "summary": "Argon functionality exercised; controlled cross-model study missing.",
+      "acceptance": "Freeze the temporal hierarchy and separately name the question model and raw-video model. Record actual tool budgets and sampling settings.",
+      "sources": [
+        {
+          "label": "serving settings",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/configs/serving_settings.yaml"
+        },
+        {
+          "label": "results map",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/docs/RESULTS.md"
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "category": "Evaluation",
+      "title": "Paired statistics and position bias",
+      "status": "planned",
+      "summary": "Upstream only for our data.",
+      "acceptance": "Pair identical question/position/sample IDs; report shared/missing trials, discordant counts and exact method. Do not treat repeated positions as independent patients.",
+      "sources": [
+        {
+          "label": "comparison driver",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/compare_sweeps.py"
+        },
+        {
+          "label": "score helpers",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/score.py"
+        },
+        {
+          "label": "position statistics",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/eval/position_stats.py"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "category": "Evaluation",
+      "title": "Repeated perception evaluation",
+      "status": "planned",
+      "summary": "Upstream evaluator available; independent annotations missing.",
+      "acceptance": "Run against a held-out annotated clip set. Report abstentions separately, all 15 labels by default, and explicitly identify the optional 13-label rare-category exclusion.",
+      "sources": [
+        {
+          "label": "perception evaluator",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/evaluate.py"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "category": "Evaluation",
+      "title": "Perception cost and latency study",
+      "status": "planned",
+      "summary": "Provider usage recorded locally; clinical cost-performance plot not reproduced. Upstream plotting script and open-weight perception cluster driver were not released.",
+      "acceptance": "Publish measured tokens/time plus dated pricing, sampling and hardware assumptions. Implement or obtain missing drivers explicitly; do not substitute an unmarked configuration.",
+      "sources": [
+        {
+          "label": "runner",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/run_perception.py"
+        },
+        {
+          "label": "serving settings",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/configs/serving_settings.yaml"
+        },
+        {
+          "label": "results map",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/docs/RESULTS.md"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "category": "Evaluation",
+      "title": "Report faithfulness and omissions",
+      "status": "planned",
+      "summary": "Manual audit required; not completed for our outputs.",
+      "acceptance": "Review each claim's source/timing, medication fields, unsupported absence and causal language. Also inspect omissions. Save reviewed examples and disagreements, not only a model-produced score.",
+      "sources": [
+        {
+          "label": "results map",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/docs/RESULTS.md"
+        },
+        {
+          "label": "report generator",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/reports/generate_reports.py"
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "category": "Evaluation",
+      "title": "Cohort action and CAM-ICU association",
+      "status": "planned",
+      "summary": "Upstream only; cohort unavailable.",
+      "acceptance": "Check observed-minute denominators, group labels and missing assessments; reproduce minute-weighted and equal-patient estimates with patient-level resampling. Do not interpret association as diagnosis or causality.",
+      "sources": [
+        {
+          "label": "frequency/sensitivity analysis",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/cohort/delirium_fr_sensitivity.py"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "category": "Evaluation",
+      "title": "Cohort statistical sensitivity",
+      "status": "planned",
+      "summary": "Upstream only.",
+      "acceptance": "Reproduce per-patient tests, label permutations, multiple-testing adjustments and documented composite action definitions; inspect LOS, RASS and ventilation summaries.",
+      "sources": [
+        {
+          "label": "exact tests",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/cohort/delirium_exact_tests.py"
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "category": "Evaluation",
+      "title": "Open-ended and tool-selection evaluation",
+      "status": "planned",
+      "summary": "Additional released research utilities, not a demonstrated product feature.",
+      "acceptance": "Freeze a reference/rubric and judge configuration separately from inference; disclose judge disagreement. Keep these results distinct from five-option accuracy.",
+      "sources": [
+        {
+          "label": "open sweep",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/sweep_open.py"
+        },
+        {
+          "label": "greedy diagnostic",
+          "url": "https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/greedy.py"
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "category": "Argon extensions",
+      "title": "Whole-file audiovisual analysis",
+      "status": "local-only",
+      "summary": "Complete 218.87-second fictional file analyzed in one generation call. Full duration, audio, model and usage saved.",
+      "acceptance": "Preserve full duration/audio/hash; save prompt, settings, served model, usage, finish reason and cleanup outcome. Reject a stale output directory before a billable call.",
+      "sources": [
+        {
+          "label": "`analyze_full_video.py`",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/analyze_full_video.py"
+        },
+        {
+          "label": "measured run/settings",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/docs/ARGON_VIDEO.md"
+        }
+      ]
+    },
+    {
+      "id": "X2",
+      "category": "Argon extensions",
+      "title": "User question and recording type",
+      "status": "implemented",
+      "summary": "The gated public upload form accepts an optional question up to 2,000 characters and general, fictional or synthetic recording type. A 6-second synthetic browser run verified prompt persistence and returned evidence. No clinical accuracy claim.",
+      "acceptance": "Question limit, nonclinical public footage, timestamped evidence, uncertainty, exact prompt persistence and malformed-input tests. Do not invent patient identity or EHR facts.",
+      "sources": [
+        {
+          "label": "hosted form",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/analyze/app.js"
+        },
+        {
+          "label": "input validation and saved prompt",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/api/handler.py"
+        },
+        {
+          "label": "prompt construction",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/analyze_full_video.py"
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "category": "Argon extensions",
+      "title": "Local browser upload and durable jobs",
+      "status": "local-only",
+      "summary": "Local browser upload tested with synthetic and full fictional footage. Recording upload, not continuous streaming.",
+      "acceptance": "Validate actual media, one-worker queue, idempotency, restart interruption, source playback, error states and real callbacks; run the full browser flow before claiming live verification.",
+      "sources": [
+        {
+          "label": "`serve_live.py`",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/serve_live.py"
+        },
+        {
+          "label": "verified workflow",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/docs/LIVE_DEMO.md"
+        }
+      ]
+    },
+    {
+      "id": "X4",
+      "category": "Argon extensions",
+      "title": "Public saved-result demo",
+      "status": "implemented",
+      "summary": "Public site displays curated saved evidence and usage. Public assets exclude source recordings and private raw traces.",
+      "acceptance": "Built output must contain no source recordings, raw private traces, credentials or local paths. Show saved-result status; do not imply buttons run Gemini.",
+      "sources": [
+        {
+          "label": "TRACER release",
+          "url": "https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d"
+        }
+      ]
+    },
+    {
+      "id": "X5",
+      "category": "Argon extensions",
+      "title": "Hosted analysis for multiple users",
+      "status": "partial",
+      "summary": "A production browser run verified private upload, per-session job access, one active team job, result retrieval and accepted cleanup requests. Shared team access; polling or explicit cancellation drives cleanup. No unattended cleanup sweep or long-recording validation yet.",
+      "acceptance": "Enforce isolation, quotas, job ownership, durable private storage and lifecycle controls before accepting public uploads. Static hosting alone does not provide these.",
+      "sources": [
+        {
+          "label": "hosted job API",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/api/handler.py"
+        },
+        {
+          "label": "private storage",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/hosted_storage.py"
+        },
+        {
+          "label": "upload authorization and completion",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/api/upload-token.mjs"
+        }
+      ]
+    },
+    {
+      "id": "X6",
+      "category": "Argon extensions",
+      "title": "Audio accuracy evaluation",
+      "status": "planned",
+      "summary": "Audio is retained in both local video paths; no separately validated transcription or audio accuracy study.",
+      "acceptance": "Use independently annotated audible events and identical audio access for both systems. Retaining an audio track is not evidence that every word was understood.",
+      "sources": [
+        {
+          "label": "TRACER release",
+          "url": "https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d"
+        }
+      ]
+    },
+    {
+      "id": "X7",
+      "category": "Argon extensions",
+      "title": "Agentic video processing",
+      "status": "partial",
+      "summary": "Production runs completed for a 6-second synthetic source (2,551 tokens, one processing call/result) and the full 218.87-second fictional recording (31,763 tokens, four processing calls/results). This verifies the hosted path; it does not validate multi-hour quality or establish a matched advantage over TRACER.",
+      "acceptance": "Record requested mode and returned media-processing activity. Compare on frozen questions; do not label the request flag itself as observed agentic navigation.",
+      "sources": [
+        {
+          "label": "Interactions adapter",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/agentic_video.py"
+        },
+        {
+          "label": "hosted interaction lifecycle",
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/api/handler.py"
+        }
+      ]
+    },
+    {
+      "id": "X8",
+      "category": "Argon extensions",
+      "title": "Ongoing camera / Live API",
+      "status": "planned",
+      "summary": "Argon does not support Live API according to its model card. Incremental clips or another model require a separate design.",
+      "acceptance": "Treat incremental recorded clips (D9) and a separate Live-capable model as separate designs. A streamed text response or repeated uploads is not continuous Argon camera input.",
+      "sources": [
+        {
+          "label": "Official model card",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon"
+        },
+        {
+          "label": "video guide",
+          "url": "https://ai.google.dev/gemini-api/docs/generate-content/video-understanding"
+        }
+      ]
+    },
+    {
+      "id": "X9",
+      "category": "Argon extensions",
+      "title": "Matched whole-file versus TRACER study",
+      "status": "planned",
+      "summary": "Missing frozen question/reference set and matched runs.",
+      "acceptance": "Same source interval, question and evidence access; report correctness, evidence support, timestamp error, failures and total preprocessing/query cost separately.",
+      "sources": [
+        {
+          "label": "TRACER release",
+          "url": "https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d"
+        }
+      ]
+    }
+  ]
+}

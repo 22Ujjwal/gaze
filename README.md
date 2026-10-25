@@ -5,7 +5,9 @@ This hackathon prototype uses Gemini Argon in two ways: a whole-video analysis
 and a video retrieval workflow built on
 [TRACER](https://github.com/zanedurante/tracer-harness).
 
-**[Open the saved demo](https://argon-hospital.vercel.app)** ·
+**[Open the recording timeline](https://argon-hospital.vercel.app/tracer/)** ·
+[Analyze a demonstration video](https://argon-hospital.vercel.app/analyze/) ·
+[Workspace and source reuse](docs/WEB_WORKSPACE.md) ·
 [Team board](https://github.com/users/Ali-Maq/projects/2/) ·
 [Deployment and contribution guide](docs/DEPLOYMENT.md)
 
@@ -44,7 +46,8 @@ not replace the timeline, evidence tools or evaluation dataset.
 - **New video uploads:** [serve_live.py](scripts/serve_live.py) and [live/](live/)
   accept a recording and optional question, run a fresh whole-video analysis,
   and show progress, playback, timestamps and API usage. This is a local,
-  single-user app; the Vercel site still displays saved results.
+  single-user app. The separate [hosted route](docs/HOSTED_JOBS.md) runs
+  whole-video background analysis with team access and private Blob storage.
 - **TRACER workflow:** [prepare_video.py](scripts/prepare_video.py) retains audio
   and partial minutes, creates empty EHR tables and records source offsets.
   [run_video.py](scripts/run_video.py) reuses upstream perception, timeline and
@@ -52,9 +55,9 @@ not replace the timeline, evidence tools or evaluation dataset.
 - **Inspectable local runs:** [model_ledger.py](scripts/model_ledger.py) records
   model and Files API operations. [serve_video.py](scripts/serve_video.py) adds
   provenance, saved chat/tool transcripts and usage to the upstream viewer.
-- **Shared frontend:** [web/](web/README.md) is a static saved-result viewer with
-  the official YouTube embed, paraphrased observations and aggregate usage. It
-  builds for Vercel without API keys. Its controls do not run a model.
+- **Shared frontend:** [web/](web/README.md) includes the saved TRACER timeline
+  with official source playback and a separate protected whole-video upload
+  page. The saved timeline makes no model calls; uploaded analyses use the API.
 
 On the complete 218.87-second source, whole-video analysis used one generation,
 24,436 reported tokens and 27.25 seconds of generation time. The earlier TRACER
@@ -70,8 +73,8 @@ Use Python 3.12 and the tested TRACER revision:
 ```bash
 git clone https://github.com/zanedurante/tracer-harness ../tracer-harness
 git -C ../tracer-harness checkout e19c9a2cb937e18c3822153c8ebf364d5471142d
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -e '../tracer-harness[viewer]' 'google-genai==2.33.0' pytest
+uv sync --no-install-project
+uv pip install --python .venv/bin/python -e '../tracer-harness[viewer]' pytest
 cp .env.example .env
 # Add your Gemini API key to .env, then load it locally:
 set -a
@@ -125,17 +128,18 @@ maximum of three minutes; `--max-minutes 4` includes the whole 3:39 example.
 `--source-url` and `--start-seconds` preserve source provenance when applicable.
 Existing run artifacts are never silently overwritten or reused.
 
-To preview the static frontend without Gemini credentials:
+To preview the saved frontend without Gemini credentials:
 
 ```bash
+npm ci
 node web/build.mjs
 python3 -m http.server 8097 --bind 127.0.0.1 --directory web/dist
 ```
 
 Open <http://127.0.0.1:8097/>. [Frontend instructions](web/README.md) explain the
-Vercel build and safe export boundary. The static site does not host the Python
-worker or provide live uploads/chat; that backend is tracked in
-[issue #7](https://github.com/Ali-Maq/argon-hospital/issues/7).
+Vercel build and safe export boundary. This local static server cannot execute
+the hosted upload API; see [HOSTED_JOBS.md](docs/HOSTED_JOBS.md) for that separate
+deployment. The public saved TRACER viewer does not expose mutable chat.
 
 Tests make no external model calls:
 
@@ -163,8 +167,8 @@ cleanup errors are reported rather than hidden.
 
 Keep private patient records out of this demonstration. Keys, media and local
 run directories are Git-ignored. The shared frontend contains only a curated
-export; raw model traces stay local. Reusable caching and hosted live jobs are
-not yet implemented. The local viewer is single-user, and its conversation
+export; raw model traces are not published in that export. Reusable context
+caching is not yet implemented. The local viewer is single-user, and its conversation
 memory is not restored after a restart.
 
 ## Team and next work
@@ -187,6 +191,8 @@ requirements and the distinction between released code and verified behavior.
 The next comparison needs frozen questions and source intervals so both video
 paths perform the same work.
 
-TRACER remains a separate checkout under its authors' Apache-2.0 license. This
-repository does not vendor its implementation, prompts or the source video.
+The TRACER execution workflow uses a separate checkout under its authors'
+Apache-2.0 license. Its pinned viewer template and selected viewer functions are
+vendored with [documented provenance](vendor/tracer-viewer/README.md); source
+video and upstream prompts are not republished here.
 Harbor, Langfuse and SDBench integration are separate future work.

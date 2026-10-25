@@ -103,34 +103,40 @@ implements part of it.
 | Run new jobs through the website | Authenticated users submit bounded media jobs; progress, failure and results survive page reload; media cleanup is recorded | AH-07, AH-08, AH-09 |
 | Process growing recordings | Closed-minute ingestion, partial-hour reporting, duplicate/restart behavior and evidence cutoffs are tested | AH-12 |
 
-The local upload slice of AH-07/08 is implemented; authenticated shared hosting
-remains open. Frontend work can use versioned synthetic stay fixtures while Ali
-builds the full-stay importer. Raheel can freeze the question set in parallel.
+The local upload path and a bounded hosted slice of AH-07/08 are implemented.
+The hosted path uses shared team access, session-bound private jobs and one
+active job; it is not a general multi-user clinical service. Production runs
+covered a synthetic clip and the complete fictional source. See
+[verification](VERIFICATION_2026-10-25.md) and [remaining hosted limits](HOSTED_JOBS.md).
+Frontend work can use versioned synthetic stay fixtures while Ali builds the
+full-stay importer. Raheel can freeze the question set in parallel.
 Dependencies in [TICKETS.json](TICKETS.json) identify completion gates, not a
 reason to wait before agreeing on interfaces.
 
 ## Hosting boundary
 
-The first Vercel deployment serves the frontend and an explicitly publishable
-saved result. It must not expose local raw traces, environment variables,
+The Vercel deployment serves public saved results and a separate gated
+whole-video upload workflow. It must not expose local raw traces, environment variables,
 patient data or copyrighted video files by copying the run directory. A link or
 permitted embed of the original source is different from redistributing it.
 Use a synthetic fixture if an export is not cleared for sharing.
 
 ```text
 GitHub pull request -> Vercel preview
-GitHub main update  -> Vercel production frontend
+GitHub main update  -> Vercel production frontend + API
 
-Later live execution:
-browser -> authenticated job API -> bounded worker -> Gemini
-                                -> private media/result storage
-browser <- job status and authorized result
+Current hosted execution:
+browser -> team session -> scoped private Blob upload
+        -> job API -> Gemini Files -> background Interaction
+        <- authorized result, processing steps and usage
+        -> polling/cancellation -> cleanup requests
 ```
 
 Vercel hosting alone does not move the local Flask process or its files online.
-The current viewer is single-user and stores selected-scene state globally.
-A shared live service therefore needs an explicit backend and job boundary;
-the static demo must never present replayed output as a live model response.
+The original local viewer is single-user and stores selected-scene state
+globally. The hosted path instead uses the separate job API described in
+[HOSTED_JOBS.md](HOSTED_JOBS.md). Saved TRACER replay and fresh whole-video
+results remain visibly distinct; uploads do not build a new TRACER index.
 
 ## Paper parity and extensions
 
@@ -141,8 +147,9 @@ videos, clinical tables, annotations and question set are not published, so
 synthetic tests establish interface correctness, not reproduction of the
 paper's reported clinical performance.
 
-Keep whole-video Argon, a hosted job service and incremental recording input
-labeled as our extensions. Keep known upstream limits visible: unknown/missing
+Whole-video Argon and the bounded hosted job path are implemented extensions;
+incremental recording input remains planned. Keep them distinct from paper
+reproduction and keep known upstream limits visible: unknown/missing
 observations can become zero in the packed timeline; tool budgets are checked
 after batches; one activity window is centered rather than strictly historical.
 A stricter implementation must have a distinct configuration and comparison.
