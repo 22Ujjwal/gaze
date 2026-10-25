@@ -316,3 +316,42 @@ input[type="search"], input[type="text"], select, textarea {
 }
 input[type="search"]:hover, input[type="text"]:hover, select:hover, textarea:hover { border-color: var(--ink); }
 input::placeholder, textarea::placeholder { color: #6e6967; }
+
+/* =====================================================================
+   REVAMP STEP 4 (mobile, 760px and below): tap targets, badge layout,
+   and the event table as stacked rows. Desktop is untouched.
+   Delete this block to return to the Step 3 mobile look.
+   ===================================================================== */
+@media (max-width: 760px) {
+  /* Touch targets: at least 40 px tall. */
+  .site-header nav a { padding-block: 12px; }
+  .repo-link, .secondary-button, .overview-primary, .zoom-indicator button,
+  .segment-button, .bin-buttons button, .text-button, .video-footer a { min-height: 40px; }
+  .zoom-indicator button { min-width: 40px; }
+  .secondary-button, .overview-primary { justify-content: center; }
+  input[type="search"], input[type="text"], select { min-height: 44px; font-size: 16px; }
+
+  /* The badge no longer squeezes beside its sentence. */
+  .demo-note { display: block; }
+  .demo-note .pill { display: inline-block; max-width: none; margin-top: 14px; text-align: left; grid-row: auto; }
+
+  /* Headlines stop crowding the edge. */
+  h1 { font-size: clamp(32px, 9vw, 40px); letter-spacing: -0.03em; }
+
+  /* Event table becomes one stacked row per event, no sideways scroll. */
+  .manual-events-table-wrapper { overflow: visible; max-height: none; border: 0; }
+  .manual-events-table, .manual-events-table tbody { display: block; width: 100%; }
+  .manual-events-table thead, .manual-events-table caption { display: none; }
+  .manual-events-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .manual-events-table td { display: block; max-width: none; padding: 0; border: 0; }
+  .manual-events-table td:nth-child(1) { grid-column: 1 / -1; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .manual-events-table td:nth-child(2)::before { content: "Start  "; color: var(--muted); font-family: var(--sans, inherit); }
+  .manual-events-table td:nth-child(3)::before { content: "End  "; color: var(--muted); font-family: var(--sans, inherit); }
+  .manual-events-table td:nth-child(4) { grid-column: 1 / -1; margin-top: 8px; font-size: 14px; line-height: 1.6; }
+}
