@@ -109,3 +109,503 @@
 .results-toolbar select{max-width:none}.results-table th,.results-table td{padding:14px}
 .question-result>summary{gap:10px;padding:14px}.question-body{padding:0 15px 16px}.answer-verdict{font-size:10px}
 }
+
+/* =====================================================================
+   REVAMP STEP 1: neutral palette, pill buttons, legibility.
+   Visual only: no markup, script, copy or data changes. Delete this block
+   to return to the previous look.
+   ===================================================================== */
+
+/* 1. Tokens: the green/sage palette becomes off-white, black and warm gray. */
+:root {
+  --bg: #fdfcfc;
+  --paper: #fff;
+  --ink: #0b0b0b;
+  --muted: #5c5855;
+  --line: #e7e4e2;
+  --green: #0b0b0b;
+  --sage: #f5f3f2;
+  --lime: #fdfcfc;
+  --line-strong: #cfcac7;
+  --text-2: #5c5855;
+}
+body { background: var(--bg); }
+h1 span { color: var(--muted); }
+a:focus-visible, button:focus-visible, summary:focus-visible,
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+::selection { background: var(--ink); color: var(--bg); }
+
+/* 2. Header: hairline, black active mark, pill action. */
+.site-header { border-bottom-color: var(--line); }
+.brand img { filter: grayscale(1) brightness(0.3); }
+.site-header nav a:hover, .site-header nav a.active { color: var(--ink); }
+.repo-link, .secondary-button, .zoom-indicator button, .actions button {
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+}
+.repo-link:hover, .secondary-button:hover, .zoom-indicator button:hover:not(:disabled), .actions button:hover {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+/* 3. Buttons: black pills for the primary action, quiet pills elsewhere. */
+.overview-primary, .primary {
+  border-radius: 999px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  padding-inline: 22px;
+}
+.overview-primary:hover, .primary:hover { background: #2a2827; }
+.segment-button, .bin-buttons button, .event-buttons button {
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+}
+.event-buttons button { border-radius: 14px; }
+.segment-button:hover, .bin-buttons button:hover, .event-buttons button:hover { background: var(--sage); border-color: var(--ink); }
+.segment-button[aria-pressed="true"], .bin-buttons button[aria-pressed="true"], .event-buttons button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.segment-button[aria-pressed="true"]:after { border-top-color: var(--ink); }
+.event-buttons button[aria-pressed="true"] span { color: #d9d4d1; }
+#activityTable button { background: var(--sage); color: var(--ink); border-radius: 999px; }
+
+/* 4. Surfaces: flat warm-gray panels on off-white, no green tints. */
+.workspace, .mode-card { border-color: var(--line); }
+.evidence-card, .limitations, .flow-detail, .flow-node.selected { background: var(--sage); border-color: var(--line); }
+.flow-node { border-color: var(--line); }
+.flow-node:hover { border-color: var(--ink); }
+.flow-node.selected { border-color: var(--ink); }
+.run-panel { background: #fff; border-left-color: var(--line); }
+.model-box { background: var(--ink); }
+.pill { background: var(--sage); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 4px 10px; }
+.observation-tags span, .transport-tag { background: #fff; border-color: var(--line); color: var(--text-2); }
+.role-track { background: var(--sage); }
+.role-fill, .role-row:nth-child(n) .role-fill { background: var(--ink); }
+.role-row:nth-child(2) .role-fill { background: #77726f; }
+.role-row:nth-child(3) .role-fill { background: #a8a39f; }
+.role-row:nth-child(4) .role-fill { background: #cfcac7; }
+.neutral { background: var(--sage); border-color: var(--line); color: var(--text-2); }
+.workspace-nav nav a[aria-current] { box-shadow: inset 0 -2px var(--ink); }
+
+/* 5. Contrast: secondary text reaches 4.5:1 on every surface above. */
+.eyebrow, .small-label, .video-footer, .timeline-header span, .time-ruler, .run-date, .metric-grid span,
+.role-row-label, .run-facts div, .fine-print, .annotation, .flow-node small, .step-number,
+.mode-heading .mono, .mode-card .mode-foot, footer, .footer-brand, .source-label, .section-heading > p,
+.flow-detail p, .evidence-card p, .evidence-bottom, .mode-card > p, .mode-card ul, .limitations > div,
+.run-facts strong, .text-button, .secondary-button, .success-chip, .event-buttons button span,
+.hm-legend, .heatmap-hover, .zoom-indicator, .run-provenance dt, .interaction-hint, .source-ends,
+.seek-heading, .manual-events-table caption, #indexCounts, #manualEventsCount {
+  color: var(--text-2);
+}
+.video-footer a, .text-button, .secondary-button { color: var(--ink); }
+.pill, .observation-tags span { color: var(--ink); }
+
+/* 6. Legibility floor: no functional text below 12 px, body copy at 13 to 14 px.
+   !important is deliberate here: small-screen rules elsewhere shrink these further. */
+.eyebrow, .small-label, .pill, .video-footer, .timeline-header span, .segment-button, .time-ruler, .mono,
+.observation-tags span, .evidence-bottom, .text-button, .annotation, .success-chip, .run-date,
+.model-box p, .metric-grid span, .role-row-label, .run-facts div, .secondary-button, .fine-print,
+.flow-node small, .transport-tag, .mode-heading .mono, .mode-card .mode-foot, footer,
+.evidence-topline .eyebrow, .step-number, .selected-actions .pill, .bin-buttons button,
+.event-buttons button span, .zoom-indicator, .hm-legend, .heatmap-hover, #activityTable,
+#activityTable caption, .run-provenance dt, .inspection-steps .step-number, .seek-heading, .source-ends,
+.manual-event-lane-label, .interaction-hint, .manual-events-table caption, .manual-events-table .time-cell {
+  font-size: 12px !important;
+}
+.evidence-card p, .section-heading > p, .flow-detail p, .mode-card > p, .mode-card ul, .limitations > div,
+.limitations summary, .event-buttons button strong {
+  font-size: 14px !important;
+}
+.eyebrow { letter-spacing: 0.08em; }
+.time-ruler { height: 18px; }
+
+/* 7. Measure: long prose stops at a readable line length; any rule above wins. */
+:where(p, li, dd) { max-width: 75ch; }
+td, th { max-width: 64ch; }
+
+/* 8. Remaining green tints: neutralised. Data colors and status dots are kept. */
+.step-number, .inspection-steps .step-number { color: var(--muted); }
+.demo-note { border-left-color: var(--line-strong); }
+button.timestamp { border-color: var(--line-strong); }
+.timeline-progress { background: var(--ink); }
+
+/* 9. Last tinted panels follow the neutral surface token. Table text reads at 13 px. */
+.selected-card, .caption-column, .manual-event-lane, .mode-card.proposed-arm { background: var(--sage); }
+.manual-events-table td, #activityTable td { font-size: 13px; }
+
+/* =====================================================================
+   REVAMP STEP 2: color roles. One job per color, nothing decorative.
+     blue  = labels, links, active navigation, key figures
+     amber = caution about what is unverified
+     green = completed / saved status
+     black = the primary pill button
+   Delete this block to return to the neutral Step 1 look.
+   ===================================================================== */
+:root {
+  --accent: #1a4fd6;
+  --accent-tint: #e9effd;
+  --caution-ink: #7a4a00;
+  --caution-bg: #fff4dc;
+  --caution-line: #efd9a4;
+  --ok-ink: #1f6f4a;
+  --ok-bg: #e6f4ec;
+}
+
+/* Section labels and links carry the accent. */
+.eyebrow, .small-label { color: var(--accent); }
+.model-box .small-label { color: #c9c4c0; }
+.video-footer a, .text-button, .overview-text-link, .tracer-notes a, .tracer-error a,
+.limitations summary:hover, .evidence-bottom .text-button { color: var(--accent); }
+.overview-text-link, .tracer-notes a:not(.secondary-button) { text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.secondary-button { color: var(--ink); }
+.site-header nav a.active, .site-header nav a[aria-current] { color: var(--ink); }
+.workspace-nav nav a[aria-current] { box-shadow: inset 0 -2px var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible { outline-color: var(--accent); }
+.step-number, .inspection-steps .step-number { color: var(--accent); }
+.timeline-progress { background: var(--accent); }
+
+/* Key figures. */
+.metric-grid strong { color: var(--accent); }
+
+/* Caution: what is model-reported and unverified reads as a highlighted note. */
+.overview-note, .annotation, .fine-print {
+  display: inline-block;
+  max-width: 62ch;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--caution-bg);
+  color: var(--caution-ink);
+  line-height: 1.55;
+}
+
+/* Status: saved/complete reads green, scope reads blue. */
+.success-chip { color: var(--ok-ink); }
+.success-chip:before, .status-dot { background: #2f8f5f; }
+.demo-note .pill, .study-status { color: var(--accent); }
+.demo-note .pill { background: var(--accent-tint); border-color: transparent; }
+
+/* =====================================================================
+   REVAMP STEP 3 (desktop): lighter display type, one radius scale,
+   tabular numerals, quiet transitions. Mobile is tuned separately.
+   Delete this block to return to the Step 2 look.
+   ===================================================================== */
+@media (min-width: 761px) {
+  h1 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.06; }
+  h1 span { font-weight: 500; }
+  h2 { font-weight: 550; letter-spacing: -0.025em; }
+  h3 { font-weight: 600; letter-spacing: -0.015em; }
+  .site-header { height: 72px; }
+  .site-header nav a { padding-block: 24px; }
+  p, li { line-height: 1.65; }
+}
+
+/* One radius scale: pills 999, panels 16, cards 12, chips 8. */
+.workspace, .study-source, .mode-card, .limitations, .tracer-notes { border-radius: 16px; }
+.evidence-card, .flow-node, .flow-detail, .selected-card, .event-buttons button, .manual-events-table-wrapper,
+.overview-note, .annotation, .fine-print { border-radius: 12px; }
+.observation-tags span, .transport-tag { border-radius: 8px; }
+
+/* Numbers align in columns and timecodes do not jitter. */
+.mono, td, th, .time-cell, #indexCounts, .metric-grid strong, .timestamp { font-variant-numeric: tabular-nums; }
+
+/* Interactions respond quickly and quietly. */
+a, button, summary { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.secondary-button:active, .overview-primary:active, .segment-button:active, .event-buttons button:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { a, button, summary { transition: none; } }
+
+/* Step 3b: form controls match the pill system. */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+input[type="search"], input[type="text"], select, textarea {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+input[type="search"]:hover, input[type="text"]:hover, select:hover, textarea:hover { border-color: var(--ink); }
+input::placeholder, textarea::placeholder { color: #6e6967; }
+
+/* =====================================================================
+   REVAMP STEP 4 (mobile, 760px and below): tap targets, badge layout,
+   and the event table as stacked rows. Desktop is untouched.
+   Delete this block to return to the Step 3 mobile look.
+   ===================================================================== */
+@media (max-width: 760px) {
+  /* Touch targets: at least 40 px tall. */
+  .site-header nav a { padding-block: 12px; }
+  .repo-link, .secondary-button, .overview-primary, .zoom-indicator button,
+  .segment-button, .bin-buttons button, .text-button, .video-footer a { min-height: 40px; }
+  .zoom-indicator button { min-width: 40px; }
+  .secondary-button, .overview-primary { justify-content: center; }
+  input[type="search"], input[type="text"], select { min-height: 44px; font-size: 16px; }
+
+  /* The badge no longer squeezes beside its sentence. */
+  .demo-note { display: block; }
+  .demo-note .pill { display: inline-block; max-width: none; margin-top: 14px; text-align: left; grid-row: auto; }
+
+  /* Headlines stop crowding the edge. */
+  h1 { font-size: clamp(32px, 9vw, 40px); letter-spacing: -0.03em; }
+
+  /* Event table becomes one stacked row per event, no sideways scroll. */
+  .manual-events-table-wrapper { overflow: visible; max-height: none; border: 0; }
+  .manual-events-table, .manual-events-table tbody { display: block; width: 100%; }
+  .manual-events-table thead, .manual-events-table caption { display: none; }
+  .manual-events-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .manual-events-table td { display: block; max-width: none; padding: 0; border: 0; }
+  .manual-events-table td:nth-child(1) { grid-column: 1 / -1; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .manual-events-table td:nth-child(2)::before { content: "Start  "; color: var(--muted); font-family: var(--sans, inherit); }
+  .manual-events-table td:nth-child(3)::before { content: "End  "; color: var(--muted); font-family: var(--sans, inherit); }
+  .manual-events-table td:nth-child(4) { grid-column: 1 / -1; margin-top: 8px; font-size: 14px; line-height: 1.6; }
+}
+
+/* Step 5: Sources page structure — grouped, candidates collapsed. Revert: delete this block + sources/index.html change. */
+.group-title{font-size:13px;font-weight:600;letter-spacing:0;color:var(--ink);margin:36px 0 12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.group-title span{font-weight:400;color:var(--muted)}
+.source-group{display:grid;gap:10px}
+.source-row{background:var(--paper);border:1px solid var(--line);border-radius:12px;transition:border-color .15s,background .15s}
+.source-row:hover,.source-row[open]{border-color:var(--line-strong)}
+.source-row>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:130px 1fr auto 20px;gap:20px;align-items:center;padding:16px 22px}
+.source-row>summary::-webkit-details-marker{display:none}
+.source-row>summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--muted);text-align:center}
+.source-row[open]>summary::after{content:"–"}
+.source-row .source-duration{font-size:20px;margin:0}
+.source-row .row-main{display:grid;gap:2px}
+.source-row .row-main strong{font-size:16px;font-weight:600}
+.state-chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.row-body{padding:0 22px 20px 172px}
+.row-body p{margin:8px 0}
+.source-notes{padding:0;background:var(--sage)}
+.source-notes>summary{cursor:pointer;padding:16px 22px;font-weight:600;font-size:15px}
+.source-notes>p{padding:0 22px}
+.source-notes[open]{padding-bottom:12px}
+@media (max-width:760px){
+  .source-row>summary{grid-template-columns:1fr 20px;gap:6px 12px;padding:14px 16px}
+  .source-row .source-duration{grid-column:1}
+  .source-row .row-main{grid-column:1}
+  .state-chip{grid-column:1;justify-self:start}
+  .source-row>summary::after{grid-column:2;grid-row:1}
+  .row-body{padding:0 16px 16px}
+}
+.source-notes>p,.row-body p,.source-card p,.sources-intro>p{max-width:75ch}
+
+/* Step 6: Tracer page — one voice, secondary info collapsed. */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.inline-help,.run-details{border:1px solid var(--line);border-radius:12px;margin:16px 0;background:var(--paper)}
+.inline-help>summary,.run-details>summary{cursor:pointer;padding:12px 18px;font-size:14px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+.inline-help>summary::-webkit-details-marker,.run-details>summary::-webkit-details-marker{display:none}
+.inline-help>summary::after,.run-details>summary::after{content:"+";font:400 18px/1 var(--mono);color:var(--muted);margin-left:auto}
+.inline-help[open]>summary::after,.run-details[open]>summary::after{content:"–"}
+.run-details>summary span{font-weight:400;color:var(--muted);font-size:13px}
+.inline-help>p{padding:0 18px 14px;margin:0;color:var(--muted);font-size:14px}
+.run-details>.run-provenance{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.run-details>.tracer-notes{padding:4px 28px 24px}
+@media (max-width:760px){.run-details>summary .peek{display:none}}
+
+/* Step 7 (ui-ux-pro-max checklist): balanced headings, reduced motion, pointer + focus on disclosures. */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+summary{cursor:pointer}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+:target{scroll-margin-top:88px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Step 8 (panel review): label tracking, measure caps, one chip shape, no side stripe, 44px taps. */
+.eyebrow,.small-label{letter-spacing:.04em}
+.answer-text,.report-section p,.section-note,.timeline-explanation,.study-lead,.documentary-intro p,.tracer-notes p,.evidence-card p{max-width:72ch}
+.demo-note{border-left:0;background:var(--sage);border-radius:12px;padding:20px}
+.pill,.state-chip,.observation-tags span{display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border-radius:999px;font-size:12px;line-height:1.2}
+.proposed-arm{border:1px solid var(--line);background:var(--accent-tint)}
+@media (max-width:760px){
+  .segment-button,.event-buttons button,.text-button,.video-footer a{min-height:44px}
+}
+#recordingStructure,#summary p,#summary li,#unresolved li,#limitations li{max-width:72ch}
+.storyline-filters,.manual-events-table-wrapper{border:0;box-shadow:none;background:transparent;border-radius:0}
+.selected-card{border:0;box-shadow:none}
+/* ch is the width of "0"; prose averages narrower, so 62ch lands near 80 characters. */
+#recordingStructure,#summary p,#summary li,#unresolved li,#limitations li,#reportBody p,.answer-text,.study-lead,.section-note{max-width:62ch}
+/* Documentary: title already shown above; keep heading for screen readers, show only the duration. */
+#workspace.workspace .workspace-heading>div{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#workspace.workspace .workspace-heading{justify-content:flex-end;padding-bottom:8px}
+#recordingStructure,#summary p,#summary li,#unresolved li,#limitations li{max-width:56ch}
+
+/* Step 9: nav +2 links, overview steps folded, benchmark paper stat. */
+.site-header nav{gap:28px}
+.overview-workflow .inline-help{margin:0}
+.overview-workflow .inline-help>.inspection-steps,.overview-workflow .inline-help>.study-caption{padding:0 18px 14px;margin:0}
+.paper-stat{display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap;margin:8px 0 28px}
+.paper-stat div{display:grid;gap:2px}
+.paper-stat strong{font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.paper-stat span{font-size:13px;color:var(--muted)}
+.paper-stat p{flex-basis:100%;margin:4px 0 0;font-size:14px;color:var(--muted)}
+@media (min-width:761px){.paper-stat p{flex-basis:auto;align-self:center;max-width:32ch}}
+
+/* Step 10: analyze shortcut buttons, compact features legend. */
+
+.status-guide{gap:8px 32px;margin:8px 0 20px}
+.status-guide article{border-top:0;padding-top:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.status-guide article p{margin:0;font-size:13px}
+.page-heading .shortcuts{max-width:none}
+.status-guide article{flex-wrap:nowrap;align-items:flex-start}
+.status-guide article .state{flex:none}
+/* Documentary: duration already shown on the seek bar, so the heading strip is screen-reader only. */
+#workspace.workspace>.workspace-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}
+.storyline-wrap>summary .muted-count{font-weight:400;color:var(--muted);font-size:13px;margin-right:auto;margin-left:8px}
+.storyline-wrap .storyline-filters{margin:0;padding:4px 18px 16px}
+.storyline-wrap .storyline-filters legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Documentary table: short storyline label, uncertainty on its own amber line. */
+.manual-events-table .source-cell{white-space:nowrap;font-weight:600;width:1%}
+.row-uncertainty{display:block;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--caution-bg);color:var(--caution-ink);font-size:12.5px}
+
+/* Step 11: one disclosure pattern for long content ("fold"). */
+.fold{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--paper)}
+.fold>summary{cursor:pointer;list-style:none;padding:14px 20px;font-weight:600;font-size:15px;display:flex;gap:12px;align-items:baseline}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary span{font-weight:400;font-size:13px;color:var(--muted);margin-right:auto}
+.fold>summary::after{content:"+";font:400 18px/1 var(--mono);color:var(--muted);margin-left:auto}
+.fold[open]>summary::after{content:"–"}
+.fold>summary:hover{background:var(--sage);border-radius:12px}
+.fold[open]>summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.fold>*:not(summary){margin-left:20px;margin-right:20px}
+.fold>*:last-child{margin-bottom:20px}
+.fold>summary+*{margin-top:16px}
+
+/* Step 12: documentary seek bar — chapters, event density, progress, hover bubble. */
+.seek{margin-top:20px}
+.seek-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.seek-now{color:var(--ink);font-weight:600;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seek-time{font-family:var(--mono);font-size:13px;color:var(--muted);flex:none}
+.seek-time output{color:var(--ink)}
+.seek-track{position:relative;height:44px;border-radius:10px;background:var(--sage);overflow:visible}
+.seek-chapters,.seek-density,.seek-fill{position:absolute;inset:0;border-radius:10px;pointer-events:none}
+.seek-chapters{display:flex;gap:2px;overflow:hidden}
+.seek-chapters i{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);min-width:2px;opacity:.9}
+.seek-chapters i:nth-child(even){background:#faf8f7}
+.seek-density{display:flex;align-items:flex-end;gap:1px;padding:4px 2px;overflow:hidden}
+.seek-density i{flex:1;background:var(--accent);opacity:.35;border-radius:1px;min-height:2px}
+.seek-fill{width:0;background:var(--accent-tint);mix-blend-mode:multiply;border-radius:10px 0 0 10px;transition:width .25s linear}
+.seek-track #sourceSeek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:1;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.seek-track #sourceSeek::-webkit-slider-runnable-track{height:44px;background:transparent}
+.seek-track #sourceSeek::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:52px;margin-top:-4px;border-radius:2px;background:var(--accent);box-shadow:0 0 0 2px var(--paper)}
+.seek-track #sourceSeek::-moz-range-track{height:44px;background:transparent}
+.seek-track #sourceSeek::-moz-range-thumb{width:4px;height:52px;border:0;border-radius:2px;background:var(--accent)}
+.seek-track #sourceSeek:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+.seek-bubble{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:5px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:3;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+
+/* Step 13: compact lanes, short labels, hover focus, one playhead across every lane. */
+.zoomable-region{position:relative}
+.manual-events-stack{gap:3px}
+.manual-event-lane{height:28px;padding-top:0;background:var(--sage);border-radius:8px}
+.manual-event-lane-track{position:absolute;inset:0;height:auto}
+.manual-event-block{top:5px;bottom:5px;z-index:1;border-radius:4px}
+.manual-event-lane-label{top:50%;left:6px;transform:translateY(-50%);padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.88);font-size:12px;z-index:0;max-width:none;overflow:visible}
+.manual-event-lane:hover .manual-event-lane-label[data-rest]:not([data-rest=""])::after{content:" · " attr(data-rest);font-weight:400;color:var(--muted)}
+.manual-event-lane:hover .manual-event-lane-label{z-index:3;background:var(--paper);box-shadow:0 1px 6px #0002}
+.manual-events-stack:has(.manual-event-lane:hover) .manual-event-lane:not(:hover){opacity:.35}
+.manual-event-lane{transition:opacity .15s}
+.lane-playhead{position:absolute;top:0;width:2px;background:var(--accent);z-index:5;pointer-events:none;transform:translateX(-1px);box-shadow:0 0 0 1px var(--paper)}
+.lane-playhead[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.manual-event-lane{transition:none}}
+.manual-event-lane-label.at-end{left:auto;right:6px}
+/* Inside a workspace card, disclosures are dividers, not nested cards. */
+.workspace .fold,.workspace .inline-help{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;margin:0}
+.workspace .fold[open]>summary{border-bottom:0;border-radius:0}
+.workspace .fold>summary:hover{border-radius:0}
+
+/* Step 14: one disclosure summary — [title] [muted peek of the key facts] [chevron]. Peek hides once open. */
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary{display:flex;align-items:baseline;gap:14px;cursor:pointer;list-style:none;font-size:15px}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary::-webkit-details-marker{display:none}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary .t{flex:none;font-weight:600;color:var(--ink);margin:0}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary .peek{flex:1;min-width:0;margin:0;font-weight:400;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary::after,
+.source-row>summary::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s;font:inherit;align-self:center}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)[open]>summary::after,
+.source-row[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)[open]>summary .peek{display:none}
+.source-row .row-main .peek{display:block;font-size:13px;color:var(--muted);white-space:normal}
+.source-row[open] .row-main .peek{display:none}
+.feature-check>summary .peek{max-width:44ch}
+@media (prefers-reduced-motion:reduce){:is(.fold,.inline-help,.run-details,.source-notes,.study-details,.content-review,.event-vocabulary,.storyline-notes,.feature-check,#unplacedPanel,#trace)>summary::after{transition:none}}
+/* Documentary/Tracer workspace: disclosures are flush dividers aligned to the content edge. */
+.workspace :is(.fold,.inline-help,.event-vocabulary,.storyline-notes,#unplacedPanel){border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;margin:0}
+.workspace :is(.fold,.inline-help,.event-vocabulary,.storyline-notes,#unplacedPanel)>summary{padding:14px 0;border:0;border-radius:0;background:transparent}
+.workspace :is(.fold,.inline-help,.event-vocabulary,.storyline-notes,#unplacedPanel)>summary:hover{background:transparent}
+.workspace :is(.fold,.inline-help,.event-vocabulary,.storyline-notes,#unplacedPanel)>*:not(summary){margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+.workspace .fold>summary+*,.workspace .inline-help>summary+*{margin-top:0}
+.workspace .event-vocabulary{margin-top:8px}
+summary .t{font-size:15px}
+.chapter-section,.summary-section{padding:0;border:0;background:transparent;margin:0}
+
+/* Step 15 (judge pass): counts as stats, compact protected-source card, plain stat for counts. */
+#indexCounts{font-size:17px;font-weight:600;color:var(--accent);letter-spacing:0;text-transform:none}
+.status-guide .count{font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
+.feature-check>summary .peek{max-width:none}
+.shortcuts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 0;font-size:14px;color:var(--muted)}
+.shortcuts .secondary-button{margin:0;display:inline-flex;width:auto;min-height:36px;padding:0 16px;align-items:center}
+.local-source-card{padding:20px 24px;gap:6px}
+.local-source-card img{width:32px;height:32px}
+.local-source-card h3{font-size:16px;margin:0}
+.local-source-card p{font-size:13px;margin:4px 0 0}
+#reportBody p,#reportBody li{max-width:62ch}
+details>summary>.t.t{font-size:15px;letter-spacing:0;text-transform:none}
+.local-source-card+.video-footer{margin-top:8px}
+.demo-note .pill{white-space:normal;line-height:1.35;padding:6px 12px}
+details.feature-check>summary>.t.t{font-size:13px}
+
+/* Step 16: sidebar shell (assets/shell.js). Pages on top, the current page's numbered panels nested under it, collapsible to an icon rail. */
+:root{--rail-open:248px;--rail-closed:68px}
+.rail{display:none}
+@media (min-width:1000px){
+  html.has-rail{--rail-w:var(--rail-open)}
+  html.has-rail.rail-collapsed{--rail-w:var(--rail-closed)}
+  html.has-rail body{padding-left:var(--rail-w);transition:padding-left .2s ease}
+  html.has-rail .site-header{display:none}
+  html.has-rail :target,html.has-rail [id]{scroll-margin-top:24px}
+  .rail{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--rail-w);padding:14px 12px;background:var(--paper);border-right:1px solid var(--line);z-index:60;transition:width .2s ease;overflow:hidden}
+  .rail-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 18px;min-height:40px}
+  .rail-brand{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink);white-space:nowrap;padding-left:4px}
+  .rail-brand b{font-weight:600}.rail-brand b span{font-weight:400;margin-left:2px}
+  .rail-toggle{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+  .rail-toggle:hover{background:var(--sage);color:var(--ink)}
+  .rail-nav,.rail-more{display:grid;gap:2px}
+  .rail-link{display:flex;align-items:center;gap:12px;height:40px;padding:0 10px;border-radius:10px;color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}
+  .rail-link svg{flex:none}
+  .rail-link:hover{background:var(--sage);color:var(--ink)}
+  .rail-link[aria-current="page"]{background:var(--sage);color:var(--ink)}
+  .rail-link[aria-current="page"] svg{color:var(--accent)}
+  .rail-nav{flex:1;min-height:0;overflow:auto;align-content:start}
+  .rail-panels{list-style:none;margin:2px 0 8px 21px;padding:0 0 0 12px;border-left:1px solid var(--line);display:grid;gap:1px}
+  .rail-panels li[hidden]{display:none}
+  .rail-panels a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+  .rail-panels a:hover{background:var(--sage);color:var(--ink)}
+  .rail-panels a[aria-current]{background:var(--accent-tint);color:var(--accent);font-weight:600}
+  .rail-panels kbd{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;border:1px solid var(--line);background:var(--paper);font:500 11px/1 var(--mono,ui-monospace,monospace);color:var(--muted)}
+  .rail-panels a[aria-current] kbd{border-color:var(--accent);color:var(--accent)}
+  html.has-panels [data-off]{display:none!important}
+  .rail-more{padding-top:12px;border-top:1px solid var(--line)}
+  .rail a:focus-visible,.rail button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  html.rail-collapsed .rail-brand,html.rail-collapsed .rail-link span,html.rail-collapsed .rail-panels{display:none}
+  html.rail-collapsed .rail-top{justify-content:center}
+  html.rail-collapsed .rail-link{justify-content:center;padding:0}
+  html.rail-collapsed .rail{padding-inline:14px}
+}
+@media (prefers-reduced-motion:reduce){.rail,html.has-rail body{transition:none}}
+.demo-note .pill{white-space:nowrap}

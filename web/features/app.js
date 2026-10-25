@@ -46,7 +46,10 @@
       const scope = element('td');
       scope.append(element('p', 'feature-summary', feature.summary));
       const check = element('details', 'feature-check');
-      check.append(element('summary', '', 'Acceptance check'), element('p', '', feature.acceptance));
+      const gist = String(feature.acceptance || '').split(/\s+/).slice(0, 7).join(' ').replace(/[.,;:]+$/, '');
+      const checkSummary = element('summary', '', '');
+      checkSummary.append(element('span', 't', 'Acceptance check'), element('span', 'peek', gist ? `${gist}…` : ''));
+      check.append(checkSummary, element('p', '', feature.acceptance));
       scope.append(check);
       const sources = element('td');
       feature.sources.forEach(source => sources.append(sourceLink(source)));
@@ -77,6 +80,10 @@
         const option = element('option', '', name);
         option.value = name;
         category.append(option);
+      }
+      for (const name of Object.keys(statusLabels)) {
+        const slot = typeof document.querySelector === 'function' ? document.querySelector(`[data-count="${name}"]`) : null;
+        if (slot) slot.textContent = String(features.filter(feature => feature.status === name).length);
       }
       [search, category, status, reset].forEach(control => { control.disabled = false; });
       render();
