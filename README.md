@@ -1,19 +1,26 @@
 # Argon Hospital
 
-A hackathon project exploring diagnostic investigation with Gemini Argon.
+A hackathon project for asking questions about hospital video and inspecting the
+evidence behind each answer, using Gemini Argon.
 
-We are building a workflow where a diagnostic agent requests evidence, a gatekeeper
-returns permitted findings, and an independent judge evaluates the final answer
-against a reference fixed before the run.
+The current milestone extends [TRACER](https://github.com/zanedurante/tracer-harness):
+video becomes a timestamped activity timeline and reports, then an agent uses
+tools to retrieve relevant evidence. EHR records are an additional source only
+when they actually belong to the case.
 
-The planned integration reuses SDBench's released baseline and Harbor's execution
-tools, with Langfuse for inspecting agent calls and evidence flow.
+See the [feature specification](docs/FEATURE_SPEC.md) for the existing capabilities,
+video data flow, storage limitations, and the next implementation steps.
 
 ## Current status
 
-Gemini Argon API access has passed a local connection test using `gemini-4-argon`.
-This repository is the project starting point; it does not contain the diagnostic
-workflow or Harbor integration yet.
+TRACER is installed in a separate local checkout. Its nine offline tests and demo
+passed. `gemini-4-argon` also passed a synthetic timeline-tool test and answered a
+question in its viewer. Inline-video and Files API transport also passed a
+four-second nonclinical generated-video test with Argon. A full new-scene
+perception-to-answer run has not been tested yet.
+
+This repository contains the project specification and configuration example.
+TRACER's implementation is not vendored here, and there is no public deployment.
 
 Initial development will use synthetic cases. This is a research prototype, not
 Microsoft's unreleased MAI-DxO implementation or a validated clinical system.
@@ -29,11 +36,16 @@ in this repository. Use fictional fixtures for shared examples and tests.
 
 ## First milestone
 
-Run a synthetic case through the diagnostic agent, gatekeeper, and judge; preserve
-the evidence returned, final diagnosis, evaluation, and provider-reported API usage.
+Run a short video scene without adding fabricated EHR records. Show timestamped
+observations, evidence-backed answers, every model call, and upload/usage records.
+Evaluate against questions and reference timestamps fixed before the run.
+
+SDBench/Harbor diagnosis evaluation remains a separate future workstream. TRACER
+does not implement SDBench's diagnosis–gatekeeper–judge loop.
 
 ## Frameworks we intend to reuse
 
+- [TRACER](https://github.com/zanedurante/tracer-harness)
 - [Microsoft SDBench](https://github.com/microsoft/sdbench)
 - [Harbor](https://github.com/laude-institute/harbor)
 - [Langfuse](https://github.com/langfuse/langfuse)
