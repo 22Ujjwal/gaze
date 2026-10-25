@@ -117,7 +117,7 @@
   rail.className = 'rail';
   rail.setAttribute('aria-label', 'Site');
   rail.innerHTML = `
-    <div class="rail-top"><a class="rail-brand" href="/" aria-label="Argon Hospital home"><img src="/assets/mark.svg" alt="" width="32" height="32"><b>Argon<span>Hospital</span></b></a>
+    <div class="rail-top"><a class="rail-brand" href="/" aria-label="Gaze by Argon home"><img src="/assets/mark.svg" alt="" width="32" height="32"><b>Gaze<span>by Argon</span></b></a>
       <button class="rail-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="${pinned}">${icons.panel}</button></div>
     <nav class="rail-nav" aria-label="Pages">${pages.map(nested).join('')}</nav>
     <nav class="rail-more" aria-label="More">${more.map(nested).join('')}
