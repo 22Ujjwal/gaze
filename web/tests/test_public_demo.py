@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 WEB = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "benchmark/index.html", "analyze/index.html", "documentary/index.html", "tracer/index.html",
+PAGES = ("index.html", "library/index.html", "benchmark/index.html", "analyze/index.html", "documentary/index.html", "tracer/index.html",
          "features/index.html", "sources/index.html", "cases/index.html")
 
 
@@ -145,10 +145,11 @@ class PublicDemoTest(unittest.TestCase):
         for page in PAGES:
             links = Navigation((WEB / page).read_text()).links
             self.assertEqual([(link['href'], link['text'].strip()) for link in links],
-                             [('/', 'Overview'), ('/benchmark/', 'Benchmark'), ('/analyze/', 'Live demo')])
+                             [('/', 'Overview'), ('/library/', 'Library'), ('/benchmark/', 'Benchmark'), ('/analyze/', 'Live demo')])
             current = [link for link in links if 'aria-current' in link]
             self.assertEqual(len(current), 1, page)
-            expected = '/benchmark/' if page.startswith('benchmark/') else '/analyze/' if page.startswith('analyze/') else '/'
+            expected = ('/library/' if page.startswith(('library/', 'documentary/', 'tracer/', 'features/', 'sources/', 'cases/'))
+                        else '/benchmark/' if page.startswith('benchmark/') else '/analyze/' if page.startswith('analyze/') else '/')
             self.assertEqual(current[0]['href'], expected)
             self.assertEqual(current[0]['aria-current'], 'location' if page.startswith(('documentary/', 'tracer/', 'features/', 'sources/', 'cases/')) else 'page')
         live = (WEB / 'analyze/index.html').read_text()
@@ -159,6 +160,18 @@ class PublicDemoTest(unittest.TestCase):
         self.assertIn('id="workflow-steps"', live)
         self.assertIn('id="live-inspection"', live)
         self.assertIn('Focus for the whole-video review', live)
+
+    def test_library_pairs_local_video_with_saved_results(self):
+        page = (WEB / 'library/index.html').read_text()
+        app = (WEB / 'library/app.js').read_text()
+        ids = set(re.findall(r'\bid="([^"]+)"', page))
+        self.assertTrue({'episodeShelf', 'episodeDetail', 'libraryVideo', 'libraryProtected', 'eventList',
+                         'libraryReport', 'downloadResult', 'timelineLink'} <= ids)
+        self.assertIn("fetch('/tracer/season.json')", app)
+        self.assertIn("['127.0.0.1', 'localhost']", app)
+        self.assertIn('selected.source.local_video', app)
+        self.assertIn('renderAnalysis', app)
+        self.assertNotIn('innerHTML', app)
 
     def test_overview_reads_source_catalog_and_preserves_timeline_renderer(self):
         page = (WEB / 'index.html').read_text()
@@ -180,6 +193,7 @@ class PublicDemoTest(unittest.TestCase):
         (output / "stale-private-trace.json").write_text("test sentinel")
         subprocess.run(["node", str(WEB / "build.mjs")], check=True, capture_output=True)
         expected = {"index.html", "styles.css", "study.css", "demo.json", "assets/mark.svg", "benchmark/index.html",
+                    "library/index.html", "library/styles.css", "library/app.js",
                     "benchmark/app.js", "benchmark/timeline.js", "benchmark/timeline.css", "benchmark/jockey/timeline.json",
                     "cases/index.html", "cases/catalog.js", "cases/model.mjs", "cases/app.js", "cases/styles.css", "cases/catalog.json",
                     "benchmark/results.json",

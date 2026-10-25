@@ -7,6 +7,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const output = path.join(root, 'dist');
 // Publish only reviewed page assets, never local run folders or development files.
 export const files = ['index.html', 'styles.css', 'study.css', 'demo.json', 'assets/mark.svg', 'benchmark/index.html',
+  'library/index.html', 'library/styles.css', 'library/app.js',
   'analyze/index.html', 'analyze/styles.css', 'features/index.html', 'features/app.js',
   'features/features.json', 'sources/index.html',
   'tracer/index.html', 'tracer/styles.css', 'tracer/app.js', 'tracer/source-time.mjs',
