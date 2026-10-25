@@ -11,6 +11,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to documentary evidence</a>
+  <script src="/assets/shell.js"></script>
   <header class="site-header workspace-nav"><a class="brand" href="../"><img src="../assets/mark.svg" width="34" height="34" alt=""><span>Gaze<span class="brand-by">by Argon</span></span></a><nav aria-label="Main navigation"><a href="/">Overview</a><a href="/library/" aria-current="location">Library</a><a href="/benchmark/">Benchmark</a><a href="/analyze/">Live demo</a></nav><a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Repository ↗</a></header>
   <main id="main">
     <section class="documentary-intro"><h1>Documentary timeline</h1><p id="sourceTitle">Emergency documentary</p><p id="indexCounts" class="small-label"></p></section>
@@ -37,11 +38,10 @@
         <details class="storyline-notes"><summary><span class="t">How the model linked storylines</span><span class="peek" id="threadPeek">Each storyline states its continuity basis</span></summary><div id="threadDetails"></div></details>
       </section>
       <section class="chapter-section" aria-labelledby="chaptersTitle" id="s-chapters"><details class="fold"><summary><span class="t">Chapters</span><span class="peek" id="chaptersPeek">Model-reported structure</span></summary><div class="section-row"><h3 id="chaptersTitle">Chapters</h3><span class="small-label">MODEL-REPORTED STRUCTURE</span></div><p id="recordingStructure" class="section-note"></p><div id="chapters" class="chapters"></div></details></section>
-      <section class="summary-section" id="s-summary"><details class="fold"><summary><span class="t">Summary &amp; limits</span><span class="peek" id="summaryPeek">Saved model response</span></summary><p class="eyebrow">SAVED MODEL RESPONSE</p><h3>Summary</h3><article id="summary" class="answer-text"></article><div class="limits-grid"><div><h4>Unresolved questions</h4><ul id="unresolved"></ul></div><div><h4>Limits of this analysis</h4><ul id="limitations"></ul></div></div></details></section>
+      <section class="summary-section" id="s-summary"><details class="fold"><summary><span class="t">Summary &amp; limits</span><span class="peek" id="summaryPeek">Saved model response</span></summary><p class="eyebrow">SAVED MODEL RESPONSE</p><h3>Summary</h3><div class="summary-body"><article id="summary" class="answer-text"></article><div class="limits-grid"><div><h4>Unresolved questions</h4><ul id="unresolved"></ul></div><div><h4>Limits of this analysis</h4><ul id="limitations"></ul></div></div></div></details></section>
     </section>
     <details id="runDetails" class="run-details" hidden><summary><span class="t">Run details</span><span class="peek" id="runPeek">Model, tokens reported, provenance</span></summary><p>This was one saved whole-video agentic analysis. Returned processing steps do not disclose every visited frame or prove exhaustive inspection.</p><dl id="runFacts"></dl><h4>Returned step types</h4><ol id="processingSteps"></ol><p id="usageNote"></p><p>Source timestamps refer to the selected YouTube recording. A local byte hash was not verified for this URL-based input. Reported tokens are not invoice cost.</p><p><a href="provenance.json">TRACER viewer code provenance ↗</a> · <a href="../tracer/LICENSE.txt">Apache-2.0 license</a></p><a class="secondary-button" href="analysis.json" download="emergency-documentary-analysis.json">Download saved evidence JSON ↓</a></details>
   </main>
   <footer><span class="footer-brand">Gaze by Argon</span><span>Event presentation reused from <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a></span><span>Research prototype · Model-reported observations</span></footer>
-  <script src="/assets/shell.js" defer></script>
 </body>
 </html>
