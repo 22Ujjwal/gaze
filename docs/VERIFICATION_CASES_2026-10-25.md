@@ -194,7 +194,7 @@ imported the API successfully; the cloud deployment then reached Ready.
 Request-local caching cuts repeated JSON state reads without sharing private
 state between requests or changing provider calls.
 
-The integrated code, including the team's six-episode Pitt workspace, passed
-475 Python tests plus 67 subtests and 71 JavaScript tests, including the final
+The integrated code, including the team's six-episode Pitt workspace and local
+video library, passed 476 Python tests plus 67 subtests and 71 JavaScript tests, including the final
 progress-badge correction. Ruff, the public build and a tracked-text credential
 pattern scan passed.
