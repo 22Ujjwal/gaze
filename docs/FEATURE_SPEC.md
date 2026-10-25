@@ -1,205 +1,166 @@
 # Argon Hospital: video evidence workflow
 
-Status: local video adapter implemented; source audit and remaining requirements, 2026-10-25.
+Status: local TRACER workflow, whole-video Argon CLI and static saved-result
+frontend implemented, October 25, 2026. Hosted live jobs and a matched accuracy
+evaluation remain open work.
 
-## Goal
+## Goal and boundaries
 
-Let a user ask what happened in a hospital scene and inspect the exact evidence
-used to answer. Start with a short fictional or synthetic clip. Clinical outcome
-prediction and diagnosis validation require separate data and evaluations.
+Let someone ask what happened in a hospital scene and inspect the supporting
+source interval, model/tool responses and usage. Compare a complete-video Argon
+context with TRACER's minute-level retrieval workflow using the same questions.
+The [product plan](PRODUCT_PLAN.md) defines team ownership and milestones; the
+[project board](https://github.com/users/Ali-Maq/projects/2/) tracks delivery.
 
-The initial implementation should reuse TRACER's perception, timeline, tools,
-reports, viewer, and evaluation code. Preserve upstream attribution and its
-Apache-2.0 license when incorporating code. Do not replace its agent loop merely
-to change the model.
+The supplied example is a fictional SNL sketch with cuts and different
+characters. TRACER was designed for continuous bedside footage, so its activity
+labels have not been validated for this source. No patient chart, diagnosis
+reference or clinical outcome target is attached. The demonstration does not
+reproduce SDBench or MAI-DxO.
 
-## Verified starting point
-
-- Upstream: `zanedurante/tracer-harness`, commit
-  `e19c9a2cb937e18c3822153c8ebf364d5471142d`.
-- Separate local checkout; no application code is vendored into this repository.
-- Python 3.12, Google GenAI SDK 2.33.0, native Gemini backend.
-- Nine upstream offline tests and 37 adapter tests (plus three subtests) passed; upstream has one NumPy warning in a synthetic cohort test.
-- Offline demo completed using mock models and fabricated data.
-- Live `gemini-4-argon` timeline test: correct synthetic answer, three tool calls,
-  three model turns, 20,865 reported tokens, 12.722 seconds. This is a connectivity
-  and tool-integration check, not a benchmark result.
-- Viewer chat also answered the synthetic timeline question using Argon.
-- A separate four-second generated test pattern (50,956 bytes; no patient footage)
-  passed Argon video inference through both native inline input and Files API input.
-  Inline used 383 total tokens; Files API with a 5 fps hint used 1,644. These are two
-  individual test calls with different sampling, not a universal cost ratio.
-- The Files API deletion request succeeded and the file was absent from a subsequent
-  file listing. Direct readback returned 403 rather than 404. This is an API-level
-  cleanup check, not proof about all provider-side retention.
-- New-scene preprocessing completed on the supplied SNL video: 218.87 seconds, four audio-preserving clips, four Argon perception calls and one Argon report call. All five succeeded (32,868 reported tokens). Two viewer questions then completed, including one raw-video request through the Files API. The complete demonstration used ten model calls and 99,612 reported tokens, with no model-call errors. One upload and one accepted deletion were recorded; cache-hit counts and dollar cost were not reported. This is a functionality check, not an accuracy measurement.
-
-## Current model and API configuration
-
-| Setting | Current behavior |
-|---|---|
-| Model | `gemini-4-argon` |
-| Authentication | Google AI Studio API key |
-| Agent interface | Native `google-genai` `models.generate_content` |
-| Agent endpoint | `generativelanguage.googleapis.com`, `v1alpha` in upstream |
-| Video-tool client | Separate Files API client using SDK defaults |
-| Thinking | Not set by TRACER; Google documents Argon's default as `medium` |
-| Video mode | No agentic-video mode configured; Google documents default `static` |
-| Agent orchestration | TRACER's own tool loop; not Gemini Managed Agents |
-| Agent limits | Benchmark: 25 model turns; viewer: 30 model turns. Both use a 25-tool-call budget checked after each returned batch |
-| Hosting | Local Flask development server on loopback |
-
-The video adapter selects Argon for perception, reports, chat and raw-video inspection. Each model call records the requested and served model. The separate upstream synthetic demo remains available; its offline labels must not be confused with this video run.
-
-## Existing workflow
+## Implemented paths
 
 ```text
-Local video
-  -> one-minute clips
-  -> perception model: 15 activity labels + caption per minute
-  -> deterministic activity timeline
-  -> report model: hourly summary
+Original audiovisual file
+  |
+  +-> Whole-video CLI
+  |     -> Files upload -> token preflight -> one Argon generation
+  |     -> timestamped scene analysis + source/configuration/call records
+  |     -> deletion request
+  |
+  +-> TRACER adapter
+        -> minute clips, including audio and trailing partial minute
+        -> Argon perception -> activity timeline -> contextualized report
+        -> question agent -> timeline/report/EHR/video tools -> answer
+        -> local live viewer + saved tool/model records
 
-Activity timeline + reports + optional matching EHR
-  -> question-answering agent
-     -> context / timeline / report / EHR tools
-     -> requested video minute -> video model
-  -> answer + timestamp citations + tool activity in viewer
+Curated saved outputs -> static frontend -> Vercel-compatible build
 ```
 
-Perception, report generation, question answering, and video inspection are four
-roles. They can use the same model with separate calls and contexts.
+The static frontend uses the official source embed and a small curated JSON
+export. It does not distribute the source media, expose local raw traces or call
+Gemini. The existing Flask viewer remains a local, single-user service. Hosting
+the static frontend does not host this process or its files.
 
-## Features already in TRACER
+## Model and transport
 
-| Feature | Available behavior |
+| Setting | Whole-video CLI | TRACER adapter |
+|---|---|---|
+| Model | `gemini-4-argon` | Same model for perception, reports, chat and raw-video inspection |
+| Client | Native Google GenAI SDK, API key, `v1beta` | Native SDK, API key, `v1alpha`; video-tool client uses SDK defaults |
+| Video input | Complete original file via Files API | Minute clips inline for perception; requested raw minute via Files API |
+| Audio | Original audio retained | Audio retained in encoded clips |
+| Processing | Static 1 FPS default; optional agentic mode | No agentic mode configured; perception leaves FPS unset |
+| Thinking | Explicit medium default | Upstream/provider default |
+| Bounded output | 8,192 thinking/output tokens by default | Upstream/provider settings |
+| Call behavior | One generation; automatic continuation and HTTP retries disabled | Upstream tool loop and retry behavior retained |
+| GCS | Not used | Not used in this API-key path |
+
+Google documents a 1,048,576-token unified input/thinking/output window for Argon.
+That capacity does not imply that every frame is inspected. The complete
+capability review, source links, CLI settings and token-preflight limitations are
+in [ARGON_VIDEO.md](ARGON_VIDEO.md).
+
+The whole-video adapter requests deletion after success or failure and records
+cleanup problems. TRACER's video tool also requests deletion, but upstream
+polling failures can leave uploads behind. API delete acceptance is not an
+independent retention guarantee. Local media and traces persist until removed.
+
+## What the repository adds
+
+| Component | Behavior |
 |---|---|
-| Video preparation | Local file split into one-minute H.264 clips, default 540px height |
-| Perception | Fifteen movement/contact labels and a caption per minute |
-| Timeline | Per-minute action matrix, first occurrences, counts, event search |
-| Reports | Hourly summaries with medication context when supplied |
-| EHR tools | Medication administrations and flowsheet measurements |
-| Viewer | Playback, timeline heatmap, captions, reports, medication/RASS displays |
-| Agent chat | Model selection, tool inputs/results, answer, timestamp navigation |
-| Evaluation | Multiple-choice tool ablations, option rotation, saved results and comparisons |
+| `prepare_video.py` | Source manifest, hashes and exact offsets; empty EHR; preserved audio and partial minutes |
+| `run_video.py` | Reuses upstream perception/timeline/report code; validates labels and saves revisions/prompts |
+| `analyze_full_video.py` | Complete-file baseline with token preflight, explicit settings, one generation and cleanup records |
+| `model_ledger.py` | Sanitized request/response records, served model, usage, latency and Files API operations |
+| `serve_video.py` | Upstream local viewer plus source banner, durable chat/tool transcripts and run-detail pages |
+| `web/` | Read-only saved demo, source-relative evidence navigation, workflow explanation and aggregate usage |
 
-The eleven tools are:
+The TRACER perception and question-agent prompts are unchanged. Its report
+prompt has a documented wrapper identifying edited fictional footage and partial
+coverage, and treating missing EHR as unknown. The upstream assertion that no
+medications were administered is not supported by an empty table. The final
+prompt is saved with each run. Whole-video analysis uses a separate saved prompt.
 
-- Context: `get_patient_metadata`, `convert_utc_local`.
-- Timeline: `get_atomic_actions`, `query_actions`, `find_first_occurrence`,
-  `find_moments_of_interest`.
-- Reports: `list_hourly_reports`, `get_hourly_report`.
-- EHR: `query_medications`, `query_flowsheet`.
-- Video: `query_video_minute`.
+Upstream remains pinned to
+`e19c9a2cb937e18c3822153c8ebf364d5471142d`; the tested runtime uses Python 3.12 and
+Google GenAI SDK 2.33.0. Its eleven tools cover patient metadata and timezone,
+activity queries and first occurrences, reports, medication/flowsheet queries,
+and requested video minutes. No replacement agent framework is introduced.
 
-## Where video goes
+## Evidence from completed runs
 
-| Step | Current API-key path | Duration/sampling |
+| Run | Work performed | Measured usage |
 |---|---|---|
-| Preparation | Original and encoded clips remain on local disk | Adapter retains audio and the trailing partial minute; stock quickstart drops both |
-| Perception | Clip bytes included inline in a Gemini request | One minute per call; fps not explicitly set by default (upstream assumes 1 fps) |
-| Agent video tool | Clip uploaded to Gemini Files API, file URI passed to inference | Requested minute, default 5 fps hint; up to two camera views |
-| Cleanup | Requests deletion of uploaded Files API objects after inference | Adapter records API acceptance/error; independent deletion verification is not automatic |
+| TRACER + Argon | Four audio-preserving clips, one report, two interactive questions including raw-video inspection | Ten model calls; 99,612 reported tokens; no model-call errors |
+| Whole-video Argon | One broad timestamped scene analysis of the original 218.87-second, 14,419,308-byte file | One generation; 24,436 reported tokens; 27.25 seconds generation time; `STOP` |
 
-GCS is not used by this API-key configuration. The separate Vertex/ADC path tries
-inline media first and may stage a clip in a configured GCS bucket on failure.
-Switching to Vertex/GCS is not necessary for the first demonstration.
+These are successful functionality checks, not a matched comparison. The
+whole-video run did different work from building a TRACER index and answering
+two questions. It cannot establish a cost or quality advantage. Reference
+annotations, answer accuracy and dollar cost have not been established. The
+whole-video output and all recorded limitations are described in
+[ARGON_VIDEO.md](ARGON_VIDEO.md).
 
-For example, five minutes from one camera produces five initial perception calls.
-There can be additional report, agent, video-tool, and retry calls. Five minutes
-does not mean five calls total or a fixed API bill.
+Offline tests cover media preparation, model/file logging, build validation,
+saved chat streams, whole-file requests, failure cleanup, incomplete responses
+and the public fixture/build boundary. Upstream tests are run separately. Tests
+verify behavior; they do not measure clinical or scene-understanding accuracy.
 
-## Storage and caching audit
+## Requirements and remaining gaps
 
-This table distinguishes upstream gaps from the current adapter. Fresh output
-folders and hash validation prevent accidental reuse; this is not a reusable
-content-addressed cache.
-
-| Data | Actual behavior | Gap |
+| Requirement | Current state | Next work |
 |---|---|---|
-| Local clips and analysis | Adapter checks clip hashes and refuses existing run artifacts | No reusable cache or retention policy |
-| Files API media | Temporary upload followed by deletion attempt | Polling failures can leave uploaded files; deletion is not verified |
-| Repeated video answers | Not persistently cached | Same minute can be uploaded and analyzed again |
-| Gemini prefix cache | Benchmark harness attempts explicit system/tool caching | Argon rejects explicit caching; upstream falls back |
-| Argon implicit cache | Provider feature, not controlled by the viewer | Cache-hit usage is not surfaced in the UI |
-| Viewer conversation | Upstream memory plus adapter-saved questions and SSE transcripts | Saved traces survive restart; conversation memory is not restored |
-| Usage | Adapter records all wrapped model calls, including nested video calls | Missing counters stay unknown; SDK-internal HTTP retries and invoice cost are unavailable |
-| Sweep resume | Result key excludes model identity | Reusing a run directory across models can reuse old answers |
+| Source provenance | Hashes, exact interval/duration and fictional/synthetic type saved | Source publication policy: [#1](https://github.com/Ali-Maq/argon-hospital/issues/1) |
+| Video-only context | EHR tables and demographics remain empty; no demo chart copied | Keep missing evidence distinct from a negative finding |
+| Whole-video input | Complete audiovisual file supplied without trimming or transcoding | Matched questions and configuration: [#5](https://github.com/Ali-Maq/argon-hospital/issues/5), [#6](https://github.com/Ali-Maq/argon-hospital/issues/6) |
+| Source timestamps | Exact offsets retained; partial minute included | Human-check citations and timestamp scoring: [#2](https://github.com/Ali-Maq/argon-hospital/issues/2) |
+| Audio | Preserved in both paths | No independent transcript or dialogue-accuracy evaluation |
+| Inspectable evidence | Full local records; curated static evidence view | Side-by-side answers/references: [#4](https://github.com/Ali-Maq/argon-hospital/issues/4) |
+| Usage | Provider counters, latency, model identity and file operations recorded | Matched totals, pricing provenance and failure accounting: #6 |
+| Reuse and cleanup | Fresh run directories; stale artifacts rejected; deletion outcomes recorded | Source-aware caching, cleanup retries and verification: [#9](https://github.com/Ali-Maq/argon-hospital/issues/9) |
+| Shared frontend | [Static demo deployed on Vercel](https://argon-hospital.vercel.app); public page and controls verified | Teammate preview/access review: [#3](https://github.com/Ali-Maq/argon-hospital/issues/3); [deployment guide](DEPLOYMENT.md) |
+| New hosted jobs | Not implemented | Authenticated worker/storage/API: [#7](https://github.com/Ali-Maq/argon-hospital/issues/7); upload/progress UI: [#8](https://github.com/Ali-Maq/argon-hospital/issues/8) |
 
-Google documents automatic Files API deletion after 48 hours. That is a media-file
-expiry policy, not proof of immediate deletion or a statement covering all prompt
-retention or training policies. We must record actual deletion outcomes ourselves.
+Raheel owns product scope and evaluation references (#1–2), Ujjwal owns the
+frontend (#3–4, #8), and Ali owns video execution, comparison, jobs and caching
+(#5–7, #9). [ISSUES.json](ISSUES.json) maps these to assigned GitHub issues.
 
-## Extension requirements and status
+The TRACER binary timeline still maps unknown labels to zero; raw perception
+records preserve the original output. Its displayed dates are synthetic index
+coordinates, and a final minute slot may represent less than 60 seconds. The
+local viewer uses global selected-scene state and loses in-memory conversation
+history on restart, although saved transcripts remain inspectable.
 
-Implemented: V1 for local files, V2, V3, audio preservation in V4, and durable
-model/tool traces in V7. The adapter records hashes and refuses stale runs; V5
-reusable caching is not implemented. V6 records model calls and Files upload/delete
-outcomes, but hidden SDK retries, deletion verification and billing reconciliation
-remain missing. V8 is not done: the SNL test is exploratory and has no frozen gold
-answers. YouTube downloading was a local preparation step, not a new application
-endpoint.
+No reusable media/result cache exists yet. Repeated video questions may upload
+the same clip again. Argon explicit context caching is unsupported; implicit
+cache counters remain unknown when absent from the response. Cached/thinking
+counters are subsets, not extra tokens to add to totals. SDK operation logs do
+not reveal hidden network retries in the upstream path or establish invoice
+cost. A served model alias is not an immutable snapshot guarantee.
 
-The report prompt adds explicit source context and replaces upstream’s unsupported
-empty-EHR assertion with unknown. Perception and chat prompts remain upstream. The
-viewer banner informs the user; a chat question must identify the fictional context
-or the agent must retrieve the contextualized report. That is a remaining prompt
-context limitation, not proof of clinical suitability.
+## Comparison contract
 
-| ID | Requirement | Acceptance check |
-|---|---|---|
-| V1 | Import a specified local clip or supported public video source into a new store | Save source URL, media hash, duration, chosen interval and fictional/synthetic status |
-| V2 | Video-only context | EHR tables, medication events and patient demographics remain empty unless actually supplied; no demo records copied |
-| V3 | Reliable source timestamps | Citations map to original media offsets; short clips and trailing partial minutes are retained |
-| V4 | Explicit audio handling | State whether audio was used; any transcript has timestamps and is labeled as dialogue evidence |
-| V5 | Source-aware cache | Cache identity includes media hash, interval, model, prompt and relevant settings; changed inputs do not reuse stale results |
-| V6 | Full call and upload ledger | Record role, requested/served model, interval, bytes, transport, latency, tokens, cached tokens, retries, upload ID and cleanup status |
-| V7 | Inspectable run | Persist user question, model/tool I/O, returned evidence and answer; show uncertainty and missing evidence |
-| V8 | Bounded evaluation | Freeze 5–10 questions and reference time ranges before running; reuse existing ablations and scoring where applicable |
+Freeze 5–10 questions, reference answers, evidence intervals and scoring rules
+before running the comparison. Include visible events, ordering, intelligible
+dialogue and unanswerable questions. Keep references out of inference inputs.
+Use the same source interval, audio policy and question wording for both paths;
+save each prompt, model/configuration and code revision.
 
-V2 is essential: upstream `quickstart --video` currently copies and shifts the
-fabricated demo EHR onto every supplied video. It must not be used as-is for an
-unrelated scene. Upstream also strips audio, so it currently misses spoken clinical
-information. Film edits and changing characters violate its continuous bedside
-camera assumptions. The supplied SNL sketch contains these changes, so this run
-tests the integration and does not validate its action labels.
+Score answer correctness, evidence support and timestamp accuracy separately.
+Report failures and per-question results. Include TRACER preprocessing in the
+first-question total, then report additional-question work separately. Publish
+dollar estimates only with dated pricing sources and label them estimates.
+This pilot cannot support general or clinical superiority claims.
 
-The action matrix also treats unidentifiable or absent label outputs as zero. A
-future evidence view must preserve unknown separately from an observed absence.
+## Source references
 
-## What we can evaluate
-
-Good first targets are visible movement, patient/clinician contact, handling of
-equipment, sequence of events, and retrieval of the minute supporting an answer.
-Audio is preserved in uploaded media, but no independent speech transcript or
-audio-quality evaluation is implemented. Do not treat a model's inferred dialogue
-as a verified transcript.
-
-A scene alone does not provide reliable lab values, medication identity/dose,
-verified diagnosis, future clinical outcomes, or treatment-effect ground truth.
-The released harness is primarily retrospective question answering. A prospective
-risk predictor would need explicit future targets, temporal holdouts and labeled
-outcomes. A TV scene is a fictional demonstration, not real-patient validation.
-
-## Deployment milestone
-
-The existing local viewer works. Before publishing a shared service, add per-user
-selected-scene state, authentication, persistent run storage, a production server,
-and job limits. Current selected-patient state is global across clients. Credentials
-must remain server-side. No public deployment is claimed yet.
-
-Harbor execution and Langfuse tracing are later integrations. They are not present
-in this TRACER checkout. SDBench's diagnostic workflow remains a separate evaluation
-track; this scene-analysis demonstration does not reproduce its results.
-
-## Sources
-
-- [Pinned TRACER source](https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d).
-- [Quickstart video and demo-EHR handling](https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/quickstart/__main__.py).
+- [Pinned TRACER code](https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d).
+- [Upstream quickstart and demo-EHR handling](https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/quickstart/__main__.py).
 - [Video transport and cleanup](https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/tools/video.py).
-- [Perception video input](https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/perception/video.py).
 - [Viewer state and endpoints](https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/viewer/app.py).
-- [Agent usage accounting](https://github.com/zanedurante/tracer-harness/blob/e19c9a2cb937e18c3822153c8ebf364d5471142d/tracer/harness/agent.py).
-- [Argon capabilities](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon).
-- [Argon configuration and caching](https://ai.google.dev/gemini-api/docs/generate-content/latest-model).
-- [Files API lifecycle](https://ai.google.dev/gemini-api/docs/files).
+- [Argon capabilities](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon), [video processing](https://ai.google.dev/gemini-api/docs/generate-content/video-understanding), and [Files lifecycle](https://ai.google.dev/gemini-api/docs/files).
+
+Harbor, Langfuse and SDBench are separate future integrations, not components of
+this video implementation.

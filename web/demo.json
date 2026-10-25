@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "demo_kind": "saved_fictional_video_analysis",
+  "published_content": "Curated summaries and aggregate usage; no source media, private traces or patient records.",
+  "source": {
+    "title": "MAHAspital \u2013 SNL",
+    "publisher": "Saturday Night Live",
+    "url": "https://www.youtube.com/watch?v=FUBVuvstPCs",
+    "youtube_id": "FUBVuvstPCs",
+    "duration_seconds": 218.87,
+    "fictional": true,
+    "audio_preserved": true,
+    "patient_records_supplied": false,
+    "sha256": "7ab9c162fbea649a2b6ad55fb803fbdae97f02662cae2fa330508cf9314aa421"
+  },
+  "tracer_run": {
+    "date": "2026-10-25",
+    "status": "complete",
+    "model": "gemini-4-argon",
+    "upstream_commit": "e19c9a2cb937e18c3822153c8ebf364d5471142d",
+    "model_calls": 10,
+    "total_tokens": 99612,
+    "model_call_errors": 0,
+    "completed_questions": 2,
+    "dollar_cost": null,
+    "roles": [
+      {
+        "key": "perception",
+        "label": "Perception",
+        "calls": 4,
+        "total_tokens": 29604
+      },
+      {
+        "key": "report",
+        "label": "Report",
+        "calls": 1,
+        "total_tokens": 3264
+      },
+      {
+        "key": "chat",
+        "label": "Question agent",
+        "calls": 4,
+        "total_tokens": 37599
+      },
+      {
+        "key": "video_tool",
+        "label": "Video inspection",
+        "calls": 1,
+        "total_tokens": 29145
+      }
+    ],
+    "files_uploads": 1,
+    "files_deletion_requests_accepted": 1,
+    "files_deletion_independently_verified": false,
+    "cached_content_tokens": null,
+    "accuracy_measured": false
+  },
+  "segments": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 60,
+      "duration_seconds": 60,
+      "range": "00:00\u201301:00",
+      "title": "Bedside interactions",
+      "summary": "The model describes staff speaking with and examining different characters in hospital beds, with visible head movement and contact.",
+      "tags": [
+        "Multiple characters",
+        "Visible interaction"
+      ],
+      "total_tokens": 7906
+    },
+    {
+      "start_seconds": 60,
+      "end_seconds": 120,
+      "duration_seconds": 60,
+      "range": "01:00\u201302:00",
+      "title": "A mask and physical contact",
+      "summary": "The model identifies a light-up mask placed on a character\u2019s face and staff holding the character, followed by a cut to conversation.",
+      "tags": [
+        "Object on face",
+        "Scene changes"
+      ],
+      "total_tokens": 7912
+    },
+    {
+      "start_seconds": 120,
+      "end_seconds": 180,
+      "duration_seconds": 60,
+      "range": "02:00\u201303:00",
+      "title": "Objects and changing scenes",
+      "summary": "The model describes weightlifting and a separate wheelchair scene involving a bottle. These are separate fictional interactions.",
+      "tags": [
+        "Object interaction",
+        "Edited footage"
+      ],
+      "total_tokens": 7889
+    },
+    {
+      "start_seconds": 180,
+      "end_seconds": 218.87,
+      "duration_seconds": 38.87,
+      "range": "03:00\u201303:39",
+      "title": "Closing scenes and end card",
+      "summary": "The model describes staff characters exercising, then a title card and end screen. The trailing 38.87 seconds are included.",
+      "tags": [
+        "Partial minute retained",
+        "End screen"
+      ],
+      "total_tokens": 5897
+    }
+  ],
+  "whole_video_run": {
+    "status": "complete",
+    "model": "gemini-4-argon",
+    "description": "The complete original 3:39 video, with its audio track, was uploaded once and sent in one Argon generation request. No minute clips were created for this separate run.",
+    "details": [
+      "1 generation \u00b7 24,436 reported tokens",
+      "23,205 input + 1,231 output tokens",
+      "27.25s generation \u00b7 14.42 MB source file",
+      "Static video \u00b7 1 fps \u00b7 medium resolution and thinking"
+    ],
+    "note": "Different prompts and work from TRACER: these totals are not a matched accuracy or cost comparison. Dollar cost is unverified.",
+    "source_sha256": "7ab9c162fbea649a2b6ad55fb803fbdae97f02662cae2fa330508cf9314aa421",
+    "source_duration_seconds": 218.87,
+    "source_size_bytes": 14419308,
+    "source_trimmed": false,
+    "source_transcoded": false,
+    "source_audio_preserved": true,
+    "generation_calls": 1,
+    "prompt_tokens": 23205,
+    "output_tokens": 1231,
+    "total_tokens": 24436,
+    "generation_seconds": 27.249,
+    "token_count_preflight_performed": true,
+    "transport": "files_api",
+    "processing": "static",
+    "fps": 1,
+    "media_resolution": "medium",
+    "thinking_level": "medium",
+    "max_output_tokens": 8192,
+    "files_uploads": 1,
+    "files_deletion_requests_accepted": 1,
+    "files_deletion_independently_verified": false,
+    "dollar_cost": null,
+    "accuracy_measured": false,
+    "matched_comparison": false,
+    "finish_reason": "STOP"
+  },
+  "provenance": {
+    "metrics_source": "Local validation-summary.json for mahaspital-argon-20261025",
+    "segment_source": "Paraphrased model perception outputs; not a transcript or human-verified annotation.",
+    "timing_note": "Ranges identify source clips, not exact action onset. The final range is rounded for display.",
+    "whole_video_source": "Local result.json and model-calls.jsonl for mahaspital-whole-argon-20261025-v2; curated metadata only."
+  }
+}

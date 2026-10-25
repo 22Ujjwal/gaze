@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect a saved Gemini Argon video analysis: source footage, timestamped evidence, workflow and measured API usage.">
+  <meta name="theme-color" content="#142c2a">
+  <title>Argon Hospital — Video evidence, in context</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Argon Hospital home"><img src="assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
+    <nav aria-label="Main navigation"><a class="active" href="#evidence">Evidence</a><a href="#workflow">How it works</a><a href="#build">Build with us</a></nav>
+    <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <div><p class="eyebrow"><span class="status-dot"></span> GEMINI ARGON · HACKATHON BUILD</p><h1>Every answer.<br><span>Back to the evidence.</span></h1><p class="intro-copy">Explore a hospital scene, inspect what the model saw, and follow how an answer was built.</p></div>
+      <aside class="demo-note"><span class="small-label">YOU’RE VIEWING</span><strong>A saved video analysis</strong><p>This site replays a completed local run. It does not upload videos or call Gemini from your browser.</p><span class="pill">Fictional footage · No patient records</span></aside>
+    </section>
+
+    <section id="evidence" class="workspace" aria-labelledby="evidence-heading">
+      <div class="workspace-heading"><div><p class="eyebrow">01 / SOURCE & EVIDENCE</p><h2 id="evidence-heading">MAHAspital – SNL</h2></div><span class="source-label">Saturday Night Live · 3:39</span></div>
+      <div class="evidence-grid">
+        <div class="video-column">
+          <div class="video-frame"><iframe id="source-player" title="MAHAspital – SNL, official YouTube video" src="https://www.youtube-nocookie.com/embed/FUBVuvstPCs?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <div class="video-footer"><span><span class="status-dot"></span> Original audio preserved in analysis</span><a id="source-link" href="https://www.youtube.com/watch?v=FUBVuvstPCs" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+          <div class="timeline-header"><h3>Explore the timeline</h3><span>Source-relative timestamps</span></div>
+          <div id="segment-buttons" class="segment-buttons" aria-label="Choose video segment"></div>
+          <div id="time-ruler" class="time-ruler" aria-hidden="true"></div>
+          <article class="evidence-card" aria-live="polite" aria-atomic="true"><div class="evidence-topline"><span class="eyebrow">MODEL OBSERVATION · PARAPHRASED</span><span id="segment-range" class="mono"></span></div><h3 id="segment-title"></h3><p id="segment-summary"></p><div class="observation-tags" id="segment-tags"></div><div class="evidence-bottom"><span id="segment-meta"></span><button class="text-button" id="jump-to-scene" type="button">Play this segment <span aria-hidden="true">↗</span></button></div></article>
+          <p class="annotation">These are model observations, not human-verified labels. Minute ranges locate the input clip; they do not mark exact action onset. The sketch changes characters and scenes.</p>
+        </div>
+        <aside class="run-panel" aria-labelledby="run-heading">
+          <div class="panel-top"><h3 id="run-heading">TRACER run</h3><span class="success-chip">Completed</span></div>
+          <p class="run-date">25 October 2026 · Saved local run</p>
+          <div class="model-box"><span class="small-label">MODEL REQUESTED & SERVED</span><code>gemini-4-argon</code><p>Perception, reports, question agent and video inspection.</p></div>
+          <div class="metric-grid"><div><strong id="call-count">—</strong><span>model calls</span></div><div><strong id="token-count">—</strong><span>reported tokens</span></div><div><strong>4</strong><span>source clips</span></div><div><strong>2</strong><span>saved questions</span></div></div>
+          <h4>Where the calls went</h4><div id="role-bars" class="role-bars"></div>
+          <div class="run-facts"><div><span>Video covered</span><strong>218.87 seconds</strong></div><div><span>Model-call errors</span><strong>0</strong></div><div><span>Dollar cost</span><strong>Not verified</strong></div><div><span>Patient chart</span><strong>None supplied</strong></div></div>
+          <a class="secondary-button" href="demo.json" download="argon-hospital-public-demo.json">Download public run summary <span aria-hidden="true">↓</span></a>
+          <p class="fine-print">Usage is provider-reported. It is not an invoice. Local full traces and source media are not published here.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="workflow" class="workflow-section" aria-labelledby="workflow-heading">
+      <div class="section-heading"><div><p class="eyebrow">02 / FOLLOW THE DATA</p><h2 id="workflow-heading">One model. Four different jobs.</h2></div><p>We reuse TRACER’s tools and viewer.<br>Argon supplies the video and language understanding.</p></div>
+      <div class="flow" aria-label="TRACER data flow"><button type="button" class="flow-node selected" data-step="source" aria-pressed="true"><span class="step-number">01</span><strong>Prepare video</strong><small>Source → four clips</small></button><span class="flow-arrow" aria-hidden="true">→</span><button type="button" class="flow-node" data-step="perception" aria-pressed="false"><span class="step-number">02</span><strong>Observe</strong><small>Argon perception</small></button><span class="flow-arrow" aria-hidden="true">→</span><button type="button" class="flow-node" data-step="report" aria-pressed="false"><span class="step-number">03</span><strong>Organize</strong><small>Timeline + report</small></button><span class="flow-arrow" aria-hidden="true">→</span><button type="button" class="flow-node" data-step="agent" aria-pressed="false"><span class="step-number">04</span><strong>Ask & inspect</strong><small>Agent + evidence tools</small></button></div>
+      <div class="flow-detail" aria-live="polite"><span class="small-label" id="flow-label">SOURCE PREPARATION</span><p id="flow-description">The complete 218.87-second video becomes three 60-second clips and one 38.87-second clip. Audio remains present. Every clip has an exact source offset and a media hash.</p><span class="transport-tag" id="flow-transport">Local disk · no model call</span></div>
+      <div class="comparison-grid"><article class="mode-card"><div class="mode-heading"><span class="pill">Tested</span><span class="mono">MODE A</span></div><h3>TRACER retrieval</h3><p>Index the video once, then let an agent retrieve timeline entries, reports, or a requested minute of raw footage.</p><ul><li>Whole source covered across four clips</li><li>Four perception calls + one report call</li><li>Five more calls for two saved questions</li></ul><p class="mode-foot">This page shows this completed run.</p></article><article class="mode-card proposed"><div class="mode-heading"><span class="pill neutral" id="whole-status">In progress</span><span class="mono">MODE B</span></div><h3>Whole-video context</h3><p id="whole-description">Send the complete video in one model context. Compare its evidence and usage with the retrieval workflow using the same source and fixed questions.</p><ul id="whole-details"><li>Separate experimental mode</li><li>Preserve video, audio and source timestamps</li><li>No successful run shown here yet</li></ul><p class="mode-foot" id="whole-foot">Results will appear after the run is verified.</p></article></div>
+      <details class="limitations"><summary>What this demo can — and cannot — establish <span aria-hidden="true">+</span></summary><div><p>The run establishes that video preparation, Gemini calls, TRACER tools, and trace collection work together. No reference answers or clinical outcomes were used to measure accuracy.</p><p>TRACER’s activity taxonomy was built for a continuous bedside camera. This edited comedy sketch violates that assumption. Unknown activity labels can become zero in its binary timeline; missing chart data means unknown, not absence of treatment.</p><p>The current API-key route uses inline media for perception and the Gemini Files API for requested video minutes. It does not use GCS. One upload and one accepted deletion were logged; deletion was not independently verified. Repeated questions may re-upload video.</p></div></details>
+    </section>
+
+    <section class="build-section" id="build" aria-labelledby="build-heading"><div><p class="eyebrow">03 / BUILD IN THE OPEN</p><h2 id="build-heading">A clear next step for everyone.</h2><p>Keep the source, evidence and limitations visible as the product grows.</p></div><div class="team-grid"><a href="https://github.com/raheeldeal" target="_blank" rel="noopener noreferrer"><span class="avatar">R</span><div><strong>Raheel</strong><span>Product specifications</span></div><span class="team-arrow">↗</span></a><a href="https://github.com/22Ujjwal" target="_blank" rel="noopener noreferrer"><span class="avatar">U</span><div><strong>Ujjwal</strong><span>Frontend & evidence experience</span></div><span class="team-arrow">↗</span></a><a href="https://github.com/Ali-Maq" target="_blank" rel="noopener noreferrer"><span class="avatar">A</span><div><strong>Ali</strong><span>Video pipeline & model evaluation</span></div><span class="team-arrow">↗</span></a></div><div class="build-links"><a class="primary-button" href="https://github.com/Ali-Maq/argon-hospital/issues" target="_blank" rel="noopener noreferrer">Open the work queue <span aria-hidden="true">↗</span></a><a href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/FEATURE_SPEC.md" target="_blank" rel="noopener noreferrer">Read the feature specification ↗</a></div></section>
+    <div id="load-error" class="error-message" role="alert" hidden>Could not load the saved run. Please reload, or inspect <a href="demo.json">the public JSON summary</a>.</div>
+  </main>
+  <footer><span class="footer-brand">Argon Hospital</span><span>Built on <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a> · Powered by Gemini Argon</span><span>Fictional footage. Research prototype.</span></footer>
+</body>
+</html>

@@ -1,54 +1,54 @@
 # Argon Hospital
 
 Ask questions about a hospital video and inspect the evidence behind the answer.
-This hackathon prototype uses Gemini Argon through
-[TRACER](https://github.com/zanedurante/tracer-harness), with a small adapter for
-fictional video scenes and inspectable API records.
+This hackathon prototype uses Gemini Argon in two ways: a whole-video analysis
+and a video retrieval workflow built on
+[TRACER](https://github.com/zanedurante/tracer-harness).
+
+**[Open the live demo](https://argon-hospital.vercel.app)** ·
+[Team board](https://github.com/users/Ali-Maq/projects/2/) ·
+[Deployment and contribution guide](docs/DEPLOYMENT.md)
 
 ```text
-Local video, with audio
-  -> minute clips + source manifest
-  -> Argon perception: activity labels and captions
-  -> TRACER activity timeline + Argon report
-  -> TRACER question agent
-       -> timeline and report tools
-       -> requested video minute -> Argon video tool
-  -> cited answer, tool results and API usage in the viewer
+Original video with audio
+  ├─ Whole-video Argon -> one timestamped scene analysis
+  └─ TRACER + Argon    -> minute clips -> perception -> timeline/report
+                          -> question agent -> evidence tools -> answer
+
+Both paths -> saved model inputs/outputs, provenance and API usage
+          -> local live viewer or curated shared demo
 ```
 
-The first supplied video is [MAHAspital – SNL](https://www.youtube.com/watch?v=FUBVuvstPCs).
-It is an edited comedy sketch, not a real patient case. No fabricated patient
-chart is attached. This is a scene-analysis demonstration, not a clinical
-accuracy benchmark, diagnosis predictor, or reproduction of SDBench/MAI-DxO.
+The first video is [MAHAspital – SNL](https://www.youtube.com/watch?v=FUBVuvstPCs),
+an edited comedy sketch. No patient chart is attached. This demonstrates scene
+analysis; it is not clinical validation, outcome prediction or a reproduction of
+SDBench/MAI-DxO.
 
-## Tested locally
+## What works
 
-The supplied 218.87-second video completed preprocessing and two viewer questions
-with `gemini-4-argon`: ten model calls, 99,612 reported tokens, and no model-call
-errors. One question inspected the raw video through the Files API. There are
-37 passing adapter tests and nine passing upstream tests. These checks establish
-that the workflow runs; they do not establish answer accuracy or clinical value.
+- **Whole-video analysis:** [analyze_full_video.py](scripts/analyze_full_video.py)
+  uploads the complete original audiovisual file and records one Argon generation.
+- **TRACER workflow:** [prepare_video.py](scripts/prepare_video.py) retains audio
+  and partial minutes, creates empty EHR tables and records source offsets.
+  [run_video.py](scripts/run_video.py) reuses upstream perception, timeline and
+  report code.
+- **Inspectable local runs:** [model_ledger.py](scripts/model_ledger.py) records
+  model and Files API operations. [serve_video.py](scripts/serve_video.py) adds
+  provenance, saved chat/tool transcripts and usage to the upstream viewer.
+- **Shared frontend:** [web/](web/README.md) is a static saved-result viewer with
+  the official YouTube embed, paraphrased observations and aggregate usage. It
+  builds for Vercel without API keys. Its controls do not run a model.
 
-## What this repository adds
-
-- [Prepare video](scripts/prepare_video.py): retain audio and the last partial
-  minute; create empty EHR tables; record source hashes and exact offsets.
-- [Run analysis](scripts/run_video.py): reuse upstream perception, timeline and
-  report code; validate all activity labels; record source/prompt revisions.
-- [Record calls](scripts/model_ledger.py): save model request/response text,
-  served model, tokens and latency; hash media instead of logging its bytes;
-  record Files API upload/delete outcomes without changing retry behavior.
-- [Serve the viewer](scripts/serve_video.py): reuse the upstream viewer, add
-  source context, persist chat/tool transcripts, and expose local run details.
-
-The perception prompt and viewer agent/tools remain upstream implementations.
-The report prompt has a documented context wrapper: this is edited fictional
-footage, coverage is a partial hour, and missing EHR means **unknown**, not
-“no medications were administered.” The full prompt is saved with each run.
+On the complete 218.87-second source, whole-video analysis used one generation,
+24,436 reported tokens and 27.25 seconds of generation time. The earlier TRACER
+build plus two interactive questions used ten model calls and 99,612 tokens.
+**These performed different work and are not a matched cost or accuracy
+comparison.** Dollar cost and answer accuracy remain unverified. See the
+[whole-video report](docs/ARGON_VIDEO.md) for settings, measurements and limits.
 
 ## Run locally
 
-Use Python 3.12 and a sibling TRACER checkout at the tested revision:
+Use Python 3.12 and the tested TRACER revision:
 
 ```bash
 git clone https://github.com/zanedurante/tracer-harness ../tracer-harness
@@ -62,69 +62,100 @@ source .env
 set +a
 ```
 
-Supply a local fictional/synthetic video. Downloaded media is not distributed
-with this repository. Run these commands from the repository root:
+For one complete-video analysis, supply a local fictional or synthetic video and
+a new output directory:
+
+```bash
+.venv/bin/python scripts/analyze_full_video.py \
+  --video /absolute/path/to/scene.mp4 \
+  --out data/local/whole-video-01 \
+  --media-kind fictional
+```
+
+This produces `analysis.md`, `result.json` and `model-calls.jsonl`. It uses static
+video processing at 1 FPS with medium thinking; `--processing agentic` requests
+the alternative mode. See [ARGON_VIDEO.md](docs/ARGON_VIDEO.md) before changing
+settings. Full-file input does not guarantee that every frame is inspected.
+
+For TRACER's interactive timeline and question agent:
 
 ```bash
 .venv/bin/python scripts/prepare_video.py \
   --video /absolute/path/to/scene.mp4 \
-  --out data/local/scene-run-01 \
-  --max-minutes 4
+  --out data/local/tracer-run-01 --max-minutes 4
 
 .venv/bin/python scripts/run_video.py \
-  --store data/local/scene-run-01 --model gemini-4-argon
+  --store data/local/tracer-run-01 --model gemini-4-argon
 
 .venv/bin/python scripts/serve_video.py \
-  --store data/local/scene-run-01 --model gemini-4-argon --port 8096
+  --store data/local/tracer-run-01 --model gemini-4-argon --port 8096
 ```
 
-Open <http://127.0.0.1:8096/> for playback and chat, and
-<http://127.0.0.1:8096/run-details> for provenance and full call records.
-Add `--source-url` and `--start-seconds` to preparation when applicable.
-Preparation defaults to at most three minutes; `--max-minutes 4` includes the
-whole 3:39 example. Existing run outputs are never overwritten or silently reused.
+Open <http://127.0.0.1:8096/> for live local chat and
+<http://127.0.0.1:8096/run-details> for saved records. Preparation defaults to a
+maximum of three minutes; `--max-minutes 4` includes the whole 3:39 example.
+`--source-url` and `--start-seconds` preserve source provenance when applicable.
+Existing run artifacts are never silently overwritten or reused.
+
+To preview the static frontend without Gemini credentials:
+
+```bash
+node web/build.mjs
+python3 -m http.server 8097 --bind 127.0.0.1 --directory web/dist
+```
+
+Open <http://127.0.0.1:8097/>. [Frontend instructions](web/README.md) explain the
+Vercel build and safe export boundary. The static site does not host the Python
+worker or provide live uploads/chat; that backend is tracked in
+[issue #7](https://github.com/Ali-Maq/argon-hospital/issues/7).
 
 Tests make no external model calls:
 
 ```bash
 .venv/bin/python -m pytest tests -q
 .venv/bin/python -m pytest ../tracer-harness/tests -q
+python3 -m unittest discover -s web/tests -v
 ```
 
 ## Data and model behavior
 
-All four roles use `gemini-4-argon` when selected as above, through the Google
-AI Studio API-key route. Generation/thinking settings follow upstream/provider
-defaults. This is TRACER's tool loop, not Gemini Managed Agents or agentic video.
+Both paths use `gemini-4-argon` through the Google AI Studio API-key route.
+Whole-video analysis uploads the original file once through the Files API.
+TRACER sends minute clips inline for perception and uses the Files API when the
+agent requests a raw minute. Neither configuration uses GCS. Uploads receive
+deletion requests; API acceptance is recorded, not treated as proof about all
+provider retention. Local artifacts persist until removed.
 
-Perception sends each clip inline. A chat request to inspect a minute uploads
-that clip to the Gemini Files API, then requests deletion. This configuration
-does not use GCS. Delete acceptance is logged; it is not proof about all
-provider retention. Repeated video questions may re-upload the same clip.
-Local originals, clips and results persist until you remove them.
+TRACER's perception and chat prompts remain upstream. The report prompt has a
+saved context wrapper identifying fictional edited footage, partial-hour
+coverage and missing EHR as unknown. The whole-video prompt is separate and
+saved with its result. Model aliases, unknown usage, incomplete output and
+cleanup errors are reported rather than hidden.
 
-No dollar cost is inferred from tokens. Missing provider usage counters remain
-unknown. Logs capture SDK operations, not hidden HTTP retries. Full text appears
-in local traces; do not use this demonstration with private patient records.
-Keys, local media and run artifacts are ignored by Git.
+Keep private patient records out of this demonstration. Keys, media and local
+run directories are Git-ignored. The shared frontend contains only a curated
+export; raw model traces stay local. Reusable caching and hosted live jobs are
+not yet implemented. The local viewer is single-user, and its conversation
+memory is not restored after a restart.
 
-## Limits and next work
+## Team and next work
 
-TRACER was designed for a continuous bedside view. Film cuts and different
-characters violate that assumption. Its binary activity timeline treats unknown
-labels as zero; original perception responses retain them. The viewer's dates
-are synthetic indexing coordinates, and four minute slots do not mean four full
-minutes were observed. Audio is preserved; no separate transcript is generated.
+Use the [project board](https://github.com/users/Ali-Maq/projects/2/) for status
+and the [issues](https://github.com/Ali-Maq/argon-hospital/issues) for acceptance
+checks and dependencies:
 
-The server is local and single-user. Shared deployment needs authentication,
-per-user state, a production server and job limits. Saved transcripts are
-inspectable, but upstream conversation memory is lost when the server restarts.
-Human-labeled questions and fixed reference timestamps are still needed for an
-accuracy evaluation.
+| Owner | Work |
+|---|---|
+| Raheel (`raheeldeal`) | Product/source scope and frozen evaluation questions: #1–2 |
+| Ujjwal (`22Ujjwal`) | Shared frontend, evidence comparison and live-job states: #3–4, #8 |
+| Ali (`Ali-Maq`) | Whole-video execution, matched evaluation, backend and caching: #5–7, #9 |
 
-See the [feature specification](docs/FEATURE_SPEC.md) for requirements, source
-links, and remaining gaps. Harbor, Langfuse and SDBench integration are separate
-future work; they are not implemented in this video adapter.
+The [product plan](docs/PRODUCT_PLAN.md) defines the delivery sequence;
+[ISSUES.json](docs/ISSUES.json) maps the plan to assigned GitHub tickets.
+[FEATURE_SPEC.md](docs/FEATURE_SPEC.md) records the implemented behavior and
+remaining gaps. The next experiment needs frozen questions and source intervals
+so both video paths perform the same work.
 
-TRACER remains in its own checkout under its authors' Apache-2.0 license. This
-repository does not vendor its implementation, prompts, or the source video.
+TRACER remains a separate checkout under its authors' Apache-2.0 license. This
+repository does not vendor its implementation, prompts or the source video.
+Harbor, Langfuse and SDBench integration are separate future work.

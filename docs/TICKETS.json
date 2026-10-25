@@ -1,0 +1,107 @@
+{
+  "project_title": "Argon Hospital",
+  "repository": "Ali-Maq/argon-hospital",
+  "purpose": "Build a shared video-evidence demo and compare whole-video Argon with the existing TRACER + Argon workflow.",
+  "status_note": "Initial ticket plan. GitHub issues and the project board become the live source of status after creation. Dependencies are completion gates; interface and fixture work can start in parallel.",
+  "labels": [
+    {"name": "product", "color": "7057ff", "description": "Product scope, sources and acceptance criteria"},
+    {"name": "frontend", "color": "1d76db", "description": "Shared website and evidence views"},
+    {"name": "video", "color": "0e8a16", "description": "Video ingestion and Gemini execution"},
+    {"name": "evaluation", "color": "d4c5f9", "description": "Reference questions and measured comparisons"},
+    {"name": "infrastructure", "color": "5319e7", "description": "Hosting, jobs, storage and cleanup"},
+    {"name": "P0", "color": "b60205", "description": "Required for the shared comparison demo"},
+    {"name": "P1", "color": "fbca04", "description": "Required for repeatable evaluation or live jobs"}
+  ],
+  "tickets": [
+    {
+      "id": "AH-01",
+      "title": "Define the video demo scope and publishable source policy",
+      "assignee": "raheeldeal",
+      "status": "Todo",
+      "priority": "P0",
+      "labels": ["product", "P0"],
+      "depends_on": [],
+      "body": "## Outcome\nA teammate can explain what Argon Hospital demonstrates, what a valid result contains, and which media/results may appear on the shared site.\n\n## Work\nUse docs/PRODUCT_PLAN.md as the initial contract. Specify the primary user journey: select a scene, ask a question, inspect timestamped evidence, compare the two methods. Define the saved-demo versus live-run labels and the minimum result fields. Record whether each source can be embedded, downloaded for local analysis, or redistributed; do not assume that public access permits redistribution.\n\n## Acceptance\n- [ ] Product scope explicitly identifies the supplied SNL scene as fictional and edited.\n- [ ] No real-patient diagnosis, outcome-prediction or MAI-DxO claim is made.\n- [ ] The shareable demo fixture and source playback method are documented; use synthetic material if publication rights are unclear.\n- [ ] Result contract covers method, source hash/interval, question, answer, evidence, settings, usage, errors and saved/live status.\n- [ ] Ali and Ujjwal can implement against the same contract.\n\n## Out of scope\nNo new agent framework or clinical dataset access is required."
+    },
+    {
+      "id": "AH-02",
+      "title": "Freeze a small question set with reference answers and evidence intervals",
+      "assignee": "raheeldeal",
+      "status": "Todo",
+      "priority": "P0",
+      "labels": ["product", "evaluation", "P0"],
+      "depends_on": ["AH-01"],
+      "body": "## Outcome\nThe team can compare answers against references chosen before viewing comparison outputs.\n\n## Work\nCreate a versioned set of 5–10 questions for a permitted scene. Include visible events, event order, intelligible dialogue and at least one unanswerable question. Write the expected answer and source intervals, with uncertainty where the footage is ambiguous. Define separate checks for answer correctness, evidence support and timestamp accuracy.\n\n## Acceptance\n- [ ] Each question has an ID, source hash/interval, reference answer, supporting intervals and scoring guidance.\n- [ ] Questions and references are frozen before the comparison run; revisions produce a new version.\n- [ ] Reference answers are stored separately from inference inputs.\n- [ ] Ambiguous or unobservable findings are not forced into a positive/negative label.\n- [ ] The report calls this a small scene-analysis pilot, not clinical validation.\n\n## Dependency\nAH-01 must settle publication and scope before the dataset is shared."
+    },
+    {
+      "id": "AH-03",
+      "title": "Deploy a shareable saved-run frontend with Vercel previews",
+      "assignee": "22Ujjwal",
+      "status": "In Progress",
+      "priority": "P0",
+      "labels": ["frontend", "infrastructure", "P0"],
+      "depends_on": ["AH-01"],
+      "body": "## Outcome\nTeammates can open the prototype from a URL and inspect a clearly labeled saved demonstration. Main-branch changes update production; pull requests have preview URLs.\n\n## Work\nUse the frontend prepared in this repository. Connect the correct GitHub repository to Vercel, document the build/root settings, and publish only an approved result fixture. Keep video playback to a permitted embed/link or synthetic media.\n\n## Acceptance\n- [ ] A production URL is reachable on desktop and mobile.\n- [ ] The repository is connected to Vercel's Git integration and deployment behavior is documented.\n- [ ] At least one preview or deployment check is verified against a known commit.\n- [ ] Saved results are visibly labeled; controls do not pretend to execute a live model.\n- [ ] No Gemini key, local path, patient information or raw local run directory is shipped to the browser.\n- [ ] Failure/empty states are readable and source links work.\n\n## Boundary\nThis does not host the local Flask server or provide live Gemini jobs. AH-07 owns that backend."
+    },
+    {
+      "id": "AH-04",
+      "title": "Show whole-video and TRACER answers with inspectable source evidence",
+      "assignee": "22Ujjwal",
+      "status": "Todo",
+      "priority": "P0",
+      "labels": ["frontend", "evaluation", "P0"],
+      "depends_on": ["AH-01", "AH-03", "AH-05"],
+      "body": "## Outcome\nA user can compare the two methods without confusing a model answer, retrieved evidence and a human reference.\n\n## Work\nBuild a result view from the agreed schema, starting with synthetic fixtures while inference work proceeds. Show the same question, both answers, supporting source intervals, model/settings and per-method usage. Allow inspection of saved model/tool input and output after the export has been cleared for sharing.\n\n## Acceptance\n- [ ] Evidence clicks seek to the original video offset, including a selected interval that does not start at zero.\n- [ ] The complete source is distinguished from evidence actually returned to the model.\n- [ ] Reference answers and scores are shown separately from generated answers.\n- [ ] Missing evidence, failed runs and unknown usage have explicit states.\n- [ ] First-question totals include TRACER preprocessing; additional-question usage is shown separately.\n- [ ] A fixture with a trailing partial minute and an unanswered question renders correctly.\n\n## Boundary\nNo model request is made directly from the browser and no API key is embedded."
+    },
+    {
+      "id": "AH-05",
+      "title": "Add a recorded whole-video Argon baseline using the complete selected interval",
+      "assignee": "Ali-Maq",
+      "status": "In Progress",
+      "priority": "P0",
+      "labels": ["video", "evaluation", "P0"],
+      "depends_on": [],
+      "body": "## Outcome\nWe can submit the complete selected video interval with its audio to Argon, ask a question and inspect the actual response and API usage. The current TRACER workflow remains a separate baseline.\n\n## Work\nRead the current official Argon/video documentation and use the supported Gemini SDK path. Record the transport, complete interval, file hash, sampling/configuration, requested/served model and all usage counters. Reuse the existing model ledger rather than building a second tracing system.\n\n## Acceptance\n- [ ] A synthetic test verifies that the full selected interval is supplied, including the final partial minute.\n- [ ] A live call on permitted footage returns an answer with source-relative timestamps or an explicit inability to answer.\n- [ ] No invented EHR, demographics or human reference answers enter the prompt.\n- [ ] The complete prompt, response, model/settings, latency and provider usage are saved.\n- [ ] Upload/poll/delete failures are visible; a failed inference is not reported as complete.\n- [ ] Tests verify request construction and missing usage without requiring external API calls.\n- [ ] Documentation distinguishes full-interval input from a guarantee that every frame was inspected.\n\n## Boundary\nDo not assume a context limit or measured frame rate. Record verified model capabilities and the actual configuration."
+    },
+    {
+      "id": "AH-06",
+      "title": "Run a matched whole-video versus TRACER evaluation with complete usage accounting",
+      "assignee": "Ali-Maq",
+      "status": "Backlog",
+      "priority": "P1",
+      "labels": ["video", "evaluation", "P1"],
+      "depends_on": ["AH-02", "AH-05"],
+      "body": "## Outcome\nA reproducible comparison answers whether either method improves evidence-backed answers, latency or usage on the frozen pilot questions.\n\n## Work\nRun both paths against the same source interval, audio policy and question wording. Pin/save model versions where the provider supports it and always save the served model. Keep the reference dataset out of inference. Export per-question outputs, scores, failures and timings for the frontend.\n\n## Acceptance\n- [ ] Every result records source hash, dataset version, prompt/settings and code revision.\n- [ ] First-question totals include preprocessing, report generation, tool calls and nested video calls; additional-question totals are separate.\n- [ ] No failed or missing answer is silently dropped from summary metrics.\n- [ ] Unknown usage is not treated as zero and subset counters are not double-counted.\n- [ ] Dollar estimates, if shown, include dated pricing sources and are labeled estimates; absent pricing remains unknown.\n- [ ] Reruns cannot reuse answers from a different source, model, prompt or configuration.\n- [ ] An offline test covers a failure, a missing counter and a changed model/configuration.\n\n## Boundary\nReport a small pilot, not a clinical or general benchmark claim."
+    },
+    {
+      "id": "AH-07",
+      "title": "Provide an authenticated, bounded backend for live video jobs",
+      "assignee": "Ali-Maq",
+      "status": "Backlog",
+      "priority": "P1",
+      "labels": ["video", "infrastructure", "P1"],
+      "depends_on": ["AH-01", "AH-05"],
+      "body": "## Outcome\nThe shared frontend can submit a real analysis job and retrieve only that user's authorized results without depending on a developer's laptop.\n\n## Work\nChoose and document a worker/runtime suited to video processing. Define a small versioned API for creating a job, polling status and retrieving results. Keep Gemini credentials server-side. Store media/results privately, set explicit duration/size/concurrency limits, and persist job state. Reuse the local analysis functions behind the worker.\n\n## Acceptance\n- [ ] Authentication and per-user authorization protect job creation, status, media and results.\n- [ ] Two users cannot read or change each other's selected source or runs.\n- [ ] Input limits are enforced before model calls; arbitrary server URL fetching is not exposed.\n- [ ] Queued, processing, succeeded and failed states survive worker/browser restart.\n- [ ] Requests have idempotency or duplicate-job protection.\n- [ ] A deployed synthetic job completes end to end, and a forced failure produces a useful status.\n- [ ] Secrets do not enter responses, logs or frontend bundles.\n\n## Boundary\nVercel frontend deployment is not completion of this issue. Do not publish the single-user Flask development server as the multi-user backend."
+    },
+    {
+      "id": "AH-08",
+      "title": "Connect the frontend to real upload, progress and result states",
+      "assignee": "22Ujjwal",
+      "status": "Backlog",
+      "priority": "P1",
+      "labels": ["frontend", "P1"],
+      "depends_on": ["AH-03", "AH-04", "AH-07"],
+      "body": "## Outcome\nAn authorized user can submit supported footage, understand what will run, follow progress and inspect the completed evidence view.\n\n## Work\nUse the live job API rather than browser-to-Gemini calls. Show source duration, selected interval, audio policy, analysis method and enforced limits before submission. Implement resumable status viewing by job ID. Keep saved examples separately labeled.\n\n## Acceptance\n- [ ] Uploading, queued, processing, complete and failed states are distinct.\n- [ ] Reloading the page restores the job status without submitting a duplicate run.\n- [ ] Oversized/unsupported inputs are rejected with actionable messages.\n- [ ] Failed or partial results are not rendered as successful answers.\n- [ ] A completed synthetic job opens the evidence and usage view.\n- [ ] Authentication expiry and unauthorized result access have clear states.\n\n## Boundary\nDo not show a fabricated progress percentage or bill estimate when the backend cannot provide it."
+    },
+    {
+      "id": "AH-09",
+      "title": "Add source-aware reuse and verifiable media cleanup",
+      "assignee": "Ali-Maq",
+      "status": "Backlog",
+      "priority": "P1",
+      "labels": ["video", "infrastructure", "P1"],
+      "depends_on": ["AH-05", "AH-07"],
+      "body": "## Outcome\nRepeated work can safely reuse valid artifacts while expired or failed uploads are cleaned up and the actual behavior is inspectable.\n\n## Work\nDefine cache identities from source bytes, interval, audio/sampling settings, requested/served model where available, prompt revision and adapter version. Distinguish local analysis reuse, uploaded-file reuse and provider context caching. Implement bounded retention and cleanup across success, failure and abandoned jobs.\n\n## Acceptance\n- [ ] Identical permitted inputs can reuse a valid artifact; changes to source, interval, model, prompt or settings miss the cache.\n- [ ] Expired or inaccessible provider files are not treated as usable.\n- [ ] Upload IDs and cleanup outcomes are recorded even when polling or inference fails.\n- [ ] Cleanup failures remain visible and a retry path is tested.\n- [ ] Cache hit/miss and saved work are reported separately from provider-reported cached-token counts.\n- [ ] Retention behavior is documented for local/private storage and provider files without claiming control of all provider retention.\n- [ ] No explicit provider cache feature is assumed supported without verification.\n\n## Boundary\nDo not silently reuse prior answers across model/configuration changes or present a reused answer as a new execution."
+    }
+  ]
+}
