@@ -4,6 +4,13 @@ export function inspectionFromHosted(data) {
     return null;
   const tasks = data.tasks;
   const artifacts = Array.isArray(data.artifacts) ? data.artifacts : [];
+  const terminal = [
+    "completed",
+    "incomplete",
+    "failed",
+    "cancelled",
+    "budget_exceeded",
+  ].includes(data.status);
   const mediaHref = (asset) => {
     const url = asset?.media_url;
     return data.media_retained !== false &&
@@ -22,6 +29,19 @@ export function inspectionFromHosted(data) {
       );
       const related = [task, ...children];
       const frameTask = children.find((child) => child.kind === "frames");
+      const cropTasks = children.filter((child) => child.kind === "crop");
+      // Completed parents acquire their downstream tasks on the next poll.
+      const awaitingFrames =
+        task.status === "completed" &&
+        task.result?.keyframes?.length > 0 &&
+        !frameTask;
+      const expectedCrops = (frameTask?.result?.frames || []).filter(
+        (frame) => frame.region != null,
+      ).length;
+      const awaitingCrops =
+        frameTask?.status === "completed" && expectedCrops > cropTasks.length;
+      const pendingExpansion = awaitingFrames || awaitingCrops;
+      const expansionStatus = terminal ? "incomplete" : "preparing";
       const frames = artifacts
         .filter((asset) => asset.kind === "frame" && asset.clip_id === task.id)
         .map((asset) => {
@@ -78,9 +98,11 @@ export function inspectionFromHosted(data) {
       );
       const status = failed
         ? "incomplete"
-        : related.every((row) => row.status === "completed")
-          ? "completed"
-          : "running";
+        : pendingExpansion
+          ? expansionStatus
+          : related.every((row) => row.status === "completed")
+            ? "completed"
+            : "running";
       const clipAsset = artifacts.find(
         (asset) => asset.kind === "clip" && asset.clip_id === task.id,
       );
@@ -102,11 +124,13 @@ export function inspectionFromHosted(data) {
         continuity_limits: task.result?.continuity_limits || [],
         frame_checks: frames,
         crops,
-        crop_status: children.some((child) => child.kind === "crop")
-          ? "requested"
-          : frameTask?.status === "completed"
-            ? "no_region_proposed"
-            : "not_started",
+        crop_status: awaitingCrops
+          ? expansionStatus
+          : cropTasks.length > 0
+            ? "requested"
+            : frameTask?.status === "completed"
+              ? "no_region_proposed"
+              : "not_started",
         stages: related,
       };
     });

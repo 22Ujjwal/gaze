@@ -170,3 +170,31 @@ The browser verified real excerpt playback, source-time advancement, crop
 selection without resetting playback, and loaded gallery images. Mobile checks
 at 390 pixels found no horizontal page overflow. The default view contains media;
 long explanations and API counters expand on demand.
+
+## Hosted image routing and deployment verification
+
+The first two real hosted checks are preserved as incomplete runs. The first
+stopped on whitespace around a known event category. The parser now trims only
+recognized category/evidence enum values and records each format correction.
+The second produced four playable clips and ten frames, but its three image
+requests were rejected: Argon's agent Interactions route did not enable image
+input. It reported 67,756 tokens; total usage remains unknown for the rejected
+requests. No successful result has been substituted into either old run.
+
+Videos now use background Interactions; frames and crops use GenerateContent
+with the same Argon model. A separate call on the same four real frames passed
+strict validation in 33.17 seconds, using 7,805 reported tokens. Image requests
+have a 60-second timeout and no automatic retry. The hosted workflow preserves
+uncertain outcomes for operator recovery.
+
+The new media initially caused the Python function to exceed Vercel's bundle
+limit. Function-specific exclusions now keep website assets in the static CDN
+output. An isolated build retained all 130 public files byte-for-byte and
+imported the API successfully; the cloud deployment then reached Ready.
+Request-local caching cuts repeated JSON state reads without sharing private
+state between requests or changing provider calls.
+
+The integrated code, including the team's six-episode Pitt workspace, passed
+475 Python tests plus 67 subtests and 71 JavaScript tests, including the final
+progress-badge correction. Ruff, the public build and a tracked-text credential
+pattern scan passed.

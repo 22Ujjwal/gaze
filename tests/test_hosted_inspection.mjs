@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { inspectionFromHosted } from "../web/analyze/inspection.mjs";
+import { statusLabel } from "../web/cases/model.mjs";
 
 const fixture = () => ({
   job_id: "job-1",
@@ -153,4 +154,108 @@ test("uncompleted image stages remain pending or incomplete without fabricated o
   data.artifacts[2].parent_artifact_id = "unknown";
   assert.equal(inspectionFromHosted(data).clips[0].crops.length, 0);
   assert.equal(inspectionFromHosted({ workflow: "one_pass" }), null);
+});
+
+test("a completed clip awaits frame-task expansion, matching the poll-22 task shape", () => {
+  const data = fixture();
+  data.status = "clips";
+  const whole = data.tasks[0];
+  const completedClip = data.tasks[1];
+  completedClip.id = "clip-001";
+  completedClip.result.keyframes = [3, 8, 12, 20].map((clip_seconds) => ({
+    clip_seconds,
+    visible_reason: "Inspect the recorded frame.",
+  }));
+  data.tasks = [
+    completedClip,
+    ...["running", "queued", "queued"].map((status, index) => ({
+      id: `clip-00${index + 2}`,
+      kind: "clip",
+      status,
+      source_start_seconds: 130 + index * 30,
+      source_end_seconds: 160 + index * 30,
+    })),
+    whole,
+  ];
+  data.artifacts = [];
+  const clips = inspectionFromHosted(data).clips;
+  assert.equal(clips[0].status, "preparing");
+  assert.equal(statusLabel(clips[0].status), "Preparing");
+  assert.deepEqual(clips[0].frame_checks, []);
+  assert.equal(clips[1].status, "running");
+});
+
+test("proposed regions await crop-task expansion without claiming no region", () => {
+  const data = fixture();
+  data.status = "frames";
+  data.tasks = data.tasks.filter((task) => task.kind !== "crop");
+  data.artifacts = data.artifacts.filter((asset) => asset.kind !== "crop");
+  const clip = inspectionFromHosted(data).clips[0];
+  assert.equal(clip.status, "preparing");
+  assert.equal(clip.crop_status, "preparing");
+  assert.deepEqual(clip.crops, []);
+  assert.deepEqual(
+    clip.frame_checks[0].image_observation.region.box_2d,
+    [1, 2, 3, 4],
+  );
+});
+
+test("terminal jobs with missing expected frame or crop tasks are incomplete", () => {
+  for (const status of [
+    "completed",
+    "incomplete",
+    "failed",
+    "cancelled",
+    "budget_exceeded",
+  ]) {
+    const data = fixture();
+    data.status = status;
+    data.tasks = data.tasks.filter((task) => task.kind !== "crop");
+    data.artifacts = data.artifacts.filter((asset) => asset.kind !== "crop");
+    let clip = inspectionFromHosted(data).clips[0];
+    assert.equal(clip.status, "incomplete", status);
+    assert.equal(clip.crop_status, "incomplete", status);
+    data.tasks = data.tasks.filter((task) => task.kind !== "frames");
+    clip = inspectionFromHosted(data).clips[0];
+    assert.equal(clip.status, "incomplete", status);
+  }
+});
+
+test("a partial crop-task expansion remains preparing until all proposed regions have tasks", () => {
+  const data = fixture();
+  data.status = "crops";
+  data.tasks[2].result.frames.push({
+    frame_index: 1,
+    region: { box_2d: [2, 3, 4, 5] },
+  });
+  const clip = inspectionFromHosted(data).clips[0];
+  assert.equal(clip.status, "preparing");
+  assert.equal(clip.crop_status, "preparing");
+});
+
+test("completed clips with no proposed frames or regions remain completed", () => {
+  const data = fixture();
+  data.status = "clips";
+  data.tasks = data.tasks.filter((task) => task.kind !== "crop");
+  data.artifacts = data.artifacts.filter((asset) => asset.kind !== "crop");
+  data.tasks[2].result.frames[0].region = null;
+  let clip = inspectionFromHosted(data).clips[0];
+  assert.equal(clip.status, "completed");
+  assert.equal(clip.crop_status, "no_region_proposed");
+  data.tasks = data.tasks.filter((task) => task.kind !== "frames");
+  data.tasks[1].result.keyframes = [];
+  data.artifacts = [];
+  clip = inspectionFromHosted(data).clips[0];
+  assert.equal(clip.status, "completed");
+});
+
+test("failed related tasks take priority over pending expansion", () => {
+  const data = fixture();
+  data.status = "crops";
+  data.tasks[3].status = "failed";
+  data.tasks[2].result.frames.push({
+    frame_index: 1,
+    region: { box_2d: [2, 3, 4, 5] },
+  });
+  assert.equal(inspectionFromHosted(data).clips[0].status, "incomplete");
 });
