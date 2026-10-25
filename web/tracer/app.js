@@ -3,6 +3,7 @@ import { elapsed } from './source-time.mjs';
 
 const byId = id => document.getElementById(id);
 let data = null;
+let player = null;
 
 function eventAt(seconds) {
   const position = Math.max(0, Math.min(data.source.duration_seconds, seconds));
@@ -38,6 +39,13 @@ function showPosition(seconds) {
   }
 }
 
+function seek(seconds, play = false) {
+  showPosition(seconds);
+  if (!player) return;
+  player.currentTime = Math.min(Number(seconds) || 0, data.source.duration_seconds);
+  if (play) player.play().catch(() => {});
+}
+
 function renderEvents() {
   byId('eventButtons').replaceChildren(...data.events.map((event, index) => {
     const button = document.createElement('button');
@@ -48,7 +56,7 @@ function renderEvents() {
     const title = document.createElement('strong');
     title.textContent = event.short_title;
     button.append(time, title);
-    button.addEventListener('click', () => showPosition(event.start_seconds));
+    button.addEventListener('click', () => seek(event.start_seconds, true));
     return button;
   }));
 }
@@ -65,10 +73,18 @@ function hydratePage() {
   byId('sourceHash').textContent = data.source.sha256;
   byId('modelName').textContent = data.model;
   byId('tokenCount').textContent = data.run.total_tokens.toLocaleString();
+  if (['127.0.0.1', 'localhost'].includes(window.location.hostname)) {
+    player = byId('sourcePlayer');
+    player.src = './source.mp4';
+    byId('localVideoFrame').hidden = false;
+    byId('protectedSource').hidden = true;
+    byId('playbackState').textContent = 'Local source · playback follows timeline';
+    player.addEventListener('timeupdate', () => showPosition(player.currentTime));
+  }
   renderEvents();
   renderAnalysis(byId('reportBody'), data.report.markdown, {
     durationSeconds: data.source.duration_seconds,
-    onTimestamp: showPosition,
+    onTimestamp: seconds => seek(seconds, true),
   });
   showPosition(0);
 }
@@ -82,10 +98,10 @@ async function init() {
       throw new Error('Unexpected public fixture');
     }
     hydratePage();
-    byId('sourceSeek').addEventListener('input', event => showPosition(event.target.value));
+    byId('sourceSeek').addEventListener('input', event => seek(event.target.value));
     byId('timeline').addEventListener('click', event => {
       const rect = event.currentTarget.getBoundingClientRect();
-      showPosition((event.clientX - rect.left) / rect.width * data.source.duration_seconds);
+      seek((event.clientX - rect.left) / rect.width * data.source.duration_seconds);
     });
   } catch (error) {
     byId('loadError').hidden = false;

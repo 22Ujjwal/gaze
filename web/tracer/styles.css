@@ -10,6 +10,8 @@
 .local-source-card .eyebrow { color: #c8d8be; }
 .local-source-card h3 { font-size: clamp(24px, 3vw, 38px); margin: 8px 0 12px; }
 .local-source-card p:last-child { max-width: 520px; color: #dce6d7; font-size: 13px; line-height: 1.7; }
+.local-video-frame { aspect-ratio: 16 / 9; background: #07100f; border-radius: 8px; overflow: hidden; }
+.local-video-frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #07100f; }
 .caption-column { padding: 26px 24px; border-left: 1px solid var(--line); background: #fafbf7; }
 .caption-column h3 { font-family: var(--mono); font-size: 23px; margin: 10px 0 22px; }
 #minuteCaption h4 { margin-bottom: 8px; }
