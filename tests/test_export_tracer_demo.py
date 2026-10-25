@@ -113,8 +113,13 @@ def test_generated_timeline_has_pinned_functions_and_only_documented_typography_
 def test_public_route_has_no_chat_camera_or_downloaded_video_endpoint():
     html = (ROOT / "web/tracer/index.html").read_text()
     script = (ROOT / "web/tracer/app.js").read_text()
-    assert "youtube-nocookie.com/embed/FUBVuvstPCs" in html
-    assert "<video" not in html
+    # The teammate's whole-episode page replaces the older public SNL embed.
+    # Keep checking that the local copyrighted source is not published.
+    assert "Local video not published" in html
+    assert "<iframe" not in html
+    # A local-only player is allowed; its source is assigned only on loopback.
+    video_tag = html.split("<video", 1)[1].split(">", 1)[0]
+    assert "src=" not in video_tag
     assert "chatSend" not in html
     assert "swapView" not in html
     assert "/api/patient" not in script

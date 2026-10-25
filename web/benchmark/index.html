@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare whole-video Gemini Argon with TRACER retrieval on the same surgical recording and questions.">
+  <meta name="theme-color" content="#142c2a">
+  <title>Benchmark — Argon Hospital</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/study.css">
+</head>
+<body class="study-page">
+  <a class="skip" href="#main">Skip to study</a>
+  <header class="site-header workspace-nav">
+    <a class="brand" href="/" aria-label="Argon Hospital home"><img src="/assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
+    <nav aria-label="Main navigation"><a href="/">Overview</a><a href="/benchmark/" aria-current="page">Benchmark</a><a href="/analyze/">Live demo</a></nav>
+    <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Code ↗</a>
+  </header>
+  <main id="main" class="study">
+    <section class="study-intro" aria-labelledby="study-title">
+      <p class="eyebrow">BENCHMARK DESIGN</p>
+      <h1 id="study-title">Does the index help?</h1>
+      <p class="study-lead">Compare ways to find evidence in one procedure recording, using the same questions and a reference checked against the source.</p>
+      <p class="study-status"><span class="status-dot"></span> Study setup · No scored surgical comparison yet</p>
+    </section>
+
+    <section class="study-source" aria-labelledby="source-title">
+      <div><p class="eyebrow">FIRST TEST</p><h2 id="source-title">Procedure steps and sequence</h2><p>Can each approach identify what happened, put the steps in order, and point to the supporting scene?</p></div>
+      <aside><span class="small-label">CANDIDATE RECORDING</span><h3>Prophylactic total gastrectomy</h3><p>Massachusetts General Hospital · JOMI<br>17 publisher chapters · Not analyzed here</p><a href="https://jomi.com/article/336/prophylactic-total-gastrectomy-for-cdh1-gene-mutation" target="_blank" rel="noopener noreferrer">Review the source ↗</a></aside>
+    </section>
+
+    <section id="workflow" aria-labelledby="comparison-title" class="study-section">
+      <div class="study-section-heading"><h2 id="comparison-title">Two working paths. One proposed extension.</h2><span class="small-label">GEMINI ARGON IN BOTH</span></div>
+      <div class="comparison-grid benchmark-arms">
+        <article class="mode-card"><span class="small-label">A / WHOLE VIDEO</span><h3>Argon inspects the recording</h3><p>The complete video and question go to a fresh agentic interaction. Argon selects which scenes to inspect and returns an answer.</p><p class="study-path">Video + question → inspection → answer</p></article>
+        <article class="mode-card"><span class="small-label">B / TRACER + ARGON</span><h3>Argon retrieves evidence</h3><p>TRACER builds minute-level predictions and hourly reports once. Argon queries them and can inspect raw video before answering.</p><p class="study-path">Video → index + reports → tools → answer</p></article>
+        <article class="mode-card proposed-arm"><span class="small-label">C / HIERARCHICAL ARGON · PROPOSED</span><h3>Argon narrows the view</h3><p>Map the recording, inspect relevant clips, then check selected frames before answering the same question.</p><p class="study-path">Whole video → clips → frames → answer</p><p class="proposal-note">Not yet an implemented benchmark arm.</p></article>
+      </div>
+      <p class="study-caption">The A/B runner freezes the source interval, audio access and question wording. Both use Gemini Argon without EHR. Sampling and compute differ between pipelines; this does not isolate the effect of indexing alone.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="measure-title">
+      <div class="study-section-heading"><h2 id="measure-title">What would count as better?</h2><span class="small-label">ANSWERS CHECKED AGAINST THE SOURCE</span></div>
+      <div class="study-measures"><div><h3>Correct answer</h3><p>Identify the step and its order against a frozen reference.</p></div><div><h3>Supporting evidence</h3><p>Check that cited scenes support the answer and its timing.</p></div><div><h3>Time and usage</h3><p>Count indexing, answering and video-tool calls, including failures.</p></div></div>
+      <div class="study-readiness"><strong>Before the first scored run</strong><p>We need a permitted local recording and independently checked questions and source intervals. The publisher’s outline can help review; it must not be supplied as the model’s answer key. Neither method has a surgical score yet.</p></div>
+    </section>
+
+    <section class="study-existing" aria-labelledby="evidence-title"><div><p class="eyebrow">VERIFIED WITH SYNTHETIC DATA</p><h2 id="evidence-title">The two paths run end to end</h2><p>Both answered a six-second color-sequence question correctly. That check also caught a report-discovery bug, which was fixed and tested in a fresh run. It verifies the wiring, not surgical accuracy or a better method.</p></div><a class="secondary-button" href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/BENCHMARK_SMOKE.md" target="_blank" rel="noopener noreferrer">Read the verification record ↗</a></section>
+
+    <details class="limitations study-details"><summary>Method, tools and earlier demos <span aria-hidden="true">+</span></summary><div>
+      <p><strong>What the paper tested.</strong> TRACER predicts actions from one-minute clips, constructs an index, combines captions with medication records, then answers questions through tools. Its same-model QA comparison was 61.0% versus 49.3%. That baseline used sampled frames and EHR, not Argon’s native agentic video processing. Our surgical test is a new video-only evaluation, not a reproduction of the private ICU benchmark.</p>
+      <p><strong>What is deterministic.</strong> Time conversion, timeline calculations and report/EHR retrieval are Python functions. Perception labels, report text and raw-video answers come from models. The fixed 15 labels describe patient movement and interaction; they are not surgical phases or staff counts.</p>
+      <p><strong>What we can conclude.</strong> This tests evidence retrieval, answer quality and API usage. Edited footage cannot establish clinical efficiency, appropriate staffing or whether care caused an outcome. The proposed hierarchical arm needs its own implementation and the same frozen questions before it can be compared.</p>
+      <p class="study-links"><a href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/BENCHMARK_PROTOCOL.md" target="_blank" rel="noopener noreferrer">Study protocol ↗</a><a href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/VIDEO_INSPECTION_PLAN.md" target="_blank" rel="noopener noreferrer">Clip and frame workflow plan ↗</a><a href="/analyze/">Upload a test video</a><a href="/tracer/">Saved episode analysis</a><a href="/features/">Implementation inventory</a><a href="/demo.json">Earlier run usage</a></p>
+    </div></details>
+  </main>
+  <footer><span class="footer-brand">Argon Hospital</span><span>Built with <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a> and Gemini Argon</span><span>Research prototype · Source evidence before scores</span></footer>
+</body>
+</html>
