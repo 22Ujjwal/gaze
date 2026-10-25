@@ -1,50 +1,45 @@
 # Argon Hospital
 
-Inspect a long hospital recording, follow separate case stories, and open the
-scene behind each model-reported event.
+Compare two ways of answering questions about a long procedure recording:
+**Argon inspects the whole video agentically**, or **TRACER builds a reusable
+index and the same Argon answers with evidence tools**. The first scored test
+will focus on procedure steps and their order. Show the answers beside the
+supporting scenes, human-checked references, latency and usage.
 
-The current [documentary viewer](https://argon-hospital.vercel.app/documentary/)
-covers **2 hours 6 minutes of Emergency S4 E1–3**, organized by Gemini Argon into
-**12 case stories, 77 events and 21 chapters**. Select a story, filter events,
-then click a timestamp to check the original video. Five visible review notes
-flag problems in the model's text; the original response is preserved.
+The surgical comparison has not run. It needs a permitted frozen recording and reference
+questions. The [benchmark protocol](docs/BENCHMARK_PROTOCOL.md) defines the two
+arms, evidence access, scoring and full-pipeline accounting. This is a new test
+of the released approach, not a reproduction of TRACER's clinical study.
+A [live synthetic check](docs/BENCHMARK_SMOKE.md) verified both execution paths
+and caught a report-boundary bug that is now covered by regression tests.
 
-[Open the documentary](https://argon-hospital.vercel.app/documentary/) ·
+[Study protocol](docs/BENCHMARK_PROTOCOL.md) ·
+[Exploratory documentary](https://argon-hospital.vercel.app/documentary/) ·
 [Upload a demo video](https://argon-hospital.vercel.app/analyze/) ·
-[TRACER example](https://argon-hospital.vercel.app/tracer/) ·
 [Team board](https://github.com/users/Ali-Maq/projects/2/)
 
 ## What is running
 
 | Path | What it does | Where it runs |
 |---|---|---|
-| Documentary viewer | Replays the saved case stories, chapters, events, review notes and usage alongside the official YouTube player | Public website; browsing makes no model calls |
-| New video analysis | Accepts a file and optional question, then returns a fresh whole-video answer with processing steps and usage | Hosted team-access form; this does not create a documentary or TRACER index |
-| TRACER example | Replays minute-level activity labels, captions and a report for a 3:39 fictional SNL sketch | Public website; live question-agent tools are available in the local viewer |
-| Local tools | Run documentary extraction, whole-file analysis, or TRACER indexing and interactive questions | Python CLI and loopback browser apps |
+| Documentary viewer | Replays 12 model-linked case stories, 77 events and 21 chapters from a 2-hour-6-minute Emergency compilation, with five review notes and source playback | Public saved-result page; exploratory, not benchmark references |
+| New video analysis | Accepts a file and optional question, then returns a fresh whole-video answer, processing steps and usage | Hosted team-access form; does not create a documentary or TRACER index |
+| TRACER example | Replays minute activity labels, captions and a report for a 3:39 fictional SNL sketch | [Public saved result](https://argon-hospital.vercel.app/tracer/); live question-agent tools run locally |
+| Local tools | Prepare/index video, ask TRACER questions, or run direct Argon analysis | Python CLI and loopback browser apps |
+| Matched runner | Freeze source/store/reference hashes, run both question-answering arms, then score with released TRACER functions | [Local CLI protocol](docs/BENCHMARK_PROTOCOL.md); surgical study not run |
 
-The documentary uses a complete YouTube reference with Argon's agentic video
-processing. We reuse [TRACER's](https://github.com/zanedurante/tracer-harness)
-event lanes, filters, list and zoom controls to display the result. The separate
-TRACER pipeline builds its own minute index and report before answering questions
-with evidence tools.
+We reuse [TRACER's released pipeline](https://github.com/zanedurante/tracer-harness)
+and its viewer components. The matched runner adapts only the two report
+handlers to preserve exact source coverage at partial-minute boundaries; their
+declarations and saved report bodies remain intact. Earlier demos performed different work, so their
+usage totals cannot establish a quality or cost advantage. Full-source input
+does not prove every frame was inspected. The documentary is edited television;
+its scene links and clinical claims are not verified patient records.
 
-```text
-Public documentary URL
-  -> Argon background analysis -> saved JSON, processing steps and usage
-  -> structural validation -> review notes -> case stories and source playback
-
-Local video -> TRACER perception -> minute index and report
-            -> question agent -> evidence tools -> answer
-```
-
-These paths have not been compared on matched questions. The documentary is
-edited television, not a continuous patient stay. Model timestamps and case
-links have not been checked against every scene, and clinical accuracy is
-unmeasured. Full-source input does not establish full-frame inspection. See the
-[product contract](docs/FEATURE_SPEC.md),
-[documentary run and review](docs/DOCUMENTARY_WORKFLOW.md), and
-[paper capability map](docs/TRACER_PARITY.md) for the exact scope.
+The [product contract](docs/FEATURE_SPEC.md) describes the comparison interface;
+[documentary run notes](docs/DOCUMENTARY_WORKFLOW.md) preserve the exploratory
+result, and [TRACER_PARITY.md](docs/TRACER_PARITY.md) maps the paper to released
+code and remaining gaps.
 
 ## Run locally
 

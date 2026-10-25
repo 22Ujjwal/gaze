@@ -6,7 +6,7 @@ import { build } from 'esbuild';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const output = path.join(root, 'dist');
 // Publish only reviewed page assets, never local run folders or development files.
-export const files = ['index.html', 'styles.css', 'app.js', 'demo.json', 'assets/mark.svg',
+export const files = ['index.html', 'styles.css', 'study.css', 'demo.json', 'assets/mark.svg',
   'analyze/index.html', 'analyze/styles.css', 'features/index.html', 'features/app.js',
   'features/features.json', 'sources/index.html',
   'tracer/index.html', 'tracer/styles.css', 'tracer/app.js', 'tracer/source-time.mjs',

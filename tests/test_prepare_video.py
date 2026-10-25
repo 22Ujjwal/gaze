@@ -81,6 +81,29 @@ class PrepareVideoTests(unittest.TestCase):
         self.assertFalse(manifest["clips"][0]["has_audio"])
         self.assertAlmostEqual(manifest["clips"][0]["encoded_duration_seconds"], 6, delta=0.3)
 
+    def test_published_source_preserves_provenance_without_claiming_permission(self):
+        # The bytes remain synthetic; only the declared source category is under test.
+        manifest = prepare.prepare_video(
+            self.source, self.root / "published", max_minutes=0.05, height=90,
+            media_kind="published", source_url=" https://example.org/published-video ",
+        )
+        self.assertEqual(manifest["media_kind"], "published")
+        self.assertEqual(manifest["source"]["url"], "https://example.org/published-video")
+        self.assertIn("does not verify", manifest["source"]["permission_note"])
+        self.assertEqual(manifest["encoding"]["camera_views"], ["lt"])
+        self.assertEqual(manifest["encoding"]["height"], 90)
+        self.assertFalse(manifest["clinical_data_supplied"])
+        self.assertTrue(manifest["clips"][0]["has_audio"])
+        self.assertEqual(json.loads((self.root / "published/manifest.json").read_text()), manifest)
+
+    def test_published_requires_viewing_url_before_creating_store(self):
+        out = self.root / "invalid-published"
+        for url in (None, "", " ", "local.mp4", "file:///tmp/video.mp4",
+                    "https://user:password@example.org/video"):
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "source_url"):
+                prepare.prepare_video(self.source, out, media_kind="published", source_url=url)
+            self.assertFalse(out.exists())
+
     def test_refuses_existing_content_without_modifying_it(self):
         out = self.root / "existing"
         out.mkdir()

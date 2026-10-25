@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import datetime as dt
 import os
 import subprocess
 import sys
@@ -107,6 +108,76 @@ class RunVideoTests(unittest.TestCase):
         self.assertEqual(result["stage_counts"]["perception_completed"], 0)
         self.assertFalse((store / "reports").exists())
         self.assertFalse((store / "timelines/scene_001.npz").exists())
+
+    def test_published_pipeline_keeps_perception_prompt_and_unknown_ehr(self):
+        store = self.root / "published"
+        prepare_video.prepare_video(self.source, store, height=90, media_kind="published",
+                                    source_url="https://example.org/published-fixture")
+        client = SimpleNamespace(models=FakeModels())
+        with patch.dict(os.environ, {}), patch("tracer.backends.gemini.get_gemini_client", return_value=client):
+            result = run_video.build_video(store)
+            from tracer.perception.prompts import load_prompt
+            self.assertEqual(client.models.inputs[0].parts[0].text, load_prompt("perception_prompt").prompt)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["calls_by_role"], {"perception": 1, "report": 1})
+        report = client.models.inputs[-1]
+        self.assertIn("published footage", report)
+        self.assertNotIn("fictional", report)
+        self.assertNotIn("different characters", report)
+        self.assertIn("no separate second camera", report)
+        self.assertIn("90 pixels high", report)
+        self.assertIn(run_video.UNKNOWN_MEDS, report)
+        self.assertNotIn(run_video.EMPTY_MEDS_ASSERTION, report)
+        self.assertIn("Retain the upstream six-section report format", report)
+
+    def test_published_manifest_missing_source_is_rejected_before_model(self):
+        store = self.root / "published-without-source"
+        manifest = prepare_video.prepare_video(self.source, store, height=90, media_kind="published",
+                                               source_url="https://example.org/published-fixture")
+        manifest["source"]["url"] = None
+        (store / "manifest.json").write_text(json.dumps(manifest))
+        with patch("tracer.backends.gemini.get_gemini_client") as factory:
+            with self.assertRaisesRegex(ValueError, "source_url"):
+                run_video.build_video(store)
+            factory.assert_not_called()
+
+    def test_report_context_is_limited_to_its_hour_and_handles_partial_final_hour(self):
+        # Synthetic metadata for 2h 6m 5.761s: no long media encoding or model calls.
+        clips = []
+        for index in range(127):
+            offset = index * 60
+            length = 60 if index < 126 else 5.761
+            clips.append({
+                "synthetic_minute_utc": (prepare_video.ANCHOR + dt.timedelta(seconds=offset)).isoformat(),
+                "source_start_seconds": 120 + offset,
+                "source_end_seconds": 120 + offset + length,
+                "duration_seconds": length,
+            })
+        manifest = {"media_kind": "published", "clips": clips, "encoding": {"height": 540}}
+        original = "Original upstream report prompt.\n" + run_video.EMPTY_MEDS_ASSERTION
+        for hour, count, seconds, first_offset, last_offset in (
+                (0, 60, 3600, 120, 3720), (1, 60, 3600, 3720, 7320),
+                (2, 7, 365.761, 7320, 7685.761)):
+            with self.subTest(hour=hour):
+                prompt = run_video.report_context(original, manifest,
+                    hour_start=prepare_video.ANCHOR + dt.timedelta(hours=hour))
+                self.assertEqual(prompt.count(": source seconds "), count)
+                self.assertIn(f"Only {seconds:g} seconds", prompt)
+                self.assertIn(f"original offsets {first_offset:g}–{last_offset:g} seconds", prompt)
+                self.assertEqual("partial-hour source coverage" in prompt, hour == 2)
+                self.assertEqual("one full source hour" in prompt, hour != 2)
+                self.assertNotIn(run_video.EMPTY_MEDS_ASSERTION, prompt)
+                for other in set(range(3)) - {hour}:
+                    self.assertNotIn(f"2000-01-01T{other:02d}:", prompt)
+        with self.assertRaisesRegex(ValueError, "No source clips"):
+            run_video.report_context(original, manifest,
+                                     hour_start=prepare_video.ANCHOR + dt.timedelta(hours=3))
+
+        # Existing direct callers can still pass two arguments.
+        prompt = run_video.report_context(original, manifest)
+        self.assertEqual(prompt.count(": source seconds "), 127)
+        self.assertIn("spans more than one indexing hour", prompt)
+        self.assertNotIn("partial-hour source coverage", prompt)
 
     def test_changed_clip_is_rejected_before_model_initialization(self):
         store = self.root / "changed"

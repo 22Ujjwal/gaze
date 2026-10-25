@@ -2,7 +2,7 @@
 
 The public site provides:
 
-- `/` introduces the workspace and saved examples.
+- `/` states the two-arm surgical-video study, reference requirements and current status. Earlier demos and implementation details sit behind one disclosure.
 - `/documentary/` explores a saved long-form analysis with source-linked events,
   case filters, uncertainty and run metadata. It is a model-reported evidence
   index, not a patient chart or TRACER action matrix.
@@ -54,7 +54,7 @@ institutional patient-data authentication.
 
 ## Saved public data
 
-`demo.json` holds the curated usage summary and earlier whole-video comparison
+`demo.json` preserves the earlier fictional-run usage summary and whole-video comparison
 metadata. `tracer/demo.json` holds the approved recording's 15 action labels,
 four exact source intervals, caption paraphrases and a labeled report excerpt.
 `documentary/analysis.json` contains the reviewed public export of the documentary

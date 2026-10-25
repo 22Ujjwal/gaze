@@ -1,93 +1,66 @@
-# Product contract: inspect hospital video evidence
+# Product contract: compare answers against video evidence
 
-A reader should be able to follow a case through a long recording, find a
-reported event, and play the scene that supports it. The interface must make
-uncertainty and review findings as accessible as the model's answer.
+The product compares **direct agentic Argon** with **TRACER plus the same
+Argon**, using one frozen recording and the same questions. The first scored
+pilot asks about **procedure steps and sequence**. A reviewer should see what
+each arm answered, the scene it cited, the independent reference, and the time
+and usage required to produce it.
 
-The current example is [Emergency S4 E1–3](https://www.youtube.com/watch?v=Uc-VmUuK-No):
-a 2-hour-6-minute documentary compilation. Its saved Argon output contains
-**12 case stories, 77 events and 21 chapters**. Five review notes on the model text flag
-unsupported inferences or inconsistent medication details without changing the
-original output. This is an inspectable result, not a verified patient record.
+The [benchmark protocol](BENCHMARK_PROTOCOL.md) is authoritative for source
+selection, question format, tools, scoring and paper claims. There is no EHR in
+this pilot. Staffing counts, clinical decision support and operational
+optimization are outside its scope.
 
-## Vocabulary
+## Comparison workflow
 
-| Term | Meaning in this product |
+1. Inspect the source identity, scope and reference-set version before running.
+2. Choose a frozen question; see both answers and execution status side by side.
+3. Open each cited scene and the independently checked reference interval.
+4. Inspect supporting and conflicting evidence, including missing observations.
+5. Compare question scores, processing/query latency, all-role usage and failures.
+
+The comparison must distinguish first-question cost, which includes TRACER
+indexing, from the cost of later questions over that saved index. References
+stay outside model inputs. Review notes never overwrite model responses.
+
+## Current state
+
+| Available | Boundary |
 |---|---|
-| Case story | Scenes the model links to the same case, with its stated reason for linking them. A lane groups these scenes; it is not an independently verified patient identity. |
-| Chapter | A broad section of the recording that can contain several case stories. |
-| Event | A model-reported observation with a source interval, category, evidence type and uncertainty. |
-| Timeline | Position in the source recording, shown as hours, minutes and seconds. It is not elapsed clinical time. |
-| TRACER activity index | The separate upstream minute-level action labels and captions. Documentary events do not populate this index. |
+| Direct whole-video Argon and local TRACER execution | Demonstrated separately; no completed matched scored comparison |
+| [Exploratory documentary viewer](DOCUMENTARY_WORKFLOW.md) | 12 case stories, 77 events and 21 chapters from edited television; model-generated, not human reference labels |
+| [Hosted upload](HOSTED_JOBS.md) | Team-access file/question analysis; 100 MiB / three-hour configured bounds, verified on short footage, not multi-hour uploads |
+| [Local upload](LIVE_DEMO.md) | Loopback app, 100 MiB / ten-minute bounds, one worker |
+| [Released TRACER tools and evaluation code](TRACER_PARITY.md) | Reused where applicable; clinical inputs and original paper results are not reproduced |
 
-## Reader workflow
+The JOMI procedure recording is only a candidate. Permission, fixed source
+media, human-checked questions and matched-run verification are release gates,
+not implied by a working video viewer. Detailed execution guides remain in the
+links above and [ARGON_VIDEO.md](ARGON_VIDEO.md).
 
-1. Open the recording and read its summary and review notes.
-2. Choose a case story or chapter. Filter by event type or search the text.
-3. Select an event to see its claim, uncertainty and original source scene.
-4. Inspect how the model linked returning scenes and what remains unresolved.
-5. Open run details for model settings, processing steps, usage and prior attempts.
+## Evidence and display rules
 
-The player uses the official YouTube source. Saved pages make no inference calls
-and do not redistribute the recording. Event lanes, filters, list and zoom/pan
-behavior reuse the pinned TRACER viewer; [provenance](../web/documentary/README.md)
-identifies the extracted code and adaptations.
+- A **source timeline** measures position in the recording, not elapsed care.
+- A **case story** links documentary scenes according to the model; a
+  **chapter** is a broad video section; an **event** is a model-reported
+  observation. None is automatically a verified identity or clinical fact.
+- A **TRACER activity index** stores its fifteen upstream labels and captions.
+  These are not staff headcounts or procedure phases. Do not relabel them.
+- Show unknowns and distinguish “not observed” from “did not happen.” Attribute
+  narration separately from visible actions. Keep unsupported continuity visible.
+- Save prompts, source/settings, returned model, steps, usage and failures.
+  Structural validation is not evidence verification. Provider token totals
+  are not invoice cost, and a complete-source request does not prove coverage.
+- Publish only reviewed exports through the explicit asset list. Keep keys,
+  source media, raw private traces and private patient records out of the demo.
 
-## Evidence contract
+## Acceptance
 
-- Preserve source duration and offsets. Use a byte hash for local files; do not
-  invent one for a YouTube reference. A public URL can change over time.
-- Separate stories unless narration or other explicit source evidence supports
-  continuity. Record the linking reason; allow an event to remain unassigned.
-- Attribute clinical findings and outcomes to the source. Unknown medication,
-  missing footage or absent records must not become an invented fact or negative
-  finding. Review notes remain separate from the original model response.
-- Validate JSON structure, timestamp bounds, unique IDs and case references.
-  Keep this validation status separate from provider completion. These checks
-  do not verify the footage, anonymize the text or measure clinical accuracy.
-- Save the exact prompt, requested/returned model, settings, provider steps,
-  usage, failures and cleanup outcomes. Publish only the reviewed export;
-  private traces and opaque provider identifiers stay out of public assets.
-- Label events as model-reported. Full-source input and processing-call counts
-  do not establish exhaustive frame coverage. Unknown usage stays unknown;
-  token counts do not establish dollar cost.
+The first comparison is ready when a reviewer can reproduce a paired result
+from the frozen source and questions, check the supporting scenes, and account
+for preprocessing, tool calls and failures. Synthetic tests must first verify
+reference isolation, fixed options, timestamps and recording of failed runs.
+They do not measure scene-understanding accuracy.
 
-## Implemented paths
-
-| Path | Current behavior | Remaining boundary |
-|---|---|---|
-| Documentary CLI and saved viewer | Direct public YouTube input → background Argon analysis → local validation → reviewed export → event lanes and source playback | The two-hour recording completed; timestamps, clinical claims and story links still need source verification |
-| Hosted upload | Team-access form → private Blob → Gemini Files → background analysis → answer, steps and usage | 100 MiB / three-hour bounds; verified with short synthetic and fictional footage, not the long documentary. Does not create a new timeline index |
-| Local upload | Loopback app with file/question input, persistent jobs and playback | 100 MiB / ten-minute bounds; single user, one worker |
-| TRACER pipeline | Audio-preserving minute clips → upstream perception, timeline and report → local question agent and evidence tools | Demonstrated on a fictional sketch with empty EHR; original clinical data and results have not been reproduced |
-| Whole-file baseline | Complete file, explicit generation settings, timestamped answer and saved usage | Earlier runs did different work from TRACER; no matched quality or cost advantage is established |
-
-The TRACER perception and question-agent prompts remain upstream. Its report
-adapter identifies edited demonstration footage, partial-hour coverage and
-missing EHR; it removes the unsupported empty-table assertion that no medication
-was given. The saved prompt records that change.
-
-Implementation and run details live in [DOCUMENTARY_WORKFLOW.md](DOCUMENTARY_WORKFLOW.md),
-[HOSTED_JOBS.md](HOSTED_JOBS.md), [LIVE_DEMO.md](LIVE_DEMO.md) and
-[ARGON_VIDEO.md](ARGON_VIDEO.md). [TRACER_PARITY.md](TRACER_PARITY.md) is the
-source-backed map for the larger paper workflow, complete-stay inputs and
-released evaluation tools. Those capabilities are not implied by reusing its viewer.
-
-## Next acceptance checks
-
-| Work | Done when | Owner / issue |
-|---|---|---|
-| Reference set | Freeze 5–10 questions, independently checked answers and supporting intervals, including unanswerable questions. Keep references out of model inputs | Raheel / [#2](https://github.com/Ali-Maq/argon-hospital/issues/2) |
-| Evidence comparison | Show each answer beside its cited scene, reference and review findings; preserve source time and distinguish absent evidence from a negative finding | Ujjwal / [#4](https://github.com/Ali-Maq/argon-hospital/issues/4) |
-| Matched experiment | Run both paths with the same source, audio access and question wording; score correctness, support and timestamp error separately; include failures and TRACER preprocessing costs | Ali / [#6](https://github.com/Ali-Maq/argon-hospital/issues/6) |
-| Hosted reliability | Verify larger recordings, recovery after interruption and unattended cleanup; show actual job states without repeating billed submissions | Ali + Ujjwal / [#7](https://github.com/Ali-Maq/argon-hospital/issues/7), [#8](https://github.com/Ali-Maq/argon-hospital/issues/8), [#9](https://github.com/Ali-Maq/argon-hospital/issues/9) |
-
-Current offline tests cover structural validation, long source offsets, case
-references, unsafe text rendering, filtering/seeking, job isolation and failure
-handling. They do not assess whether the model understood the scenes correctly.
-Run commands are in the [README](../README.md#test). The
-[team board](https://github.com/users/Ali-Maq/projects/2/) holds delivery status.
-
-This prototype accepts permitted demonstration footage, not private patient
-records. Continuous camera input, complete clinical-stay integration and
-clinical decision support are outside the demonstrated workflow.
+Use the [README commands](../README.md#test) for checks and
+[PRODUCT_PLAN.md](PRODUCT_PLAN.md) for owners and delivery gates.
