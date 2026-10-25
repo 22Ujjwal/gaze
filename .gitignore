@@ -1,0 +1,46 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.secrets/
+credentials/
+credentials*.json
+credentials*.env
+*service-account*.json
+*.pem
+*.key
+
+# Private data and generated run artifacts
+private/
+data/local/
+patient_data/
+patient_exports/
+exports/
+artifacts/
+traces/
+recordings/
+jobs/
+logs/
+*.log
+
+# Python development
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# JavaScript development
+node_modules/
+.next/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
