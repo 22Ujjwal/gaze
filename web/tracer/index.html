@@ -21,8 +21,8 @@
   </header>
   <main id="recording">
     <section class="tracer-intro">
-      <div><p class="eyebrow">SAVED WHOLE-VIDEO ANALYSIS · GEMINI ARGON</p><h1>The full episode.<br><span>One evidence timeline.</span></h1><p>Move through the model’s chronological observations and inspect the saved report behind the run.</p></div>
-      <aside class="demo-note"><span class="small-label" id="recordingTitle">The Pitt — S01E04</span><strong id="recordingMeta">Fictional footage · loading</strong><p>A saved model analysis of edited television footage. No patient chart or real clinical record was supplied.</p><span class="pill">Saved output · No model calls on this page</span></aside>
+      <div><p class="eyebrow">SAVED WHOLE-VIDEO ANALYSIS · GEMINI ARGON</p><h1>The full episode.<br><span>One evidence timeline.</span></h1><p>Step through the model’s observations, then read its report.</p></div>
+      <aside class="demo-note"><span class="small-label" id="recordingTitle">The Pitt — S01E04</span><strong id="recordingMeta">Fictional footage · loading</strong><p>Saved analysis of edited TV footage. No patient chart or clinical record.</p><span class="pill">Saved output · No model calls on this page</span></aside>
     </section>
 
     <div id="loadError" class="tracer-error" role="alert" hidden>Could not load the saved analysis. Reload or inspect <a href="whole-video.json">the public JSON</a>.</div>
@@ -56,7 +56,7 @@
         <label class="seek-label" for="sourceSeek">Source position <output id="selectedTime" for="sourceSeek">00:00</output></label><input id="sourceSeek" type="range" min="0" max="2982.56" step="0.01" value="0" aria-label="Inspect analysis by elapsed seconds">
         <details class="inline-help"><summary>How to read this timeline</summary><p>Times are elapsed from the local source. Selecting a timestamp changes the evidence card; it does not stream or publish the source video. The gaps between events remain part of the source but were not promoted into the model’s concise event list.</p></details>
       </section>
-      <section class="report-section" aria-labelledby="reportHeading"><div class="timeline-heading"><div><p class="eyebrow">SAVED MODEL REPORT</p><h3 id="reportHeading">What the run summarized</h3></div><span class="pill" id="reportCoverage">00:00–49:42.56</span></div><p class="report-note">A reviewed public rendering of the saved whole-video response. Timestamp controls navigate the evidence timeline above.</p><article id="reportBody" class="answer-text"></article></section>
+      <section class="report-section" aria-labelledby="reportHeading"><div class="timeline-heading"><div><p class="eyebrow">SAVED MODEL REPORT</p><h3 id="reportHeading">What the run summarized</h3></div><span class="pill" id="reportCoverage">00:00–49:42.56</span></div><p class="report-note">Timestamps jump the timeline above.</p><article id="reportBody" class="answer-text"></article></section>
     </section>
     <details class="run-details"><summary>Run details <span>Model, tokens, source hash, analysis mode, download</span></summary>
     <section class="run-provenance" aria-labelledby="runHeading">
