@@ -73,7 +73,7 @@ function hydratePage() {
   byId('sourceHash').textContent = data.source.sha256;
   byId('modelName').textContent = data.model;
   byId('tokenCount').textContent = data.run.total_tokens.toLocaleString();
-  byId('tracerRunPeek').textContent = `${data.model} · ${data.run.total_tokens.toLocaleString()} tokens · one saved whole-video request`;
+  byId('tracerRunPeek').textContent = `${data.model} · ${data.run.total_tokens.toLocaleString()} tokens reported · one saved whole-video request`;
   if (['127.0.0.1', 'localhost'].includes(window.location.hostname)) {
     player = byId('sourcePlayer');
     player.src = './source.mp4';

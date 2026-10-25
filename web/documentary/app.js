@@ -246,10 +246,10 @@ function renderPeeks() {
   const a = data.analysis;
   const run = data.run || {};
   const set = (id, text) => { const node = el(id); if (node) node.textContent = text; };
-  set('storylinePeek', `${a.patient_threads.length} storylines · all shown`);
+  set('storylinePeek', `${a.patient_threads.length} storylines · filter by case`);
   set('eventsPeek', `${a.events.length} model-reported events in source-time order`);
   set('threadPeek', `${a.patient_threads.length} storylines, each with a stated continuity basis`);
-  set('chaptersPeek', `${a.chapters.length} model-reported chapters · ${hms(data.source.duration_seconds)}`);
+  set('chaptersPeek', `${a.chapters.length} model-reported chapters over ${hms(Math.round(data.source.duration_seconds))}`);
   set('summaryPeek', `Saved summary · ${(a.unresolved_questions || []).length} unresolved questions · ${(a.limitations || []).length} limits`);
   if (run.usage?.total_tokens) set('runPeek', `${run.model_returned || 'Model'} · ${counter(run.usage.total_tokens)} tokens reported · not invoice cost`);
 }
@@ -259,7 +259,7 @@ function renderReview() {
   if (!review?.findings?.length) return;
   el('reviewTitle').textContent = `Content review · ${review.findings.length} unresolved`;
   const first = String(review.findings[0].note || '');
-  el('reviewPeek').textContent = `e.g. ${first.length > 70 ? `${first.slice(0, 70).trim()}…` : first}`;
+  el('reviewPeek').textContent = `e.g. ${first.length > 72 ? `${first.slice(0, 72).replace(/\s+\S*$/, '')}…` : first}`;
   el('reviewScope').textContent = review.scope || '';
   el('reviewFindings').replaceChildren(...review.findings.map(finding => {
     const row = document.createElement('li');

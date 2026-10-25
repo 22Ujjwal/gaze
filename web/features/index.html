@@ -18,15 +18,15 @@
   <header class="site-header workspace-nav">
     <a class="brand" href="/" aria-label="Argon Hospital home"><img src="/assets/mark.svg" alt="" width="34" height="34"><span>Argon<span class="brand-light">Hospital</span></span></a>
     <nav aria-label="Main navigation"><a href="/" aria-current="location">Overview</a><a href="/documentary/">Documentary</a><a href="/tracer/">TRACER run</a><a href="/benchmark/">Benchmark</a><a href="/analyze/">Live demo</a></nav>
-    <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+    <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Code ↗</a>
   </header>
   <main id="main">
     <section class="catalog-intro"><h1>What works.<br><span>What is still missing.</span></h1><p>57 specifications across TRACER’s pipeline, tools, agent, viewer and evaluation, plus our Argon extensions. Each row links to code and its acceptance check.</p><div class="catalog-links"><a href="https://github.com/Ali-Maq/argon-hospital/blob/main/docs/TRACER_PARITY.md" target="_blank" rel="noopener noreferrer">Full specification ↗</a><a href="https://arxiv.org/html/2610.21266v1" target="_blank" rel="noopener noreferrer">TRACER paper ↗</a><a href="features.json" download>Download feature catalog ↓</a></div></section>
     <section class="status-guide" aria-label="How to read the status">
-      <article><span class="state state-implemented">Implemented</span><p>Live on this site, within the stated scope.</p></article>
-      <article><span class="state state-partial">Partial</span><p>A working subset. The row names what is missing.</p></article>
-      <article><span class="state state-local-only">Local-only</span><p>Runs locally. Acceptance still pending.</p></article>
-      <article><span class="state state-planned">Planned</span><p>Not demonstrated end to end yet.</p></article>
+      <article><span class="state state-implemented">Implemented <b class="count" data-count="implemented"></b></span><p>Live on this site, within the stated scope.</p></article>
+      <article><span class="state state-partial">Partial <b class="count" data-count="partial"></b></span><p>A working subset. The row names what is missing.</p></article>
+      <article><span class="state state-local-only">Local-only <b class="count" data-count="local-only"></b></span><p>Runs locally. Acceptance still pending.</p></article>
+      <article><span class="state state-planned">Planned <b class="count" data-count="planned"></b></span><p>Not demonstrated end to end yet.</p></article>
     </section>
     <section class="workspace" aria-label="Feature catalog">
       <form class="catalog-toolbar" id="feature-filters" role="search">
@@ -43,7 +43,7 @@
       <p class="empty-state" id="empty-state" hidden>No matching features. Try a different search or reset the filters.</p>
       <noscript><p class="empty-state">Enable JavaScript to search the table, or open the <a href="features.json">complete catalog</a>.</p></noscript>
     </section>
-    <section class="catalog-notes"><div><h2>Code available does not mean validated</h2><p>The paper’s clinical videos, charts, annotations and questions are not released, so a synthetic run cannot reproduce its results.</p></div><div><h2>Sources and review</h2><p>Reviewed 25 October 2026. Upstream pinned to <a href="https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d" target="_blank" rel="noopener noreferrer">revision e19c9a2</a>. Delivery tracked on the <a href="https://github.com/users/Ali-Maq/projects/2/" target="_blank" rel="noopener noreferrer">project board</a>.</p></div></section>
+    <section class="catalog-notes"><details class="fold"><summary><span class="t">Read before trusting a row</span><span class="peek">Code available does not mean validated; sources and review date</span></summary><div><h2>Code available does not mean validated</h2><p>The paper’s clinical videos, charts, annotations and questions are not released, so a synthetic run cannot reproduce its results.</p></div><div><h2>Sources and review</h2><p>Reviewed 25 October 2026. Upstream pinned to <a href="https://github.com/zanedurante/tracer-harness/tree/e19c9a2cb937e18c3822153c8ebf364d5471142d" target="_blank" rel="noopener noreferrer">revision e19c9a2</a>. Delivery tracked on the <a href="https://github.com/users/Ali-Maq/projects/2/" target="_blank" rel="noopener noreferrer">project board</a>.</p></div></details></section>
   </main>
   <footer><span class="footer-brand">Argon Hospital</span><span>Built on <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a></span><span>Research prototype · Clinical accuracy unmeasured</span></footer>
 </body>
