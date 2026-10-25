@@ -1,6 +1,6 @@
 # Hosted video jobs
 
-The gated Vercel demo accepts a permitted recording and runs **whole-video inspection → independent clips → actual frames → supported crops**. Videos use Gemini background Interactions; frame and crop images use the same Argon model through GenerateContent. Private Blob storage and the local parallel inspector's clip/frame prompts and validators are shared. This workflow does not run TRACER, create an EHR, or establish clinical accuracy.
+The gated demo accepts a permitted recording and runs **whole-video inspection → independent clips → actual frames → supported crops**. Videos use Gemini background Interactions; frame and crop images use the same Argon model through GenerateContent. The Vercel deployment uses private Blob storage. An explicit local mode runs the same UI and workflow with private files on the operator's computer. Both modes reuse the parallel inspector's clip/frame prompts and validators. This workflow does not run TRACER, create an EHR, or establish clinical accuracy.
 
 ```text
 Browser → team access code → HttpOnly owner session
@@ -73,21 +73,114 @@ The new API never returns opaque provider signatures, private resource URLs, int
 
 ## Operating the large-source worker
 
-`scripts/hosted_worker.py` reuses `create_app`, the existing authenticated routes and cross-process operation claims. It processes only the latest active job with an explicit browser queue marker and an exact match to the operator-supplied source SHA-256, size and suffix. It does not choose an arbitrary local path from a remote request. All state and derived media use the same private Blob store; only reads of that reserved original resolve to the verified local file. The original is copied and hashed incrementally into private temporary files and is never modified or deleted.
+`scripts/hosted_worker.py` reuses `create_app`, the existing authenticated routes and cross-process operation claims. It processes only the latest active job with an explicit browser queue marker and an exact match to the operator-supplied source SHA-256, size and suffix. It does not choose an arbitrary local path from a remote request. By default, state and derived media use the same private Blob store; reads of that reserved original resolve to the verified local file. `--store-dir` explicitly selects local storage instead. The original is copied and hashed incrementally into private temporary files and is never modified or deleted.
 
 The worker needs the same private environment configuration as the hosted project: `GEMINI_API_KEY`, `ARGON_SESSION_SECRET`, `ARGON_DEMO_ACCESS_CODE`, and `BLOB_READ_WRITE_TOKEN` (or `VERCEL_BLOB_READ_WRITE_TOKEN`). Load these through the existing private configuration; do not put values in a command, ticket or repository.
 
 ```sh
 python -m scripts.hosted_worker \
-  --source /absolute/path/to/original.mp4 \
-  --sha256 <verified-source-sha256> \
-  --size-bytes <exact-byte-count> \
+  --source "$RECORDING_SOURCE" \
+  --sha256 "$RECORDING_SHA256" \
+  --size-bytes "$RECORDING_BYTES" \
   --out data/local/full-surgery-worker-new-attempt
 ```
+
+Set the three `RECORDING_` variables from the verified source manifest before running this example. They contain the file path, SHA-256 and exact byte count, not credentials.
 
 An optional `--job` pins the worker to one known job ID. Without it, it waits up to 15 minutes for the matching browser-queued active job. Use a new output directory for every worker attempt; the progress snapshots are immutable. It never automatically retries an uncertain upload or generation. A known saved upload is polled rather than uploaded again. `worker-started.json` records verified source metadata, and `worker-cancel-requested.json` stops new work before the next API step.
 
 The original Files upload uses a 1,200-second HTTP timeout and one attempt, because it does not run inside a Vercel request. Background video operations and synchronous image calls retain their explicit 60-second HTTP deadlines; the background video computation itself can continue longer.
+
+## Local fallback when Blob is unavailable
+
+On October 25, 2026, the configured Vercel Blob store was suspended and authenticated reads returned HTTP 403. The full-surgery cloud upload did not complete or start its Gemini analysis. That production attempt remains separate from the new local run; a local result does not establish that the production storage problem is fixed.
+
+The fallback serves the existing website at **http://127.0.0.1:8100/analyze/**. The UI, job state and derived clips/frames/crops stay on the operator's computer. **The worker still sends the complete original recording to Google Gemini**, followed by selected clips and source images. This is local orchestration and storage, with remote model inference. Vercel Blob is not used in this mode.
+
+```text
+Loopback browser → select recording and verify SHA-256
+                 → reserve the prepared source → durable local queue marker
+Local worker     → exact verified original → Gemini Files → whole-video analysis
+                 → selected clips → frames → crops
+                 → immutable local state and evidence files
+Loopback browser ← progress and playable evidence as each stage is saved
+```
+
+Build the website once with `node web/build.mjs`. Load `GEMINI_API_KEY`, `ARGON_SESSION_SECRET` and `ARGON_DEMO_ACCESS_CODE` privately in both terminal environments. Blob credentials are not needed for this fallback. Use a new private store directory for each separate experiment, and the **same directory and original-source variables in both commands**.
+
+Terminal 1 serves the UI and queues work; it never runs the model:
+
+```sh
+python -m scripts.serve_hosted_local \
+  --source "$RECORDING_SOURCE" \
+  --sha256 "$RECORDING_SHA256" \
+  --size-bytes "$RECORDING_BYTES" \
+  --store-dir data/local/full-surgery-local-new-run
+```
+
+Terminal 2 executes the queued run and saves progress snapshots:
+
+```sh
+python -m scripts.hosted_worker \
+  --source "$RECORDING_SOURCE" \
+  --sha256 "$RECORDING_SHA256" \
+  --size-bytes "$RECORDING_BYTES" \
+  --store-dir data/local/full-surgery-local-new-run \
+  --origin http://127.0.0.1:8100 \
+  --out data/local/full-surgery-local-new-run-snapshots
+```
+
+Open the local demo, unlock it with the configured access code, and select the matching original. The browser checks its hash and size; `source_transport: "verified_local"` skips a redundant upload because the worker already has those exact verified bytes. Clicking Analyze creates the explicit queue marker. The worker then uses the same workflow as the hosted path, and the gallery updates as artifacts appear. Keep the worker running; closing the browser does not stop it. The local server binds only to loopback, and this run is not available through the public Vercel URL.
+
+For a second recording in parallel, leave the first server and worker running. Set the `SECOND_RECORDING_` variables from that recording's verified manifest, use a separate store and snapshot directory, and match the second worker's origin to the server's port:
+
+```sh
+# Second browser server, in its own terminal.
+python -m scripts.serve_hosted_local \
+  --source "$SECOND_RECORDING_SOURCE" \
+  --sha256 "$SECOND_RECORDING_SHA256" \
+  --size-bytes "$SECOND_RECORDING_BYTES" \
+  --store-dir data/local/second-recording-new-run \
+  --port 8101
+
+# Second worker, in another terminal.
+python -m scripts.hosted_worker \
+  --source "$SECOND_RECORDING_SOURCE" \
+  --sha256 "$SECOND_RECORDING_SHA256" \
+  --size-bytes "$SECOND_RECORDING_BYTES" \
+  --store-dir data/local/second-recording-new-run \
+  --origin http://127.0.0.1:8101 \
+  --out data/local/second-recording-new-run-snapshots
+```
+
+Open **http://127.0.0.1:8101/analyze/** for that recording. Keep the same privately loaded access code and session secret in both servers and workers: browser cookies share the host across ports. Job controls remain bound to the exact origin and each experiment's separate store. Port 8100 remains the default; choosing another port never changes the loopback-only bind. Each worker has its own concurrency limit, so two workers can together make up to four model requests at once, subject to the provider's account limits.
+
+`LocalFileStore` publishes JSON and media atomically without overwriting prior files. Store directories use mode `0700`, files use `0600`, and traversal and symlinks are rejected. Cancellation and cleanup use the same durable markers and operation locks. Delete removes derived evidence through the store interface; the operator's original recording remains untouched. Earlier cloud runs are not imported, rewritten or silently resumed by these commands.
+
+### Recover a completed response that failed index parsing
+
+If Gemini completed the whole-video request but its index failed local parsing,
+do not repeat the paid request automatically. `scripts.recover_hosted_index`
+validates the saved response with the current parser and forks a new local job.
+It requires the original run to be incomplete and released, the same verified
+source, and confirmed cleanup of the original provider resources. It cannot
+recover missing responses or unresolved provider outcomes.
+
+```sh
+python -m scripts.recover_hosted_index \
+  --store-dir "$RECORDING_STORE" --source "$RECORDING_SOURCE" \
+  --sha256 "$RECORDING_SHA256" --size-bytes "$RECORDING_BYTES" \
+  --from-job "$ORIGINAL_JOB_ID" --request-id "$NEW_RECOVERY_REQUEST_ID" \
+  --origin http://127.0.0.1:8100
+```
+
+The default is validation only. Review the disclosed format repairs, then add
+`--apply` to reserve and queue a new job. Start the normal worker with that new
+job ID and a new snapshot directory. No original result is overwritten. The
+new job retains the raw response and hashes of every original file; it inherits
+no active provider resources. Its token total counts new clip, frame and crop
+requests, while the original first-pass usage is reported separately as reused.
+Technical ID normalization does not change observations, timestamps or labels.
 
 ## Deployment and verification
 

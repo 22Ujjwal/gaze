@@ -3,6 +3,9 @@ export function inspectionFromHosted(data) {
   if (data?.workflow !== "parallel_inspection" || !Array.isArray(data.tasks))
     return null;
   const tasks = data.tasks;
+  const indexedEvents = tasks.find(
+    (task) => task.kind === "whole_video" && task.status === "completed",
+  )?.result?.events || [];
   const artifacts = Array.isArray(data.artifacts) ? data.artifacts : [];
   const terminal = [
     "completed",
@@ -24,6 +27,10 @@ export function inspectionFromHosted(data) {
   const clips = tasks
     .filter((task) => task.kind === "clip")
     .map((task) => {
+      const selection = data.selection?.clips?.find((clip) => clip.id === task.id);
+      const sourceEvent = indexedEvents.find(
+        (event) => selection?.event_id != null && event.id === selection.event_id,
+      );
       const children = tasks.filter(
         (child) => child.clip_id === task.id && child.id !== task.id,
       );
@@ -108,6 +115,7 @@ export function inspectionFromHosted(data) {
       );
       return {
         id: task.id,
+        source_event: sourceEvent ?? null,
         status,
         source_interval: {
           start_seconds: task.source_start_seconds,

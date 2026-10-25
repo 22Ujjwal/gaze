@@ -1,9 +1,10 @@
 """Run an explicitly queued large recording through the hosted workflow locally.
 
 The website remains the control and viewing surface. This operator process uses
-exactly the same API routes, claims, prompts, validators and private Blob records;
-only the original media file is read from a verified local path. No browser or
-Blob credential is printed, and no job is started without its queue marker.
+exactly the same API routes, claims, prompts and validators. State and derived
+media use private Blob by default, or an explicit local store. The original is
+read from a verified local path. Credentials are never printed, and no job is
+started without its queue marker.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ from urllib.parse import urlsplit
 from api.handler import COOKIE, JOB_ID, create_app, signed
 from scripts.analyze_full_video import create_client as create_upload_client
 from scripts.hosted_storage import BlobStore
+from scripts.hosted_local_storage import LocalFileStore
 from scripts.hosted_workflow import MAX_WORKER_SOURCE_BYTES
 from scripts.prepare_video import sha256_file
 
@@ -86,7 +88,7 @@ class VerifiedSource:
 
 
 class LocalSourceStore(BlobStore):
-    """Use private Blob for all state/derived media and one exact local original."""
+    """Use the configured backing store plus one exact verified local original."""
 
     def __init__(self, source, job, meta, *, backing=None):
         source.validate_job(job, meta)
@@ -144,7 +146,7 @@ def worker_request(app, job, meta, method, suffix=''):
     token = signed({'scope': 'job', 'job_id': job, 'owner': owner, 'exp': expires}, secret)
     with app.test_client() as client:
         client.set_cookie(COOKIE, session, domain=urlsplit(origin).hostname,
-                          secure=True, httponly=True)
+                          secure=app.config.get('COOKIE_SECURE', True), httponly=True)
         response = client.open(f'/api/hosted/jobs/{job}{suffix}', method=method,
             base_url=origin, headers={'Origin': origin, 'X-Argon-Job-Token': token})
         payload = response.get_json(silent=True)
@@ -172,6 +174,9 @@ def run_job(source, store, job, meta, out, *, poll_seconds=3, app_factory=create
     kwargs = dict(app_kwargs or {})
     kwargs.setdefault('client_factory', create_worker_client)
     config = {**kwargs.pop('config', {}), 'EXECUTE_WORKER_JOBS': True}
+    if config.get('COOKIE_SECURE') is False:
+        config.setdefault('LOCAL_SOURCE', {'filename': source.path.name,
+            'sha256': source.sha256, 'size_bytes': source.size_bytes})
     app = app_factory(store=local, config=config, **kwargs)
     if not app.config['SECRET'] or not app.config['ACCESS']:
         raise ValueError('Worker needs the configured demo session secret and access code.')
@@ -217,19 +222,29 @@ def main(argv=None):
     parser.add_argument('--out', type=Path, required=True, help='New private directory for immutable progress snapshots.')
     parser.add_argument('--poll-seconds', type=float, default=3)
     parser.add_argument('--wait-seconds', type=float, default=900)
+    parser.add_argument('--store-dir', type=Path, help='Explicit local state/media store instead of private Blob.')
+    parser.add_argument('--origin', help='Local demo origin, for example http://127.0.0.1:8100.')
     args = parser.parse_args(argv)
     if args.job and not JOB_ID.fullmatch(args.job):
         parser.error('--job must be a hosted job ID.')
     if not 1 <= args.poll_seconds <= 60 or not 0 <= args.wait_seconds <= 86400:
         parser.error('Use poll seconds 1–60 and wait seconds 0–86400.')
+    if args.origin:
+        origin = urlsplit(args.origin)
+        if (not args.store_dir or origin.scheme != 'http' or origin.hostname not in {'localhost', '127.0.0.1'}
+                or origin.username or origin.password or origin.path or origin.query or origin.fragment):
+            parser.error('--origin requires --store-dir and a plain loopback HTTP origin.')
     source = VerifiedSource(args.source, args.sha256, args.size_bytes)
-    store, deadline = BlobStore(), time.monotonic()+args.wait_seconds
+    store = LocalFileStore(args.store_dir) if args.store_dir else BlobStore()
+    deadline = time.monotonic()+args.wait_seconds
     print(json.dumps({'status': 'waiting_for_browser_job', 'size_bytes': source.size_bytes,
                       'source_sha256': source.sha256}), flush=True)
     while True:
         job = queued_job(store, source, args.job)
         if job:
-            run_job(source, store, *job, args.out, poll_seconds=args.poll_seconds)
+            settings = {'ORIGIN': args.origin, 'COOKIE_SECURE': False} if args.origin else {}
+            run_job(source, store, *job, args.out, poll_seconds=args.poll_seconds,
+                    app_kwargs={'config': settings})
             return 0
         if time.monotonic() >= deadline:
             raise TimeoutError('No matching queued browser job. No model request was made.')

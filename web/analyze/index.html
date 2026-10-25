@@ -72,7 +72,7 @@
           ></textarea>
           <div class="submit-row">
             <label class="check"
-              ><input type="checkbox" id="rights" required /><span
+              ><input type="checkbox" id="rights" required /><span id="rights-label"
                 >I can process this footage with Gemini and Vercel. No private
                 patient data.</span
               ></label
@@ -82,7 +82,7 @@
           </div>
           <details class="transfer-details">
             <summary>Upload & storage details</summary>
-            <p class="note">
+            <p class="note" id="transfer-note">
               Uploads use private Vercel storage and Google Gemini. No GCS
               bucket or explicit context cache is used. Files larger than 100 MB
               need a running local media worker; they are not processed inside

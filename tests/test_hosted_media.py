@@ -85,3 +85,20 @@ def test_missing_audio_rejected(source, tmp_path, monkeypatch):
     monkeypatch.setattr(media, 'inspect_media', lambda *_: {'duration_seconds':1.,'has_audio':False})
     with pytest.raises(ValueError,match='audio'):
         media.clip(source,tmp_path/'clip.mp4',1.,2.)
+
+
+def test_surround_audio_layout_survives_clip_filters(tmp_path):
+    source = tmp_path/'surround.mp4'
+    tones = '|'.join(f'0.1*sin(2*PI*{frequency}*t)' for frequency in (200, 300, 400, 60, 500, 600))
+    ffmpeg('-f', 'lavfi', '-i', 'testsrc=size=96x64:rate=10:duration=4',
+           '-f', 'lavfi', '-i', f'aevalsrc={tones}:s=48000:d=4:c=5.1',
+           '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
+           '-channel_layout:a', '5.1', '-shortest', source)
+    assert media.validate_source(source)['audio_layout'] == '5.1'
+    target = tmp_path/'clip.mp4'
+    result = media.clip(source, target, 1., 3.)
+    assert result['audio_layout'] == '5.1'
+    assert media.validate_source(target)['audio_layout'] == '5.1'
+    assert result['encoded_duration_seconds'] == pytest.approx(2., abs=.05)
+    assert result['first_decoded_source_seconds'] == 1.
+    assert result['last_decoded_source_seconds'] == 2.9

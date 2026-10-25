@@ -77,7 +77,7 @@
       ['method', 'Usage and provenance', () => [id('s-method')]],
     ],
     '/analyze/': [
-      ['access', 'Access', () => [...aux($('.page-heading'), id('notice')), id('unlock')]],
+      ['access', 'Access', () => [...aux($('.page-heading')), id('unlock')]],
       ['video', 'Your video', () => kids('workspace', ['#run-panel'])],
       ['run', 'Processing', () => only('workspace', '#run-panel')],
       ['clips', 'Clips & evidence', () => [id('parallel-panel')]],
@@ -98,7 +98,8 @@
   const jumps = {
     '/library/': [['#episodeShelf a, #episodeShelf button', 'watch'], ['#eventList button, #eventList a', 'watch']],
     '/documentary/': [['#manualEventsTableBody tr', 'watch'], ['#s-chapters button', 'watch'], ['#s-summary button', 'watch']],
-    '/cases/': [['.manual-event-block, #manualEventsTableBody tr', 'watch']],
+    '/cases/': [['.manual-event-block, #manualEventsTableBody tr, [data-source-seek]', 'watch']],
+    '/analyze/': [['[data-source-seek]', 'video']],
   };
   // Panels that reveal themselves step by step open as soon as they appear.
   const follow = { '/analyze/': true };
@@ -236,7 +237,11 @@
       try { history.replaceState(null, '', `#${key}`); } catch { /* ignore */ }
     }
     if (next === active) return true;
-    if (active) pauseMedia(members(active));
+    if (active) {
+      // Shared containers stay on screen, so only pause what actually leaves.
+      const remaining = new Set(members(next));
+      pauseMedia(members(active).filter(el => !remaining.has(el)));
+    }
     active = next;
     if (scroll && scrollY > 0) scrollTo(instant);
     const entered = apply(true);
@@ -249,7 +254,15 @@
     document.getElementById('rail-status').textContent = next.label;
     return true;
   }
-  const panelOf = el => defs.find(def => members(def).some(m => m.contains(el)));
+  // Shared workspace containers belong to several panels. Prefer the closest
+  // explicit member so #inspection resolves to its own panel, not Watch.
+  const panelOf = el => {
+    for (let current = el; current; current = current.parentElement) {
+      const def = defs.find(candidate => members(candidate).includes(current));
+      if (def) return def;
+    }
+    return null;
+  };
   const fromHash = () => {
     const name = decode(location.hash.slice(1));
     if (!name) return false;
@@ -271,11 +284,18 @@
       if (active && next !== active) pauseMedia(members(active));
       active = next;
     }
+    const hadAvailable = wasAvailable.size > 0;
+    const newlyAvailable = [];
     for (const def of defs) {
       const ok = available(def);
-      // A step that appears after the page loaded (e.g. the upload flow) takes over the view.
-      if (ok && !wasAvailable.has(def.key) && follow[here] && wasAvailable.size) { wasAvailable.add(def.key); show(def.key); continue; }
+      if (ok && !wasAvailable.has(def.key)) newlyAvailable.push(def);
       if (ok) wasAvailable.add(def.key); else wasAvailable.delete(def.key);
+    }
+    if (hadAvailable && follow[here] && newlyAvailable.length) {
+      // A step that appears after the page loaded (e.g. the upload flow) takes over the view.
+      // A saved summary may arrive alongside the clips; keep the evidence gallery in front.
+      const next = defs.find(def => def.key === 'clips' && available(def)) || newlyAvailable.at(-1);
+      show(next.key);
     }
     apply();
   };
