@@ -27,3 +27,23 @@ EHR medication data or RASS data. They were not provided for this fictional sour
 This does not remove those features from upstream TRACER or claim a clinical
 evaluation. Report Markdown uses the project's pinned Marked/DOMPurify renderer;
 see `live/assets/vendor/README.md` for its separate licenses.
+
+## Documentary event index
+
+`build-documentary-viewer.py` extracts the pinned template's event filters,
+event lanes, chronological list and zoom/pan functions into
+`documentary-adapter.mjs`, generating `web/documentary/events.mjs`. Its separate
+`provenance.json` records each excerpt and hash. Within an extracted function,
+the one change replaces the source-label `innerHTML` assignment with `textContent`:
+model-provided labels must remain inert text.
+
+The adapter supplies sparse model-reported intervals, anonymous case threads,
+source seconds including hours, event-type/search filters, keyboard selection
+and official YouTube playback. It does not turn these observations into manual
+annotations or a TRACER activity matrix. The original viewer template and saved
+SNL matrix are unchanged. Regenerate and check the extracted module with:
+
+```bash
+python vendor/tracer-viewer/build-documentary-viewer.py
+node --test tests/test_documentary_viewer.mjs
+```

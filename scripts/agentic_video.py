@@ -15,7 +15,7 @@ import os
 import re
 import time
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 from google import genai
 from google.genai import types
@@ -48,11 +48,36 @@ def create_client():
     return client
 
 
-def interaction_request(*, video_uri, mime_type, prompt, max_output_tokens=8192, thinking="medium"):
+def canonical_youtube_url(value):
+    """Accept one whole public-video reference, never silently drop offsets."""
+    if not isinstance(value, str):
+        raise ValueError("YouTube URL must be a string.")
+    uri = urlsplit(value)
+    if uri.scheme != "https" or uri.username or uri.password or uri.port or uri.fragment:
+        raise ValueError("Use an HTTPS YouTube video URL without credentials, ports or fragments.")
+    if uri.hostname in {"www.youtube.com", "youtube.com"} and uri.path == "/watch":
+        query = parse_qsl(uri.query, keep_blank_values=True)
+        if len(query) != 1 or query[0][0] != "v":
+            raise ValueError("YouTube watch URLs must contain only the video ID, without offsets or playlists.")
+        video_id = query[0][1]
+    elif uri.hostname == "youtu.be" and not uri.query:
+        video_id = uri.path.removeprefix("/")
+    else:
+        raise ValueError("Use a youtube.com/watch?v=ID or youtu.be/ID video URL.")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        raise ValueError("Invalid YouTube video ID.")
+    return f"https://www.youtube.com/watch?v={video_id}", video_id
+
+
+def interaction_request(*, video_uri, mime_type=None, prompt, max_output_tokens=8192,
+                        thinking="medium", response_schema=None):
     uri = urlsplit(video_uri)
     if uri.scheme != "https" or not uri.hostname or uri.username or uri.password:
         raise ValueError("Video URI must be HTTPS without embedded credentials.")
-    if mime_type not in MIME_TYPES.values():
+    is_youtube = uri.hostname in {"youtube.com", "www.youtube.com", "youtu.be"}
+    if is_youtube:
+        video_uri, _ = canonical_youtube_url(video_uri)
+    elif mime_type not in MIME_TYPES.values():
         raise ValueError("Unsupported video MIME type.")
     if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 20_000:
         raise ValueError("A nonempty prompt of at most 20,000 characters is required.")
@@ -60,11 +85,20 @@ def interaction_request(*, video_uri, mime_type, prompt, max_output_tokens=8192,
         raise ValueError("max_output_tokens must be 1–32768.")
     if thinking not in {"low", "medium", "high"}:
         raise ValueError("Unsupported thinking level.")
-    return {"model": MODEL, "background": True, "store": True,
-            "input": [{"type": "video", "uri": video_uri, "mime_type": mime_type,
-                       "processing": "agentic", "resolution": "medium"},
+    video_part = {"type": "video", "uri": video_uri, "processing": "agentic", "resolution": "medium"}
+    if not is_youtube:
+        video_part["mime_type"] = mime_type
+    request = {"model": MODEL, "background": True, "store": True,
+            "input": [video_part,
                       {"type": "text", "text": prompt}],
             "generation_config": {"max_output_tokens": max_output_tokens, "thinking_level": thinking}}
+    if response_schema is not None:
+        if not isinstance(response_schema, dict):
+            raise ValueError("response_schema must be a JSON Schema object.")
+        # Reject Python-only/nonfinite values before creating remote resources.
+        json.dumps(response_schema, allow_nan=False)
+        request["response_format"] = {"type": "text", "mime_type": "application/json", "schema": response_schema}
+    return request
 
 
 def create_video_interaction(client, **kwargs):
@@ -96,6 +130,12 @@ def safe_payload(value):
         if isinstance(item, str):
             def redact(match):
                 url = urlsplit(match.group())
+                if url.hostname in {"youtube.com", "www.youtube.com", "youtu.be"}:
+                    try:
+                        # Canonical public video IDs are provenance, not secrets.
+                        return canonical_youtube_url(match.group())[0]
+                    except ValueError:
+                        pass
                 return urlunsplit((url.scheme, url.netloc, url.path,
                                    "REDACTED" if url.query else "", ""))
             return _URL.sub(redact, item)
@@ -124,10 +164,15 @@ def _save(path, value):
     temporary.replace(path)
 
 
-def analyze_agentic_video(video: Path, out: Path, *, media_kind: str, question=None,
+def analyze_agentic_video(video: Path | None = None, out: Path | None = None, *, media_kind: str, question=None,
                           max_output_tokens=8192, thinking="medium", poll_seconds=2,
-                          timeout_seconds=600, client_factory=create_client):
-    video, out = Path(video).expanduser().resolve(), Path(out).expanduser().resolve()
+                          timeout_seconds=600, youtube_url=None, source_duration_seconds=None,
+                          prompt_override=None, response_schema=None, client_factory=create_client):
+    if (video is None) == (youtube_url is None):
+        raise ValueError("Provide exactly one local video or YouTube URL.")
+    if out is None:
+        raise ValueError("A new output directory is required.")
+    out = Path(out).expanduser().resolve()
     if out.exists():
         raise ValueError("Output already exists; choose a new directory.")
     if media_kind not in {"general", "fictional", "synthetic"}:
@@ -136,22 +181,39 @@ def analyze_agentic_video(video: Path, out: Path, *, media_kind: str, question=N
         if not isinstance(question, str) or not question.strip() or len(question) > 2000:
             raise ValueError("Question must contain 1–2000 characters.")
         question = question.strip()
-    if not video.is_file() or video.suffix.lower() not in MIME_TYPES:
-        raise ValueError("An existing supported video file is required.")
-    if not 0 < video.stat().st_size <= MAX_FILE_BYTES:
-        raise ValueError("Video is empty or exceeds the conservative 2 GB limit.")
+    if prompt_override is not None and question is not None:
+        raise ValueError("Use either question or an exact prompt_override, not both.")
     if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be positive and finite.")
     if not math.isfinite(poll_seconds) or not 0 <= poll_seconds <= 60:
         raise ValueError("poll_seconds must be between zero and 60.")
-    source = {"basename": video.name, "sha256": sha256_file(video),
-              "size_bytes": video.stat().st_size, **inspect_media(get_ffmpeg_exe(), video),
-              "transcoded": False, "trimmed": False}
-    prompt = build_prompt(media_kind, source["duration_seconds"], question)
-    mime = MIME_TYPES[video.suffix.lower()]
+    if youtube_url is not None:
+        youtube_url, video_id = canonical_youtube_url(youtube_url)
+        if (type(source_duration_seconds) not in {int, float} or not math.isfinite(source_duration_seconds)
+                or source_duration_seconds <= 0):
+            raise ValueError("YouTube input requires a positive finite source_duration_seconds from supplied metadata.")
+        source = {"kind": "youtube", "url": youtube_url, "youtube_id": video_id,
+                  "duration_seconds": source_duration_seconds, "duration_source": "caller_supplied_not_verified",
+                  "basename": None, "sha256": None, "size_bytes": None, "has_audio": None,
+                  "transcoded": False, "trimmed": False}
+        mime, transport = None, "youtube_url"
+    else:
+        if source_duration_seconds is not None:
+            raise ValueError("Local video duration is measured; do not supply source_duration_seconds.")
+        video = Path(video).expanduser().resolve()
+        if not video.is_file() or video.suffix.lower() not in MIME_TYPES:
+            raise ValueError("An existing supported video file is required.")
+        if not 0 < video.stat().st_size <= MAX_FILE_BYTES:
+            raise ValueError("Video is empty or exceeds the conservative 2 GB limit.")
+        source = {"kind": "local_file", "basename": video.name, "sha256": sha256_file(video),
+                  "size_bytes": video.stat().st_size, **inspect_media(get_ffmpeg_exe(), video),
+                  "duration_source": "local_media_probe", "transcoded": False, "trimmed": False}
+        mime, transport = MIME_TYPES[video.suffix.lower()], "files_api"
+    prompt = prompt_override if prompt_override is not None else build_prompt(media_kind, source["duration_seconds"], question)
     # Validate configuration before any upload or remote resource is created.
-    request = interaction_request(video_uri="https://example.invalid/validated-later", mime_type=mime,
-                                  prompt=prompt, max_output_tokens=max_output_tokens, thinking=thinking)
+    request = interaction_request(video_uri=youtube_url or "https://example.invalid/validated-later", mime_type=mime,
+                                  prompt=prompt, max_output_tokens=max_output_tokens, thinking=thinking,
+                                  response_schema=response_schema)
     client = client_factory()
     try:
         out.mkdir(parents=True, exist_ok=False)
@@ -159,18 +221,20 @@ def analyze_agentic_video(video: Path, out: Path, *, media_kind: str, question=N
         client.close()
         raise
     ledger = ModelLedger(out / "file-calls.jsonl", source_mapper=lambda _: source)
-    ledger.instrument_files(client, role="agentic_video")
+    if transport == "files_api":
+        ledger.instrument_files(client, role="agentic_video")
     result = {"schema_version": 1, "status": "started", "source": source,
               "media_kind": media_kind, "question": question, "clinical_data_supplied": False,
               "model_requested": MODEL, "interaction_id": None, "provider_status": None,
               "settings": {"api": "interactions", "api_version": "v1beta", "background": True,
                            "store": True, "processing": "agentic", "resolution": "medium",
                            "thinking_level": thinking, "max_output_tokens": max_output_tokens,
+                           "transport": transport, "structured_output": response_schema is not None,
                            "poll_seconds": poll_seconds, "timeout_seconds": timeout_seconds,
                            "automatic_create_retry": False},
               "started_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
               "cost_usd": None, "usage": None, "navigation_calls": 0, "navigation_results": 0,
-              "file_cleanup": {"attempted": False, "api_accepted": None},
+              "file_cleanup": {"applicable": transport == "files_api", "attempted": False, "api_accepted": None},
               "interaction_cleanup": {"attempted": False, "api_accepted": None},
               "cleanup_verified": False, "create_outcome_unknown": False,
               "interaction_recording_errors": []}
@@ -219,20 +283,21 @@ def analyze_agentic_video(video: Path, out: Path, *, media_kind: str, question=N
         return normalized
 
     try:
-        uploaded = client.files.upload(file=video, config=types.UploadFileConfig(
-            mime_type=mime, display_name="argon-agentic-video"))
-        file_name = uploaded.name
-        if not file_name:
-            raise RuntimeError("Upload returned no file name.")
-        uploaded = _wait_for_file(client, uploaded, timeout=timeout_seconds)
-        if not uploaded.uri:
-            raise RuntimeError("Active upload returned no URI.")
-        request["input"][0]["uri"] = uploaded.uri
+        if transport == "files_api":
+            uploaded = client.files.upload(file=video, config=types.UploadFileConfig(
+                mime_type=mime, display_name="argon-agentic-video"))
+            file_name = uploaded.name
+            if not file_name:
+                raise RuntimeError("Upload returned no file name.")
+            uploaded = _wait_for_file(client, uploaded, timeout=timeout_seconds)
+            if not uploaded.uri:
+                raise RuntimeError("Active upload returned no URI.")
+            request["input"][0]["uri"] = uploaded.uri
         _save(out / "request.json", request)
         create_started = True
         interaction = call("interactions.create", lambda: create_video_interaction(
-            client, video_uri=uploaded.uri, mime_type=mime, prompt=prompt,
-            max_output_tokens=max_output_tokens, thinking=thinking), request)
+            client, video_uri=request["input"][0]["uri"], mime_type=mime, prompt=prompt,
+            max_output_tokens=max_output_tokens, thinking=thinking, response_schema=response_schema), request)
         current = snapshot(interaction)
         if not interaction_id:
             raise RuntimeError("Create returned no interaction ID; do not resubmit automatically.")
@@ -294,7 +359,10 @@ def analyze_agentic_video(video: Path, out: Path, *, media_kind: str, question=N
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--video", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--video", type=Path)
+    source.add_argument("--youtube-url")
+    parser.add_argument("--duration-seconds", dest="source_duration_seconds", type=float)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--media-kind", choices=("general", "fictional", "synthetic"), required=True)
     parser.add_argument("--question")

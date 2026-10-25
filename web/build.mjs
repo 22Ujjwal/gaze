@@ -10,7 +10,9 @@ export const files = ['index.html', 'styles.css', 'app.js', 'demo.json', 'assets
   'analyze/index.html', 'analyze/styles.css', 'features/index.html', 'features/app.js',
   'features/features.json', 'sources/index.html',
   'tracer/index.html', 'tracer/styles.css', 'tracer/app.js', 'tracer/source-time.mjs',
-  'tracer/timeline.mjs', 'tracer/demo.json', 'tracer/provenance.json', 'tracer/LICENSE.txt'];
+  'tracer/timeline.mjs', 'tracer/demo.json', 'tracer/provenance.json', 'tracer/LICENSE.txt',
+  'documentary/index.html', 'documentary/styles.css', 'documentary/app.js',
+  'documentary/model.mjs', 'documentary/events.mjs', 'documentary/provenance.json', 'documentary/analysis.json'];
 await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, 'assets'), { recursive: true });
 for (const file of files) {

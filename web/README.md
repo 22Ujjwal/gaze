@@ -1,14 +1,18 @@
 # Argon Hospital web workspace
 
-The public site has two distinct paths:
+The public site provides:
 
+- `/` introduces the workspace and saved examples.
+- `/documentary/` explores a saved long-form analysis with source-linked events,
+  case filters, uncertainty and run metadata. It is a model-reported evidence
+  index, not a patient chart or TRACER action matrix.
 - `/tracer/` replays the saved fictional recording using the actual pinned TRACER
   timeline renderer, captions and report lookup. No new model call occurs.
 - `/analyze/` starts a new whole-video background analysis through the protected
   hosted API. This does not create a new TRACER index.
+- `/features/` and `/sources/` document capabilities and upstream references.
 
-`/features/` and `/sources/` document capabilities and upstream references. See
-[WEB_WORKSPACE.md](../docs/WEB_WORKSPACE.md) for the source flow, exact reuse,
+See [WEB_WORKSPACE.md](../docs/WEB_WORKSPACE.md) for the source flow, exact reuse,
 public export boundary and ownership notes.
 
 ## Build and preview
@@ -21,8 +25,8 @@ node web/build.mjs
 python3 -m http.server 8097 --bind 127.0.0.1 --directory web/dist
 ```
 
-Open `http://127.0.0.1:8097/tracer/`. The local static server serves the saved
-recording and page assets; it cannot run the hosted upload API.
+Open `http://127.0.0.1:8097/`. The local static server serves the saved pages;
+it cannot run the hosted upload API.
 
 The build copies an explicit allowlist into a fresh `web/dist`, supplies the
 shared sanitized Markdown renderer, and uses esbuild to bundle the upload client
@@ -53,16 +57,19 @@ institutional patient-data authentication.
 `demo.json` holds the curated usage summary and earlier whole-video comparison
 metadata. `tracer/demo.json` holds the approved recording's 15 action labels,
 four exact source intervals, caption paraphrases and a labeled report excerpt.
-The official YouTube embed supplies playback. No original video file, private
-patient chart, full private trace or credential is part of these exports.
+`documentary/analysis.json` contains the reviewed public export of the documentary
+run: proposed events and case links, review notes and measured API usage.
+The official YouTube embeds supply playback. These exports contain no downloaded
+video, private patient chart, raw private trace or credential.
 
-The final interval ends at 218.87 seconds; it is not padded to four minutes.
+For the SNL/TRACER example, the final interval ends at 218.87 seconds; it is not padded to four minutes.
 Source-relative time is used on screen. Synthetic UTC values inside the TRACER
 fixture are indexing keys, not clinical dates. Activity labels are model output,
 not reference annotations. No clinical accuracy or matched cost advantage is
 claimed.
 
-Regeneration and provenance are documented in [tracer/README.md](tracer/README.md).
+Regeneration and provenance are documented in [tracer/README.md](tracer/README.md)
+and [documentary/README.md](documentary/README.md).
 The generated files are checked in so deployment does not need private local data.
 Ujjwal (`22Ujjwal`) retains frontend ownership, including tickets #3, #4 and #8;
 the overlapping implementation requested by Ali requires review, not reassignment.

@@ -470,11 +470,11 @@
       "sources": [
         {
           "label": "local ledger",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/model_ledger.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/scripts/model_ledger.py"
         },
         {
           "label": "local viewer adapter",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/serve_video.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/scripts/serve_video.py"
         }
       ]
     },
@@ -488,11 +488,11 @@
       "sources": [
         {
           "label": "public player adapter",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/app.js"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/web/tracer/app.js"
         },
         {
           "label": "source-time mapping",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/source-time.mjs"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/web/tracer/source-time.mjs"
         },
         {
           "label": "viewer template",
@@ -510,11 +510,11 @@
       "sources": [
         {
           "label": "public timeline adapter",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/timeline.mjs"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/web/tracer/timeline.mjs"
         },
         {
           "label": "public recording fixture",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/demo.json"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/web/tracer/demo.json"
         },
         {
           "label": "viewer template",
@@ -536,11 +536,11 @@
       "sources": [
         {
           "label": "public report rendering",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/app.js"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/web/tracer/app.js"
         },
         {
           "label": "public report excerpt",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/tracer/demo.json"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/web/tracer/demo.json"
         },
         {
           "label": "viewer",
@@ -860,11 +860,11 @@
       "sources": [
         {
           "label": "`analyze_full_video.py`",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/analyze_full_video.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/scripts/analyze_full_video.py"
         },
         {
           "label": "measured run/settings",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/docs/ARGON_VIDEO.md"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/docs/ARGON_VIDEO.md"
         }
       ]
     },
@@ -878,15 +878,15 @@
       "sources": [
         {
           "label": "hosted form",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/web/analyze/app.js"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/web/analyze/app.js"
         },
         {
           "label": "input validation and saved prompt",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/api/handler.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/api/handler.py"
         },
         {
           "label": "prompt construction",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/analyze_full_video.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/scripts/analyze_full_video.py"
         }
       ]
     },
@@ -900,11 +900,11 @@
       "sources": [
         {
           "label": "`serve_live.py`",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/serve_live.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/scripts/serve_live.py"
         },
         {
           "label": "verified workflow",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/docs/LIVE_DEMO.md"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/docs/LIVE_DEMO.md"
         }
       ]
     },
@@ -932,15 +932,15 @@
       "sources": [
         {
           "label": "hosted job API",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/api/handler.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/api/handler.py"
         },
         {
           "label": "private storage",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/hosted_storage.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/scripts/hosted_storage.py"
         },
         {
           "label": "upload authorization and completion",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/api/upload-token.mjs"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/api/upload-token.mjs"
         }
       ]
     },
@@ -963,16 +963,16 @@
       "category": "Argon extensions",
       "title": "Agentic video processing",
       "status": "partial",
-      "summary": "Production runs completed for a 6-second synthetic source (2,551 tokens, one processing call/result) and the full 218.87-second fictional recording (31,763 tokens, four processing calls/results). This verifies the hosted path; it does not validate multi-hour quality or establish a matched advantage over TRACER.",
+      "summary": "Hosted runs completed for a 6-second synthetic source (2,551 tokens) and the full 218.87-second fictional recording (31,763 tokens). A separate CLI run analyzed a 7,565.761-second public YouTube source: 198,082 tokens and seven processing calls/results, with the original output and five review notes saved. Equivalent multi-hour capacity on the hosted upload path remains unvalidated, as do clinical accuracy and any matched advantage over TRACER.",
       "acceptance": "Record requested mode and returned media-processing activity. Compare on frozen questions; do not label the request flag itself as observed agentic navigation.",
       "sources": [
         {
           "label": "Interactions adapter",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/scripts/agentic_video.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/scripts/agentic_video.py"
         },
         {
           "label": "hosted interaction lifecycle",
-          "url": "https://github.com/Ali-Maq/argon-hospital/blob/feat/tracer-workspace-agentic/api/handler.py"
+          "url": "https://github.com/Ali-Maq/argon-hospital/blob/main/api/handler.py"
         }
       ]
     },

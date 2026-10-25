@@ -1,0 +1,58 @@
+{
+  "repository": "https://github.com/zanedurante/tracer-harness",
+  "commit": "e19c9a2cb937e18c3822153c8ebf364d5471142d",
+  "source_path": "tracer/viewer/templates/index.html",
+  "template_sha256": "671b549a11e272df9e76aa9fcc4e882bf727edaf7c12199188ebb67d88ff6ed1",
+  "license": "Apache-2.0",
+  "excerpts": {
+    "source_filters": {
+      "start_line": 5228,
+      "end_line": 5255,
+      "source_sha256": "1ba70cdc26aa997ffc46b477e6b23367cea7e76f29830ef6303ce1ddad3f4e0d",
+      "published_sha256": "1ba70cdc26aa997ffc46b477e6b23367cea7e76f29830ef6303ce1ddad3f4e0d",
+      "adaptations": []
+    },
+    "event_lanes": {
+      "start_line": 5256,
+      "end_line": 5308,
+      "source_sha256": "9179dcbd66a43ae9e3f1c8d75f21b08ca6314cb9ff954d62cb90789745f6b212",
+      "published_sha256": "9179dcbd66a43ae9e3f1c8d75f21b08ca6314cb9ff954d62cb90789745f6b212",
+      "adaptations": []
+    },
+    "event_list": {
+      "start_line": 5321,
+      "end_line": 5349,
+      "source_sha256": "77e9a8a0564fb146a42cf81bb4d9cfaf6b8438b47c7c2ef3a7276a819142ee1c",
+      "published_sha256": "c60a159b781b163c41f186daeef94433094184b772361a8b73903aa927d6a149",
+      "adaptations": [
+        {
+          "original": "tdSrc.innerHTML = `<span class=\"manual-events-source-swatch\" style=\"background-color:${manualSourceColor[e.source]};\"></span> ${e.source}`;",
+          "replacement": "tdSrc.textContent = e.source;",
+          "reason": "Render model-provided storyline labels as text, never executable HTML."
+        }
+      ]
+    },
+    "view_window": {
+      "start_line": 3161,
+      "end_line": 3191,
+      "source_sha256": "64b69b371ed5ce25770dd375aad930e08e83e1261e1c23748908189e85592032",
+      "published_sha256": "64b69b371ed5ce25770dd375aad930e08e83e1261e1c23748908189e85592032",
+      "adaptations": []
+    },
+    "render_scheduler": {
+      "start_line": 3836,
+      "end_line": 3845,
+      "source_sha256": "4329438f7a624469389b4793e8c2e5d1877a7f45a91a4ce5b4ce4c82da63a599",
+      "published_sha256": "4329438f7a624469389b4793e8c2e5d1877a7f45a91a4ce5b4ce4c82da63a599",
+      "adaptations": []
+    },
+    "zoom_and_pan": {
+      "start_line": 3882,
+      "end_line": 3972,
+      "source_sha256": "ad54537fa5b0a004de93d744fbd8702ff32c51ad6b86d5215bbc0213bbaa39e2",
+      "published_sha256": "ad54537fa5b0a004de93d744fbd8702ff32c51ad6b86d5215bbc0213bbaa39e2",
+      "adaptations": []
+    }
+  },
+  "adapter_note": "These are model-reported documentary events. The upstream manual-event presentation is reused, not its provenance claim. Times are source-relative, callbacks seek the official recording, keyboard controls are added, and tooltips use textContent. No minute activity matrix is created."
+}

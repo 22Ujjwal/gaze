@@ -1,0 +1,1334 @@
+{
+  "schema_version": 1,
+  "kind": "saved_agentic_documentary",
+  "source": {
+    "youtube_id": "Uc-VmUuK-No",
+    "url": "https://www.youtube.com/watch?v=Uc-VmUuK-No",
+    "title": "Jockey Trampled By Horse Mid-Race Is Critical | Emergency S4 E1-3",
+    "duration_seconds": 7565.761,
+    "transport": "youtube_url",
+    "byte_hash_verified": false
+  },
+  "analysis": {
+    "summary": "This 7565.72-second compilation contains three consecutive episodes of an Australian emergency department television documentary following twelve patient threads across trauma and acute medical presentations. Episode 1 (0.0\u20132615.0s) interweaves four trauma cases: a 24-year-old woman at nine weeks gestation airlifted after a high-speed car-versus-truck collision with a multi-part right femur fracture, right wrist fracture, left knee laceration extending into the joint, and a contained splenic hematoma; a young professional jockey critically hypotensive after a horse rolled over him during a race, found to have free intra-abdominal fluid on FAST ultrasound, resuscitated with bilateral rapid blood transfusions, and transferred urgently to the operating theater; a 27-year-old international bartender who crashed a moped into a parked truck and undergoes closed reduction and plastering of bilateral distal wrist fractures under titrated ketamine and propofol sedation; and a 21-year-old international student struck by a car at 60 km/h while crossing a street, evaluated across a language barrier for concussion and a displaced left proximal humerus fracture before orthopedic surgical admission. Episode 2 (2615.0\u20135050.0s) follows four cases: a 61-year-old motorcyclist airlifted with an open right tibia-fibula fracture who experiences transient apnea and airway obstruction requiring bag-mask ventilation during procedural sedation and reduction; a 29-year-old stonemason arriving intubated after a 300 kg concrete slab struck his head, found on CT to have facial and frontal skull fractures with frontal lobe hemorrhage and brain bruising requiring intensive care admission; a 74-year-old man presenting with chest pain and contrast allergy whose chest X-ray, bedside echocardiogram, and CT reveal aortic stenosis and a large aortic root aneurysm requiring emergency cardiothoracic repair; and a 20-year-old woman at 32 weeks gestation with chest, right upper quadrant, and calf pain evaluated via chest X-ray, bedside ultrasound, and CT pulmonary angiography to exclude pulmonary embolism before overnight admission. Episode 3 (5050.0\u20137565.72s) covers four cases: a 39-year-old tow truck driver with a near-amputated lower limb after prolonged cabin entrapment who undergoes rapid sequence intubation, multidisciplinary wound inspection with tourniquet release, ongoing blood transfusion during a two-stage CT scan, and urgent surgery; a 53-year-old cyclist who struck a van windscreen and is diagnosed on CT with an unstable high cervical odontoid peg fracture; a 17-year-old student with a yawn-induced jaw dislocation reduced under procedural sedation after a screening ECG; and a 22-year-old equestrian rider thrown from a horse with 10/10 pelvic pain whose X-rays and CT exclude fracture, leading to ward admission for suspected neuropraxia. Each episode concludes with post-discharge follow-up segments reporting surgical and recovery outcomes.",
+    "recording_structure": "The 7565.72-second recording is a three-episode compilation of an edited hospital documentary series, with explicit on-screen episode markers at 2615.0s (Episode 2) and 5050.0s (Episode 3). Within each approximately 40-to-43-minute episode, four patient storylines are cross-cut non-linearly alongside clinician commentary, family interviews, and brief staff break vignettes, rather than presented in continuous real-time clinical sequence. Each episode ends with a multi-case outcome montage (2398.0\u20132615.0s, 4800.0\u20135050.0s, and 7314.0\u20137565.72s) combining brief recaps of emergency care with post-hospital interviews filmed days to months later.",
+    "patient_threads": [
+      {
+        "id": "pregnant-mvc-case",
+        "label": "Early-pregnancy high-speed motor vehicle collision case",
+        "continuity_basis": "Linked across scenes in Episode 1 by consistent narration and clinician dialogue describing a 24-year-old woman at 9 weeks gestation airlifted after colliding at highway speed with a truck, with recurring references to her right femur fracture, right wrist fracture, left knee laceration, petrol-soaked clothing, and splenic hematoma.",
+        "summary": "A 24-year-old woman at 9 weeks gestation is airlifted to the emergency department after a high-speed collision with a truck. Bedside FAST and pelvic ultrasound identify free intra-abdominal fluid and confirm a fetal heartbeat. Subsequent X-rays and trauma CT demonstrate a contained splenic hematoma, a comminuted right femur fracture, a right wrist fracture, and a deep left knee laceration, and post-discharge follow-up reports surgical fixation and an uncomplicated ongoing pregnancy at 30 weeks."
+      },
+      {
+        "id": "jockey-crush-case",
+        "label": "Racecourse horse-fall and abdominal crush injury case",
+        "continuity_basis": "Linked within Episode 1 by continuous resuscitation bay coverage and later outcome follow-up describing a young professional jockey trampled and crushed when his horse fell during a race, presenting with severe hypotension and intra-abdominal bleeding.",
+        "summary": "A young male professional jockey arrives by ambulance in hemorrhagic shock after his horse fell and rolled over his abdomen and pelvis during a race. Bedside FAST ultrasound reveals free intra-abdominal fluid, prompting activation of a massive transfusion protocol with bilateral pressurized blood products, portable chest and pelvis X-rays that rule out pelvic fracture, and immediate transfer to the operating theater, where narration later reports repair of a ruptured liver and severed vein."
+      },
+      {
+        "id": "moped-wrist-fracture-case",
+        "label": "Moped-versus-truck bilateral wrist fracture case",
+        "continuity_basis": "Linked across Episode 1 scenes by narration and clinician discussion of a 27-year-old international bartender on a working holiday visa who crashed a moped into the rear of a parked truck and sustained bilateral displaced wrist fractures.",
+        "summary": "A 27-year-old female bartender presents after crashing her moped into a parked truck at approximately 50 km/h with a brief loss of consciousness and severe bilateral wrist deformities. After receiving intravenous fentanyl and paracetamol, X-rays confirm bilateral distal wrist fractures; she undergoes closed reduction and plaster immobilization of both wrists using titrated intravenous ketamine and propofol sedation, followed by later surgical plate fixation reported in the outcome segment."
+      },
+      {
+        "id": "pedestrian-humerus-fracture-case",
+        "label": "Pedestrian-versus-car proximal humerus fracture and concussion case",
+        "continuity_basis": "Linked across Episode 1 by narration and staff dialogue concerning a 21-year-old international student from Japan struck by a car at 60 km/h while crossing a street, with ongoing references to his language barrier, concussion, left proximal humerus fracture, and embassy/host-family outreach.",
+        "summary": "A 21-year-old male international student is brought in after being struck by a car at approximately 60 km/h and landing on his face and left side. Assisted by a friend, translation software, and later a professional interpreter, clinicians perform an eFAST scan, spinal assessment, X-rays, and trauma CT, ruling out intracranial or torso hemorrhage and diagnosing a displaced left proximal humerus fracture. After his host mother arrives and his shoulder is immobilized, he is admitted for open reduction and internal fixation."
+      },
+      {
+        "id": "motorbike-open-tibfib-case",
+        "label": "Motorbike sideswipe open tibia-fibula fracture case",
+        "continuity_basis": "Linked across Episode 2 by narration and bedside dialogue identifying a 61-year-old tow truck driver airlifted after being sideswiped on a new motorcycle bought for a memorial ride for his late son, with an open right tibia-fibula fracture.",
+        "summary": "A 61-year-old male motorcyclist is airlifted after being sideswiped by an oncoming car, sustaining an open right tibia-fibula fracture. During procedural sedation for closed reduction and plastering, he develops apnea and airway obstruction requiring an oral airway adjunct, bag-mask ventilation, and subsequent nasal cannula oxygen. Following a trauma CT scan of the head, spine, torso, and lower limb, he is admitted for orthopedic reconstruction with plates and pins."
+      },
+      {
+        "id": "concrete-slab-head-trauma-case",
+        "label": "Worksite falling concrete slab severe head and facial trauma case",
+        "continuity_basis": "Linked across Episode 2 by narration and clinician commentary describing a 29-year-old stonemason crushed on the head by a falling 300 kg concrete slab at a regional worksite, arriving intubated on a ventilator.",
+        "summary": "A 29-year-old male stonemason arrives intubated and ventilated after a 300 kg concrete slab fell onto the top of his skull. The trauma team performs a primary survey, eFAST ultrasound, pelvic X-ray, and oral blood suctioning before transporting him to CT, where he requires a propofol bolus and increased infusion for agitation. CT imaging reveals multiple facial and frontal skull fractures, right frontal lobe hemorrhage, extra-axial blood, and brain contusions; he is admitted to the intensive care unit and later discharged home after 12 days and facial surgery."
+      },
+      {
+        "id": "aortic-aneurysm-chest-pain-case",
+        "label": "Older adult chest pain and aortic root aneurysm case",
+        "continuity_basis": "Linked across Episode 2 by narration and clinician discussions of a 74-year-old retired schoolteacher and marathon runner presenting with early-morning chest pain, a history of iodinated contrast anaphylaxis, and a large aortic root aneurysm.",
+        "summary": "A 74-year-old man presents with chest pain that woke him from sleep and an abnormal mediastinal shadow on chest X-ray. Because of a reported history of contrast dye anaphylaxis, clinicians initially perform a bedside echocardiogram and ultrasound showing aortic stenosis and aortic root dilation, followed by CT imaging that confirms a large aortic root aneurysm. Multidisciplinary cardiothoracic, vascular, anesthetic, and radiology teams coordinate urgent surgical management, and the outcome segment reports survival after two major operations."
+      },
+      {
+        "id": "late-pregnancy-chest-pain-case",
+        "label": "Third-trimester pregnancy chest and abdominal pain case",
+        "continuity_basis": "Linked across Episode 2 by narration and physician dialogue following a 20-year-old woman at 32 weeks gestation referred by her general practitioner for five days of chest and right upper quadrant pain plus right calf pain.",
+        "summary": "A 20-year-old woman at 32 weeks gestation presents with five days of chest and right upper quadrant tenderness and a one-week history of right calf pain. Clinicians perform a chest X-ray and bedside ultrasound of the gallbladder, fetus, lungs, and lower-extremity veins, which confirm a normal fetal heart rate but do not identify gallstones or deep vein thrombosis. After counseling on radiation risk, a CT pulmonary angiogram rules out pulmonary embolism; due to persistent pain and a nonspecific ECG abnormality, she is admitted overnight for formal ultrasound and cardiology review, later delivering a healthy infant."
+      },
+      {
+        "id": "truck-entrapment-leg-trauma-case",
+        "label": "Tow truck cabin entrapment and severe lower-limb crush case",
+        "continuity_basis": "Linked across Episode 3 by trauma team handoffs, narration, and follow-up interviews regarding a male tow truck driver entrapped in his crushed cabin with a near-amputated left lower leg.",
+        "summary": "A 39-year-old male tow truck driver (initially reported as 35 on pre-hospital notification) arrives in severe pain and agitation with a near-complete traumatic amputation and crush injury of his left lower leg after prolonged cabin entrapment. When intravenous ketamine does not adequately control his distress, clinicians perform rapid sequence intubation, inspect the limb with surgical teams while releasing the pre-hospital tourniquet, and transfuse packed red blood cells to treat hypotension during a two-part CT scan before urgent transfer to the operating theater, where his leg is salvaged across seven operations."
+      },
+      {
+        "id": "cyclist-cervical-fracture-case",
+        "label": "Cyclist-versus-van high cervical spine fracture case",
+        "continuity_basis": "Linked across Episode 3 by narration and clinician assessments of a 53-year-old retail worker airlifted from regional Victoria after his bicycle collided with a van and his helmeted head indented the windscreen.",
+        "summary": "A 53-year-old male cyclist is airlifted after striking a van windscreen at speed, presenting with neck and bilateral shoulder pain and odynophagia. Bedside eFAST ultrasound and portable chest and pelvis X-rays are unremarkable, and his cervical spine is immobilized in a hard collar. Trauma CT reveals a displaced, unstable high cervical odontoid peg fracture; he is admitted for orthopedic and trauma management, treated non-operatively in a neck brace for four weeks, and shown recovering at 13 weeks."
+      },
+      {
+        "id": "jaw-dislocation-case",
+        "label": "Adolescent yawn-induced temporomandibular joint dislocation case",
+        "continuity_basis": "Linked across Episode 3 by narration and bedside scenes following a 17-year-old student who dislocated his jaw while yawning on his first day back at school and communicates via text message.",
+        "summary": "A 17-year-old male student presents five hours after dislocating his jaw while yawning at school. An initial un-sedated manual reduction attempt by an emergency registrar supervised by a senior physician is unsuccessful due to masseter spasm. After a nursing record check identifies a prior right bundle branch block and an ECG is cleared, the patient undergoes intravenous procedural sedation, enabling successful manual reduction of the jaw and discharge home pain-free."
+      },
+      {
+        "id": "equestrian-fall-pelvic-pain-case",
+        "label": "Equestrian fall severe pelvic pain and suspected neuropraxia case",
+        "continuity_basis": "Linked across Episode 3 by narration and clinician dialogue describing a 22-year-old law student and equestrian rider airlifted after being thrown from her horse over a jump with severe pelvic and hip pain.",
+        "summary": "A 22-year-old female equestrian rider is airlifted after her horse bucked following a jump, throwing her onto a dirt track. She presents with 10/10 pelvic pain and a history of severe nausea and vomiting from morphine and fentanyl. Portable chest and pelvis X-rays show no major fracture, and she is given oral oxycodone before undergoing a trauma CT scan of the head, spine, chest, and pelvis. With CT imaging normal, the clinician attributes her pain to probable neuropraxia, removes her cervical collar, and admits her to a ward for observation."
+      }
+    ],
+    "chapters": [
+      {
+        "id": "ep1-pregnant-mvc-arrival",
+        "start_seconds": 0.0,
+        "end_seconds": 267.0,
+        "title": "Episode 1: Pre-hospital Alert and Initial Assessment of Pregnant Motor Vehicle Collision Patient",
+        "summary": "Emergency specialists prepare for and receive a 24-year-old woman at 9 weeks gestation airlifted after a high-speed collision with a truck, performing a trauma transfer, primary survey, and initial eFAST ultrasound that identifies free intra-abdominal fluid.",
+        "thread_ids": [
+          "pregnant-mvc-case"
+        ]
+      },
+      {
+        "id": "ep1-jockey-crush-resuscitation",
+        "start_seconds": 267.0,
+        "end_seconds": 632.0,
+        "title": "Episode 1: Resuscitation and Massive Transfusion for Crushed Jockey",
+        "summary": "An emergency registrar and senior physician receive a hypotensive professional jockey trampled and crushed by his horse, identify free abdominal fluid on FAST scan, administer bilateral pressurized blood transfusions, review pelvic X-rays, and transfer him urgently to theater.",
+        "thread_ids": [
+          "jockey-crush-case"
+        ]
+      },
+      {
+        "id": "ep1-pregnant-mvc-fetal-scan",
+        "start_seconds": 632.0,
+        "end_seconds": 775.0,
+        "title": "Episode 1: Fetal Heartbeat Confirmation and X-ray Preparation for Pregnant Trauma Patient",
+        "summary": "Clinicians continue bedside ultrasound on the 24-year-old pregnant crash patient, locate a live fetal heartbeat, reassure the patient, and prepare for portable trauma X-rays.",
+        "thread_ids": [
+          "pregnant-mvc-case"
+        ]
+      },
+      {
+        "id": "ep1-moped-wrist-fracture-initial",
+        "start_seconds": 775.0,
+        "end_seconds": 1196.0,
+        "title": "Episode 1: Assessment and Initial Sedation for Bilateral Wrist Fractures After Moped Crash",
+        "summary": "A 27-year-old bartender arrives after crashing a moped into a parked truck; clinicians administer analgesia, review X-rays showing bilateral displaced wrist fractures, and begin closed reduction under titrated intravenous ketamine.",
+        "thread_ids": [
+          "moped-wrist-fracture-case"
+        ]
+      },
+      {
+        "id": "ep1-pregnant-mvc-ct-and-diagnosis",
+        "start_seconds": 1196.0,
+        "end_seconds": 1595.0,
+        "title": "Episode 1: X-ray Review, Petrol Contamination, and CT Diagnosis for Pregnant Crash Patient",
+        "summary": "Clinicians review portable X-rays, note petrol on the patient's clothing during transfer to CT, and review CT and femur X-ray images showing a contained splenic hematoma, multi-part right femur fracture, right wrist fracture, and deep left knee wound.",
+        "thread_ids": [
+          "pregnant-mvc-case"
+        ]
+      },
+      {
+        "id": "ep1-pedestrian-arrival-and-assessment",
+        "start_seconds": 1595.0,
+        "end_seconds": 1844.0,
+        "title": "Episode 1: Arrival and Primary Survey of Pedestrian Struck by Car",
+        "summary": "A 21-year-old international student arrives after being hit by a car at 60 km/h; clinicians use his friend and a translation app to assess his confusion, left shoulder pain, and normal thoracic and abdominal ultrasound findings.",
+        "thread_ids": [
+          "pedestrian-humerus-fracture-case"
+        ]
+      },
+      {
+        "id": "ep1-moped-wrist-reduction-completion",
+        "start_seconds": 1844.0,
+        "end_seconds": 1980.0,
+        "title": "Episode 1: Propofol Sedation and Completion of Bilateral Wrist Reductions",
+        "summary": "The emergency physician adds intravenous propofol to deepen sedation, allowing the trauma team to complete closed reduction and plaster casting of both broken wrists.",
+        "thread_ids": [
+          "moped-wrist-fracture-case"
+        ]
+      },
+      {
+        "id": "ep1-pedestrian-imaging-and-admission",
+        "start_seconds": 1980.0,
+        "end_seconds": 2398.0,
+        "title": "Episode 1: Humerus Fracture Diagnosis, Head CT, Interpreter Consult, and Support for Pedestrian",
+        "summary": "X-rays confirm a fractured left proximal humerus and CT excludes intracranial hemorrhage; an orthopedic registrar discusses surgery via an interpreter, the physician contacts the Japanese embassy and the patient's host mother, and the shoulder is immobilized for admission.",
+        "thread_ids": [
+          "pedestrian-humerus-fracture-case"
+        ]
+      },
+      {
+        "id": "ep1-outcomes",
+        "start_seconds": 2398.0,
+        "end_seconds": 2615.0,
+        "title": "Episode 1: Post-Hospital Recovery and Outcome Updates",
+        "summary": "Narration and follow-up interviews report the post-surgical recovery of the crushed jockey, the moped rider with bilateral wrist plates, the international pedestrian, and the pregnant car crash patient.",
+        "thread_ids": [
+          "jockey-crush-case",
+          "moped-wrist-fracture-case",
+          "pedestrian-humerus-fracture-case",
+          "pregnant-mvc-case"
+        ]
+      },
+      {
+        "id": "ep2-motorbike-arrival-and-slab-trauma",
+        "start_seconds": 2615.0,
+        "end_seconds": 3114.0,
+        "title": "Episode 2: Arrival of Motorcyclist with Open Leg Fracture and Stonemason Crushed by Concrete Slab",
+        "summary": "Episode 2 opens with the helicopter arrival of a 61-year-old motorcyclist with an open right tibia-fibula fracture, followed by the arrival, primary survey, oral suctioning, and CT scan of an intubated 29-year-old stonemason struck on the head by a 300 kg concrete slab.",
+        "thread_ids": [
+          "motorbike-open-tibfib-case",
+          "concrete-slab-head-trauma-case"
+        ]
+      },
+      {
+        "id": "ep2-motorbike-sedation-and-apnea",
+        "start_seconds": 3114.0,
+        "end_seconds": 3454.0,
+        "title": "Episode 2: Procedural Sedation, Apnea Management, and Leg Reduction for Motorcyclist",
+        "summary": "Clinicians arrange CT imaging and family notification for the 61-year-old motorcyclist, then perform procedural sedation and closed leg reduction complicated by apnea requiring an oral airway and bag-mask ventilation.",
+        "thread_ids": [
+          "motorbike-open-tibfib-case"
+        ]
+      },
+      {
+        "id": "ep2-slab-trauma-ct-review",
+        "start_seconds": 3454.0,
+        "end_seconds": 3615.0,
+        "title": "Episode 2: Sedation Bolus and CT Brain Injury Review for Stonemason",
+        "summary": "After returning from CT, the intubated stonemason receives a propofol bolus and increased infusion to prevent self-extubation, and the physician reviews CT images showing facial fractures, frontal lobe bleeding, and brain bruising before ICU admission.",
+        "thread_ids": [
+          "concrete-slab-head-trauma-case"
+        ]
+      },
+      {
+        "id": "ep2-aortic-aneurysm-and-motorbike-ct",
+        "start_seconds": 3615.0,
+        "end_seconds": 4205.0,
+        "title": "Episode 2: Aortic Aneurysm Workup and Motorcyclist CT and Orthopedic Plan",
+        "summary": "Clinicians celebrate a colleague's return from leave, evaluate a 74-year-old man with chest pain via bedside echocardiogram and CT showing a large aortic root aneurysm, and complete spinal/trauma CT and orthopedic admission planning for the 61-year-old motorcyclist.",
+        "thread_ids": [
+          "aortic-aneurysm-chest-pain-case",
+          "motorbike-open-tibfib-case"
+        ]
+      },
+      {
+        "id": "ep2-pregnant-chest-pain-and-aorta-plan",
+        "start_seconds": 4205.0,
+        "end_seconds": 4800.0,
+        "title": "Episode 2: Third-Trimester Chest Pain Evaluation and Aortic Surgery Coordination",
+        "summary": "A 20-year-old woman at 32 weeks gestation with chest, abdominal, and calf pain undergoes X-ray, bedside ultrasound, and CT pulmonary angiography to rule out pulmonary embolism, while multidisciplinary surgical teams plan urgent repair for the 74-year-old man's aortic aneurysm.",
+        "thread_ids": [
+          "late-pregnancy-chest-pain-case",
+          "aortic-aneurysm-chest-pain-case"
+        ]
+      },
+      {
+        "id": "ep2-outcomes",
+        "start_seconds": 4800.0,
+        "end_seconds": 5050.0,
+        "title": "Episode 2: Post-Hospital Recovery and Outcome Updates",
+        "summary": "Follow-up segments report surgical reconstruction for the 61-year-old motorcyclist, two aortic aneurysm repairs for the 74-year-old man, a healthy birth at term for the pregnant patient, and recovery after facial surgery for the stonemason.",
+        "thread_ids": [
+          "motorbike-open-tibfib-case",
+          "aortic-aneurysm-chest-pain-case",
+          "late-pregnancy-chest-pain-case",
+          "concrete-slab-head-trauma-case"
+        ]
+      },
+      {
+        "id": "ep3-truck-entrapment-and-cyclist-arrival",
+        "start_seconds": 5050.0,
+        "end_seconds": 5676.0,
+        "title": "Episode 3: Arrival of Entrapped Tow Truck Driver and Cyclist Struck by Van",
+        "summary": "Episode 3 begins with trauma preparation and arrival of a severely agitated tow truck driver with a near-amputated left leg, followed by the helicopter arrival, primary survey, eFAST scan, X-rays, and neck immobilization of a 53-year-old cyclist who struck a van windscreen.",
+        "thread_ids": [
+          "truck-entrapment-leg-trauma-case",
+          "cyclist-cervical-fracture-case"
+        ]
+      },
+      {
+        "id": "ep3-truck-intubation-and-tourniquet",
+        "start_seconds": 5676.0,
+        "end_seconds": 6034.0,
+        "title": "Episode 3: Rapid Sequence Intubation and Tourniquet Release for Tow Truck Driver",
+        "summary": "To control severe pain and agitation, clinicians intubate the tow truck driver using ketamine, rocuronium, and fentanyl, inspect the mangled left leg with surgical teams while releasing the tourniquet, apply a splint, and prepare blood for CT transport.",
+        "thread_ids": [
+          "truck-entrapment-leg-trauma-case"
+        ]
+      },
+      {
+        "id": "ep3-cyclist-cervical-fracture-diagnosis",
+        "start_seconds": 6034.0,
+        "end_seconds": 6220.0,
+        "title": "Episode 3: CT Diagnosis of High Cervical Spine Fracture in Cyclist",
+        "summary": "CT imaging of the 53-year-old cyclist reveals a comminuted, unstable high cervical odontoid peg fracture; the physician explains the life-threatening nature of the injury to the patient and arranges ward admission and surgical consultation.",
+        "thread_ids": [
+          "cyclist-cervical-fracture-case"
+        ]
+      },
+      {
+        "id": "ep3-jaw-dislocation-and-truck-ct",
+        "start_seconds": 6220.0,
+        "end_seconds": 6890.0,
+        "title": "Episode 3: Adolescent Jaw Dislocation Reduction and Two-Stage CT for Tow Truck Driver",
+        "summary": "An emergency registrar attempts manual reduction of a 17-year-old's dislocated jaw, while the intubated tow truck driver undergoes a two-stage CT scan with ongoing blood transfusion before transfer to theater; following an ECG and intravenous sedation, the teenager's jaw is successfully reduced.",
+        "thread_ids": [
+          "jaw-dislocation-case",
+          "truck-entrapment-leg-trauma-case"
+        ]
+      },
+      {
+        "id": "ep3-equestrian-fall-workup",
+        "start_seconds": 6890.0,
+        "end_seconds": 7314.0,
+        "title": "Episode 3: Assessment, Analgesia, and CT Clearance for Equestrian Fall Patient",
+        "summary": "A 22-year-old equestrian rider thrown from her horse arrives by helicopter with 10/10 pelvic pain and opioid intolerance; after normal chest and pelvis X-rays, oral oxycodone, and a negative trauma CT scan, she is diagnosed with suspected neuropraxia and admitted for observation.",
+        "thread_ids": [
+          "equestrian-fall-pelvic-pain-case"
+        ]
+      },
+      {
+        "id": "ep3-outcomes",
+        "start_seconds": 7314.0,
+        "end_seconds": 7565.72,
+        "title": "Episode 3: Post-Hospital Recovery and Outcome Updates",
+        "summary": "Final outcome segments report limb salvage after seven surgeries for the tow truck driver, return to horse riding after eight weeks for the equestrian patient, return to school for the teenager with the jaw dislocation, and non-operative recovery in a neck brace for the cyclist.",
+        "thread_ids": [
+          "truck-entrapment-leg-trauma-case",
+          "equestrian-fall-pelvic-pain-case",
+          "jaw-dislocation-case",
+          "cyclist-cervical-fracture-case"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-001",
+        "start_seconds": 0.0,
+        "end_seconds": 58.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "handoff",
+        "evidence_type": "mixed",
+        "summary": "An emergency specialist takes a pre-hospital phone notification regarding a 24-year-old woman in early pregnancy being flown in by air ambulance after a high-speed collision with a truck, and recruits a second emergency specialist to assist with the trauma call.",
+        "uncertainty": "Exact pre-hospital vital signs and elapsed time since the collision are not stated in the notification clip."
+      },
+      {
+        "id": "ev-002",
+        "start_seconds": 58.0,
+        "end_seconds": 146.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "The air ambulance lands on the hospital helipad and paramedics transfer the 24-year-old woman at 9 weeks gestation to the trauma bay bed while an emergency nurse stabilizes her cervical spine in a collar.",
+        "uncertainty": "Pre-hospital analgesic medication names and doses referenced during transfer are not specified."
+      },
+      {
+        "id": "ev-003",
+        "start_seconds": 146.0,
+        "end_seconds": 195.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "assessment",
+        "evidence_type": "mixed",
+        "summary": "The flight paramedic and emergency specialist report the mechanism of injury\u2014a 110 km/h highway collision into the side of a truck\u2014and note abdominal tenderness, seatbelt abrasions, right thigh swelling and deformity suggesting a femur fracture, a left knee laceration, and a right wrist deformity.",
+        "uncertainty": "Formal vital sign measurements during the primary survey are not read aloud."
+      },
+      {
+        "id": "ev-004",
+        "start_seconds": 195.0,
+        "end_seconds": 267.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "A senior emergency specialist performs a bedside eFAST and abdominal ultrasound, reporting free blood inside the abdomen and visualizing the intrauterine pregnancy while searching for a fetal heartbeat.",
+        "uncertainty": "The specific bleeding organ and fetal cardiac activity are not yet confirmed before the scene cuts to another case."
+      },
+      {
+        "id": "ev-005",
+        "start_seconds": 288.0,
+        "end_seconds": 345.0,
+        "thread_id": "jockey-crush-case",
+        "category": "handoff",
+        "evidence_type": "mixed",
+        "summary": "An emergency registrar and senior emergency physician receive a pre-hospital call for a 20-year-old male jockey trampled and crushed across the abdomen and pelvis by his horse, with a reported heart rate of 150 bpm and blood pressure of 50/30 mmHg, prompting preparation of a massive transfusion pack and consideration of immediate operating theater transfer.",
+        "uncertainty": "Exact pre-hospital interventions prior to arrival are not detailed."
+      },
+      {
+        "id": "ev-006",
+        "start_seconds": 345.0,
+        "end_seconds": 410.0,
+        "thread_id": "jockey-crush-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "Paramedics wheel the injured jockey into the resuscitation bay, reporting that his horse fell and rolled on top of him and that he has right femoral, abdominal, and pelvic pain with recent blood pressures of 85/40 and 65/40 mmHg; the team transfers him onto the trauma bed.",
+        "uncertainty": "Initial oxygen saturation and temperature values are not stated."
+      },
+      {
+        "id": "ev-007",
+        "start_seconds": 410.0,
+        "end_seconds": 452.0,
+        "thread_id": "jockey-crush-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "The senior emergency physician performs a bedside FAST ultrasound and reports a grossly positive scan with free fluid (blood) in the left upper quadrant, right upper quadrant, and pelvis, while the registrar notes absent palpable peripheral pulses despite the patient opening his eyes to voice.",
+        "uncertainty": "The specific solid organ injured cannot be differentiated on the bedside ultrasound alone."
+      },
+      {
+        "id": "ev-008",
+        "start_seconds": 452.0,
+        "end_seconds": 512.0,
+        "thread_id": "jockey-crush-case",
+        "category": "treatment",
+        "evidence_type": "mixed",
+        "summary": "The trauma team activates an immediate operating theater call (op stat) and manually squeezes units of packed red blood cells into bilateral intravenous lines using pressure bags while preparing for potential bilateral chest decompression in case of traumatic cardiac arrest.",
+        "uncertainty": "Exact volumes and unit numbers infused during the initial minutes are partially edited."
+      },
+      {
+        "id": "ev-009",
+        "start_seconds": 512.0,
+        "end_seconds": 575.0,
+        "thread_id": "jockey-crush-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "Portable chest and pelvic X-rays are obtained in the resuscitation bay; the physicians review the images and report no pelvic fracture, concluding the intra-abdominal hemorrhage is likely from the spleen or liver and reassuring the patient.",
+        "uncertainty": "Detailed chest X-ray findings are not separately narrated."
+      },
+      {
+        "id": "ev-010",
+        "start_seconds": 575.0,
+        "end_seconds": 632.0,
+        "thread_id": "jockey-crush-case",
+        "category": "handoff",
+        "evidence_type": "mixed",
+        "summary": "Clinicians infuse fresh frozen plasma after three units of red cells (with narration reporting more than six bags of blood products given overall), prepare ketamine and the emergency drug bag, and transport the patient urgently to the operating theater accompanied by a senior physician.",
+        "uncertainty": "Intraoperative surgical steps occur off-camera and are only summarized later."
+      },
+      {
+        "id": "ev-011",
+        "start_seconds": 635.0,
+        "end_seconds": 710.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "Returning to the 24-year-old pregnant crash patient, the emergency specialists continue the bedside pelvic ultrasound, visualize the fetal heartbeat inside the gestational sac, and inform the patient that her baby is visible while noting free intra-abdominal fluid that requires further workup.",
+        "uncertainty": "Exact fetal heart rate in beats per minute is not measured on screen."
+      },
+      {
+        "id": "ev-012",
+        "start_seconds": 735.0,
+        "end_seconds": 775.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "discussion",
+        "evidence_type": "mixed",
+        "summary": "The emergency specialists discuss the necessity of performing portable X-rays and CT imaging despite early pregnancy, explaining in commentary that maternal life-threatening injuries pose a far greater risk to the fetus than diagnostic radiation.",
+        "uncertainty": "Exact radiation dose estimates are not stated."
+      },
+      {
+        "id": "ev-013",
+        "start_seconds": 800.0,
+        "end_seconds": 902.0,
+        "thread_id": "moped-wrist-fracture-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "A 27-year-old female bartender arrives in a trauma bay using an inhaled analgesic whistle after crashing her moped at approximately 50 km/h into the rear of a parked truck; she reports a penicillin allergy and a two-minute loss of consciousness during transfer and primary assessment.",
+        "uncertainty": "Pre-hospital vital signs and exact dose of pre-hospital inhaled analgesia are not reported."
+      },
+      {
+        "id": "ev-014",
+        "start_seconds": 902.0,
+        "end_seconds": 945.0,
+        "thread_id": "moped-wrist-fracture-case",
+        "category": "treatment",
+        "evidence_type": "mixed",
+        "summary": "To manage the patient's severe wrist pain prior to radiological imaging, the emergency physician orders intravenous fentanyl and intravenous paracetamol and examines her deformed wrists.",
+        "uncertainty": "The specific milligram/microgram doses of fentanyl and paracetamol are not stated."
+      },
+      {
+        "id": "ev-015",
+        "start_seconds": 945.0,
+        "end_seconds": 1000.0,
+        "thread_id": "moped-wrist-fracture-case",
+        "category": "discussion",
+        "evidence_type": "mixed",
+        "summary": "An emergency nurse obtains contact details for the patient's husband in Paris so the team can notify him, and converses with the patient to comfort her while awaiting X-ray results.",
+        "uncertainty": "The phone call to Paris occurs off-screen."
+      },
+      {
+        "id": "ev-016",
+        "start_seconds": 1000.0,
+        "end_seconds": 1040.0,
+        "thread_id": "moped-wrist-fracture-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "The emergency physician reviews bilateral wrist X-rays on the workstation, reporting fractures through the larger bone (distal radius) of both wrists, with the left wrist more severely displaced and completely off the bone end than the right.",
+        "uncertainty": "Results of any head or cervical spine imaging for her brief loss of consciousness are not shown in this segment."
+      },
+      {
+        "id": "ev-017",
+        "start_seconds": 1040.0,
+        "end_seconds": 1196.0,
+        "thread_id": "moped-wrist-fracture-case",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "The physician administers incremental intravenous boluses of ketamine (25 mg, 25 mg, 30 mg, and 30 mg, reaching a stated total of 130 mg) and places a second intravenous cannula while staff apply traction to reduce the left wrist fracture, noting she remains partially aware and distressed.",
+        "uncertainty": "Vital sign trends during ketamine titration are not verbally reported."
+      },
+      {
+        "id": "ev-018",
+        "start_seconds": 1200.0,
+        "end_seconds": 1385.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "Clinicians complete additional X-rays and ultrasound review for the 24-year-old pregnant crash patient, reporting blood predominantly around the spleen rather than the liver, no right pneumothorax, a right femur fracture, and a probable two-bone right forearm/wrist fracture, and book an urgent CT scan.",
+        "uncertainty": "The exact left lung findings are not discussed."
+      },
+      {
+        "id": "ev-019",
+        "start_seconds": 1385.0,
+        "end_seconds": 1460.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "Staff log-roll and transfer the pregnant patient onto the CT scanner table, noticing a strong smell of petrol on her wet clothing from the ruptured truck fuel tank, and perform the trauma CT scan.",
+        "uncertainty": "Whether decontamination of the clothing occurred before or after CT is not fully shown."
+      },
+      {
+        "id": "ev-020",
+        "start_seconds": 1460.0,
+        "end_seconds": 1595.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "assessment",
+        "evidence_type": "mixed",
+        "summary": "The emergency specialist reviews the CT and right thigh X-ray images and informs the patient and her newly arrived mother and fianc\u00e9 that she has a contained splenic hematoma without active bleeding, a comminuted right femur fracture requiring intramedullary rod fixation, a broken right wrist, and a left knee laceration extending into the joint.",
+        "uncertainty": "Exact timing of her subsequent orthopedic operations is not specified."
+      },
+      {
+        "id": "ev-021",
+        "start_seconds": 1630.0,
+        "end_seconds": 1790.0,
+        "thread_id": "pedestrian-humerus-fracture-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "Paramedics bring in a 21-year-old Japanese student struck on his left side by a car at approximately 60 km/h, thrown over the bonnet onto his face with a brief loss of consciousness and left shoulder bruising and swelling; clinicians use his accompanying friend and a smartphone translation tool to reassure him.",
+        "uncertainty": "Exact duration of loss of consciousness is unclear from the garbled pre-hospital radio call."
+      },
+      {
+        "id": "ev-022",
+        "start_seconds": 1790.0,
+        "end_seconds": 1844.0,
+        "thread_id": "pedestrian-humerus-fracture-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "The senior emergency physician performs a bedside thoracic and abdominal ultrasound, reporting normal bilateral lung sliding and no intra-abdominal free fluid, while noting the patient appears concussed and ordering chest and pelvic X-rays.",
+        "uncertainty": "Formal Glasgow Coma Scale score is not stated."
+      },
+      {
+        "id": "ev-023",
+        "start_seconds": 1844.0,
+        "end_seconds": 1980.0,
+        "thread_id": "moped-wrist-fracture-case",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Returning to the 27-year-old bartender with bilateral wrist fractures, the physician administers intravenous propofol to deepen sedation, allowing the team to complete traction reduction and plaster splinting of both the left and right wrists; she awakens comfortable and is informed she will need surgical fixation.",
+        "uncertainty": "The exact milligram dose of propofol administered is not stated."
+      },
+      {
+        "id": "ev-024",
+        "start_seconds": 1980.0,
+        "end_seconds": 2085.0,
+        "thread_id": "pedestrian-humerus-fracture-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "Clinicians log-roll the 21-year-old pedestrian to examine his spine, finding no spinal tenderness, and obtain a portable left shoulder X-ray that demonstrates a complete, displaced fracture of the proximal humerus below the humeral head.",
+        "uncertainty": "Chest and pelvic X-ray results are not separately displayed."
+      },
+      {
+        "id": "ev-025",
+        "start_seconds": 2085.0,
+        "end_seconds": 2160.0,
+        "thread_id": "pedestrian-humerus-fracture-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "Because of the 60 km/h impact and suspected closed head injury, the pedestrian undergoes a trauma CT scan; the physician reviews the images and reports no intracranial bleeding or other internal injuries.",
+        "uncertainty": "Exact CT contrast protocol is not specified."
+      },
+      {
+        "id": "ev-026",
+        "start_seconds": 2160.0,
+        "end_seconds": 2318.0,
+        "thread_id": "pedestrian-humerus-fracture-case",
+        "category": "discussion",
+        "evidence_type": "mixed",
+        "summary": "The emergency physician phones the Japanese Embassy and then successfully contacts the patient's local host mother to come support him, while an orthopedic registrar uses a Japanese interpreter to explain open reduction and internal fixation with plates and screws and obtains the patient's consent.",
+        "uncertainty": "Written consent documentation is not shown on camera."
+      },
+      {
+        "id": "ev-027",
+        "start_seconds": 2318.0,
+        "end_seconds": 2398.0,
+        "thread_id": "pedestrian-humerus-fracture-case",
+        "category": "treatment",
+        "evidence_type": "mixed",
+        "summary": "With his host mother at the bedside, clinicians sit the patient up and apply a supportive bandage/sling to immobilize his fractured left humerus before transferring him to the surgical ward.",
+        "uncertainty": "Analgesic doses prior to sitting him up are not shown; the patient declines additional pain medication afterward."
+      },
+      {
+        "id": "ev-028",
+        "start_seconds": 2398.0,
+        "end_seconds": 2465.0,
+        "thread_id": "jockey-crush-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration and a follow-up interview seven weeks post-injury report that emergency surgeons repaired a severed vein and ruptured liver in the injured jockey (described here as 23 years old), and he is recovering well at home aiming to return to riding.",
+        "uncertainty": "There is an age discrepancy between the initial arrival call (20 years old) and the outcome narration (23 years old)."
+      },
+      {
+        "id": "ev-029",
+        "start_seconds": 2465.0,
+        "end_seconds": 2520.0,
+        "thread_id": "moped-wrist-fracture-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration and a follow-up interview report that the 27-year-old bartender's husband flew from Paris to join her, surgeons fixed both wrists with metal plates, and she was cleared at her final checkup with restored finger and wrist movement.",
+        "uncertainty": "Exact interval between surgery and the follow-up interview is not stated."
+      },
+      {
+        "id": "ev-030",
+        "start_seconds": 2520.0,
+        "end_seconds": 2558.0,
+        "thread_id": "pedestrian-humerus-fracture-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration reports that the 21-year-old international student underwent successful surgery the next day to repair his broken left arm and was discharged to recuperate with his host family.",
+        "uncertainty": "Post-operative radiographs and follow-up duration are not shown."
+      },
+      {
+        "id": "ev-031",
+        "start_seconds": 2558.0,
+        "end_seconds": 2615.0,
+        "thread_id": "pregnant-mvc-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration and a home interview report that the 24-year-old pregnant crash patient underwent surgery to place a pin/rod in her right femur and set her broken right arm, returned home six weeks later, and had a normal 30-week fetal ultrasound.",
+        "uncertainty": "Details of left knee wound management in theater are not specified in the recap."
+      },
+      {
+        "id": "ev-032",
+        "start_seconds": 2615.0,
+        "end_seconds": 2630.0,
+        "thread_id": null,
+        "category": "transition",
+        "evidence_type": "on_screen_text",
+        "summary": "An on-screen title card marks the start of Episode 2 as staff prepare for an incoming aeromedical trauma patient.",
+        "uncertainty": "None."
+      },
+      {
+        "id": "ev-033",
+        "start_seconds": 2630.0,
+        "end_seconds": 2795.0,
+        "thread_id": "motorbike-open-tibfib-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "A 61-year-old male motorcyclist arrives by air ambulance after being sideswiped by an oncoming car and sliding 20\u201330 meters; paramedics and emergency clinicians identify an open right tibia-fibula fracture with 9\u201310/10 pain and stable vital signs, and consult orthopedics for surgical washout and fixation.",
+        "uncertainty": "Pre-hospital analgesia and antibiotic administration details are not stated."
+      },
+      {
+        "id": "ev-034",
+        "start_seconds": 2795.0,
+        "end_seconds": 2845.0,
+        "thread_id": "concrete-slab-head-trauma-case",
+        "category": "handoff",
+        "evidence_type": "mixed",
+        "summary": "An emergency physician receives a pre-hospital alert for a 29-year-old male stonemason struck on the upper body and head by a falling 300 kg concrete slab at a worksite, preparing the trauma team for severe traumatic brain, skull, and spinal injuries.",
+        "uncertainty": "Exact pre-hospital transport duration is not stated."
+      },
+      {
+        "id": "ev-035",
+        "start_seconds": 2845.0,
+        "end_seconds": 2990.0,
+        "thread_id": "concrete-slab-head-trauma-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "Paramedics transfer the intubated, ventilated 29-year-old stonemason to the trauma bed, reporting he was found combative with a penetrating and blunt superior skull strike and right eye laceration from a 300 kg cement sheet; primary survey shows GCS 3 intubated, equal 2 mm sluggish pupils, bilateral air entry, a negative eFAST ultrasound, and an inconclusive pelvic X-ray.",
+        "uncertainty": "Exact pre-hospital induction drugs and vital signs are not listed."
+      },
+      {
+        "id": "ev-036",
+        "start_seconds": 2990.0,
+        "end_seconds": 3065.0,
+        "thread_id": "concrete-slab-head-trauma-case",
+        "category": "treatment",
+        "evidence_type": "mixed",
+        "summary": "A nurse suctions a large amount of blood from the patient's oropharynx while a physician notifies his wife by phone and the team packages and transfers him urgently to the CT scanner.",
+        "uncertainty": "The anatomical source of the oral bleeding (facial fractures versus airway trauma) is not yet confirmed prior to CT."
+      },
+      {
+        "id": "ev-037",
+        "start_seconds": 3065.0,
+        "end_seconds": 3114.0,
+        "thread_id": "concrete-slab-head-trauma-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "The intubated stonemason undergoes a trauma CT scan; initial clinician review identifies traumatic frontal intracranial hemorrhage with probable brain contusion and ipsilateral facial and frontal skull fractures.",
+        "uncertainty": "Full neurosurgical consultation details are not yet shown in this segment."
+      },
+      {
+        "id": "ev-038",
+        "start_seconds": 3114.0,
+        "end_seconds": 3232.0,
+        "thread_id": "motorbike-open-tibfib-case",
+        "category": "treatment",
+        "evidence_type": "mixed",
+        "summary": "Returning to the 61-year-old motorcyclist with the open tibia-fibula fracture, the emergency physician administers intravenous pain relief, explains the need for full-body trauma CT scans and orthopedic reduction, and a nurse phones the patient's sister to notify his family.",
+        "uncertainty": "The specific analgesic drug and dose administered through the drip are not named."
+      },
+      {
+        "id": "ev-039",
+        "start_seconds": 3232.0,
+        "end_seconds": 3328.0,
+        "thread_id": "motorbike-open-tibfib-case",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "The emergency physician and an orthopedic doctor prepare the 61-year-old motorcyclist for closed reduction and plastering of his open lower-leg fracture, administering titrated intravenous sedation (stated as '40 and 40') before beginning traction.",
+        "uncertainty": "The specific sedative agent(s) corresponding to '40 and 40' (likely propofol and/or ketamine) are not explicitly named on screen."
+      },
+      {
+        "id": "ev-040",
+        "start_seconds": 3328.0,
+        "end_seconds": 3454.0,
+        "thread_id": "motorbike-open-tibfib-case",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "During reduction and plaster casting of the right leg, the patient becomes apneic; clinicians insert an oropharyngeal airway and perform bag-valve-mask ventilation while the orthopedic doctor completes the plaster cast, after which the patient wakes briefly before experiencing another apneic episode.",
+        "uncertainty": "Lowest oxygen saturation reading during the apneic episode is not verbally stated."
+      },
+      {
+        "id": "ev-041",
+        "start_seconds": 3454.0,
+        "end_seconds": 3516.0,
+        "thread_id": "concrete-slab-head-trauma-case",
+        "category": "treatment",
+        "evidence_type": "mixed",
+        "summary": "Back in the resuscitation bay after CT, the intubated stonemason begins moving and waking against the ventilator; the emergency physician administers a 50 mg intravenous bolus of propofol and increases the maintenance propofol infusion to 120 mg/hr (or mL/hr) to keep him safely sedated.",
+        "uncertainty": "Whether '120 an hour' refers to mg/hr or mL/hr is not specified."
+      },
+      {
+        "id": "ev-042",
+        "start_seconds": 3516.0,
+        "end_seconds": 3615.0,
+        "thread_id": "concrete-slab-head-trauma-case",
+        "category": "assessment",
+        "evidence_type": "mixed",
+        "summary": "With the patient's wife at the bedside, the emergency physician reviews the head CT in detail, reporting extensive facial fractures requiring plastic surgery review, right frontal lobe hemorrhage, extra-axial blood between the skull and brain, and cerebral bruising, and plans admission to the intensive care unit.",
+        "uncertainty": "Whether neurosurgical intervention was required in addition to facial surgery is not detailed."
+      },
+      {
+        "id": "ev-043",
+        "start_seconds": 3660.0,
+        "end_seconds": 3718.0,
+        "thread_id": "aortic-aneurysm-chest-pain-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "A 74-year-old man presents with chest pain that woke him from sleep; the emergency physician reports that a chest X-ray shows a concerning shadow around the aorta and notes that an iodinated contrast CT cannot be performed immediately due to a history of contrast dye anaphylaxis.",
+        "uncertainty": "Initial ECG and blood troponin results are not mentioned."
+      },
+      {
+        "id": "ev-044",
+        "start_seconds": 3718.0,
+        "end_seconds": 3824.0,
+        "thread_id": "aortic-aneurysm-chest-pain-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "A senior emergency physician performs a bedside echocardiogram and aortic ultrasound, reporting calcified aortic stenosis and a large dilated, thin-walled bulging segment (aneurysm) of the aorta that cannot exclude an acute aortic syndrome and requires urgent specialist investigation.",
+        "uncertainty": "Exact aortic diameter measurements are not stated."
+      },
+      {
+        "id": "ev-045",
+        "start_seconds": 3824.0,
+        "end_seconds": 3975.0,
+        "thread_id": "motorbike-open-tibfib-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "A nurse prompts the 61-year-old motorcyclist to breathe after a second brief apneic pause, applies nasal cannula oxygen for dropping saturations, transports him for a trauma CT of the spine and torso, and provides lip balm and a mouth rinse upon return.",
+        "uncertainty": "Pre-medication or steroid prophylaxis prior to CT is not applicable here, and exact oxygen flow rate is not stated."
+      },
+      {
+        "id": "ev-046",
+        "start_seconds": 3975.0,
+        "end_seconds": 4030.0,
+        "thread_id": "motorbike-open-tibfib-case",
+        "category": "assessment",
+        "evidence_type": "mixed",
+        "summary": "The emergency physician reviews the 3D CT reconstruction of the motorcyclist's right lower leg, demonstrating a severely comminuted tibia-fibula fracture with no other internal injuries reported, and arranges admission to the trauma unit for orthopedic surgery within 24 hours.",
+        "uncertainty": "Specific antibiotic regimen for the open fracture is not shown."
+      },
+      {
+        "id": "ev-047",
+        "start_seconds": 4030.0,
+        "end_seconds": 4205.0,
+        "thread_id": "aortic-aneurysm-chest-pain-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "After obtaining a CT scan of the chest for the 74-year-old man, the emergency physician consults the on-call cardiothoracic registrar and radiology consultant, reporting a very large aortic root aneurysm with calcification further down the aorta, and shows the CT images to the patient and his son before moving him to a higher-visibility bay.",
+        "uncertainty": "How the patient's reported iodinated contrast allergy was managed for the CT scan (e.g., non-contrast protocol or premedication) is not explained."
+      },
+      {
+        "id": "ev-048",
+        "start_seconds": 4235.0,
+        "end_seconds": 4370.0,
+        "thread_id": "late-pregnancy-chest-pain-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "A 20-year-old woman at 32 weeks gestation presents after GP referral with five days of chest and right-sided abdominal pain, occasional dizziness, and right calf pain starting one week earlier; abdominal palpation reveals right upper quadrant tenderness, raising concern for pulmonary embolism or gallstones.",
+        "uncertainty": "Initial maternal vital signs and oxygen saturation are not stated."
+      },
+      {
+        "id": "ev-049",
+        "start_seconds": 4370.0,
+        "end_seconds": 4532.0,
+        "thread_id": "late-pregnancy-chest-pain-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "Following a portable chest X-ray, an emergency physician specializing in ultrasound scans the patient's gallbladder, fetus, right lower chest, and right leg veins, reporting a normal fetal heart rate and clear lung views without pneumonia, but noting that gravid uterine displacement limits full visualization of the gallbladder and biliary ducts.",
+        "uncertainty": "Exact chest X-ray interpretation is not separately narrated."
+      },
+      {
+        "id": "ev-050",
+        "start_seconds": 4532.0,
+        "end_seconds": 4660.0,
+        "thread_id": "aortic-aneurysm-chest-pain-case",
+        "category": "handoff",
+        "evidence_type": "mixed",
+        "summary": "The emergency physician coordinates care for the 74-year-old man with bedside consultations from cardiothoracic surgery, vascular surgery, cardiac anesthesia, and cardiac radiology, reporting a plan for an MRI to delineate the aortic arch branches ahead of a complex 'elephant trunk' aortic repair.",
+        "uncertainty": "The MRI and subsequent surgical procedure occur outside the emergency department footage."
+      },
+      {
+        "id": "ev-051",
+        "start_seconds": 4660.0,
+        "end_seconds": 4800.0,
+        "thread_id": "late-pregnancy-chest-pain-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "After counseling the 32-week pregnant patient that the maternal-fetal risk of missing a pulmonary embolism outweighs the low radiation risk, the physician obtains a CT pulmonary angiogram, which shows no pulmonary embolism or lung abnormality; due to an unspecified ECG abnormality and ongoing pain, the patient is admitted overnight for formal ultrasound and cardiology review.",
+        "uncertainty": "The specific ECG abnormality is described only as 'not quite right' without a formal rhythm or conduction diagnosis."
+      },
+      {
+        "id": "ev-052",
+        "start_seconds": 4800.0,
+        "end_seconds": 4855.0,
+        "thread_id": "motorbike-open-tibfib-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration and a bedside hospital interview five days post-injury report that surgeons reconstructed the 61-year-old motorcyclist's leg with plates and pins, and he remains determined to complete his memorial motorcycle ride once recovered.",
+        "uncertainty": "Long-term functional mobility after rehabilitation is not yet known at five days."
+      },
+      {
+        "id": "ev-053",
+        "start_seconds": 4855.0,
+        "end_seconds": 4920.0,
+        "thread_id": "aortic-aneurysm-chest-pain-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration and a home interview report that the 74-year-old man underwent an initial aortic surgery lasting over eight hours\u2014during which the aneurysm ruptured as the surgeon mobilized it\u2014followed by a second major surgery for another aneurysm lower down, and is now recovering well at home.",
+        "uncertainty": "Exact intervals between the two surgeries and hospital discharge are not specified."
+      },
+      {
+        "id": "ev-054",
+        "start_seconds": 4920.0,
+        "end_seconds": 4970.0,
+        "thread_id": "late-pregnancy-chest-pain-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration reports that all further inpatient diagnostic tests for the 20-year-old pregnant patient were clear and that she gave birth to a healthy baby girl eight weeks later.",
+        "uncertainty": "Whether a definitive non-cardiopulmonary cause for her transient pain was ever identified is not stated."
+      },
+      {
+        "id": "ev-055",
+        "start_seconds": 4970.0,
+        "end_seconds": 5050.0,
+        "thread_id": "concrete-slab-head-trauma-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration and a home interview report that the 29-year-old stonemason spent 12 days in hospital, underwent surgery to repair his facial fractures, and returned home with his wife and daughter without apparent major neurological disability.",
+        "uncertainty": "Specific outpatient neuropsychological or seizure prophylaxis follow-up is not detailed."
+      },
+      {
+        "id": "ev-056",
+        "start_seconds": 5050.0,
+        "end_seconds": 5115.0,
+        "thread_id": "truck-entrapment-leg-trauma-case",
+        "category": "handoff",
+        "evidence_type": "mixed",
+        "summary": "An on-screen title card marks Episode 3 as the emergency director takes a pre-hospital call regarding a male truck driver (initially stated as 35 years old) with a partial amputation of his left leg and a 25\u201330 minute ETA, and the deputy director briefs the trauma team, preparing two tourniquets, rapid infusers, and O-positive blood.",
+        "uncertainty": "There is an age discrepancy between the pre-hospital call (35 years old) and subsequent narration (39 years old)."
+      },
+      {
+        "id": "ev-057",
+        "start_seconds": 5115.0,
+        "end_seconds": 5238.0,
+        "thread_id": "truck-entrapment-leg-trauma-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "Paramedics arrive with the 39-year-old tow truck driver in severe distress and agitation after prolonged cabin entrapment that crushed his lower legs; he screams that he cannot feel his legs while clinicians assess his airway, note he is awake, and prepare stronger analgesia.",
+        "uncertainty": "Initial numerical vital signs upon arrival in the resuscitation bay are not stated aloud."
+      },
+      {
+        "id": "ev-058",
+        "start_seconds": 5265.0,
+        "end_seconds": 5355.0,
+        "thread_id": "cyclist-cervical-fracture-case",
+        "category": "handoff",
+        "evidence_type": "mixed",
+        "summary": "An emergency physician receives notification of a 53-year-old male cyclist arriving by air ambulance from regional Victoria after colliding with a moving van, and briefs the trauma team alongside a senior physician colleague to prepare for potential head, cervical spine, and chest injuries.",
+        "uncertainty": "Pre-hospital vital signs are not read out during the brief."
+      },
+      {
+        "id": "ev-059",
+        "start_seconds": 5355.0,
+        "end_seconds": 5520.0,
+        "thread_id": "cyclist-cervical-fracture-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "The 53-year-old cyclist is transferred onto the trauma bed; paramedics report his helmeted head struck and heavily indented the van's windscreen, and clinicians perform a primary survey, eFAST ultrasound (showing no internal bleeding or pneumothorax), intravenous access, fentanyl analgesia (25 mcg bolus planned), hard cervical collar placement, and portable chest and pelvis X-rays.",
+        "uncertainty": "Exact portable X-ray images are not displayed, though the physician states the basic ultrasound and X-rays are reassuring."
+      },
+      {
+        "id": "ev-060",
+        "start_seconds": 5520.0,
+        "end_seconds": 5676.0,
+        "thread_id": "cyclist-cervical-fracture-case",
+        "category": "assessment",
+        "evidence_type": "mixed",
+        "summary": "Clinicians log-roll the cyclist to palpate his spine, finding isolated cervical tenderness; a nurse cleans blood from his face, helps him speak with his 17-year-old son by phone, and administers oral analgesic tablets with a sip of water, noting severe posterior neck/head pain upon swallowing as a red flag for a cervical fracture.",
+        "uncertainty": "The specific oral analgesic tablet given by the nurse is not named."
+      },
+      {
+        "id": "ev-061",
+        "start_seconds": 5676.0,
+        "end_seconds": 5832.0,
+        "thread_id": "truck-entrapment-leg-trauma-case",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "Returning to the 39-year-old tow truck driver, who remains in extreme pain and agitation despite intravenous ketamine, the deputy director and a senior emergency specialist decide to perform rapid sequence intubation for humanitarian and situational control, administering 70 mg of ketamine, 150 mg of rocuronium, and 50 mcg of fentanyl (with propofol planned for blood pressure control) and securing the endotracheal tube.",
+        "uncertainty": "Post-intubation ventilator settings and exact blood pressure readings immediately after induction are not stated."
+      },
+      {
+        "id": "ev-062",
+        "start_seconds": 5852.0,
+        "end_seconds": 6000.0,
+        "thread_id": "truck-entrapment-leg-trauma-case",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "With the patient intubated and sedated, emergency, plastic, orthopedic, and vascular teams unwrap the mangled left lower limb\u2014noting the foot is nearly detached\u2014slowly release the pre-hospital tourniquet revealing brisk venous/arterial oozing rather than pulsatile hosing, realign the limb into a splint/sleeve with fresh dressings, and administer gentamicin as blood pressure sags.",
+        "uncertainty": "Exact blood pressure value when described as 'sagging a bit' is not stated."
+      },
+      {
+        "id": "ev-063",
+        "start_seconds": 6000.0,
+        "end_seconds": 6034.0,
+        "thread_id": "truck-entrapment-leg-trauma-case",
+        "category": "treatment",
+        "evidence_type": "mixed",
+        "summary": "Preparing to transport the unstable tow truck driver to the CT scanner, the senior emergency physician checks the emergency drug bags, antibiotics, tetanus prophylaxis (ADT), sedation, ventilator, and packed red blood cells to continue blood transfusion en route.",
+        "uncertainty": "Total number of blood units transfused prior to leaving the resuscitation bay is not stated."
+      },
+      {
+        "id": "ev-064",
+        "start_seconds": 6034.0,
+        "end_seconds": 6110.0,
+        "thread_id": "cyclist-cervical-fracture-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "The 53-year-old cyclist undergoes a trauma CT scan; in the control room, the emergency nurse and radiographer observe a comminuted fracture of the upper cervical vertebrae, and the nurse reassesses the patient's neck and shoulder pain.",
+        "uncertainty": "Other minor torso findings on the CT scan are not detailed."
+      },
+      {
+        "id": "ev-065",
+        "start_seconds": 6110.0,
+        "end_seconds": 6220.0,
+        "thread_id": "cyclist-cervical-fracture-case",
+        "category": "assessment",
+        "evidence_type": "mixed",
+        "summary": "The emergency physician reviews the 3D and sagittal cervical CT images showing that the odontoid peg of C2 is snapped clean off its base, explains to the cyclist that he has an unstable, potentially lethal neck fracture requiring hospital admission and specialist review, and keeps him nil by mouth.",
+        "uncertainty": "Whether surgical fixation versus halo/brace immobilization will be chosen is pending orthopedic/neurosurgical review."
+      },
+      {
+        "id": "ev-066",
+        "start_seconds": 6260.0,
+        "end_seconds": 6408.0,
+        "thread_id": "jaw-dislocation-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "A 17-year-old male student presents accompanied by his mother and brother five hours after dislocating his jaw while yawning on his first day at school; supervised by the deputy emergency director, an emergency registrar wraps his thumbs in gauze and attempts an un-sedated manual reduction, which fails due to muscle spasm.",
+        "uncertainty": "Whether any pre-procedure analgesia was given before the first manual attempt is not stated."
+      },
+      {
+        "id": "ev-067",
+        "start_seconds": 6408.0,
+        "end_seconds": 6545.0,
+        "thread_id": "truck-entrapment-leg-trauma-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "In the CT suite, the 39-year-old tow truck driver becomes increasingly hypotensive (systolic blood pressure 85 mmHg) and tachycardic while clinicians pump in packed red blood cells from a four-unit transport pack; because his height and short infusion lines prevent a single head-to-toe pass, radiographers place the monitor on the table and perform two separate scans covering the upper body and lower extremity arteries.",
+        "uncertainty": "Exact volume of contrast dye and total blood units infused in CT are not quantified."
+      },
+      {
+        "id": "ev-068",
+        "start_seconds": 6545.0,
+        "end_seconds": 6655.0,
+        "thread_id": "truck-entrapment-leg-trauma-case",
+        "category": "handoff",
+        "evidence_type": "mixed",
+        "summary": "The senior emergency physician reviews the tow truck driver's CT scans\u2014reporting an unremarkable brain and chest, no major abdominal bleeding, and catastrophic comminuted bone, muscle, nerve, and vascular disruption of the left lower leg jeopardizing foot perfusion\u2014and transfers him directly to the operating theater.",
+        "uncertainty": "Detailed intraoperative vascular and plastic surgical reconstruction steps occur off-camera."
+      },
+      {
+        "id": "ev-069",
+        "start_seconds": 6660.0,
+        "end_seconds": 6760.0,
+        "thread_id": "jaw-dislocation-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "Deciding to sedate the 17-year-old student for jaw reduction, the senior physician recruits another registrar to administer sedation, while an emergency nurse identifies a cardiology note from one month earlier documenting a right bundle branch block and performs a screening 12-lead ECG, which is cleared.",
+        "uncertainty": "The specific ECG tracing details are not displayed on screen."
+      },
+      {
+        "id": "ev-070",
+        "start_seconds": 6760.0,
+        "end_seconds": 6890.0,
+        "thread_id": "jaw-dislocation-case",
+        "category": "procedure",
+        "evidence_type": "mixed",
+        "summary": "After confirming the teenager's weight at 65 kg and administering intravenous sedation, the emergency registrar applies downward and rotational traction on the mandible across two attempts under sedation, successfully reducing the temporomandibular joint with a palpable clunk; the patient wakes with 0/10 pain.",
+        "uncertainty": "The specific intravenous sedative agent (voiced as '50') is not named on screen."
+      },
+      {
+        "id": "ev-071",
+        "start_seconds": 6900.0,
+        "end_seconds": 7050.0,
+        "thread_id": "equestrian-fall-pelvic-pain-case",
+        "category": "presentation",
+        "evidence_type": "mixed",
+        "summary": "A 22-year-old female equestrian rider arrives by air ambulance in a pelvic binder and cervical collar after her horse bucked following a jump and threw her onto a dirt track; she reports severe hip and pelvic pain and a history of nausea and vomiting from morphine and fentanyl.",
+        "uncertainty": "Pre-hospital analgesics administered during the helicopter flight are not specified."
+      },
+      {
+        "id": "ev-072",
+        "start_seconds": 7050.0,
+        "end_seconds": 7195.0,
+        "thread_id": "equestrian-fall-pelvic-pain-case",
+        "category": "treatment",
+        "evidence_type": "mixed",
+        "summary": "Portable chest and pelvic X-rays show no major fractures; the emergency registrar places a hard cervical collar, administers oral oxycodone (Endone) after confirming she tolerated it previously, and orders stronger analgesia and a trauma CT scan when she reports 10/10 pelvic pain.",
+        "uncertainty": "The exact dose of oral oxycodone and the identity of any additional analgesic ordered are not stated."
+      },
+      {
+        "id": "ev-073",
+        "start_seconds": 7195.0,
+        "end_seconds": 7314.0,
+        "thread_id": "equestrian-fall-pelvic-pain-case",
+        "category": "test",
+        "evidence_type": "mixed",
+        "summary": "The 22-year-old equestrian rider is transferred to the CT scanner for head, cervical, chest, abdominal, and pelvic imaging; the registrar reviews the scans, informs her they are completely normal, removes her cervical collar after checking neck range of motion, attributes her pain to probable temporary nerve injury (neuropraxia), and admits her to a ward for observation.",
+        "uncertainty": "Exact duration of inpatient ward observation is not specified in the emergency scene."
+      },
+      {
+        "id": "ev-074",
+        "start_seconds": 7314.0,
+        "end_seconds": 7410.0,
+        "thread_id": "truck-entrapment-leg-trauma-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration and a home interview report that the 39-year-old tow truck driver underwent seven operations to salvage his crushed left leg without amputation and is recovering at home on crutches with plans to return to work.",
+        "uncertainty": "Need for further reconstructive surgeries and final functional outcome remain ongoing."
+      },
+      {
+        "id": "ev-075",
+        "start_seconds": 7410.0,
+        "end_seconds": 7452.0,
+        "thread_id": "equestrian-fall-pelvic-pain-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration reports that the 22-year-old equestrian rider was cleared to go home from hospital and returned to horse riding eight weeks and one day after her fall.",
+        "uncertainty": "Whether she required any outpatient physical therapy is not mentioned."
+      },
+      {
+        "id": "ev-076",
+        "start_seconds": 7452.0,
+        "end_seconds": 7480.0,
+        "thread_id": "jaw-dislocation-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration reports that the 17-year-old student returned to school shortly after his jaw relocation with advice to be cautious when yawning.",
+        "uncertainty": "No subsequent outpatient follow-up details are provided."
+      },
+      {
+        "id": "ev-077",
+        "start_seconds": 7480.0,
+        "end_seconds": 7565.72,
+        "thread_id": "cyclist-cervical-fracture-case",
+        "category": "reported_outcome",
+        "evidence_type": "mixed",
+        "summary": "Narration and a 13-week post-injury interview (alongside inpatient footage showing him in a halo-style thoracic-cervical brace) report that the 53-year-old cyclist did not require surgery, wore a neck brace for four weeks, and has recovered well at home.",
+        "uncertainty": "Exact radiological union findings at follow-up are not detailed."
+      }
+    ],
+    "unresolved_questions": [
+      "In the racecourse jockey case, why is the patient's age reported as 20 years old during the pre-hospital trauma call (295s) and 23 years old during the outcome summary (2398s)?",
+      "In the tow truck driver entrapment case, why is the patient's age reported as 35 years old on the initial pre-hospital call (5055s) and 39 years old in subsequent narration (5122s)?",
+      "For the 74-year-old patient with chest pain and a stated history of iodinated contrast dye anaphylaxis (3695s), what specific imaging protocol or premedication was used to perform the subsequent diagnostic aortic CT scan (4035s)?",
+      "For the 20-year-old patient at 32 weeks gestation whose CT pulmonary angiogram excluded pulmonary embolism (4745s), what was the specific ECG abnormality noted by the physician and what was the final diagnosis for her chest and right upper quadrant pain?",
+      "What specific intravenous sedative medications were administered during the 61-year-old motorcyclist's leg reduction ('40 and 40' at 3320s) and the 17-year-old student's jaw reduction ('50' at 6775s)?"
+    ],
+    "limitations": [
+      "The source is a commercial television compilation of three edited documentary episodes that intercuts four patient threads per episode, compresses clinical elapsed time, and omits routine monitoring and charting.",
+      "Several medication names, exact dosages, and numerical vital sign values are either omitted from narration or spoken shorthand without full drug identification.",
+      "Definitive operative procedures, intensive care management, and inpatient specialist consultations occur off-camera and are known only through brief retrospective narration and patient interviews.",
+      "Minor age discrepancies appear between pre-hospital radio handoffs and post-production voiceover narration in two trauma cases."
+    ]
+  },
+  "content_review": {
+    "scope": "AI-assisted consistency review of the returned text only. The original output is preserved below. These notes are not clinician review, source verification or an exhaustive error count.",
+    "findings": [
+      {
+        "event_ids": [
+          "ev-017"
+        ],
+        "note": "The listed ketamine increments add to 110 mg, but the event says the stated total is 130 mg. An omitted dose or a transcription error could explain the mismatch; the source needs checking before either total is accepted."
+      },
+      {
+        "event_ids": [
+          "ev-039"
+        ],
+        "note": "The uncertainty field guesses propofol and/or ketamine even though the event says the sedative was not named. This is an unsupported inference, not a documented drug identity."
+      },
+      {
+        "event_ids": [
+          "ev-041"
+        ],
+        "note": "The output proposes mg/hr or mL/hr for a reported rate of 120 an hour. The unit is unresolved and should not be treated as a usable medication rate."
+      },
+      {
+        "event_ids": [
+          "ev-045"
+        ],
+        "note": "The statement that CT premedication is not applicable is unsupported by this event. Missing footage cannot establish whether an intervention was indicated or given."
+      },
+      {
+        "event_ids": [
+          "ev-055"
+        ],
+        "note": "The phrase without apparent major neurological disability is not tied to an explicit clinical assessment. A return-home interview alone cannot establish neurological function."
+      }
+    ]
+  },
+  "run": {
+    "model_requested": "gemini-4-argon",
+    "model_returned": "gemini-4-argon",
+    "processing": "agentic",
+    "navigation_calls": 7,
+    "settings": {
+      "api": "interactions",
+      "api_version": "v1beta",
+      "processing": "agentic",
+      "resolution": "medium",
+      "thinking_level": "medium",
+      "max_output_tokens": 32768,
+      "transport": "youtube_url",
+      "structured_output": false,
+      "timeout_seconds": 1800
+    },
+    "output_contract": "JSON requested in prompt; strict local schema validation, not provider-constrained output.",
+    "navigation_results": 7,
+    "usage": {
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1785
+        }
+      ],
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 16456
+        }
+      ],
+      "tool_use_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 10534
+        },
+        {
+          "modality": "video",
+          "tokens": 115505
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1785,
+      "total_output_tokens": 16456,
+      "total_thought_tokens": 53802,
+      "total_tokens": 198082,
+      "total_tool_use_tokens": 126039
+    },
+    "created_at_utc": "2026-10-25T19:48:00.948081+00:00",
+    "prompt_sha256": "3ebd08d7c266cc3dd02ed4d256df8d194547258fd7cce280b56c3328a534e135",
+    "response_schema_sha256": "19fbb781a28ac20439fb68741664bc586bc35681f4604383442212b9da0d6e19",
+    "processing_steps": [
+      {
+        "index": 0,
+        "type": "user_input"
+      },
+      {
+        "index": 1,
+        "type": "processing_call"
+      },
+      {
+        "index": 2,
+        "type": "processing_result"
+      },
+      {
+        "index": 3,
+        "type": "processing_call"
+      },
+      {
+        "index": 4,
+        "type": "processing_call"
+      },
+      {
+        "index": 5,
+        "type": "processing_call"
+      },
+      {
+        "index": 6,
+        "type": "processing_call"
+      },
+      {
+        "index": 7,
+        "type": "processing_result"
+      },
+      {
+        "index": 8,
+        "type": "processing_result"
+      },
+      {
+        "index": 9,
+        "type": "processing_result"
+      },
+      {
+        "index": 10,
+        "type": "processing_result"
+      },
+      {
+        "index": 11,
+        "type": "processing_call"
+      },
+      {
+        "index": 12,
+        "type": "processing_call"
+      },
+      {
+        "index": 13,
+        "type": "processing_result"
+      },
+      {
+        "index": 14,
+        "type": "processing_result"
+      },
+      {
+        "index": 15,
+        "type": "thought"
+      },
+      {
+        "index": 16,
+        "type": "model_output"
+      }
+    ],
+    "cleanup": {
+      "interaction_delete_accepted": true,
+      "files_upload_used": false,
+      "independently_verified": false
+    },
+    "cost_usd": null,
+    "accuracy_measured": false,
+    "prior_attempts": [
+      {
+        "status": "failed",
+        "model_returned": "gemini-4-argon",
+        "structured_output": true,
+        "settings": {
+          "api": "interactions",
+          "api_version": "v1beta",
+          "processing": "agentic",
+          "resolution": "medium",
+          "thinking_level": "high",
+          "max_output_tokens": 32768,
+          "transport": "youtube_url",
+          "structured_output": true,
+          "timeout_seconds": 1800
+        },
+        "navigation_calls": 0,
+        "usage": null,
+        "created_at_utc": "2026-10-25T19:45:28.574604+00:00"
+      },
+      {
+        "status": "completed",
+        "model_returned": "gemini-4-argon",
+        "structured_output": false,
+        "settings": {
+          "api": "interactions",
+          "api_version": "v1beta",
+          "processing": "agentic",
+          "resolution": "medium",
+          "thinking_level": "medium",
+          "max_output_tokens": 2048,
+          "transport": "youtube_url",
+          "structured_output": false,
+          "timeout_seconds": 600
+        },
+        "navigation_calls": 3,
+        "usage": {
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 611
+            }
+          ],
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 790
+            }
+          ],
+          "tool_use_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1939
+            },
+            {
+              "modality": "video",
+              "tokens": 73022
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_input_tokens": 611,
+          "total_output_tokens": 790,
+          "total_thought_tokens": 50330,
+          "total_tokens": 126692,
+          "total_tool_use_tokens": 74961
+        },
+        "created_at_utc": "2026-10-25T19:46:11.482914+00:00"
+      }
+    ]
+  }
+}

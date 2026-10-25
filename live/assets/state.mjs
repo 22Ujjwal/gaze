@@ -88,7 +88,9 @@ export function formatDuration(seconds) {
 export function timestampParts(text, durationSeconds) {
   // Return text and timestamp tokens, never HTML. A renderer must use textContent.
   const parts = [];
-  const pattern = /\b(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?:\.(\d+))?\b/g;
+  // Elapsed MM:SS can exceed 99 minutes. Bound the entire token so malformed
+  // time chains cannot become valid seek links by matching only their suffix.
+  const pattern = /(?<![\w:.])(?:(\d+):)?(\d+):(\d{2})(?:\.(\d+))?\b(?!:|\.\d)/g;
   let cursor = 0;
   for (const match of text.matchAll(pattern)) {
     const hours = Number(match[1] || 0);

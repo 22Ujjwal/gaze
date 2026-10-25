@@ -368,12 +368,3 @@ class ModelLedger:
             self._write(record)
         except Exception as exc:
             self._failure(exc)
-
-
-def install(ledger_path: str | Path, role: str,
-            source_mapper: Callable[[dict], dict | None] | None = None) -> ModelLedger:
-    """Instrument TRACER's existing main Gemini client; make no API request."""
-    from tracer.backends.gemini import get_gemini_client
-    ledger = ModelLedger(ledger_path, source_mapper=source_mapper)
-    ledger.instrument(get_gemini_client(), role=role)
-    return ledger
