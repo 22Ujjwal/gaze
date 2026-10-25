@@ -1,6 +1,6 @@
 # Argon Hospital: video evidence workflow
 
-Status: implementation plan and source audit, 2026-10-25.
+Status: local video adapter implemented; source audit and remaining requirements, 2026-10-25.
 
 ## Goal
 
@@ -19,7 +19,7 @@ to change the model.
   `e19c9a2cb937e18c3822153c8ebf364d5471142d`.
 - Separate local checkout; no application code is vendored into this repository.
 - Python 3.12, Google GenAI SDK 2.33.0, native Gemini backend.
-- Nine offline tests passed, with one NumPy warning in a synthetic cohort test.
+- Nine upstream offline tests and 37 adapter tests (plus three subtests) passed; upstream has one NumPy warning in a synthetic cohort test.
 - Offline demo completed using mock models and fabricated data.
 - Live `gemini-4-argon` timeline test: correct synthetic answer, three tool calls,
   three model turns, 20,865 reported tokens, 12.722 seconds. This is a connectivity
@@ -32,7 +32,7 @@ to change the model.
 - The Files API deletion request succeeded and the file was absent from a subsequent
   file listing. Direct readback returned 403 rather than 404. This is an API-level
   cleanup check, not proof about all provider-side retention.
-- A full new-scene perception-to-answer run remains untested.
+- New-scene preprocessing completed on the supplied SNL video: 218.87 seconds, four audio-preserving clips, four Argon perception calls and one Argon report call. All five succeeded (32,868 reported tokens). Two viewer questions then completed, including one raw-video request through the Files API. The complete demonstration used ten model calls and 99,612 reported tokens, with no model-call errors. One upload and one accepted deletion were recorded; cache-hit counts and dollar cost were not reported. This is a functionality check, not an accuracy measurement.
 
 ## Current model and API configuration
 
@@ -49,9 +49,7 @@ to change the model.
 | Agent limits | Benchmark: 25 model turns; viewer: 30 model turns. Both use a 25-tool-call budget checked after each returned batch |
 | Hosting | Local Flask development server on loopback |
 
-The local launcher selects Argon for the agent and raw-video tool. The current
-demo's perception labels and reports were prepared offline; they were not produced
-by Argon. A future video run must record the model used by each role explicitly.
+The video adapter selects Argon for perception, reports, chat and raw-video inspection. Each model call records the requested and served model. The separate upstream synthetic demo remains available; its offline labels must not be confused with this video run.
 
 ## Existing workflow
 
@@ -98,10 +96,10 @@ The eleven tools are:
 
 | Step | Current API-key path | Duration/sampling |
 |---|---|---|
-| Preparation | Original and encoded clips remain on local disk | Complete 60-second intervals; trailing partial minute dropped |
+| Preparation | Original and encoded clips remain on local disk | Adapter retains audio and the trailing partial minute; stock quickstart drops both |
 | Perception | Clip bytes included inline in a Gemini request | One minute per call; fps not explicitly set by default (upstream assumes 1 fps) |
 | Agent video tool | Clip uploaded to Gemini Files API, file URI passed to inference | Requested minute, default 5 fps hint; up to two camera views |
-| Cleanup | Requests deletion of uploaded Files API objects after inference | Best effort; deletion failure is not surfaced |
+| Cleanup | Requests deletion of uploaded Files API objects after inference | Adapter records API acceptance/error; independent deletion verification is not automatic |
 
 GCS is not used by this API-key configuration. The separate Vertex/ADC path tries
 inline media first and may stage a clip in a configured GCS bucket on failure.
@@ -113,22 +111,40 @@ does not mean five calls total or a fixed API bill.
 
 ## Storage and caching audit
 
+This table distinguishes upstream gaps from the current adapter. Fresh output
+folders and hash validation prevent accidental reuse; this is not a reusable
+content-addressed cache.
+
 | Data | Actual behavior | Gap |
 |---|---|---|
-| Local clips and analysis | Files persist; existing names can be reused | No content-hash invalidation or retention policy |
+| Local clips and analysis | Adapter checks clip hashes and refuses existing run artifacts | No reusable cache or retention policy |
 | Files API media | Temporary upload followed by deletion attempt | Polling failures can leave uploaded files; deletion is not verified |
 | Repeated video answers | Not persistently cached | Same minute can be uploaded and analyzed again |
 | Gemini prefix cache | Benchmark harness attempts explicit system/tool caching | Argon rejects explicit caching; upstream falls back |
 | Argon implicit cache | Provider feature, not controlled by the viewer | Cache-hit usage is not surfaced in the UI |
-| Viewer conversation | Server process memory | Lost on restart; no durable run record |
-| Usage | Perception saves usage; agent totals exclude nested video calls | Viewer and raw-video calls discard usage metadata |
+| Viewer conversation | Upstream memory plus adapter-saved questions and SSE transcripts | Saved traces survive restart; conversation memory is not restored |
+| Usage | Adapter records all wrapped model calls, including nested video calls | Missing counters stay unknown; SDK-internal HTTP retries and invoice cost are unavailable |
 | Sweep resume | Result key excludes model identity | Reusing a run directory across models can reuse old answers |
 
 Google documents automatic Files API deletion after 48 hours. That is a media-file
 expiry policy, not proof of immediate deletion or a statement covering all prompt
 retention or training policies. We must record actual deletion outcomes ourselves.
 
-## First extension: a scene with no fabricated clinical context
+## Extension requirements and status
+
+Implemented: V1 for local files, V2, V3, audio preservation in V4, and durable
+model/tool traces in V7. The adapter records hashes and refuses stale runs; V5
+reusable caching is not implemented. V6 records model calls and Files upload/delete
+outcomes, but hidden SDK retries, deletion verification and billing reconciliation
+remain missing. V8 is not done: the SNL test is exploratory and has no frozen gold
+answers. YouTube downloading was a local preparation step, not a new application
+endpoint.
+
+The report prompt adds explicit source context and replaces upstream’s unsupported
+empty-EHR assertion with unknown. Perception and chat prompts remain upstream. The
+viewer banner informs the user; a chat question must identify the fictional context
+or the agent must retrieve the contextualized report. That is a remaining prompt
+context limitation, not proof of clinical suitability.
 
 | ID | Requirement | Acceptance check |
 |---|---|---|
@@ -145,7 +161,8 @@ V2 is essential: upstream `quickstart --video` currently copies and shifts the
 fabricated demo EHR onto every supplied video. It must not be used as-is for an
 unrelated scene. Upstream also strips audio, so it currently misses spoken clinical
 information. Film edits and changing characters violate its continuous bedside
-camera assumptions; the first test should use one short, coherent scene.
+camera assumptions. The supplied SNL sketch contains these changes, so this run
+tests the integration and does not validate its action labels.
 
 The action matrix also treats unidentifiable or absent label outputs as zero. A
 future evidence view must preserve unknown separately from an observed absence.
@@ -154,7 +171,9 @@ future evidence view must preserve unknown separately from an observed absence.
 
 Good first targets are visible movement, patient/clinician contact, handling of
 equipment, sequence of events, and retrieval of the minute supporting an answer.
-Spoken statements can be another evidence source once audio is processed.
+Audio is preserved in uploaded media, but no independent speech transcript or
+audio-quality evaluation is implemented. Do not treat a model's inferred dialogue
+as a verified transcript.
 
 A scene alone does not provide reliable lab values, medication identity/dose,
 verified diagnosis, future clinical outcomes, or treatment-effect ground truth.
