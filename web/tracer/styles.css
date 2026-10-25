@@ -1,18 +1,18 @@
 /* Adapter styles use the existing Argon Hospital tokens and page chrome. */
 .tracer-intro { display: flex; gap: 48px; align-items: center; justify-content: space-between; padding: 48px 0 36px; }
-.tracer-intro h1 { font-size: clamp(30px, 3.5vw, 48px); letter-spacing: -1.6px; margin: 14px 0; }
+.tracer-intro h1 { font-size: clamp(30px, 3.5vw, 48px); letter-spacing:-0.4px; margin: 14px 0; }
 .tracer-intro > div > p:last-child { color: var(--muted); max-width: 530px; }
 .tracer-workspace { margin-bottom: 24px; }
 .recording-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr); }
 .source-column { padding: 24px; }
-.local-source-card { min-height: 330px; display: grid; place-content: center; justify-items: center; text-align: center; padding: 44px; border: 1px solid var(--line); border-radius: 8px; background: radial-gradient(circle at 50% 20%, #eff5e9, #142c2a 78%); color: white; }
+.local-source-card { min-height: 330px; display: grid; place-content: center; justify-items: center; text-align: center; padding: 44px; border: 1px solid var(--line); border-radius: 8px; background: radial-gradient(circle at 50% 20%, #f3f0eb, #1e1d1a 78%); color: white; }
 .local-source-card img { filter: brightness(0) invert(1); opacity: .9; margin-bottom: 18px; }
-.local-source-card .eyebrow { color: #c8d8be; }
+.local-source-card .eyebrow { color: #ceccc8; }
 .local-source-card h3 { font-size: clamp(24px, 3vw, 38px); margin: 8px 0 12px; }
-.local-source-card p:last-child { max-width: 520px; color: #dce6d7; font-size: 13px; line-height: 1.7; }
-.local-video-frame { aspect-ratio: 16 / 9; background: #07100f; border-radius: 8px; overflow: hidden; }
-.local-video-frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #07100f; }
-.caption-column { padding: 26px 24px; border-left: 1px solid var(--line); background: #fafbf7; }
+.local-source-card p:last-child { max-width: 520px; color: #e6e0d7; font-size: 13px; line-height: 1.7; }
+.local-video-frame { aspect-ratio: 16 / 9; background: #1e1d1a; border-radius: 8px; overflow: hidden; }
+.local-video-frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #1e1d1a; }
+.caption-column { padding: 26px 24px; border-left: 1px solid var(--line); background: #faf9f8; }
 .caption-column h3 { font-family: var(--mono); font-size: 23px; margin: 10px 0 22px; }
 #minuteCaption h4 { margin-bottom: 8px; }
 #minuteCaption p { font-size: 14px; line-height: 1.7; }
@@ -30,7 +30,7 @@
 .event-buttons button span { font: 10px var(--mono); color: var(--muted); }
 .event-buttons button strong { font-size: 12px; line-height: 1.35; }
 .event-buttons button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
-.event-buttons button[aria-pressed="true"] span { color: #dce6d7; }
+.event-buttons button[aria-pressed="true"] span { color: #e6e0d7; }
 .event-track { height: 18px; border-top: 1px solid var(--line); border-radius: 5px; }
 .zoom-indicator { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); margin-bottom: 16px; }
 .zoom-indicator > div { display: flex; gap: 5px; }
@@ -44,7 +44,7 @@
 .activity-heatmap { height: 300px; width: 100%; border: 1px solid var(--line); border-radius: 4px 4px 0 0; overflow: hidden; cursor: crosshair; }
 .activity-heatmap canvas { width: 100%; height: 100%; display: block; }
 .timeline { height: 14px; position: relative; background: var(--sage); border: 1px solid var(--line); border-top: 0; cursor: pointer; }
-.timeline-progress { height: 100%; width: 0; background: #b7cfa7; pointer-events: none; }
+.timeline-progress { height: 100%; width: 0; background: #bfbcb7; pointer-events: none; }
 .timeline-marker { position: absolute; width: 3px; height: 20px; top: -3px; background: var(--green); pointer-events: none; }
 .timeline-labels { display: flex; justify-content: space-between; font: 11px var(--mono); padding-top: 7px; }
 .heatmap-hover { min-height: 20px; font-size: 11px; color: var(--muted); margin: 12px 0; }
@@ -59,13 +59,13 @@
 #activityTable th, #activityTable td { text-align: left; border-bottom: 1px solid var(--line); padding: 8px; white-space: nowrap; }
 #activityTable td { text-align: center; font-family: var(--mono); }
 #activityTable button { border: 0; background: var(--sage); color: var(--green); border-radius: 3px; padding: 5px; font: inherit; }
-.report-section { background: #fafbf7; }
+.report-section { background: #faf9f8; }
 .answer-text { font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
-.answer-text h1, .answer-text h2, .answer-text h3 { font-size: 17px; letter-spacing: -.3px; line-height: 1.4; margin: 22px 0 10px; }
+.answer-text h1, .answer-text h2, .answer-text h3 { font-size: 17px; letter-spacing:-0.07px; line-height: 1.4; margin: 22px 0 10px; }
 .answer-text p { margin: 10px 0; }
 .answer-text ul, .answer-text ol { padding-left: 24px; margin: 10px 0; }
 .answer-text li { margin: 6px 0; }
-.timestamp { padding: 1px 5px; border: 1px solid #cadac1; border-radius: 4px; background: var(--sage); color: var(--green); font: 12px var(--mono); }
+.timestamp { padding: 1px 5px; border: 1px solid #d0cecb; border-radius: 4px; background: var(--sage); color: var(--green); font: 12px var(--mono); }
 .tracer-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; font-size: 12px; color: var(--muted); padding: 4px 0 24px; }
 .tracer-notes a:not(.secondary-button), .tracer-error a { text-decoration: underline; text-underline-offset: 3px; }
 .tracer-notes .secondary-button { justify-self: start; margin: 0; }

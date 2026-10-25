@@ -176,7 +176,7 @@
 .frame-check > a,
 .crop-check > a {
   display: block;
-  background: #142c2a;
+  background: #1e1d1a;
   margin: 13px 0;
 }
 .frame-check img,
@@ -212,7 +212,7 @@
   overflow-wrap: anywhere;
   max-height: 380px;
   overflow: auto;
-  background: #f1f4ed;
+  background: #f4f1ed;
   padding: 14px;
   margin: 12px 0;
 }
@@ -221,7 +221,7 @@
 }
 .case-controls select:focus-visible,
 .inspection-heading select:focus-visible {
-  outline: 3px solid #cb8949;
+  outline: 3px solid #2f5f8f;
   outline-offset: 3px;
 }
 @media (max-width: 760px) {
@@ -292,7 +292,7 @@
 }
 .inspection-clip-heading:focus-visible,
 .observation-details > summary:focus-visible {
-  outline: 3px solid #cb8949;
+  outline: 3px solid #2f5f8f;
   outline-offset: 4px;
 }
 .observation-details {

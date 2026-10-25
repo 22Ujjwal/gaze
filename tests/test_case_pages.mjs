@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { renderSources } from '../web/cases/catalog.js';
-import { renderComparison } from '../web/benchmark/app.js';
+import { renderComparison, summarizeComparison } from '../web/benchmark/app.js';
 import { renderInspection } from '../web/cases/app.js';
 import { safeHref, previewUrl, scoreLabel } from '../web/cases/model.mjs';
 import { createDocumentaryTimeline } from '../web/documentary/events.mjs';
@@ -27,8 +27,13 @@ test('source cards render real source identifiers and do not invent an unrun tim
     {id:'b',title:'Surgery <img src=x onerror=attack()>',kind:'operation',status:'source_only',source:{url:'https://jomi.com/article/336/example'},summary:'No analysis yet.'},
   ]});
   const cards=document.querySelectorAll('.source-card');assert.equal(cards.length,2);
-  assert.equal(cards[0].querySelector('iframe').src,'https://www.youtube-nocookie.com/embed/Uc-VmUuK-No');
-  assert.match(cards[0].textContent,/02:06:05.76/);
+  assert.equal(cards[0].querySelector('iframe'),null);
+  const play=cards[0].querySelector('button.play-facade');
+  assert.equal(play.dataset.src,'https://www.youtube-nocookie.com/embed/Uc-VmUuK-No');
+  assert.equal(play.querySelector('img').src,'https://i.ytimg.com/vi/Uc-VmUuK-No/hqdefault.jpg');
+  play.click();
+  assert.equal(cards[0].querySelector('iframe').src,'https://www.youtube-nocookie.com/embed/Uc-VmUuK-No?autoplay=1');
+  assert.match(cards[0].textContent,/2 h 6 min/);
   assert.equal(cards[1].querySelectorAll('iframe,img,.primary-action').length,0);
   assert.match(cards[1].textContent,/analysis not run/);
   assert.match(cards[1].textContent,/<img/);instance.window.close();
@@ -167,5 +172,23 @@ test('new case page runs the unchanged upstream-derived timeline and seeks final
   const row=document.querySelector('#manualEventsTableBody tr');row.dispatchEvent(new instance.window.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
   assert.equal(seeks.at(-1),99);assert.equal(document.getElementById('viewEnd').textContent,'00:01:40');
   timeline.applyFilters({search:'no such observation'});assert.equal(document.getElementById('noMatches').hidden,false);
+  instance.window.close();
+});
+
+test('verdict states shared scores and token ratio only for completed scored arms',()=>{
+  const arm=(id,label,answer,index,prep)=>({id,label,status:'completed',score:{correct:3,total:3},usage:{answer_tokens:answer,index_tokens:index,recursive_preparation_tokens:prep}});
+  const paper={id:'paper_context',label:'Paper',status:'paper_context',score:null,usage:{}};
+  const base=[arm('direct_argon','Direct Argon',100,0,0),arm('tracer_argon','Argon + TRACER',1400,100,0),arm('tracer_recursive','Recursive',500,100,100),paper];
+  assert.equal(summarizeComparison({rows:base}),'All three approaches scored 3/3. Direct Argon used 15× fewer tokens than Argon + TRACER.');
+  const unknown=structuredClone(base);unknown[1].usage.answer_tokens=null;
+  assert.equal(summarizeComparison({rows:unknown}),'All three approaches scored 3/3. Direct Argon used 7× fewer tokens than Recursive.');
+  const incomplete=structuredClone(base);incomplete[2].status='incomplete';
+  assert.equal(summarizeComparison({rows:incomplete}),null);
+  const instance=dom('benchmark/index.html');const document=instance.window.document;
+  renderComparison(document,{rows:base.map(row=>({...row,result_summary:'Same questions.',caveat:'Fixed order.'}))});
+  assert.equal(document.querySelector('[data-arm=direct_argon]').textContent.includes('Fixed order.'),false);
+  assert.match(document.getElementById('comparison-reference').textContent,/Fixed order\./);
+  assert.match(document.querySelector('[data-arm=paper_context]').textContent,/Fixed order\./);
+  assert.equal(document.querySelector('#comparison-rows tr:last-child').dataset.arm,'paper_context');
   instance.window.close();
 });

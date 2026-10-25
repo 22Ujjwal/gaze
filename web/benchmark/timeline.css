@@ -1,7 +1,7 @@
 .benchmark-timeline {
   margin: 2.2rem 0;
   padding: 1.4rem;
-  border: 1px solid #cbd8d0;
+  border: 1px solid #d4d2cf;
   border-radius: 16px;
   background: #fff;
 }
@@ -17,9 +17,9 @@
 }
 .benchmark-timeline button {
   font: inherit;
-  background: #f1f6f2;
-  border: 1px solid #baccc0;
-  color: #183c2d;
+  background: #f6f4f1;
+  border: 1px solid #c7c4bf;
+  color: #262421;
   padding: 0.4rem 0.65rem;
   border-radius: 6px;
   cursor: pointer;
@@ -30,13 +30,13 @@
 }
 .benchmark-timeline #zoomLabel {
   font-size: 0.82rem;
-  color: #5b685f;
+  color: #67635c;
 }
 .benchmark-timeline #zoomableRegion {
   touch-action: pan-y;
 }
 .benchmark-timeline #activityHeatmap {
-  height: 300px;
+  height: 360px;
   position: relative;
   cursor: crosshair;
 }
@@ -48,20 +48,20 @@
 .benchmark-timeline #timeline {
   height: 14px;
   position: relative;
-  background: #e6ece6;
+  background: #eceae6;
   cursor: pointer;
   margin-top: 4px;
 }
 .benchmark-timeline #timelineProgress {
   height: 100%;
-  background: #a5bcb0;
+  background: #b5b2ac;
 }
 .benchmark-timeline #timelineMarker {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #142c2a;
+  background: #1e1d1a;
 }
 .benchmark-timeline .timeline-ticks {
   display: flex;
@@ -90,16 +90,16 @@
 .benchmark-timeline #sourceSeek {
   display: block;
   width: 100%;
-  accent-color: #315a43;
+  accent-color: #3f3c37;
   margin: 0.5rem 0;
 }
 .benchmark-timeline #heatmapHover {
   min-height: 1.4em;
   font-size: 0.8rem;
-  color: #53645a;
+  color: #615d56;
 }
 .benchmark-timeline #minuteCaption {
-  border-left: 3px solid #91ab98;
+  border-left: 3px solid #a4a098;
   padding: 0.4rem 1rem;
   margin: 1rem 0;
 }
@@ -116,7 +116,7 @@
   border: 0;
   width: 100%;
   aspect-ratio: 16/9;
-  background: #142c2a;
+  background: #1e1d1a;
 }
 .benchmark-timeline #benchmark-source-segments {
   padding-left: 1.15rem;

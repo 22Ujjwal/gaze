@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose a recording, follow its case timeline and inspect the source evidence behind saved Argon results.">
-  <meta name="theme-color" content="#142c2a"><title>Argon Hospital — Case evidence</title>
+  <meta name="description" content="Ask a long hospital video a question. Every answer links to the moment in the source.">
+  <meta name="theme-color" content="#faf9f6"><title>Argon Hospital — Case evidence</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/study.css">
   <script type="module" src="/cases/catalog.js"></script>
@@ -16,16 +16,17 @@
     <a class="repo-link" href="https://github.com/Ali-Maq/argon-hospital" target="_blank" rel="noopener noreferrer">Code ↗</a>
   </header>
   <main id="main" class="study">
-    <section class="study-intro"><p class="eyebrow">RECORDING → CASE TIMELINE → SOURCE EVIDENCE</p><h1>Choose a recording.</h1><p class="study-lead">Follow a case through the video, inspect the follow-up analysis, and check what the source actually shows.</p></section>
-    <div id="catalog-error" class="page-message" role="alert" hidden>Saved source records could not be loaded. No sample results have been substituted.</div>
-    <section id="source-cards" class="source-cards" aria-label="Recordings"><p class="loading-note" role="status">Loading saved source records…</p></section>
+    <section class="study-intro"><h1>See what the model saw.</h1><p class="study-lead">Ask a long hospital video a question. Every answer links back to the moment in the source.</p></section>
+    <p id="headline-result" class="headline-result" hidden></p>
+    <div id="catalog-error" class="page-message" role="alert" hidden>Saved recordings could not be loaded.</div>
+    <section id="source-cards" class="source-cards" aria-label="Recordings"><p class="loading-note" role="status">Loading recordings…</p></section>
     <section id="workflow" class="workflow-strip" aria-labelledby="workflow-title"><h2 id="workflow-title">Three levels of evidence</h2><ol class="inspection-steps">
-      <li><span class="step-number">01</span><h3>Case timeline</h3><p>Find the case and its moments in the full recording.</p></li>
-      <li><span class="step-number">02</span><h3>Deep inspection</h3><p>Read the saved second pass, including uncertainty and disagreements.</p></li>
-      <li><span class="step-number">03</span><h3>Source frames</h3><p>Check selected timestamps and actual pixels when those artifacts are available.</p></li>
-    </ol><p class="study-caption">Availability is shown for each recording. Model observations are not verified clinical findings.</p></section>
-    <div class="overview-bottom"><a href="/benchmark/">Compare saved runs and API usage →</a><a href="/analyze/">Analyze your own permitted demo video →</a></div>
+      <li><span class="step-number">01</span><h3>Case timeline</h3><p>Find the moment.</p></li>
+      <li><span class="step-number">02</span><h3>Deep inspection</h3><p>Read the second look.</p></li>
+      <li><span class="step-number">03</span><h3>Source frames</h3><p>Check the pixels.</p></li>
+    </ol><p class="study-caption">Model observations, not clinical findings.</p></section>
+    <div class="overview-bottom"><a href="/analyze/">Try your own video →</a></div>
   </main>
-  <footer><span class="footer-brand">Argon Hospital</span><span>Built with <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a> and Gemini Argon</span><span>Research prototype · Evidence before conclusions</span></footer>
+  <footer><span class="footer-brand">Argon Hospital</span><span>Built with <a href="https://github.com/zanedurante/tracer-harness" target="_blank" rel="noopener noreferrer">TRACER ↗</a> and Gemini Argon</span><span>Research prototype</span></footer>
 </body>
 </html>

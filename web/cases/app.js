@@ -60,7 +60,7 @@ export function renderInspection(container, data, { onSeek = () => {} } = {}) {
       parent.append(
         node(
           "p",
-          "Image is not published here. Use the source timestamp to inspect the recording.",
+          "Image is not published here. Use the timestamp.",
           "unpublished-image",
         ),
       );
@@ -92,19 +92,19 @@ export function renderInspection(container, data, { onSeek = () => {} } = {}) {
   paragraph(
     container,
     null,
-    "This saved second pass is unscored. It does not establish clinical correctness or a matched TRACER comparison.",
+    "Unscored. Not a clinical check or a matched comparison.",
   );
   if (run.usage_complete === false)
     paragraph(
       container,
       "Accounting incomplete",
-      "Some usage was not reported; the displayed tokens are not a complete total.",
+      "Some usage was not reported; tokens shown are a partial total.",
     );
   if (data.recovery)
     paragraph(
       container,
       "Recovered saved output",
-      `The original run was ${data.recovery.original_status || "not complete"}. Saved responses were replayed with a documented format correction; ${count(data.recovery.new_generation_requests)} new stage request(s). The original failure is preserved in provenance.`,
+      `Original run ${data.recovery.original_status || "not complete"}; replayed with a documented format fix (${count(data.recovery.new_generation_requests)} new request(s)). Failure kept in provenance.`,
     );
   for (const [clipIndex, clip] of data.clips.entries()) {
     const section = node("details", null, "inspection-clip");
@@ -148,7 +148,7 @@ export function renderInspection(container, data, { onSeek = () => {} } = {}) {
       );
     if (clip.frame_checks?.length)
       section.append(
-        node("h4", "Check the selected source frames", "frames-heading"),
+        node("h4", "Source frames", "frames-heading"),
       );
     const frames = node("div", null, "inspection-frames");
     for (const frame of clip.frame_checks || []) {
@@ -246,13 +246,13 @@ export function renderInspection(container, data, { onSeek = () => {} } = {}) {
     section.append(observationDetails);
     details(
       section,
-      "Recorded model stages, prompts and API usage",
+      "Model stages and usage",
       clip.stages || [],
     );
     if (clip.error) details(section, "Saved error", clip.error);
     container.append(section);
   }
-  details(container, "Run budget, prior first-pass usage and provenance", {
+  details(container, "Run budget and provenance", {
     source: data.source,
     plan: data.plan,
     run: data.run,
@@ -379,7 +379,7 @@ if (
         script.async = true;
         script.onerror = () => {
           $("playback-state").textContent =
-            "Player controls unavailable; inspect the selected time on the publisher recording.";
+            "Player controls unavailable; open the publisher recording.";
         };
         document.head.append(script);
       }
@@ -409,7 +409,6 @@ if (
     });
     $("case-title").textContent = item.title;
     $("case-summary").textContent = item.summary || "";
-    $("workspace-title").textContent = item.title;
     source = item.source || {};
     duration = source.duration_seconds;
     $("source-link").href = sourceUrl() || "/";
@@ -537,7 +536,7 @@ if (
           $("inspection-output").append(records);
         } catch {
           $("inspection-output").textContent =
-            "This saved inspection is unavailable or incomplete. No replacement output was generated.";
+            "This inspection is unavailable or incomplete.";
         }
       };
       picker.addEventListener("change", show);

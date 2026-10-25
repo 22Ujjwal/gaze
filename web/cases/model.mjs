@@ -83,3 +83,11 @@ export function scoreLabel(row) {
     return `${score.correct} / ${score.total} correct`;
   return "Not scored";
 }
+
+export function humanDuration(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return null;
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 1) return `${Math.round(seconds)} s`;
+  const hours = Math.floor(minutes / 60);
+  return hours ? `${hours} h ${minutes % 60} min` : `${minutes} min`;
+}
