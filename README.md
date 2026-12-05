@@ -1,5 +1,7 @@
 # Argon Hospital
 
+**[▶ Watch the demo video (Loom)](https://www.loom.com/share/40faa934fe0149598790979f79cbf1ac)**
+
 Follow a case through an original recording, inspect its source evidence, and
 compare three ways of answering the same questions: direct Argon, Argon with
 TRACER, and TRACER with a second pass over clips, frames and pixel crops.
